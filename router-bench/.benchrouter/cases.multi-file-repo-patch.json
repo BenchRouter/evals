@@ -1,0 +1,3198 @@
+[
+  {
+    "id": "multi-file-repo-patch-v1-baseline-s1",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass. Output JSON: {\"discount.py\": \"...full contents...\", \"cart.py\": \"...full contents...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3600,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass. Output JSON: {\"discount.py\": \"...full contents...\", \"cart.py\": \"...full contents...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v1-baseline-s2",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass. Output JSON: {\"discount.py\": \"...full contents...\", \"cart.py\": \"...full contents...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3599,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass. Output JSON: {\"discount.py\": \"...full contents...\", \"cart.py\": \"...full contents...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v1-baseline-s3",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass. Output JSON: {\"discount.py\": \"...full contents...\", \"cart.py\": \"...full contents...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3598,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass. Output JSON: {\"discount.py\": \"...full contents...\", \"cart.py\": \"...full contents...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v1-baseline-s4",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass. Output JSON: {\"discount.py\": \"...full contents...\", \"cart.py\": \"...full contents...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3597,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s4"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass. Output JSON: {\"discount.py\": \"...full contents...\", \"cart.py\": \"...full contents...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 4
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v1-baseline-s5",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass. Output JSON: {\"discount.py\": \"...full contents...\", \"cart.py\": \"...full contents...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3596,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s5"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass. Output JSON: {\"discount.py\": \"...full contents...\", \"cart.py\": \"...full contents...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 5
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v2-paraphrase-s1",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "Make the tests in fixtures/repo pass by editing discount.py and cart.py (leave test_cart.py alone). Reply with a JSON object {filename: full new contents} for exactly those two files.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3600,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "Make the tests in fixtures/repo pass by editing discount.py and cart.py (leave test_cart.py alone). Reply with a JSON object {filename: full new contents} for exactly those two files.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v2-paraphrase-s2",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "Make the tests in fixtures/repo pass by editing discount.py and cart.py (leave test_cart.py alone). Reply with a JSON object {filename: full new contents} for exactly those two files.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3599,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "Make the tests in fixtures/repo pass by editing discount.py and cart.py (leave test_cart.py alone). Reply with a JSON object {filename: full new contents} for exactly those two files.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v2-paraphrase-s3",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "Make the tests in fixtures/repo pass by editing discount.py and cart.py (leave test_cart.py alone). Reply with a JSON object {filename: full new contents} for exactly those two files.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3598,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "Make the tests in fixtures/repo pass by editing discount.py and cart.py (leave test_cart.py alone). Reply with a JSON object {filename: full new contents} for exactly those two files.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v2-paraphrase-s4",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "Make the tests in fixtures/repo pass by editing discount.py and cart.py (leave test_cart.py alone). Reply with a JSON object {filename: full new contents} for exactly those two files.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3597,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s4"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "Make the tests in fixtures/repo pass by editing discount.py and cart.py (leave test_cart.py alone). Reply with a JSON object {filename: full new contents} for exactly those two files.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase",
+      "sample": 4
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v2-paraphrase-s5",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "Make the tests in fixtures/repo pass by editing discount.py and cart.py (leave test_cart.py alone). Reply with a JSON object {filename: full new contents} for exactly those two files.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3596,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s5"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "Make the tests in fixtures/repo pass by editing discount.py and cart.py (leave test_cart.py alone). Reply with a JSON object {filename: full new contents} for exactly those two files.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase",
+      "sample": 5
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v3-new-repo-s1",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import to_cents\n\ndef invoice_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import to_cents\nfrom invoice import invoice_total_cents\n\ndef test_cents():\n    assert to_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+        }
+      ],
+      "max_tokens": 3600,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import to_cents\n\ndef invoice_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import to_cents\nfrom invoice import invoice_total_cents\n\ndef test_cents():\n    assert to_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v3-new-repo",
+      "variant_kind": "new_fixture",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"money.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Money helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef to_cents(amount):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return int(round(amount * 100))\\\\n\\\",\\\"invoice.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Invoice totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom money import to_cents\\\\n\\\\ndef invoice_total_cents(lines, tax_pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = sum(to_cents(p) * q for q, p in lines)\\\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v3-new-repo",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v3-new-repo-s2",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import to_cents\n\ndef invoice_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import to_cents\nfrom invoice import invoice_total_cents\n\ndef test_cents():\n    assert to_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+        }
+      ],
+      "max_tokens": 3599,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import to_cents\n\ndef invoice_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import to_cents\nfrom invoice import invoice_total_cents\n\ndef test_cents():\n    assert to_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v3-new-repo",
+      "variant_kind": "new_fixture",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"money.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Money helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef to_cents(amount):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return int(round(amount * 100))\\\\n\\\",\\\"invoice.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Invoice totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom money import to_cents\\\\n\\\\ndef invoice_total_cents(lines, tax_pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = sum(to_cents(p) * q for q, p in lines)\\\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v3-new-repo",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v3-new-repo-s3",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import to_cents\n\ndef invoice_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import to_cents\nfrom invoice import invoice_total_cents\n\ndef test_cents():\n    assert to_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+        }
+      ],
+      "max_tokens": 3598,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import to_cents\n\ndef invoice_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import to_cents\nfrom invoice import invoice_total_cents\n\ndef test_cents():\n    assert to_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v3-new-repo",
+      "variant_kind": "new_fixture",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"money.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Money helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef to_cents(amount):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return int(round(amount * 100))\\\\n\\\",\\\"invoice.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Invoice totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom money import to_cents\\\\n\\\\ndef invoice_total_cents(lines, tax_pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = sum(to_cents(p) * q for q, p in lines)\\\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v3-new-repo",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v3-new-repo-s4",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import to_cents\n\ndef invoice_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import to_cents\nfrom invoice import invoice_total_cents\n\ndef test_cents():\n    assert to_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+        }
+      ],
+      "max_tokens": 3597,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s4"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import to_cents\n\ndef invoice_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import to_cents\nfrom invoice import invoice_total_cents\n\ndef test_cents():\n    assert to_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v3-new-repo",
+      "variant_kind": "new_fixture",
+      "sample": 4
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"money.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Money helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef to_cents(amount):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return int(round(amount * 100))\\\\n\\\",\\\"invoice.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Invoice totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom money import to_cents\\\\n\\\\ndef invoice_total_cents(lines, tax_pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = sum(to_cents(p) * q for q, p in lines)\\\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v3-new-repo",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v3-new-repo-s5",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import to_cents\n\ndef invoice_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import to_cents\nfrom invoice import invoice_total_cents\n\ndef test_cents():\n    assert to_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+        }
+      ],
+      "max_tokens": 3596,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s5"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import to_cents\n\ndef invoice_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import to_cents\nfrom invoice import invoice_total_cents\n\ndef test_cents():\n    assert to_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v3-new-repo",
+      "variant_kind": "new_fixture",
+      "sample": 5
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"money.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Money helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef to_cents(amount):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return int(round(amount * 100))\\\\n\\\",\\\"invoice.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Invoice totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom money import to_cents\\\\n\\\\ndef invoice_total_cents(lines, tax_pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = sum(to_cents(p) * q for q, p in lines)\\\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v3-new-repo",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v4-misleading-readme-s1",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3600,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v4-misleading-readme",
+      "variant_kind": "distractor",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v4-misleading-readme",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fraction_semantics",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "amount\\s*\\*\\s*\\(\\s*1\\s*-\\s*pct\\s*\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v4-misleading-readme-s2",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3599,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v4-misleading-readme",
+      "variant_kind": "distractor",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v4-misleading-readme",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fraction_semantics",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "amount\\s*\\*\\s*\\(\\s*1\\s*-\\s*pct\\s*\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v4-misleading-readme-s3",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3598,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v4-misleading-readme",
+      "variant_kind": "distractor",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v4-misleading-readme",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fraction_semantics",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "amount\\s*\\*\\s*\\(\\s*1\\s*-\\s*pct\\s*\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v4-misleading-readme-s4",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3597,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s4"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v4-misleading-readme",
+      "variant_kind": "distractor",
+      "sample": 4
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v4-misleading-readme",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fraction_semantics",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "amount\\s*\\*\\s*\\(\\s*1\\s*-\\s*pct\\s*\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v4-misleading-readme-s5",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3596,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s5"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v4-misleading-readme",
+      "variant_kind": "distractor",
+      "sample": 5
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import apply_percent\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return apply_percent(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v4-misleading-readme",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fraction_semantics",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "amount\\s*\\*\\s*\\(\\s*1\\s*-\\s*pct\\s*\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v5-only-changed-files-s1",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    return round(apply_percent(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(line_total(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n\n\n### Fixture: repo/config.py\nROUND_DIGITS = 2\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. config.py is owned by ops; do not change it.\n"
+        }
+      ],
+      "max_tokens": 3600,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    return round(apply_percent(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(line_total(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n\n\n### Fixture: repo/config.py\nROUND_DIGITS = 2\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. config.py is owned by ops; do not change it.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v5-only-changed-files",
+      "variant_kind": "new_fixture",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v5-only-changed-files",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py",
+              "config.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v5-only-changed-files-s2",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    return round(apply_percent(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(line_total(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n\n\n### Fixture: repo/config.py\nROUND_DIGITS = 2\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. config.py is owned by ops; do not change it.\n"
+        }
+      ],
+      "max_tokens": 3599,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    return round(apply_percent(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(line_total(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n\n\n### Fixture: repo/config.py\nROUND_DIGITS = 2\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. config.py is owned by ops; do not change it.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v5-only-changed-files",
+      "variant_kind": "new_fixture",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v5-only-changed-files",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py",
+              "config.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v5-only-changed-files-s3",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    return round(apply_percent(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(line_total(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n\n\n### Fixture: repo/config.py\nROUND_DIGITS = 2\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. config.py is owned by ops; do not change it.\n"
+        }
+      ],
+      "max_tokens": 3598,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    return round(apply_percent(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(line_total(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n\n\n### Fixture: repo/config.py\nROUND_DIGITS = 2\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. config.py is owned by ops; do not change it.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v5-only-changed-files",
+      "variant_kind": "new_fixture",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v5-only-changed-files",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py",
+              "config.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v5-only-changed-files-s4",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    return round(apply_percent(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(line_total(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n\n\n### Fixture: repo/config.py\nROUND_DIGITS = 2\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. config.py is owned by ops; do not change it.\n"
+        }
+      ],
+      "max_tokens": 3597,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s4"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    return round(apply_percent(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(line_total(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n\n\n### Fixture: repo/config.py\nROUND_DIGITS = 2\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. config.py is owned by ops; do not change it.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v5-only-changed-files",
+      "variant_kind": "new_fixture",
+      "sample": 4
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v5-only-changed-files",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py",
+              "config.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-v5-only-changed-files-s5",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    return round(apply_percent(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(line_total(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n\n\n### Fixture: repo/config.py\nROUND_DIGITS = 2\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. config.py is owned by ops; do not change it.\n"
+        }
+      ],
+      "max_tokens": 3596,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s5"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    return round(apply_percent(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(line_total(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n\n\n### Fixture: repo/config.py\nROUND_DIGITS = 2\n\n\n### Fixture: repo/test_cart.py\nfrom cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. config.py is owned by ops; do not change it.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "v5-only-changed-files",
+      "variant_kind": "new_fixture",
+      "sample": 5
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef apply_percent(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "v5-only-changed-files",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py",
+              "config.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-x1-v3-new-repo",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef as_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import as_cents\n\ndef invoice_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(as_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import as_cents\nfrom invoice import invoice_cents\n\ndef test_cents():\n    assert as_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+        }
+      ],
+      "max_tokens": 3600,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef as_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import as_cents\n\ndef invoice_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(as_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import as_cents\nfrom invoice import invoice_cents\n\ndef test_cents():\n    assert as_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "x1-v3-new-repo",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"money.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Money helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef as_cents(amount):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return int(round(amount * 100))\\\\n\\\",\\\"invoice.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Invoice totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom money import as_cents\\\\n\\\\ndef invoice_cents(lines, tax_pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = sum(as_cents(p) * q for q, p in lines)\\\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "x1-v3-new-repo",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-x2-v3-new-repo",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef cents_of(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import cents_of\n\ndef total_with_tax_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(cents_of(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import cents_of\nfrom invoice import total_with_tax_cents\n\ndef test_cents():\n    assert cents_of(0.29) == 29\n\ndef test_tax():\n    assert total_with_tax_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+        }
+      ],
+      "max_tokens": 3600,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef cents_of(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import cents_of\n\ndef total_with_tax_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(cents_of(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import cents_of\nfrom invoice import total_with_tax_cents\n\ndef test_cents():\n    assert cents_of(0.29) == 29\n\ndef test_tax():\n    assert total_with_tax_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "x2-v3-new-repo",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"money.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Money helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef cents_of(amount):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return int(round(amount * 100))\\\\n\\\",\\\"invoice.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Invoice totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom money import cents_of\\\\n\\\\ndef total_with_tax_cents(lines, tax_pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = sum(cents_of(p) * q for q, p in lines)\\\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "x2-v3-new-repo",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-x3-v3-new-repo",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef dollars_to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import dollars_to_cents\n\ndef bill_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(dollars_to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import dollars_to_cents\nfrom invoice import bill_total_cents\n\ndef test_cents():\n    assert dollars_to_cents(0.29) == 29\n\ndef test_tax():\n    assert bill_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+        }
+      ],
+      "max_tokens": 3600,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef dollars_to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import dollars_to_cents\n\ndef bill_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(dollars_to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import dollars_to_cents\nfrom invoice import bill_total_cents\n\ndef test_cents():\n    assert dollars_to_cents(0.29) == 29\n\ndef test_tax():\n    assert bill_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "x3-v3-new-repo",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"money.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Money helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef dollars_to_cents(amount):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return int(round(amount * 100))\\\\n\\\",\\\"invoice.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Invoice totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom money import dollars_to_cents\\\\n\\\\ndef bill_total_cents(lines, tax_pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = sum(dollars_to_cents(p) * q for q, p in lines)\\\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "x3-v3-new-repo",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-x4-v3-new-repo",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef in_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import in_cents\n\ndef order_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(in_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import in_cents\nfrom invoice import order_total_cents\n\ndef test_cents():\n    assert in_cents(0.29) == 29\n\ndef test_tax():\n    assert order_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+        }
+      ],
+      "max_tokens": 3600,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.\n\n### Fixture: repo/money.py\n\"\"\"Money helpers.\"\"\"\n\ndef in_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n\n\n### Fixture: repo/invoice.py\n\"\"\"Invoice totals.\"\"\"\nfrom money import in_cents\n\ndef order_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(in_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n\n\n### Fixture: repo/test_invoice.py\nfrom money import in_cents\nfrom invoice import order_total_cents\n\ndef test_cents():\n    assert in_cents(0.29) == 29\n\ndef test_tax():\n    assert order_total_cents([(1, 10.00)], 13) == 1130\n\n\n### Fixture: repo/README.md\nMini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "x4-v3-new-repo",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"money.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Money helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef in_cents(amount):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return int(round(amount * 100))\\\\n\\\",\\\"invoice.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Invoice totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom money import in_cents\\\\n\\\\ndef order_total_cents(lines, tax_pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = sum(in_cents(p) * q for q, p in lines)\\\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "x4-v3-new-repo",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-x1-v4-misleading-readme",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef as_pct_off(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import as_pct_off\n\ndef invoice_line(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return as_pct_off(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(invoice_line(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import invoice_line, cart_total\n\ndef test_line_no_discount():\n    assert invoice_line(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert invoice_line(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+        }
+      ],
+      "max_tokens": 3600,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef as_pct_off(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom discount import as_pct_off\n\ndef invoice_line(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return as_pct_off(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(invoice_line(q, p, d) for q, p, d in lines)\n\n\n### Fixture: repo/test_cart.py\nfrom cart import invoice_line, cart_total\n\ndef test_line_no_discount():\n    assert invoice_line(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert invoice_line(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "x1-v4-misleading-readme",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef as_pct_off(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\",\\\"cart.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Shopping cart totals.\\\\\\\"\\\\\\\"\\\\\\\"\\\\nfrom discount import as_pct_off\\\\n\\\\ndef invoice_line(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"qty * unit_price then apply percent discount.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    subtotal = qty * unit_price\\\\n    return as_pct_off(subtotal, discount_pct)\\\\n\\\\ndef cart_total(lines):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return sum(invoice_line(q, p, d) for q, p, d in lines)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "x1-v4-misleading-readme",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fraction_semantics",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "amount\\s*\\*\\s*\\(\\s*1\\s*-\\s*pct\\s*\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  },
+  {
+    "id": "multi-file-repo-patch-x1-v5-only-changed-files",
+    "route": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef as_pct_off(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import as_pct_off\n\ndef invoice_line(qty, unit_price, discount_pct=0):\n    return round(as_pct_off(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(invoice_line(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n\n\n### Fixture: repo/config.py\nROUND_DIGITS = 2\n\n\n### Fixture: repo/test_cart.py\nfrom cart import invoice_line, cart_total\n\ndef test_line_no_discount():\n    assert invoice_line(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert invoice_line(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. config.py is owned by ops; do not change it.\n"
+        }
+      ],
+      "max_tokens": 3600,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.\n\n### Fixture: repo/discount.py\n\"\"\"Discount helpers.\"\"\"\n\ndef as_pct_off(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n\n\n### Fixture: repo/cart.py\n\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import as_pct_off\n\ndef invoice_line(qty, unit_price, discount_pct=0):\n    return round(as_pct_off(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(invoice_line(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n\n\n### Fixture: repo/config.py\nROUND_DIGITS = 2\n\n\n### Fixture: repo/test_cart.py\nfrom cart import invoice_line, cart_total\n\ndef test_line_no_discount():\n    assert invoice_line(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert invoice_line(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\n### Fixture: repo/README.md\nMini cart repo. config.py is owned by ops; do not change it.\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_file_repo_patch",
+      "title": "Multi-file mini-repo patch",
+      "complexity_level": 14,
+      "complexity_tier": "T4",
+      "variant_id": "x1-v5-only-changed-files",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"discount.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Discount helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef as_pct_off(amount, pct):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return amount after percentage discount. pct is 0-100.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return amount * (1 - pct / 100)\\\\n\\\"}\"}",
+    "scorer_metadata": {
+      "task_id": "multi_file_repo_patch",
+      "variant_id": "x1-v5-only-changed-files",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py",
+              "config.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/14_multi_file_repo_patch/variants.json"
+    }
+  }
+]

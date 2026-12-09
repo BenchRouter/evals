@@ -1,0 +1,2 @@
+# Minimal deps — stdlib urllib used for HTTP; requests optional
+requests>=2.31.0,<3

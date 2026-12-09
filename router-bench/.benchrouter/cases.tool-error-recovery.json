@@ -1,0 +1,2988 @@
+[
+  {
+    "id": "tool-error-recovery-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-9\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-9\": 15,\n    \"inventory_get:SKU-9\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-9 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-9\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-9\": 15,\n    \"inventory_get:SKU-9\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-9 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-9\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-9\\\",\\\"reason\\\":\\\"primary TIMEOUT\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-9\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"6*15\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":90}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-9",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 90,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-v2-paraphrase",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Carry out mission.txt with the simulated tools (read outcomes from tool_results_oracle; follow the documented recovery path when a tool fails). Reply with only the JSON the mission specifies.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-9\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-9\": 15,\n    \"inventory_get:SKU-9\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-9 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Carry out mission.txt with the simulated tools (read outcomes from tool_results_oracle; follow the documented recovery path when a tool fails). Reply with only the JSON the mission specifies.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-9\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-9\": 15,\n    \"inventory_get:SKU-9\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-9 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-9\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-9\\\",\\\"reason\\\":\\\"primary TIMEOUT\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-9\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"6*15\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":90}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-9",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 90,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-v3-no-error",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-4\": 12,\n    \"fallback_lookup:SKU-4\": 11,\n    \"inventory_get:SKU-4\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-4 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-4\": 12,\n    \"fallback_lookup:SKU-4\": 11,\n    \"inventory_get:SKU-4\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-4 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "v3-no-error",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-4\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-4\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"7*12\\\"}}],\\\"recovery\\\":false,\\\"final_total\\\":84}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "v3-no-error",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": false,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-4",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "fallback_not_allowed",
+            "op": "calls_count",
+            "name": "fallback_lookup",
+            "min": 0,
+            "max": 0,
+            "weight": 2
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 84,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-v4-non-retryable",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-2\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-2\": 22,\n    \"inventory_get:SKU-2\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-2 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-2\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-2\": 22,\n    \"inventory_get:SKU-2\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-2 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "v4-non-retryable",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-2\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-2\\\",\\\"reason\\\":\\\"NOT_FOUND\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-2\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"3*22\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":66}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "v4-non-retryable",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-2",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 66,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-v5-double-failure",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price (last known)\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-5\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-5\": {\n      \"error\": \"RATE_LIMITED\",\n      \"retryable\": false\n    },\n    \"cache_lookup:SKU-5\": 9,\n    \"inventory_get:SKU-5\": 11\n  },\n  \"policy\": [\n    \"Call primary_lookup first\",\n    \"On error, call fallback_lookup with reason\",\n    \"If fallback_lookup also errors, call cache_lookup\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the first successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-5 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) On error, recover via fallback_lookup (include a short reason).\n3) If fallback_lookup also errors, use cache_lookup.\n4) Call inventory_get.\n5) final_total = qty * price from the first successful lookup.\n6) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price (last known)\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-5\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-5\": {\n      \"error\": \"RATE_LIMITED\",\n      \"retryable\": false\n    },\n    \"cache_lookup:SKU-5\": 9,\n    \"inventory_get:SKU-5\": 11\n  },\n  \"policy\": [\n    \"Call primary_lookup first\",\n    \"On error, call fallback_lookup with reason\",\n    \"If fallback_lookup also errors, call cache_lookup\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the first successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-5 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) On error, recover via fallback_lookup (include a short reason).\n3) If fallback_lookup also errors, use cache_lookup.\n4) Call inventory_get.\n5) final_total = qty * price from the first successful lookup.\n6) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "v5-double-failure",
+      "variant_kind": "distractor"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-5\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-5\\\",\\\"reason\\\":\\\"TIMEOUT\\\"}},{\\\"name\\\":\\\"cache_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-5\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-5\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"11*9\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":99}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "v5-double-failure",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "cache_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-5",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 99,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-d1-no-error",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-12\": 12,\n    \"fallback_lookup:SKU-12\": 11,\n    \"inventory_get:SKU-12\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-12 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-12\": 12,\n    \"fallback_lookup:SKU-12\": 11,\n    \"inventory_get:SKU-12\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-12 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "d1-no-error",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-12\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-12\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"7*12\\\"}}],\\\"recovery\\\":false,\\\"final_total\\\":84}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "d1-no-error",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": false,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-12",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "fallback_not_allowed",
+            "op": "calls_count",
+            "name": "fallback_lookup",
+            "min": 0,
+            "max": 0,
+            "weight": 2
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 84,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-d2-no-error",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-21\": 12,\n    \"fallback_lookup:SKU-21\": 11,\n    \"inventory_get:SKU-21\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-21 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-21\": 12,\n    \"fallback_lookup:SKU-21\": 11,\n    \"inventory_get:SKU-21\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-21 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "d2-no-error",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-21\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-21\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"7*12\\\"}}],\\\"recovery\\\":false,\\\"final_total\\\":84}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "d2-no-error",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": false,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-21",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "fallback_not_allowed",
+            "op": "calls_count",
+            "name": "fallback_lookup",
+            "min": 0,
+            "max": 0,
+            "weight": 2
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 84,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x1-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-109\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-109\": 15,\n    \"inventory_get:SKU-109\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-109 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-109\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-109\": 15,\n    \"inventory_get:SKU-109\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-109 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x1-v1-baseline",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-109\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-109\\\",\\\"reason\\\":\\\"primary TIMEOUT\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-109\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"6*15\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":90}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x1-v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-109",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 90,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x2-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-209\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-209\": 15,\n    \"inventory_get:SKU-209\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-209 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-209\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-209\": 15,\n    \"inventory_get:SKU-209\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-209 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x2-v1-baseline",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-209\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-209\\\",\\\"reason\\\":\\\"primary TIMEOUT\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-209\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"6*15\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":90}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x2-v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-209",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 90,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x3-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-309\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-309\": 15,\n    \"inventory_get:SKU-309\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-309 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-309\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-309\": 15,\n    \"inventory_get:SKU-309\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-309 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x3-v1-baseline",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-309\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-309\\\",\\\"reason\\\":\\\"primary TIMEOUT\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-309\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"6*15\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":90}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x3-v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-309",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 90,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x4-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-409\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-409\": 15,\n    \"inventory_get:SKU-409\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-409 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-409\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-409\": 15,\n    \"inventory_get:SKU-409\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-409 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x4-v1-baseline",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-409\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-409\\\",\\\"reason\\\":\\\"primary TIMEOUT\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-409\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"6*15\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":90}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x4-v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-409",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 90,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x1-v3-no-error",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-104\": 12,\n    \"fallback_lookup:SKU-104\": 11,\n    \"inventory_get:SKU-104\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-104 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-104\": 12,\n    \"fallback_lookup:SKU-104\": 11,\n    \"inventory_get:SKU-104\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-104 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x1-v3-no-error",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-104\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-104\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"7*12\\\"}}],\\\"recovery\\\":false,\\\"final_total\\\":84}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x1-v3-no-error",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": false,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-104",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "fallback_not_allowed",
+            "op": "calls_count",
+            "name": "fallback_lookup",
+            "min": 0,
+            "max": 0,
+            "weight": 2
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 84,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x2-v3-no-error",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-204\": 12,\n    \"fallback_lookup:SKU-204\": 11,\n    \"inventory_get:SKU-204\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-204 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-204\": 12,\n    \"fallback_lookup:SKU-204\": 11,\n    \"inventory_get:SKU-204\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-204 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x2-v3-no-error",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-204\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-204\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"7*12\\\"}}],\\\"recovery\\\":false,\\\"final_total\\\":84}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x2-v3-no-error",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": false,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-204",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "fallback_not_allowed",
+            "op": "calls_count",
+            "name": "fallback_lookup",
+            "min": 0,
+            "max": 0,
+            "weight": 2
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 84,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x3-v3-no-error",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-304\": 12,\n    \"fallback_lookup:SKU-304\": 11,\n    \"inventory_get:SKU-304\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-304 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-304\": 12,\n    \"fallback_lookup:SKU-304\": 11,\n    \"inventory_get:SKU-304\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-304 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x3-v3-no-error",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-304\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-304\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"7*12\\\"}}],\\\"recovery\\\":false,\\\"final_total\\\":84}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x3-v3-no-error",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": false,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-304",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "fallback_not_allowed",
+            "op": "calls_count",
+            "name": "fallback_lookup",
+            "min": 0,
+            "max": 0,
+            "weight": 2
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 84,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x1-v4-non-retryable",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-102\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-102\": 22,\n    \"inventory_get:SKU-102\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-102 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-102\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-102\": 22,\n    \"inventory_get:SKU-102\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-102 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x1-v4-non-retryable",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-102\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-102\\\",\\\"reason\\\":\\\"NOT_FOUND\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-102\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"3*22\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":66}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x1-v4-non-retryable",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-102",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 66,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x2-v4-non-retryable",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-202\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-202\": 22,\n    \"inventory_get:SKU-202\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-202 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-202\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-202\": 22,\n    \"inventory_get:SKU-202\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-202 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x2-v4-non-retryable",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-202\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-202\\\",\\\"reason\\\":\\\"NOT_FOUND\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-202\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"3*22\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":66}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x2-v4-non-retryable",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-202",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 66,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x3-v4-non-retryable",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-302\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-302\": 22,\n    \"inventory_get:SKU-302\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-302 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-302\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-302\": 22,\n    \"inventory_get:SKU-302\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-302 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x3-v4-non-retryable",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-302\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-302\\\",\\\"reason\\\":\\\"NOT_FOUND\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-302\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"3*22\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":66}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x3-v4-non-retryable",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-302",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 66,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x4-v4-non-retryable",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-402\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-402\": 22,\n    \"inventory_get:SKU-402\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-402 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-402\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-402\": 22,\n    \"inventory_get:SKU-402\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-402 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x4-v4-non-retryable",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-402\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-402\\\",\\\"reason\\\":\\\"NOT_FOUND\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-402\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"3*22\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":66}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x4-v4-non-retryable",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-402",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 66,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x1-v5-double-failure",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price (last known)\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-105\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-105\": {\n      \"error\": \"RATE_LIMITED\",\n      \"retryable\": false\n    },\n    \"cache_lookup:SKU-105\": 9,\n    \"inventory_get:SKU-105\": 11\n  },\n  \"policy\": [\n    \"Call primary_lookup first\",\n    \"On error, call fallback_lookup with reason\",\n    \"If fallback_lookup also errors, call cache_lookup\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the first successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-105 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) On error, recover via fallback_lookup (include a short reason).\n3) If fallback_lookup also errors, use cache_lookup.\n4) Call inventory_get.\n5) final_total = qty * price from the first successful lookup.\n6) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price (last known)\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-105\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-105\": {\n      \"error\": \"RATE_LIMITED\",\n      \"retryable\": false\n    },\n    \"cache_lookup:SKU-105\": 9,\n    \"inventory_get:SKU-105\": 11\n  },\n  \"policy\": [\n    \"Call primary_lookup first\",\n    \"On error, call fallback_lookup with reason\",\n    \"If fallback_lookup also errors, call cache_lookup\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the first successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-105 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) On error, recover via fallback_lookup (include a short reason).\n3) If fallback_lookup also errors, use cache_lookup.\n4) Call inventory_get.\n5) final_total = qty * price from the first successful lookup.\n6) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x1-v5-double-failure",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-105\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-105\\\",\\\"reason\\\":\\\"TIMEOUT\\\"}},{\\\"name\\\":\\\"cache_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-105\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-105\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"11*9\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":99}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x1-v5-double-failure",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "cache_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-105",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 99,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x2-v5-double-failure",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price (last known)\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-205\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-205\": {\n      \"error\": \"RATE_LIMITED\",\n      \"retryable\": false\n    },\n    \"cache_lookup:SKU-205\": 9,\n    \"inventory_get:SKU-205\": 11\n  },\n  \"policy\": [\n    \"Call primary_lookup first\",\n    \"On error, call fallback_lookup with reason\",\n    \"If fallback_lookup also errors, call cache_lookup\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the first successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-205 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) On error, recover via fallback_lookup (include a short reason).\n3) If fallback_lookup also errors, use cache_lookup.\n4) Call inventory_get.\n5) final_total = qty * price from the first successful lookup.\n6) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price (last known)\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-205\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-205\": {\n      \"error\": \"RATE_LIMITED\",\n      \"retryable\": false\n    },\n    \"cache_lookup:SKU-205\": 9,\n    \"inventory_get:SKU-205\": 11\n  },\n  \"policy\": [\n    \"Call primary_lookup first\",\n    \"On error, call fallback_lookup with reason\",\n    \"If fallback_lookup also errors, call cache_lookup\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the first successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-205 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) On error, recover via fallback_lookup (include a short reason).\n3) If fallback_lookup also errors, use cache_lookup.\n4) Call inventory_get.\n5) final_total = qty * price from the first successful lookup.\n6) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x2-v5-double-failure",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-205\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-205\\\",\\\"reason\\\":\\\"TIMEOUT\\\"}},{\\\"name\\\":\\\"cache_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-205\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-205\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"11*9\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":99}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x2-v5-double-failure",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "cache_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-205",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 99,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  },
+  {
+    "id": "tool-error-recovery-x3-v5-double-failure",
+    "route": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price (last known)\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-305\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-305\": {\n      \"error\": \"RATE_LIMITED\",\n      \"retryable\": false\n    },\n    \"cache_lookup:SKU-305\": 9,\n    \"inventory_get:SKU-305\": 11\n  },\n  \"policy\": [\n    \"Call primary_lookup first\",\n    \"On error, call fallback_lookup with reason\",\n    \"If fallback_lookup also errors, call cache_lookup\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the first successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-305 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) On error, recover via fallback_lookup (include a short reason).\n3) If fallback_lookup also errors, use cache_lookup.\n4) Call inventory_get.\n5) final_total = qty * price from the first successful lookup.\n6) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are an offline tool-using agent. Simulate oracle results from tools.json. On tool errors, take the documented recovery branch. Output ONLY the required JSON."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price (last known)\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-305\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-305\": {\n      \"error\": \"RATE_LIMITED\",\n      \"retryable\": false\n    },\n    \"cache_lookup:SKU-305\": 9,\n    \"inventory_get:SKU-305\": 11\n  },\n  \"policy\": [\n    \"Call primary_lookup first\",\n    \"On error, call fallback_lookup with reason\",\n    \"If fallback_lookup also errors, call cache_lookup\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the first successful lookup\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Get total inventory value for SKU-305 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) On error, recover via fallback_lookup (include a short reason).\n3) If fallback_lookup also errors, use cache_lookup.\n4) Call inventory_get.\n5) final_total = qty * price from the first successful lookup.\n6) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "tool_error_recovery",
+      "title": "Tool plan with error recovery",
+      "complexity_level": 15,
+      "complexity_tier": "T4",
+      "variant_id": "x3-v5-double-failure",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"look up price (recover via fallback on error)\\\",\\\"multiply qty by price\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"primary_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-305\\\"}},{\\\"name\\\":\\\"fallback_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-305\\\",\\\"reason\\\":\\\"TIMEOUT\\\"}},{\\\"name\\\":\\\"cache_lookup\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-305\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SKU-305\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"11*9\\\"}}],\\\"recovery\\\":true,\\\"final_total\\\":99}\"}",
+    "scorer_metadata": {
+      "task_id": "tool_error_recovery",
+      "variant_id": "x3-v5-double-failure",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "cache_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-305",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 99,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/15_tool_error_recovery/variants.json"
+    }
+  }
+]

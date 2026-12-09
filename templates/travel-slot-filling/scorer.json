@@ -1,0 +1,33 @@
+{
+  "builtin": "field_match@1",
+  "params": {
+    "fields": [
+      {
+        "path": [
+          "origin"
+        ]
+      },
+      {
+        "path": [
+          "destination"
+        ]
+      },
+      {
+        "path": [
+          "depart_date"
+        ]
+      },
+      {
+        "path": [
+          "return_date"
+        ]
+      },
+      {
+        "path": [
+          "passengers"
+        ]
+      }
+    ],
+    "expected": "reference"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "builtin": "field_match@1",
+  "params": {
+    "fields": [
+      {
+        "path": [
+          "vendor"
+        ]
+      },
+      {
+        "path": [
+          "invoice_number"
+        ]
+      },
+      {
+        "path": [
+          "date"
+        ]
+      },
+      {
+        "path": [
+          "currency"
+        ]
+      },
+      {
+        "path": [
+          "total"
+        ]
+      }
+    ],
+    "expected": "reference"
+  }
+}

@@ -1,0 +1,9 @@
+Dock receiving notes (authoritative overrides):
+
+- Use conversion exactly: kilograms = pounds / 2.2
+- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.
+- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.
+- Flat packaging surcharge to add after reconcile: 0.30 kg
+- Ignore anecdotal claim that C3 is "about seven pounds".
+
+Return total shipment weight in kg after override + surcharge, rounded to 2 decimal places.

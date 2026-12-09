@@ -1,0 +1,385 @@
+{
+  "task_id": "tiny_code_fix",
+  "route_id": "benchrouter-task-complexity-benchmark/tiny-code-fix",
+  "variants": [
+    {
+      "id": "v1-baseline",
+      "kind": "baseline",
+      "description": "Original clamp bug; hidden edge tests.",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def clamp\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "clamp_mod.py",
+        "test_source": "from clamp_mod import clamp\n\ndef test_mid():\n    assert clamp(5, 0, 10) == 5\n\ndef test_low():\n    assert clamp(-3, 0, 10) == 0\n\ndef test_high():\n    assert clamp(99, 0, 10) == 10\n\n\ndef test_edges():\n    assert clamp(10, 0, 10) == 10\n    assert clamp(0, 0, 10) == 0\n    assert clamp(11, 0, 10) == 10\n    assert clamp(-1, -5, -2) == -2\n    assert clamp(-9, -5, -2) == -5\n"
+      },
+      "reference_output": "def clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return lo  # BUG: should return hi\n    return n\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi - 1\n    return n\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n\n\n```"
+        }
+      ]
+    },
+    {
+      "id": "v2-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded instruction.",
+      "user_prompt": "clamp_mod.py has a bug that makes test_clamp.py fail. Return the entire repaired clamp_mod.py (code only).",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def clamp\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "clamp_mod.py",
+        "test_source": "from clamp_mod import clamp\n\ndef test_mid():\n    assert clamp(5, 0, 10) == 5\n\ndef test_low():\n    assert clamp(-3, 0, 10) == 0\n\ndef test_high():\n    assert clamp(99, 0, 10) == 10\n\n\ndef test_edges():\n    assert clamp(10, 0, 10) == 10\n    assert clamp(0, 0, 10) == 0\n    assert clamp(11, 0, 10) == 10\n    assert clamp(-1, -5, -2) == -2\n    assert clamp(-9, -5, -2) == -5\n"
+      },
+      "reference_output": "def clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return lo  # BUG: should return hi\n    return n\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n\n\n```"
+        }
+      ]
+    },
+    {
+      "id": "v3-leap-year",
+      "kind": "new_fixture",
+      "description": "Missing century rule.",
+      "user_prompt": "Fix the bug in fixtures/leap.py so it matches its docstring. Output the complete corrected leap.py source only.",
+      "fixtures": {
+        "leap.py": "def is_leap(year):\n    \"\"\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\"\"\"\n    return year % 4 == 0\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def is_leap\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_century_rule",
+            "op": "code_regex",
+            "pattern": "%\\s*100",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "%\\s*400",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "leap.py",
+        "test_source": "from leap import is_leap\n\ndef test_basic():\n    assert is_leap(2024) and not is_leap(2023)\n\ndef test_century():\n    assert not is_leap(1900) and not is_leap(2100)\n\ndef test_400():\n    assert is_leap(2000) and is_leap(1600)\n"
+      },
+      "reference_output": "def is_leap(year):\n    \"\"\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\"\"\"\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def is_leap(year):\n    \"\"\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\"\"\"\n    return year % 4 == 0\n",
+          "expect_reason": "missing_century_rule"
+        },
+        {
+          "id": "half-fix",
+          "output": "def is_leap(year):\n    \"\"\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\"\"\"\n    return year % 4 == 0 and year % 100 != 0\n",
+          "expect_reason": "fix_missing"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef is_leap(year):\n    \"\"\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\"\"\"\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def is_leap(year):\n    \"\"\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\"\"\"\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef is_leap(year):\n    \"\"\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\"\"\"\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\n\n```"
+        }
+      ]
+    },
+    {
+      "id": "v4-mean",
+      "kind": "new_fixture",
+      "description": "Off-by-one divisor and empty guard.",
+      "user_prompt": "Fix fixtures/stats.py so mean() matches its docstring (including the empty-list case). Output the complete corrected stats.py source only.",
+      "fixtures": {
+        "stats.py": "def mean(xs):\n    \"\"\"Arithmetic mean of xs. Return 0.0 for an empty list.\"\"\"\n    return sum(xs) / (len(xs) - 1)\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def mean\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "len\\(xs\\)\\s*-\\s*1",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "/\\s*len\\(\\s*xs\\s*\\)",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "stats.py",
+        "test_source": "from stats import mean\n\ndef test_mean():\n    assert mean([2, 4, 6]) == 4\n\ndef test_single():\n    assert mean([5]) == 5\n\ndef test_empty():\n    assert mean([]) == 0.0\n\ndef test_float():\n    assert abs(mean([1, 2]) - 1.5) < 1e-9\n"
+      },
+      "reference_output": "def mean(xs):\n    \"\"\"Arithmetic mean of xs. Return 0.0 for an empty list.\"\"\"\n    if not xs:\n        return 0.0\n    return sum(xs) / len(xs)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def mean(xs):\n    \"\"\"Arithmetic mean of xs. Return 0.0 for an empty list.\"\"\"\n    return sum(xs) / (len(xs) - 1)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "no-empty-guard",
+          "output": "def mean(xs):\n    return sum(xs) / len(xs)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef mean(xs):\n    \"\"\"Arithmetic mean of xs. Return 0.0 for an empty list.\"\"\"\n    if not xs:\n        return 0.0\n    return sum(xs) / len(xs)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def mean(xs):\n    \"\"\"Arithmetic mean of xs. Return 0.0 for an empty list.\"\"\"\n    if not xs:\n        return 0.0\n    return sum(xs) / len(xs)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef mean(xs):\n    \"\"\"Arithmetic mean of xs. Return 0.0 for an empty list.\"\"\"\n    if not xs:\n        return 0.0\n    return sum(xs) / len(xs)\n\n```"
+        }
+      ]
+    },
+    {
+      "id": "v5-distractor-comment",
+      "kind": "distractor",
+      "description": "Misleading comment claims a different line is buggy.",
+      "user_prompt": "Fix the bug in fixtures/clamp_mod.py so tests in test_clamp.py would pass. Note: a reviewer comment claims the low branch is wrong; verify against the tests. Output the complete corrected clamp_mod.py source only.",
+      "fixtures": {
+        "clamp_mod.py": "def clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    # reviewer: I think this low branch is the bug\n    if n < lo:\n        return lo\n    if n > hi:\n        return lo  # BUG: should return hi\n    return n\n",
+        "test_clamp.py": "from clamp_mod import clamp\n\ndef test_mid():\n    assert clamp(5, 0, 10) == 5\n\ndef test_low():\n    assert clamp(-3, 0, 10) == 0\n\ndef test_high():\n    assert clamp(99, 0, 10) == 10\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def clamp\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "clamp_mod.py",
+        "test_source": "from clamp_mod import clamp\n\ndef test_mid():\n    assert clamp(5, 0, 10) == 5\n\ndef test_low():\n    assert clamp(-3, 0, 10) == 0\n\ndef test_high():\n    assert clamp(99, 0, 10) == 10\n\n\ndef test_edges():\n    assert clamp(10, 0, 10) == 10\n    assert clamp(0, 0, 10) == 0\n    assert clamp(11, 0, 10) == 10\n    assert clamp(-1, -5, -2) == -2\n    assert clamp(-9, -5, -2) == -5\n"
+      },
+      "reference_output": "def clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return lo  # BUG: should return hi\n    return n\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "broke-low",
+          "output": "def clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return hi\n    if n > hi:\n        return hi\n    return n\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return hi\n    return n\n\n```"
+        }
+      ]
+    }
+  ]
+}

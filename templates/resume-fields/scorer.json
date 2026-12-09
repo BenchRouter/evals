@@ -1,0 +1,23 @@
+{
+  "builtin": "field_match@1",
+  "params": {
+    "fields": [
+      {
+        "path": [
+          "current_title"
+        ]
+      },
+      {
+        "path": [
+          "current_employer"
+        ]
+      },
+      {
+        "path": [
+          "years_experience"
+        ]
+      }
+    ],
+    "expected": "reference"
+  }
+}

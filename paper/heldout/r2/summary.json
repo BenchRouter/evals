@@ -1,0 +1,1535 @@
+{
+ "generated": "2026-11-19T15:52:40+00:00",
+ "reps": 3,
+ "cases": 400,
+ "roles": {
+  "fixed:glm-5.3-flash": {
+   "pass": 1164,
+   "scored": 1200,
+   "errors": 0,
+   "pass_rate": 0.97,
+   "wilson95": [
+    0.958747925864127,
+    0.9782525335221331
+   ],
+   "template_bootstrap95": [
+    0.9508333333333333,
+    0.985
+   ],
+   "mean_cost_per_call_usd": 3.569160583333333e-05,
+   "templates_all_pass": 33,
+   "templates_scored": 50,
+   "per_template": {
+    "address-parsing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "answerability-qa": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "cart-total": {
+     "pass": 20,
+     "scored": 24,
+     "errors": 0
+    },
+    "code-language-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "commit-message-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "content-moderation": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "contract-clause-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "date-normalization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "dedupe-match": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "email-needs-reply": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "entity-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "escalation-decision": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "faq-matching": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "iban-extraction": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "intent-routing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "invoice-receipt-extraction": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "job-seniority-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "json-repair": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "language-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "lead-scoring": {
+     "pass": 20,
+     "scored": 24,
+     "errors": 0
+    },
+    "log-severity-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "meeting-action-items": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "meeting-extraction": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "money-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "name-parsing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "news-topic-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "order-id-extraction": {
+     "pass": 22,
+     "scored": 24,
+     "errors": 0
+    },
+    "phone-e164": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "pii-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "product-categorization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "prompt-injection-detection": {
+     "pass": 22,
+     "scored": 24,
+     "errors": 0
+    },
+    "release-notes-summary": {
+     "pass": 15,
+     "scored": 24,
+     "errors": 0
+    },
+    "resume-fields": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "review-aspect-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "sales-reply-classification": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "search-query-rewrite": {
+     "pass": 22,
+     "scored": 24,
+     "errors": 0
+    },
+    "sentiment-analysis": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "shipping-address-completeness": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "signup-form-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "spam-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "sql-query-plan": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "support-reply-summarization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "survey-theme-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "ticket-triage": {
+     "pass": 22,
+     "scored": 24,
+     "errors": 0
+    },
+    "timezone-conversion": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "tool-call-selection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "transaction-categorization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "translation-qa": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "travel-slot-filling": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "unit-conversion": {
+     "pass": 22,
+     "scored": 24,
+     "errors": 0
+    }
+   }
+  },
+  "fixed:mimo-v2.6-flash": {
+   "pass": 1178,
+   "scored": 1200,
+   "errors": 0,
+   "pass_rate": 0.9816666666666667,
+   "wilson95": [
+    0.9723971708345489,
+    0.9878621652031434
+   ],
+   "template_bootstrap95": [
+    0.9583333333333334,
+    0.9966666666666667
+   ],
+   "mean_cost_per_call_usd": 2.9294952e-05,
+   "templates_all_pass": 43,
+   "templates_scored": 50,
+   "per_template": {
+    "address-parsing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "answerability-qa": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "cart-total": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "code-language-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "commit-message-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "content-moderation": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "contract-clause-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "date-normalization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "dedupe-match": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "email-needs-reply": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "entity-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "escalation-decision": {
+     "pass": 21,
+     "scored": 24,
+     "errors": 0
+    },
+    "faq-matching": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "iban-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "intent-routing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "invoice-receipt-extraction": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "job-seniority-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "json-repair": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "language-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "lead-scoring": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "log-severity-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "meeting-action-items": {
+     "pass": 21,
+     "scored": 24,
+     "errors": 0
+    },
+    "meeting-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "money-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "name-parsing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "news-topic-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "order-id-extraction": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "phone-e164": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "pii-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "product-categorization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "prompt-injection-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "release-notes-summary": {
+     "pass": 12,
+     "scored": 24,
+     "errors": 0
+    },
+    "resume-fields": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "review-aspect-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "sales-reply-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "search-query-rewrite": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "sentiment-analysis": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "shipping-address-completeness": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "signup-form-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "spam-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "sql-query-plan": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "support-reply-summarization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "survey-theme-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "ticket-triage": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "timezone-conversion": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "tool-call-selection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "transaction-categorization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "translation-qa": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "travel-slot-filling": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "unit-conversion": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    }
+   }
+  },
+  "fixed:gemini-3.5-flash-lite": {
+   "pass": 1138,
+   "scored": 1200,
+   "errors": 0,
+   "pass_rate": 0.9483333333333334,
+   "wilson95": [
+    0.9343171193093208,
+    0.9594882834385657
+   ],
+   "template_bootstrap95": [
+    0.9,
+    0.9816666666666667
+   ],
+   "mean_cost_per_call_usd": 8.164941666666667e-05,
+   "templates_all_pass": 39,
+   "templates_scored": 50,
+   "per_template": {
+    "address-parsing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "answerability-qa": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "cart-total": {
+     "pass": 0,
+     "scored": 24,
+     "errors": 0
+    },
+    "code-language-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "commit-message-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "content-moderation": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "contract-clause-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "date-normalization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "dedupe-match": {
+     "pass": 21,
+     "scored": 24,
+     "errors": 0
+    },
+    "email-needs-reply": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "entity-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "escalation-decision": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "faq-matching": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "iban-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "intent-routing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "invoice-receipt-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "job-seniority-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "json-repair": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "language-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "lead-scoring": {
+     "pass": 17,
+     "scored": 24,
+     "errors": 0
+    },
+    "log-severity-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "meeting-action-items": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "meeting-extraction": {
+     "pass": 21,
+     "scored": 24,
+     "errors": 0
+    },
+    "money-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "name-parsing": {
+     "pass": 22,
+     "scored": 24,
+     "errors": 0
+    },
+    "news-topic-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "order-id-extraction": {
+     "pass": 21,
+     "scored": 24,
+     "errors": 0
+    },
+    "phone-e164": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "pii-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "product-categorization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "prompt-injection-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "release-notes-summary": {
+     "pass": 20,
+     "scored": 24,
+     "errors": 0
+    },
+    "resume-fields": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "review-aspect-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "sales-reply-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "search-query-rewrite": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "sentiment-analysis": {
+     "pass": 21,
+     "scored": 24,
+     "errors": 0
+    },
+    "shipping-address-completeness": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "signup-form-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "spam-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "sql-query-plan": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "support-reply-summarization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "survey-theme-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "ticket-triage": {
+     "pass": 18,
+     "scored": 24,
+     "errors": 0
+    },
+    "timezone-conversion": {
+     "pass": 18,
+     "scored": 24,
+     "errors": 0
+    },
+    "tool-call-selection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "transaction-categorization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "translation-qa": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "travel-slot-filling": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "unit-conversion": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    }
+   }
+  },
+  "pick": {
+   "pass": 1190,
+   "scored": 1200,
+   "errors": 0,
+   "pass_rate": 0.9916666666666667,
+   "wilson95": [
+    0.9847282562471853,
+    0.9954672597774488
+   ],
+   "template_bootstrap95": [
+    0.9825,
+    0.9983333333333333
+   ],
+   "mean_cost_per_call_usd": 3.2595043750000004e-05,
+   "templates_all_pass": 45,
+   "templates_scored": 50,
+   "per_template": {
+    "address-parsing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "answerability-qa": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "cart-total": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "code-language-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "commit-message-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "content-moderation": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "contract-clause-classification": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "date-normalization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "dedupe-match": {
+     "pass": 22,
+     "scored": 24,
+     "errors": 0
+    },
+    "email-needs-reply": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "entity-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "escalation-decision": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "faq-matching": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "iban-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "intent-routing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "invoice-receipt-extraction": {
+     "pass": 22,
+     "scored": 24,
+     "errors": 0
+    },
+    "job-seniority-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "json-repair": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "language-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "lead-scoring": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "log-severity-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "meeting-action-items": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "meeting-extraction": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "money-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "name-parsing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "news-topic-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "order-id-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "phone-e164": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "pii-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "product-categorization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "prompt-injection-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "release-notes-summary": {
+     "pass": 20,
+     "scored": 24,
+     "errors": 0
+    },
+    "resume-fields": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "review-aspect-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "sales-reply-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "search-query-rewrite": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "sentiment-analysis": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "shipping-address-completeness": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "signup-form-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "spam-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "sql-query-plan": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "support-reply-summarization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "survey-theme-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "ticket-triage": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "timezone-conversion": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "tool-call-selection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "transaction-categorization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "translation-qa": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "travel-slot-filling": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "unit-conversion": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    }
+   }
+  },
+  "incumbent": {
+   "pass": 1194,
+   "scored": 1200,
+   "errors": 0,
+   "pass_rate": 0.995,
+   "wilson95": [
+    0.9891344085179016,
+    0.997706500835713
+   ],
+   "template_bootstrap95": [
+    0.9883333333333333,
+    1.0
+   ],
+   "mean_cost_per_call_usd": 0.000744488125,
+   "templates_all_pass": 47,
+   "templates_scored": 50,
+   "per_template": {
+    "address-parsing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "answerability-qa": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "cart-total": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "code-language-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "commit-message-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "content-moderation": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "contract-clause-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "date-normalization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "dedupe-match": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "email-needs-reply": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "entity-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "escalation-decision": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "faq-matching": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "iban-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "intent-routing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "invoice-receipt-extraction": {
+     "pass": 22,
+     "scored": 24,
+     "errors": 0
+    },
+    "job-seniority-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "json-repair": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "language-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "lead-scoring": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "log-severity-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "meeting-action-items": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "meeting-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "money-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "name-parsing": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "news-topic-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "order-id-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "phone-e164": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "pii-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "product-categorization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "prompt-injection-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "release-notes-summary": {
+     "pass": 21,
+     "scored": 24,
+     "errors": 0
+    },
+    "resume-fields": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "review-aspect-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "sales-reply-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "search-query-rewrite": {
+     "pass": 23,
+     "scored": 24,
+     "errors": 0
+    },
+    "sentiment-analysis": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "shipping-address-completeness": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "signup-form-extraction": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "spam-detection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "sql-query-plan": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "support-reply-summarization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "survey-theme-classification": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "ticket-triage": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "timezone-conversion": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "tool-call-selection": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "transaction-categorization": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "translation-qa": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "travel-slot-filling": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    },
+    "unit-conversion": {
+     "pass": 24,
+     "scored": 24,
+     "errors": 0
+    }
+   }
+  }
+ },
+ "paired_vs_incumbent": {
+  "fixed:glm-5.3-flash": {
+   "pairs": 1200,
+   "only_role_pass": 2,
+   "only_ref_pass": 32,
+   "mcnemar_exact_p": 6.938353180885315e-08,
+   "case_clustered_p": 4.999750012499375e-05,
+   "template_clustered_p": 0.00024998750062496874,
+   "templates_better": 1,
+   "templates_worse": 16,
+   "template_sign_p": 0.000274658203125,
+   "template_bootstrap95_points": [
+    -4.0,
+    -1.25
+   ]
+  },
+  "fixed:mimo-v2.6-flash": {
+   "pairs": 1200,
+   "only_role_pass": 3,
+   "only_ref_pass": 19,
+   "mcnemar_exact_p": 0.0008554458618164062,
+   "case_clustered_p": 0.004599770011499425,
+   "template_clustered_p": 0.12979351032448377,
+   "templates_better": 2,
+   "templates_worse": 6,
+   "template_sign_p": 0.2890625,
+   "template_bootstrap95_points": [
+    -3.1666666666666665,
+    -0.08333333333333333
+   ]
+  },
+  "fixed:gemini-3.5-flash-lite": {
+   "pairs": 1200,
+   "only_role_pass": 3,
+   "only_ref_pass": 59,
+   "mcnemar_exact_p": 1.724922288337538e-14,
+   "case_clustered_p": 4.999750012499375e-05,
+   "template_clustered_p": 0.005399730013499325,
+   "templates_better": 2,
+   "templates_worse": 11,
+   "template_sign_p": 0.0224609375,
+   "template_bootstrap95_points": [
+    -9.583333333333334,
+    -1.3333333333333333
+   ]
+  },
+  "pick": {
+   "pairs": 1200,
+   "only_role_pass": 4,
+   "only_ref_pass": 8,
+   "mcnemar_exact_p": 0.3876953125,
+   "case_clustered_p": 0.4736263186840658,
+   "template_clustered_p": 0.3169841507924604,
+   "templates_better": 1,
+   "templates_worse": 4,
+   "template_sign_p": 0.375,
+   "template_bootstrap95_points": [
+    -0.8333333333333334,
+    0.08333333333333333
+   ]
+  }
+ },
+ "paired_pick_vs_fixed": {
+  "pick vs fixed:glm-5.3-flash": {
+   "pairs": 1200,
+   "only_role_pass": 34,
+   "only_ref_pass": 8,
+   "mcnemar_exact_p": 6.877111491121468e-05,
+   "case_clustered_p": 0.0004999750012499375,
+   "template_clustered_p": 0.0033498325083745812,
+   "templates_better": 15,
+   "templates_worse": 3,
+   "template_sign_p": 0.007537841796875,
+   "template_bootstrap95_points": [
+    0.8333333333333334,
+    3.6666666666666665
+   ]
+  },
+  "pick vs fixed:mimo-v2.6-flash": {
+   "pairs": 1200,
+   "only_role_pass": 19,
+   "only_ref_pass": 7,
+   "mcnemar_exact_p": 0.028959274291992188,
+   "case_clustered_p": 0.06329683515824208,
+   "template_clustered_p": 0.29493525323733816,
+   "templates_better": 6,
+   "templates_worse": 4,
+   "template_sign_p": 0.75390625,
+   "template_bootstrap95_points": [
+    -0.25,
+    2.75
+   ]
+  },
+  "pick vs fixed:gemini-3.5-flash-lite": {
+   "pairs": 1200,
+   "only_role_pass": 59,
+   "only_ref_pass": 7,
+   "mcnemar_exact_p": 2.3834933267526115e-11,
+   "case_clustered_p": 9.99950002499875e-05,
+   "template_clustered_p": 0.011649417529123544,
+   "templates_better": 10,
+   "templates_worse": 2,
+   "template_sign_p": 0.03857421875,
+   "template_bootstrap95_points": [
+    1.0833333333333333,
+    9.333333333333334
+   ]
+  }
+ },
+ "cases_with_rep_disagreement_by_model": {
+  "google/gemini-3.5-flash-lite": 4,
+  "google/gemini-3.8-flash": 2,
+  "google/gemma-4-31b-it#pick:invoice-receipt-extraction": 1,
+  "particle-ai/particle-1#pick:contract-clause-classification": 1,
+  "particle-ai/particle-1#pick:dedupe-match": 1,
+  "tencent/hy4-flash#pick:meeting-extraction": 1,
+  "tencent/hy4-flash#pick:release-notes-summary": 3,
+  "xiaomi/mimo-v2.6-flash": 13,
+  "z-ai/glm-5.3-flash": 28
+ },
+ "errors_by_model": {
+  "anthropic/claude-haiku-5.5#pick:date-normalization": 0,
+  "anthropic/claude-haiku-5.5#pick:intent-routing": 0,
+  "anthropic/claude-haiku-5.5#pick:shipping-address-completeness": 0,
+  "deepseek/deepseek-v4.1-flash#pick:pii-detection": 0,
+  "google/gemini-3.5-flash-lite": 0,
+  "google/gemini-3.5-flash-lite#pick:content-moderation": 0,
+  "google/gemini-3.8-flash": 0,
+  "google/gemma-4-31b-it#pick:invoice-receipt-extraction": 0,
+  "google/gemma-4-31b-it#pick:meeting-action-items": 0,
+  "inclusionai/ling-3.0-flash#pick:answerability-qa": 0,
+  "inclusionai/ling-3.0-flash#pick:language-detection": 0,
+  "inclusionai/ling-3.0-flash#pick:resume-fields": 0,
+  "inclusionai/ling-3.0-flash-vl#pick:cart-total": 0,
+  "meta/muse-ember#pick:review-aspect-classification": 0,
+  "meta/muse-ember#pick:search-query-rewrite": 0,
+  "meta/muse-ember#pick:travel-slot-filling": 0,
+  "openai/gpt-6-luna#pick:timezone-conversion": 0,
+  "particle-ai/particle-1#pick:contract-clause-classification": 0,
+  "particle-ai/particle-1#pick:dedupe-match": 0,
+  "particle-ai/particle-1#pick:faq-matching": 0,
+  "particle-ai/particle-1#pick:iban-extraction": 0,
+  "particle-ai/particle-1#pick:json-repair": 0,
+  "particle-ai/particle-1#pick:money-extraction": 0,
+  "particle-ai/particle-1#pick:name-parsing": 0,
+  "particle-ai/particle-1#pick:news-topic-classification": 0,
+  "particle-ai/particle-1#pick:order-id-extraction": 0,
+  "particle-ai/particle-1#pick:phone-e164": 0,
+  "particle-ai/particle-1#pick:prompt-injection-detection": 0,
+  "particle-ai/particle-1#pick:sales-reply-classification": 0,
+  "particle-ai/particle-1#pick:signup-form-extraction": 0,
+  "particle-ai/particle-1#pick:support-reply-summarization": 0,
+  "particle-ai/particle-1#pick:tool-call-selection": 0,
+  "particle-ai/particle-1#pick:transaction-categorization": 0,
+  "particle-ai/particle-1#pick:translation-qa": 0,
+  "particle-ai/particle-1#pick:unit-conversion": 0,
+  "tencent/hy4-flash#pick:address-parsing": 0,
+  "tencent/hy4-flash#pick:code-language-detection": 0,
+  "tencent/hy4-flash#pick:email-needs-reply": 0,
+  "tencent/hy4-flash#pick:escalation-decision": 0,
+  "tencent/hy4-flash#pick:lead-scoring": 0,
+  "tencent/hy4-flash#pick:log-severity-classification": 0,
+  "tencent/hy4-flash#pick:meeting-extraction": 0,
+  "tencent/hy4-flash#pick:product-categorization": 0,
+  "tencent/hy4-flash#pick:release-notes-summary": 0,
+  "tencent/hy4-flash#pick:sentiment-analysis": 0,
+  "tencent/hy4-flash#pick:spam-detection": 0,
+  "tencent/hy4-flash#pick:sql-query-plan": 0,
+  "tencent/hy4-flash#pick:survey-theme-classification": 0,
+  "tencent/hy4-flash#pick:ticket-triage": 0,
+  "thinkingmachines/inkling-2-small#pick:pii-detection": 0,
+  "xiaomi/mimo-v2.6-flash": 0,
+  "xiaomi/mimo-v2.6-flash#pick:commit-message-classification": 0,
+  "z-ai/glm-5.3-flash": 0,
+  "z-ai/glm-5.3-flash#pick:entity-extraction": 0,
+  "z-ai/glm-5.3-flash#pick:job-seniority-classification": 0
+ },
+ "error_attempt_rows": 0,
+ "spend_usd": {
+  "answers": 1.1142,
+  "judge": 0.2335
+ },
+ "labels_changed_by_audit": 0
+}

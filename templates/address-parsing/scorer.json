@@ -1,0 +1,23 @@
+{
+  "builtin": "field_match@1",
+  "params": {
+    "fields": [
+      {
+        "path": [
+          "city"
+        ]
+      },
+      {
+        "path": [
+          "postal_code"
+        ]
+      },
+      {
+        "path": [
+          "country"
+        ]
+      }
+    ],
+    "expected": "reference"
+  }
+}

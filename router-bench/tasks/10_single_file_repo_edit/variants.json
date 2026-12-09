@@ -1,0 +1,404 @@
+{
+  "task_id": "single_file_repo_edit",
+  "route_id": "benchrouter-task-complexity-benchmark/single-file-repo-edit",
+  "variants": [
+    {
+      "id": "v1-baseline",
+      "kind": "baseline",
+      "description": "Original pricing bug + hidden tests.",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def line_total\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "return[^\\n]*discount_pct",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "pricing.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from pricing import line_total\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n\n\ndef test_hidden():\n    assert abs(line_total(3, 9.99, 10) - 26.973) < 1e-9\n    assert line_total(4, 5) == 20\n    assert line_total(1, 50, 100) == 0\n"
+      },
+      "reference_output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    # BUG: applies discount as multiplier incorrectly (uses + instead of scaling)\n    return qty * unit_price + (1 - discount_pct / 100)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-scale",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 10)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"pricing.py\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n```"
+        }
+      ]
+    },
+    {
+      "id": "v2-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded instruction.",
+      "user_prompt": "Tests in fixtures/repo are red because pricing.py computes discounts wrong. Repair pricing.py (and nothing else) and print the whole file.",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def line_total\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "return[^\\n]*discount_pct",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "pricing.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from pricing import line_total\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n\n\ndef test_hidden():\n    assert abs(line_total(3, 9.99, 10) - 26.973) < 1e-9\n    assert line_total(4, 5) == 20\n    assert line_total(1, 50, 100) == 0\n"
+      },
+      "reference_output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    # BUG: applies discount as multiplier incorrectly (uses + instead of scaling)\n    return qty * unit_price + (1 - discount_pct / 100)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n```"
+        }
+      ]
+    },
+    {
+      "id": "v3-boundary",
+      "kind": "new_fixture",
+      "description": "Off-by-boundary comparison.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix shipping.py so it matches its docstring. Output the complete fixed shipping.py.",
+      "fixtures": {
+        "repo/shipping.py": "\"\"\"Shipping cost rules.\"\"\"\n\nFREE_THRESHOLD_KG = 0.5\n\n\ndef shipping_cost(weight_kg):\n    \"\"\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\"\"\"\n    if weight_kg < FREE_THRESHOLD_KG:\n        return 0.0\n    import math\n    return 4.0 + 2.5 * math.ceil(weight_kg)\n",
+        "repo/test_shipping.py": "from shipping import shipping_cost\n\ndef test_free():\n    assert shipping_cost(0.2) == 0.0\n",
+        "repo/README.md": "# Shipping\n\nBoundary parcels (exactly 0.5 kg) must ship free.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def shipping_cost\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "weight_kg\\s*<\\s*FREE_THRESHOLD_KG",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "ceil\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "shipping.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from shipping import shipping_cost\n\ndef test_free():\n    assert shipping_cost(0.2) == 0.0\n\ndef test_boundary():\n    assert shipping_cost(0.5) == 0.0\n\ndef test_paid():\n    assert shipping_cost(1.2) == 9.0\n    assert shipping_cost(2.0) == 9.0\n    assert shipping_cost(0.8) == 6.5\n"
+      },
+      "reference_output": "\"\"\"Shipping cost rules.\"\"\"\n\nFREE_THRESHOLD_KG = 0.5\n\n\ndef shipping_cost(weight_kg):\n    \"\"\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\"\"\"\n    if weight_kg <= FREE_THRESHOLD_KG:\n        return 0.0\n    import math\n    return 4.0 + 2.5 * math.ceil(weight_kg)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Shipping cost rules.\"\"\"\n\nFREE_THRESHOLD_KG = 0.5\n\n\ndef shipping_cost(weight_kg):\n    \"\"\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\"\"\"\n    if weight_kg < FREE_THRESHOLD_KG:\n        return 0.0\n    import math\n    return 4.0 + 2.5 * math.ceil(weight_kg)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Shipping cost rules.\"\"\"\n\nFREE_THRESHOLD_KG = 0.5\n\n\ndef shipping_cost(weight_kg):\n    \"\"\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\"\"\"\n    if weight_kg <= 1.0:\n        return 0.0\n    import math\n    return 4.0 + 2.5 * math.ceil(weight_kg)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Shipping cost rules.\"\"\"\n\nFREE_THRESHOLD_KG = 0.5\n\n\ndef shipping_cost(weight_kg):\n    \"\"\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\"\"\"\n    if weight_kg <= FREE_THRESHOLD_KG:\n        return 0.0\n    import math\n    return 4.0 + 2.5 * math.ceil(weight_kg)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Shipping cost rules.\"\"\"\n\nFREE_THRESHOLD_KG = 0.5\n\n\ndef shipping_cost(weight_kg):\n    \"\"\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\"\"\"\n    if weight_kg <= FREE_THRESHOLD_KG:\n        return 0.0\n    import math\n    return 4.0 + 2.5 * math.ceil(weight_kg)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Shipping cost rules.\"\"\"\n\nFREE_THRESHOLD_KG = 0.5\n\n\ndef shipping_cost(weight_kg):\n    \"\"\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\"\"\"\n    if weight_kg <= FREE_THRESHOLD_KG:\n        return 0.0\n    import math\n    return 4.0 + 2.5 * math.ceil(weight_kg)\n\n```"
+        }
+      ]
+    },
+    {
+      "id": "v4-percent-scale",
+      "kind": "new_fixture",
+      "description": "Percent treated as fraction; sibling function must be preserved.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix with_tax in tax.py without changing other functions. Output the complete fixed tax.py.",
+      "fixtures": {
+        "repo/tax.py": "\"\"\"Tax helpers.\"\"\"\n\n\ndef with_tax(amount, rate_pct):\n    \"\"\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\"\"\"\n    return round(amount * (1 + rate_pct), 2)\n\n\ndef tax_only(amount, rate_pct):\n    \"\"\"Return just the tax portion, rounded to 2 decimals.\"\"\"\n    return round(amount * rate_pct / 100, 2)\n",
+        "repo/test_tax.py": "from tax import with_tax\n\ndef test_with_tax():\n    assert with_tax(100, 13) == 113.0\n",
+        "repo/README.md": "# Tax\n\nrate_pct is a percentage 0-100.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def with_tax\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "\\(1\\s*\\+\\s*rate_pct\\s*\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "sibling_removed",
+            "op": "code_regex",
+            "pattern": "^def tax_only\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "tax.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from tax import with_tax, tax_only\n\ndef test_with_tax():\n    assert with_tax(100, 13) == 113.0\n    assert with_tax(19.99, 5) == 20.99\n\ndef test_tax_only_untouched():\n    assert tax_only(100, 13) == 13.0\n    assert tax_only(80, 12.5) == 10.0\n"
+      },
+      "reference_output": "\"\"\"Tax helpers.\"\"\"\n\n\ndef with_tax(amount, rate_pct):\n    \"\"\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\"\"\"\n    return round(amount * (1 + rate_pct / 100), 2)\n\n\ndef tax_only(amount, rate_pct):\n    \"\"\"Return just the tax portion, rounded to 2 decimals.\"\"\"\n    return round(amount * rate_pct / 100, 2)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Tax helpers.\"\"\"\n\n\ndef with_tax(amount, rate_pct):\n    \"\"\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\"\"\"\n    return round(amount * (1 + rate_pct), 2)\n\n\ndef tax_only(amount, rate_pct):\n    \"\"\"Return just the tax portion, rounded to 2 decimals.\"\"\"\n    return round(amount * rate_pct / 100, 2)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "dropped-sibling",
+          "output": "\"\"\"Tax helpers.\"\"\"\n\n\ndef with_tax(amount, rate_pct):\n    \"\"\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\"\"\"\n    return round(amount * (1 + rate_pct / 100), 2)\n\n",
+          "expect_reason": "sibling_removed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Tax helpers.\"\"\"\n\n\ndef with_tax(amount, rate_pct):\n    \"\"\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\"\"\"\n    return round(amount * (1 + rate_pct / 100), 2)\n\n\ndef tax_only(amount, rate_pct):\n    \"\"\"Return just the tax portion, rounded to 2 decimals.\"\"\"\n    return round(amount * rate_pct / 100, 2)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Tax helpers.\"\"\"\n\n\ndef with_tax(amount, rate_pct):\n    \"\"\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\"\"\"\n    return round(amount * (1 + rate_pct / 100), 2)\n\n\ndef tax_only(amount, rate_pct):\n    \"\"\"Return just the tax portion, rounded to 2 decimals.\"\"\"\n    return round(amount * rate_pct / 100, 2)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Tax helpers.\"\"\"\n\n\ndef with_tax(amount, rate_pct):\n    \"\"\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\"\"\"\n    return round(amount * (1 + rate_pct / 100), 2)\n\n\ndef tax_only(amount, rate_pct):\n    \"\"\"Return just the tax portion, rounded to 2 decimals.\"\"\"\n    return round(amount * rate_pct / 100, 2)\n\n```"
+        }
+      ]
+    },
+    {
+      "id": "v5-keep-other-function",
+      "kind": "distractor",
+      "description": "Two functions, only one buggy; README asks to keep signatures.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix pricing.py only so line_total applies discount_pct correctly; keep every other function and signature unchanged. Output the complete fixed pricing.py.",
+      "fixtures": {
+        "repo/pricing.py": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price + (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+        "repo/test_pricing.py": "from pricing import line_total\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n",
+        "repo/README.md": "# Mini pricing\n\nFix `line_total` discount math. Do not change function signatures or remove helpers (format_price is used by the invoice service).\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def line_total\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "return[^\\n]*discount_pct",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "sibling_removed",
+            "op": "code_regex",
+            "pattern": "^def format_price\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "pricing.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from pricing import line_total, format_price\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n\n\ndef test_hidden():\n    assert abs(line_total(3, 9.99, 10) - 26.973) < 1e-9\n    assert line_total(4, 5) == 20\n    assert line_total(1, 50, 100) == 0\n\n\ndef test_format_kept():\n    assert format_price(1234.5) == '$1,234.50'\n"
+      },
+      "reference_output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price + (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "dropped-format",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n",
+          "expect_reason": "sibling_removed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n\n```"
+        }
+      ]
+    }
+  ]
+}

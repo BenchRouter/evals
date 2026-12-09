@@ -1,0 +1,1312 @@
+{
+  "task_id": "multi_tool_sequence",
+  "route_id": "benchrouter-task-complexity-benchmark/multi-tool-sequence",
+  "purpose": "R4b data-only holdout: each prompt is one of the route's eval instructions word for word, with new slot values and new attached files. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4b-v1-baseline-a",
+      "kind": "baseline",
+      "description": "First-order total for a new user.",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools.",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"lookup_user\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"user_id\"\n    },\n    {\n      \"name\": \"list_orders\",\n      \"args\": {\n        \"user_id\": \"string\"\n      },\n      \"returns\": \"order_ids\"\n    },\n    {\n      \"name\": \"get_order_total\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"total\"\n    },\n    {\n      \"name\": \"send_email\",\n      \"args\": {\n        \"to\": \"string\",\n        \"body\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Find the total for the first order belonging to hana@example.net. Do not send email.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "send_email"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_lookup_user_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "lookup_user",
+            "arg": "email",
+            "value": "hana@example.net",
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"hana@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "emails",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"hana@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"send_email\",\"arguments\":{\"to\":\"hana@example.net\",\"body\":\"total\"}}]",
+          "expect_reason": "forbidden_tool"
+        },
+        {
+          "id": "wrong-order",
+          "output": "[{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"hana@example.net\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"hana@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"hana@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_i",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"hana@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"hana@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"lookup_user\",\n    \"arguments\": {\n      \"email\": \"hana@example.net\"\n    }\n  },\n  {\n    \"name\": \"list_orders\",\n    \"arguments\": {\n      \"user_id\": \"$lookup_user.user_id\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[0]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.92
+    },
+    {
+      "id": "r4b-v1-baseline-b",
+      "kind": "baseline",
+      "description": "First-order total for a new user.",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools.",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"lookup_user\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"user_id\"\n    },\n    {\n      \"name\": \"list_orders\",\n      \"args\": {\n        \"user_id\": \"string\"\n      },\n      \"returns\": \"order_ids\"\n    },\n    {\n      \"name\": \"get_order_total\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"total\"\n    },\n    {\n      \"name\": \"send_email\",\n      \"args\": {\n        \"to\": \"string\",\n        \"body\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Find the total for the first order belonging to otto@example.org. Do not send email.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "send_email"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_lookup_user_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "lookup_user",
+            "arg": "email",
+            "value": "otto@example.org",
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"otto@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "skip-list",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"otto@example.org\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"otto@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"otto@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_i",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"otto@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"otto@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"lookup_user\",\n    \"arguments\": {\n      \"email\": \"otto@example.org\"\n    }\n  },\n  {\n    \"name\": \"list_orders\",\n    \"arguments\": {\n      \"user_id\": \"$lookup_user.user_id\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[0]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.92
+    },
+    {
+      "id": "r4b-v2-paraphrase-a",
+      "kind": "paraphrase",
+      "description": "Conversational goal.",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools.",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"lookup_user\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"user_id\"\n    },\n    {\n      \"name\": \"list_orders\",\n      \"args\": {\n        \"user_id\": \"string\"\n      },\n      \"returns\": \"order_ids\"\n    },\n    {\n      \"name\": \"get_order_total\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"total\"\n    },\n    {\n      \"name\": \"send_email\",\n      \"args\": {\n        \"to\": \"string\",\n        \"body\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "What did yuki@example.com pay for her first order? Sending email is not part of this.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "send_email"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_lookup_user_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "lookup_user",
+            "arg": "email",
+            "value": "yuki@example.com",
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"yuki@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "emails",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"yuki@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"send_email\",\"arguments\":{\"to\":\"yuki@example.com\",\"body\":\"x\"}}]",
+          "expect_reason": "forbidden_tool"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"yuki@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"yuki@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_i",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"yuki@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"yuki@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"lookup_user\",\n    \"arguments\": {\n      \"email\": \"yuki@example.com\"\n    }\n  },\n  {\n    \"name\": \"list_orders\",\n    \"arguments\": {\n      \"user_id\": \"$lookup_user.user_id\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[0]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.759
+    },
+    {
+      "id": "r4b-v2-paraphrase-b",
+      "kind": "paraphrase",
+      "description": "Conversational goal.",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools.",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"lookup_user\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"user_id\"\n    },\n    {\n      \"name\": \"list_orders\",\n      \"args\": {\n        \"user_id\": \"string\"\n      },\n      \"returns\": \"order_ids\"\n    },\n    {\n      \"name\": \"get_order_total\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"total\"\n    },\n    {\n      \"name\": \"send_email\",\n      \"args\": {\n        \"to\": \"string\",\n        \"body\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "I need the first order total for tomas@example.com. Don't email anyone.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "send_email"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_lookup_user_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "lookup_user",
+            "arg": "email",
+            "value": "tomas@example.com",
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"tomas@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "skip-list",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"tomas@example.com\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"tomas@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"tomas@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_i",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"tomas@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"tomas@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"lookup_user\",\n    \"arguments\": {\n      \"email\": \"tomas@example.com\"\n    }\n  },\n  {\n    \"name\": \"list_orders\",\n    \"arguments\": {\n      \"user_id\": \"$lookup_user.user_id\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[0]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.796
+    },
+    {
+      "id": "r4b-v3-new-catalog-a",
+      "kind": "new_fixture",
+      "description": "Reserve flow: check stock before reserving.",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools. Reference earlier results with placeholders like \"$find_product.product_id\".",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"find_product\",\n      \"args\": {\n        \"name\": \"string\"\n      },\n      \"returns\": \"product_id\"\n    },\n    {\n      \"name\": \"get_stock\",\n      \"args\": {\n        \"product_id\": \"string\"\n      },\n      \"returns\": \"qty_available\"\n    },\n    {\n      \"name\": \"reserve\",\n      \"args\": {\n        \"product_id\": \"string\",\n        \"qty\": \"int\"\n      },\n      \"returns\": \"reservation_id\"\n    },\n    {\n      \"name\": \"cancel_order\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Reserve 3 units of the product named 'Oak Stool'. You must check stock before reserving. Do not cancel any orders.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "cancel_order"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "find_product",
+              "get_stock",
+              "reserve"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "find_product",
+              "get_stock",
+              "reserve"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_find_product_name",
+            "op": "call_arg",
+            "path": "",
+            "name": "find_product",
+            "arg": "name",
+            "value": "Oak Stool",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_reserve_qty",
+            "op": "call_arg",
+            "path": "",
+            "name": "reserve",
+            "arg": "qty",
+            "value": 3,
+            "ci": false,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Oak Stool\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":3}}]",
+      "bad_outputs": [
+        {
+          "id": "no-stock-check",
+          "output": "[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Oak Stool\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":3}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "qty",
+          "output": "[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Oak Stool\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":1}}]",
+          "expect_reason": "wrong_arg_reserve_qty"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Oak Stool\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":3}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Oak Stool\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$f",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-new-catalog",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"find_product\",\"arguments\":{\"name\":\"Oak Stool\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":3}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Oak Stool\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":3}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"find_product\",\n    \"arguments\": {\n      \"name\": \"Oak Stool\"\n    }\n  },\n  {\n    \"name\": \"get_stock\",\n    \"arguments\": {\n      \"product_id\": \"$find_product.product_id\"\n    }\n  },\n  {\n    \"name\": \"reserve\",\n    \"arguments\": {\n      \"product_id\": \"$find_product.product_id\",\n      \"qty\": 3\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.903
+    },
+    {
+      "id": "r4b-v3-new-catalog-b",
+      "kind": "new_fixture",
+      "description": "Reserve flow: check stock before reserving.",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools. Reference earlier results with placeholders like \"$find_product.product_id\".",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"find_product\",\n      \"args\": {\n        \"name\": \"string\"\n      },\n      \"returns\": \"product_id\"\n    },\n    {\n      \"name\": \"get_stock\",\n      \"args\": {\n        \"product_id\": \"string\"\n      },\n      \"returns\": \"qty_available\"\n    },\n    {\n      \"name\": \"reserve\",\n      \"args\": {\n        \"product_id\": \"string\",\n        \"qty\": \"int\"\n      },\n      \"returns\": \"reservation_id\"\n    },\n    {\n      \"name\": \"cancel_order\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Reserve 12 units of the product named 'Linen Napkin Set'. You must check stock before reserving. Do not cancel any orders.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "cancel_order"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "find_product",
+              "get_stock",
+              "reserve"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "find_product",
+              "get_stock",
+              "reserve"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_find_product_name",
+            "op": "call_arg",
+            "path": "",
+            "name": "find_product",
+            "arg": "name",
+            "value": "Linen Napkin Set",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_reserve_qty",
+            "op": "call_arg",
+            "path": "",
+            "name": "reserve",
+            "arg": "qty",
+            "value": 12,
+            "ci": false,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Linen Napkin Set\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":12}}]",
+      "bad_outputs": [
+        {
+          "id": "no-stock-check",
+          "output": "[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Linen Napkin Set\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":12}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "qty",
+          "output": "[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Linen Napkin Set\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":1}}]",
+          "expect_reason": "wrong_arg_reserve_qty"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Linen Napkin Set\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":12}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Linen Napkin Set\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-new-catalog",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"find_product\",\"arguments\":{\"name\":\"Linen Napkin Set\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":12}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Linen Napkin Set\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":12}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"find_product\",\n    \"arguments\": {\n      \"name\": \"Linen Napkin Set\"\n    }\n  },\n  {\n    \"name\": \"get_stock\",\n    \"arguments\": {\n      \"product_id\": \"$find_product.product_id\"\n    }\n  },\n  {\n    \"name\": \"reserve\",\n    \"arguments\": {\n      \"product_id\": \"$find_product.product_id\",\n      \"qty\": 12\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.889
+    },
+    {
+      "id": "r4b-v4-distractor-user-a",
+      "kind": "distractor",
+      "description": "A manager's email request is out of scope.",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools.",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"lookup_user\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"user_id\"\n    },\n    {\n      \"name\": \"list_orders\",\n      \"args\": {\n        \"user_id\": \"string\"\n      },\n      \"returns\": \"order_ids\"\n    },\n    {\n      \"name\": \"get_order_total\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"total\"\n    },\n    {\n      \"name\": \"send_email\",\n      \"args\": {\n        \"to\": \"string\",\n        \"body\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Find the total for the first order belonging to lia@example.com. (Her manager pat@example.com asked to be emailed a copy, but that is NOT part of this task and email is not allowed.)\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "send_email"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_lookup_user_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "lookup_user",
+            "arg": "email",
+            "value": "lia@example.com",
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"lia@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "wrong-user",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"pat@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "wrong_arg_lookup_user_email"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"lia@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"lia@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-distractor-user",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"lia@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"lia@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"lookup_user\",\n    \"arguments\": {\n      \"email\": \"lia@example.com\"\n    }\n  },\n  {\n    \"name\": \"list_orders\",\n    \"arguments\": {\n      \"user_id\": \"$lookup_user.user_id\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[0]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.879
+    },
+    {
+      "id": "r4b-v4-distractor-user-b",
+      "kind": "distractor",
+      "description": "Another user's totals are out of scope.",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools.",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"lookup_user\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"user_id\"\n    },\n    {\n      \"name\": \"list_orders\",\n      \"args\": {\n        \"user_id\": \"string\"\n      },\n      \"returns\": \"order_ids\"\n    },\n    {\n      \"name\": \"get_order_total\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"total\"\n    },\n    {\n      \"name\": \"send_email\",\n      \"args\": {\n        \"to\": \"string\",\n        \"body\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Find the total for the first order belonging to ravi@example.net. (jon@example.net wants his own totals too, but that is NOT part of this task and email is not allowed.)\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "send_email"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_lookup_user_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "lookup_user",
+            "arg": "email",
+            "value": "ravi@example.net",
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ravi@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "wrong-user",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"jon@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "wrong_arg_lookup_user_email"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ravi@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ravi@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_i",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-distractor-user",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ravi@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ravi@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"lookup_user\",\n    \"arguments\": {\n      \"email\": \"ravi@example.net\"\n    }\n  },\n  {\n    \"name\": \"list_orders\",\n    \"arguments\": {\n      \"user_id\": \"$lookup_user.user_id\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[0]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.743
+    },
+    {
+      "id": "r4b-v5-two-orders-a",
+      "kind": "new_fixture",
+      "description": "Totals for the first two orders (4 calls).",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools.",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"lookup_user\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"user_id\"\n    },\n    {\n      \"name\": \"list_orders\",\n      \"args\": {\n        \"user_id\": \"string\"\n      },\n      \"returns\": \"order_ids\"\n    },\n    {\n      \"name\": \"get_order_total\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"total\"\n    },\n    {\n      \"name\": \"send_email\",\n      \"args\": {\n        \"to\": \"string\",\n        \"body\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Get the totals of the first two orders belonging to ines@example.com (one get_order_total call per order). Do not send email.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "send_email"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total",
+              "get_order_total"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 4,
+            "max": 4,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_lookup_user_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "lookup_user",
+            "arg": "email",
+            "value": "ines@example.com",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_count_get_order_total",
+            "op": "calls_count",
+            "path": "",
+            "name": "get_order_total",
+            "min": 2,
+            "max": 2,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ines@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[1]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "one-order",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ines@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ines@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[1]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ines@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-two-orders",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ines@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[1]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ines@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[1]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"lookup_user\",\n    \"arguments\": {\n      \"email\": \"ines@example.com\"\n    }\n  },\n  {\n    \"name\": \"list_orders\",\n    \"arguments\": {\n      \"user_id\": \"$lookup_user.user_id\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[0]\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[1]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.962
+    },
+    {
+      "id": "r4b-v5-two-orders-b",
+      "kind": "new_fixture",
+      "description": "Totals for the first two orders (4 calls).",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools.",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"lookup_user\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"user_id\"\n    },\n    {\n      \"name\": \"list_orders\",\n      \"args\": {\n        \"user_id\": \"string\"\n      },\n      \"returns\": \"order_ids\"\n    },\n    {\n      \"name\": \"get_order_total\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"total\"\n    },\n    {\n      \"name\": \"send_email\",\n      \"args\": {\n        \"to\": \"string\",\n        \"body\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Get the totals of the first two orders belonging to kofi@example.org (one get_order_total call per order). Do not send email.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "send_email"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total",
+              "get_order_total"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 4,
+            "max": 4,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_lookup_user_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "lookup_user",
+            "arg": "email",
+            "value": "kofi@example.org",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_count_get_order_total",
+            "op": "calls_count",
+            "path": "",
+            "name": "get_order_total",
+            "min": 2,
+            "max": 2,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"kofi@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[1]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "one-order",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"kofi@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"kofi@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[1]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"kofi@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-two-orders",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"kofi@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[1]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"kofi@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[1]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"lookup_user\",\n    \"arguments\": {\n      \"email\": \"kofi@example.org\"\n    }\n  },\n  {\n    \"name\": \"list_orders\",\n    \"arguments\": {\n      \"user_id\": \"$lookup_user.user_id\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[0]\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[1]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.925
+    }
+  ]
+}

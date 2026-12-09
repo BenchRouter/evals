@@ -1,0 +1,49 @@
+{
+  "tools": [
+    {
+      "name": "inventory_get",
+      "args": {
+        "sku": "string"
+      },
+      "returns": "qty"
+    },
+    {
+      "name": "price_get",
+      "args": {
+        "sku": "string"
+      },
+      "returns": "unit_price"
+    },
+    {
+      "name": "fx_rate",
+      "args": {
+        "pair": "string"
+      },
+      "returns": "rate"
+    },
+    {
+      "name": "calc",
+      "args": {
+        "expression": "string"
+      },
+      "returns": "number"
+    },
+    {
+      "name": "web_search",
+      "args": {
+        "query": "string"
+      },
+      "returns": "DISABLED"
+    }
+  ],
+  "tool_results_oracle": {
+    "inventory_get:WIDGET-7": 4,
+    "price_get:WIDGET-7": 25,
+    "fx_rate:USDGBP": 0.8
+  },
+  "constraints": [
+    "Do not use web_search",
+    "Use only listed tools",
+    "Final answer must be JSON with keys plan, tool_calls, final_gbp"
+  ]
+}

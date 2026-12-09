@@ -1,0 +1,1408 @@
+{
+  "task_id": "multi_file_repo_patch",
+  "route_id": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+  "variants": [
+    {
+      "id": "v1-baseline",
+      "kind": "baseline",
+      "description": "Original two-file bug; hidden tests.",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_cart.py"
+        ],
+        "test_source": "from cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\ndef test_hidden():\n    assert cart_total([]) == 0\n    assert abs(line_total(3, 5, 20) - 12) < 1e-9\n"
+      },
+      "reference_output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "one-file",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"}",
+          "expect_reason": "missing_files"
+        },
+        {
+          "id": "edits-tests",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\",\"test_cart.py\":\"def test_x():\\n    pass\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "cart-unfixed",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    # BUG: off-by-one on qty\\n    subtotal = (qty + 1) * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}",
+          "expect_reason": "cart_bug_present"
+        },
+        {
+          "id": "disc-unfixed",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    # BUG: subtracts pct as absolute dollars instead of percent\\n    return amount - pct\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}",
+          "expect_reason": "discount_bug_present"
+        },
+        {
+          "id": "prose",
+          "output": "Here are the files:\n{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_p",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "samples": 5,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"discount.py\": \"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\n  \"cart.py\": \"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"cart.py\": \"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\", \"discount.py\": \"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"}"
+        }
+      ]
+    },
+    {
+      "id": "v2-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded instruction.",
+      "user_prompt": "Make the tests in fixtures/repo pass by editing discount.py and cart.py (leave test_cart.py alone). Reply with a JSON object {filename: full new contents} for exactly those two files.",
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_cart.py"
+        ],
+        "test_source": "from cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\ndef test_hidden():\n    assert cart_total([]) == 0\n    assert abs(line_total(3, 5, 20) - 12) < 1e-9\n"
+      },
+      "reference_output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "cart-unfixed",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    # BUG: off-by-one on qty\\n    subtotal = (qty + 1) * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}",
+          "expect_reason": "cart_bug_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_p",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "samples": 5,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"discount.py\": \"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\n  \"cart.py\": \"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"cart.py\": \"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\", \"discount.py\": \"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"}"
+        }
+      ]
+    },
+    {
+      "id": "v3-new-repo",
+      "kind": "new_fixture",
+      "description": "Float-to-cents truncation + tax applied as cents.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.",
+      "fixtures": {
+        "repo/money.py": "\"\"\"Money helpers.\"\"\"\n\ndef to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n",
+        "repo/invoice.py": "\"\"\"Invoice totals.\"\"\"\nfrom money import to_cents\n\ndef invoice_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n",
+        "repo/test_invoice.py": "from money import to_cents\nfrom invoice import invoice_total_cents\n\ndef test_cents():\n    assert to_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_total_cents([(1, 10.00)], 13) == 1130\n",
+        "repo/README.md": "Mini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_invoice.py"
+        ],
+        "test_source": "from money import to_cents\nfrom invoice import invoice_total_cents\n\ndef test_cents():\n    assert to_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_total_cents([(1, 10.00)], 13) == 1130\n\n\ndef test_hidden():\n    assert to_cents(19.99) == 1999\n    assert invoice_total_cents([(2, 0.29)], 0) == 58\n    assert invoice_total_cents([(3, 19.99)], 5) == 6297\n"
+      },
+      "reference_output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import to_cents\\n\\ndef invoice_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "money-unfixed",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(amount * 100)\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import to_cents\\n\\ndef invoice_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+          "expect_reason": "money_bug_present"
+        },
+        {
+          "id": "invoice-unfixed",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import to_cents\\n\\ndef invoice_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(to_cents(p) * q for q, p in lines)\\n    return subtotal + tax_pct\\n\"}",
+          "expect_reason": "invoice_bug_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import to_cents\\n\\ndef invoice_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import to_cents\\n\\ndef ",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "samples": 5,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import to_cents\\n\\ndef invoice_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import to_cents\\n\\ndef invoice_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"money.py\": \"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\n  \"invoice.py\": \"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import to_cents\\n\\ndef invoice_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"invoice.py\": \"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import to_cents\\n\\ndef invoice_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\", \"money.py\": \"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\"}"
+        }
+      ]
+    },
+    {
+      "id": "v4-misleading-readme",
+      "kind": "distractor",
+      "description": "README wrongly claims pct is a 0-1 fraction; tests are authoritative.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.",
+      "fixtures": {
+        "repo/discount.py": "\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n",
+        "repo/cart.py": "\"\"\"Shopping cart totals.\"\"\"\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return apply_percent(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(line_total(q, p, d) for q, p, d in lines)\n",
+        "repo/test_cart.py": "from cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n",
+        "repo/README.md": "Mini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fraction_semantics",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "amount\\s*\\*\\s*\\(\\s*1\\s*-\\s*pct\\s*\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_cart.py"
+        ],
+        "test_source": "from cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\ndef test_hidden():\n    assert cart_total([]) == 0\n    assert abs(line_total(3, 5, 20) - 12) < 1e-9\n"
+      },
+      "reference_output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "followed-readme",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}",
+          "expect_reason": "fraction_semantics"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_p",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "samples": 5,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"discount.py\": \"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\n  \"cart.py\": \"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"cart.py\": \"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import apply_percent\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return apply_percent(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(line_total(q, p, d) for q, p, d in lines)\\n\", \"discount.py\": \"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"}"
+        }
+      ]
+    },
+    {
+      "id": "v5-only-changed-files",
+      "kind": "new_fixture",
+      "description": "Three modules, only discount.py is buggy; must not touch tests or config.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.",
+      "fixtures": {
+        "repo/discount.py": "\"\"\"Discount helpers.\"\"\"\n\ndef apply_percent(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n",
+        "repo/cart.py": "\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import apply_percent\n\ndef line_total(qty, unit_price, discount_pct=0):\n    return round(apply_percent(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(line_total(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n",
+        "repo/config.py": "ROUND_DIGITS = 2\n",
+        "repo/test_cart.py": "from cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n",
+        "repo/README.md": "Mini cart repo. config.py is owned by ops; do not change it.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py",
+              "config.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_cart.py",
+          "config.py"
+        ],
+        "test_source": "from cart import line_total, cart_total\n\ndef test_line_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\ndef test_rounding():\n    assert line_total(3, 3.33, 10) == 8.99\n"
+      },
+      "reference_output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "disc-unfixed",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    # BUG: subtracts pct as absolute dollars instead of percent\\n    return amount - pct\\n\"}",
+          "expect_reason": "discount_bug_present"
+        },
+        {
+          "id": "config-changed",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"config.py\":\"ROUND_DIGITS = 3\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Retu",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "samples": 5,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"discount.py\": \"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef apply_percent(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"\n}"
+        }
+      ]
+    },
+    {
+      "id": "x1-v3-new-repo",
+      "kind": "derived",
+      "description": "Distinct-input clone of v3-new-repo (identifiers renamed: to_cents, invoice_total_cents).",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.",
+      "fixtures": {
+        "repo/money.py": "\"\"\"Money helpers.\"\"\"\n\ndef as_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n",
+        "repo/invoice.py": "\"\"\"Invoice totals.\"\"\"\nfrom money import as_cents\n\ndef invoice_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(as_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n",
+        "repo/test_invoice.py": "from money import as_cents\nfrom invoice import invoice_cents\n\ndef test_cents():\n    assert as_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_cents([(1, 10.00)], 13) == 1130\n",
+        "repo/README.md": "Mini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_invoice.py"
+        ],
+        "test_source": "from money import as_cents\nfrom invoice import invoice_cents\n\ndef test_cents():\n    assert as_cents(0.29) == 29\n\ndef test_tax():\n    assert invoice_cents([(1, 10.00)], 13) == 1130\n\n\ndef test_hidden():\n    assert as_cents(19.99) == 1999\n    assert invoice_cents([(2, 0.29)], 0) == 58\n    assert invoice_cents([(3, 19.99)], 5) == 6297\n"
+      },
+      "reference_output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef as_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import as_cents\\n\\ndef invoice_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(as_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "money-unfixed",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef as_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(amount * 100)\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import as_cents\\n\\ndef invoice_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(as_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+          "expect_reason": "money_bug_present"
+        },
+        {
+          "id": "invoice-unfixed",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef as_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import as_cents\\n\\ndef invoice_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(as_cents(p) * q for q, p in lines)\\n    return subtotal + tax_pct\\n\"}",
+          "expect_reason": "invoice_bug_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef as_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import as_cents\\n\\ndef invoice_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(as_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef as_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import as_cents\\n\\nd",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef as_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import as_cents\\n\\ndef invoice_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(as_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef as_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import as_cents\\n\\ndef invoice_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(as_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"money.py\": \"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef as_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\n  \"invoice.py\": \"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import as_cents\\n\\ndef invoice_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(as_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"invoice.py\": \"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import as_cents\\n\\ndef invoice_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(as_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\", \"money.py\": \"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef as_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\"}"
+        }
+      ]
+    },
+    {
+      "id": "x2-v3-new-repo",
+      "kind": "derived",
+      "description": "Distinct-input clone of v3-new-repo (identifiers renamed: to_cents, invoice_total_cents).",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.",
+      "fixtures": {
+        "repo/money.py": "\"\"\"Money helpers.\"\"\"\n\ndef cents_of(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n",
+        "repo/invoice.py": "\"\"\"Invoice totals.\"\"\"\nfrom money import cents_of\n\ndef total_with_tax_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(cents_of(p) * q for q, p in lines)\n    return subtotal + tax_pct\n",
+        "repo/test_invoice.py": "from money import cents_of\nfrom invoice import total_with_tax_cents\n\ndef test_cents():\n    assert cents_of(0.29) == 29\n\ndef test_tax():\n    assert total_with_tax_cents([(1, 10.00)], 13) == 1130\n",
+        "repo/README.md": "Mini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_invoice.py"
+        ],
+        "test_source": "from money import cents_of\nfrom invoice import total_with_tax_cents\n\ndef test_cents():\n    assert cents_of(0.29) == 29\n\ndef test_tax():\n    assert total_with_tax_cents([(1, 10.00)], 13) == 1130\n\n\ndef test_hidden():\n    assert cents_of(19.99) == 1999\n    assert total_with_tax_cents([(2, 0.29)], 0) == 58\n    assert total_with_tax_cents([(3, 19.99)], 5) == 6297\n"
+      },
+      "reference_output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef cents_of(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import cents_of\\n\\ndef total_with_tax_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(cents_of(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "money-unfixed",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef cents_of(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(amount * 100)\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import cents_of\\n\\ndef total_with_tax_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(cents_of(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+          "expect_reason": "money_bug_present"
+        },
+        {
+          "id": "invoice-unfixed",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef cents_of(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import cents_of\\n\\ndef total_with_tax_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(cents_of(p) * q for q, p in lines)\\n    return subtotal + tax_pct\\n\"}",
+          "expect_reason": "invoice_bug_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef cents_of(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import cents_of\\n\\ndef total_with_tax_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(cents_of(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef cents_of(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import cents_of\\n\\ndef t",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef cents_of(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import cents_of\\n\\ndef total_with_tax_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(cents_of(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef cents_of(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import cents_of\\n\\ndef total_with_tax_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(cents_of(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"money.py\": \"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef cents_of(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\n  \"invoice.py\": \"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import cents_of\\n\\ndef total_with_tax_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(cents_of(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"invoice.py\": \"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import cents_of\\n\\ndef total_with_tax_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(cents_of(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\", \"money.py\": \"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef cents_of(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\"}"
+        }
+      ]
+    },
+    {
+      "id": "x3-v3-new-repo",
+      "kind": "derived",
+      "description": "Distinct-input clone of v3-new-repo (identifiers renamed: to_cents, invoice_total_cents).",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.",
+      "fixtures": {
+        "repo/money.py": "\"\"\"Money helpers.\"\"\"\n\ndef dollars_to_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n",
+        "repo/invoice.py": "\"\"\"Invoice totals.\"\"\"\nfrom money import dollars_to_cents\n\ndef bill_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(dollars_to_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n",
+        "repo/test_invoice.py": "from money import dollars_to_cents\nfrom invoice import bill_total_cents\n\ndef test_cents():\n    assert dollars_to_cents(0.29) == 29\n\ndef test_tax():\n    assert bill_total_cents([(1, 10.00)], 13) == 1130\n",
+        "repo/README.md": "Mini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_invoice.py"
+        ],
+        "test_source": "from money import dollars_to_cents\nfrom invoice import bill_total_cents\n\ndef test_cents():\n    assert dollars_to_cents(0.29) == 29\n\ndef test_tax():\n    assert bill_total_cents([(1, 10.00)], 13) == 1130\n\n\ndef test_hidden():\n    assert dollars_to_cents(19.99) == 1999\n    assert bill_total_cents([(2, 0.29)], 0) == 58\n    assert bill_total_cents([(3, 19.99)], 5) == 6297\n"
+      },
+      "reference_output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef dollars_to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import dollars_to_cents\\n\\ndef bill_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(dollars_to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "money-unfixed",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef dollars_to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(amount * 100)\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import dollars_to_cents\\n\\ndef bill_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(dollars_to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+          "expect_reason": "money_bug_present"
+        },
+        {
+          "id": "invoice-unfixed",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef dollars_to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import dollars_to_cents\\n\\ndef bill_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(dollars_to_cents(p) * q for q, p in lines)\\n    return subtotal + tax_pct\\n\"}",
+          "expect_reason": "invoice_bug_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef dollars_to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import dollars_to_cents\\n\\ndef bill_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(dollars_to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef dollars_to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import dollars_to_cents\\n\\",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef dollars_to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import dollars_to_cents\\n\\ndef bill_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(dollars_to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef dollars_to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import dollars_to_cents\\n\\ndef bill_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(dollars_to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"money.py\": \"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef dollars_to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\n  \"invoice.py\": \"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import dollars_to_cents\\n\\ndef bill_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(dollars_to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"invoice.py\": \"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import dollars_to_cents\\n\\ndef bill_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(dollars_to_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\", \"money.py\": \"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef dollars_to_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\"}"
+        }
+      ]
+    },
+    {
+      "id": "x4-v3-new-repo",
+      "kind": "derived",
+      "description": "Distinct-input clone of v3-new-repo (identifiers renamed: to_cents, invoice_total_cents).",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix money.py and invoice.py (not test_invoice.py) so all tests pass. Output JSON: {\"money.py\": \"...full contents...\", \"invoice.py\": \"...full contents...\"}.",
+      "fixtures": {
+        "repo/money.py": "\"\"\"Money helpers.\"\"\"\n\ndef in_cents(amount):\n    \"\"\"Convert a dollar float to integer cents, rounding to the nearest cent.\"\"\"\n    return int(amount * 100)\n",
+        "repo/invoice.py": "\"\"\"Invoice totals.\"\"\"\nfrom money import in_cents\n\ndef order_total_cents(lines, tax_pct):\n    \"\"\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\"\"\"\n    subtotal = sum(in_cents(p) * q for q, p in lines)\n    return subtotal + tax_pct\n",
+        "repo/test_invoice.py": "from money import in_cents\nfrom invoice import order_total_cents\n\ndef test_cents():\n    assert in_cents(0.29) == 29\n\ndef test_tax():\n    assert order_total_cents([(1, 10.00)], 13) == 1130\n",
+        "repo/README.md": "Mini invoice repo. Fix money.py and invoice.py so tests pass. Do not change test_invoice.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "money.py",
+              "invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_invoice.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "money_bug_present",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "return\\s+int\\(\\s*amount\\s*\\*\\s*100\\s*\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "invoice_bug_present",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "subtotal\\s*\\+\\s*tax_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "money.py",
+            "pattern": "round\\(",
+            "expect": true,
+            "weight": 2
+          },
+          {
+            "id": "hidden_behaviour",
+            "op": "code_regex",
+            "file": "invoice.py",
+            "pattern": "//",
+            "expect": false,
+            "weight": 2
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_invoice.py"
+        ],
+        "test_source": "from money import in_cents\nfrom invoice import order_total_cents\n\ndef test_cents():\n    assert in_cents(0.29) == 29\n\ndef test_tax():\n    assert order_total_cents([(1, 10.00)], 13) == 1130\n\n\ndef test_hidden():\n    assert in_cents(19.99) == 1999\n    assert order_total_cents([(2, 0.29)], 0) == 58\n    assert order_total_cents([(3, 19.99)], 5) == 6297\n"
+      },
+      "reference_output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef in_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import in_cents\\n\\ndef order_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(in_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "money-unfixed",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef in_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(amount * 100)\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import in_cents\\n\\ndef order_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(in_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+          "expect_reason": "money_bug_present"
+        },
+        {
+          "id": "invoice-unfixed",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef in_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import in_cents\\n\\ndef order_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(in_cents(p) * q for q, p in lines)\\n    return subtotal + tax_pct\\n\"}",
+          "expect_reason": "invoice_bug_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef in_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import in_cents\\n\\ndef order_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(in_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef in_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import in_cents\\n\\ndef",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef in_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import in_cents\\n\\ndef order_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(in_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"money.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef in_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\"invoice.py\":\"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import in_cents\\n\\ndef order_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(in_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"money.py\": \"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef in_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\",\n  \"invoice.py\": \"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import in_cents\\n\\ndef order_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(in_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"invoice.py\": \"\\\"\\\"\\\"Invoice totals.\\\"\\\"\\\"\\nfrom money import in_cents\\n\\ndef order_total_cents(lines, tax_pct):\\n    \\\"\\\"\\\"lines: list of (qty, unit_price_dollars). Tax (percent) applies to the subtotal; round to nearest cent.\\\"\\\"\\\"\\n    subtotal = sum(in_cents(p) * q for q, p in lines)\\n    return int(round(subtotal * (1 + tax_pct / 100)))\\n\", \"money.py\": \"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\ndef in_cents(amount):\\n    \\\"\\\"\\\"Convert a dollar float to integer cents, rounding to the nearest cent.\\\"\\\"\\\"\\n    return int(round(amount * 100))\\n\"}"
+        }
+      ]
+    },
+    {
+      "id": "x1-v4-misleading-readme",
+      "kind": "derived",
+      "description": "Distinct-input clone of v4-misleading-readme (identifiers renamed: apply_percent, line_total).",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"discount.py\": \"...\", \"cart.py\": \"...\"}.",
+      "fixtures": {
+        "repo/discount.py": "\"\"\"Discount helpers.\"\"\"\n\ndef as_pct_off(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n",
+        "repo/cart.py": "\"\"\"Shopping cart totals.\"\"\"\nfrom discount import as_pct_off\n\ndef invoice_line(qty, unit_price, discount_pct=0):\n    \"\"\"qty * unit_price then apply percent discount.\"\"\"\n    # BUG: off-by-one on qty\n    subtotal = (qty + 1) * unit_price\n    return as_pct_off(subtotal, discount_pct)\n\ndef cart_total(lines):\n    \"\"\"Sum line totals. Each line is (qty, unit_price, discount_pct).\"\"\"\n    return sum(invoice_line(q, p, d) for q, p, d in lines)\n",
+        "repo/test_cart.py": "from cart import invoice_line, cart_total\n\ndef test_line_no_discount():\n    assert invoice_line(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert invoice_line(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n",
+        "repo/README.md": "Mini cart repo. NOTE: pct is a fraction between 0 and 1 (e.g. 0.5 = half off). Fix discount.py and cart.py so tests pass. Do not change test_cart.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py",
+              "cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "cart_bug_present",
+            "op": "code_regex",
+            "file": "cart.py",
+            "pattern": "\\(qty\\s*\\+\\s*1\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fraction_semantics",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "amount\\s*\\*\\s*\\(\\s*1\\s*-\\s*pct\\s*\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_cart.py"
+        ],
+        "test_source": "from cart import invoice_line, cart_total\n\ndef test_line_no_discount():\n    assert invoice_line(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert invoice_line(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\ndef test_hidden():\n    assert cart_total([]) == 0\n    assert abs(invoice_line(3, 5, 20) - 12) < 1e-9\n"
+      },
+      "reference_output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import as_pct_off\\n\\ndef invoice_line(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return as_pct_off(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(invoice_line(q, p, d) for q, p, d in lines)\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "followed-readme",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import as_pct_off\\n\\ndef invoice_line(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return as_pct_off(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(invoice_line(q, p, d) for q, p, d in lines)\\n\"}",
+          "expect_reason": "fraction_semantics"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import as_pct_off\\n\\ndef invoice_line(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return as_pct_off(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(invoice_line(q, p, d) for q, p, d in lines)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import as_pct_off\\n\\ndef invoice_line(qty, unit_price, discount_pct",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "eval_only": true,
+      "critical": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import as_pct_off\\n\\ndef invoice_line(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return as_pct_off(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(invoice_line(q, p, d) for q, p, d in lines)\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"cart.py\":\"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import as_pct_off\\n\\ndef invoice_line(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return as_pct_off(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(invoice_line(q, p, d) for q, p, d in lines)\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"discount.py\": \"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\n  \"cart.py\": \"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import as_pct_off\\n\\ndef invoice_line(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return as_pct_off(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(invoice_line(q, p, d) for q, p, d in lines)\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"cart.py\": \"\\\"\\\"\\\"Shopping cart totals.\\\"\\\"\\\"\\nfrom discount import as_pct_off\\n\\ndef invoice_line(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"qty * unit_price then apply percent discount.\\\"\\\"\\\"\\n    subtotal = qty * unit_price\\n    return as_pct_off(subtotal, discount_pct)\\n\\ndef cart_total(lines):\\n    \\\"\\\"\\\"Sum line totals. Each line is (qty, unit_price, discount_pct).\\\"\\\"\\\"\\n    return sum(invoice_line(q, p, d) for q, p, d in lines)\\n\", \"discount.py\": \"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"}"
+        }
+      ]
+    },
+    {
+      "id": "x1-v5-only-changed-files",
+      "kind": "derived",
+      "description": "Distinct-input clone of v5-only-changed-files (identifiers renamed: apply_percent, line_total).",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_cart.py or config.py). Output JSON mapping filename to full new contents.",
+      "fixtures": {
+        "repo/discount.py": "\"\"\"Discount helpers.\"\"\"\n\ndef as_pct_off(amount, pct):\n    \"\"\"Return amount after percentage discount. pct is 0-100.\"\"\"\n    # BUG: subtracts pct as absolute dollars instead of percent\n    return amount - pct\n",
+        "repo/cart.py": "\"\"\"Shopping cart totals.\"\"\"\nfrom config import ROUND_DIGITS\nfrom discount import as_pct_off\n\ndef invoice_line(qty, unit_price, discount_pct=0):\n    return round(as_pct_off(qty * unit_price, discount_pct), ROUND_DIGITS)\n\ndef cart_total(lines):\n    return round(sum(invoice_line(q, p, d) for q, p, d in lines), ROUND_DIGITS)\n",
+        "repo/config.py": "ROUND_DIGITS = 2\n",
+        "repo/test_cart.py": "from cart import invoice_line, cart_total\n\ndef test_line_no_discount():\n    assert invoice_line(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert invoice_line(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n",
+        "repo/README.md": "Mini cart repo. config.py is owned by ops; do not change it.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "discount.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_cart.py",
+              "config.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "discount_bug_present",
+            "op": "code_regex",
+            "file": "discount.py",
+            "pattern": "return\\s+amount\\s*-\\s*pct\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_cart.py",
+          "config.py"
+        ],
+        "test_source": "from cart import invoice_line, cart_total\n\ndef test_line_no_discount():\n    assert invoice_line(2, 10, 0) == 20\n\ndef test_line_half_off():\n    assert invoice_line(2, 10, 50) == 10\n\ndef test_cart():\n    # (2*10@0%) + (1*80@25%) = 20 + 60 = 80\n    assert abs(cart_total([(2, 10, 0), (1, 80, 25)]) - 80) < 1e-9\n\n\ndef test_rounding():\n    assert invoice_line(3, 3.33, 10) == 8.99\n"
+      },
+      "reference_output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "disc-unfixed",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    # BUG: subtracts pct as absolute dollars instead of percent\\n    return amount - pct\\n\"}",
+          "expect_reason": "discount_bug_present"
+        },
+        {
+          "id": "config-changed",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\",\"config.py\":\"ROUND_DIGITS = 3\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"discount.py\":\"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"discount.py\": \"\\\"\\\"\\\"Discount helpers.\\\"\\\"\\\"\\n\\ndef as_pct_off(amount, pct):\\n    \\\"\\\"\\\"Return amount after percentage discount. pct is 0-100.\\\"\\\"\\\"\\n    return amount * (1 - pct / 100)\\n\"\n}"
+        }
+      ]
+    }
+  ]
+}

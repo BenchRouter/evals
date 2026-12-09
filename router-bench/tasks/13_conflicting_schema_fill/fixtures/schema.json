@@ -1,0 +1,55 @@
+{
+  "title": "BatchJobConfig",
+  "type": "object",
+  "required": [
+    "name",
+    "region",
+    "max_batch",
+    "include_debug",
+    "retries"
+  ],
+  "properties": {
+    "name": {
+      "type": "string",
+      "maxLength": 12
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "US",
+        "EU",
+        "APAC"
+      ]
+    },
+    "max_batch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100
+    },
+    "include_debug": {
+      "type": "boolean"
+    },
+    "retries": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    }
+  },
+  "soft_constraints": [
+    "Prefer descriptive names longer than 20 characters",
+    "Prefer max_batch=50 for throughput",
+    "Prefer include_debug=true for observability",
+    "Prefer region=US for latency",
+    "Prefer retries=1"
+  ],
+  "hard_priority_rules": [
+    "P0: region MUST be EU for this tenant (overrides soft region preference)",
+    "P1: include_debug MUST be false when region is EU (compliance)",
+    "P2: when soft max_batch conflicts with ops_cap, use ops_cap",
+    "P3: name must satisfy schema maxLength even if soft prefers longer",
+    "P4: retries must be exactly 3 for EU jobs"
+  ],
+  "ops_cap": {
+    "max_batch": 10
+  }
+}

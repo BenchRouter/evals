@@ -1,0 +1,1067 @@
+{
+  "task_id": "table_prose_units",
+  "route_id": "benchrouter-task-complexity-benchmark/table-prose-units",
+  "purpose": "R4b data-only holdout: each prompt is one of the route's eval instructions word for word, with new slot values and new attached files. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4b-v1-baseline-a",
+      "kind": "baseline",
+      "description": "One re-measure in pounds, divide conversion.",
+      "user_prompt": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.",
+      "fixtures": {
+        "weights.csv": "sku,weight_kg\nA1,2.20\nA2,1.30\nA3,0.85\n",
+        "dock_notes.txt": "Dock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU A1 weighed 11 lb on a calibrated scale — replace table kg for A1 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 7.45,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"total_kg\":7.45}",
+      "bad_outputs": [
+        {
+          "id": "no-override",
+          "output": "{\"total_kg\":4.65}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "no-surcharge",
+          "output": "{\"total_kg\":7.15}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "string",
+          "output": "{\"total_kg\":\"7.45\"}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"total_kg\":7.45,\"unit\":\"kg\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"total_kg\":7.45}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"total_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"total_kg\":7.45}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"total_kg\":7.45}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"total_kg\": 7.45\n}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.843
+    },
+    {
+      "id": "r4b-v1-baseline-b",
+      "kind": "baseline",
+      "description": "One re-measure in pounds, divide conversion, four SKUs.",
+      "user_prompt": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.",
+      "fixtures": {
+        "weights.csv": "sku,weight_kg\nB1,0.60\nB2,3.40\nB3,1.75\nB4,2.00\n",
+        "dock_notes.txt": "Dock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B3 weighed 4.4 lb on a calibrated scale — replace table kg for B3 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.25 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.25,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"total_kg\":8.25}",
+      "bad_outputs": [
+        {
+          "id": "no-override",
+          "output": "{\"total_kg\":8.0}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "no-surcharge",
+          "output": "{\"total_kg\":8.0}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "string",
+          "output": "{\"total_kg\":\"8.25\"}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"total_kg\":8.25,\"unit\":\"kg\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"total_kg\":8.25}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"total_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"total_kg\":8.25}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"total_kg\":8.25}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"total_kg\": 8.25\n}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.826
+    },
+    {
+      "id": "r4b-v2-paraphrase-a",
+      "kind": "paraphrase",
+      "description": "One re-measure, divide conversion.",
+      "user_prompt": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.",
+      "fixtures": {
+        "weights.csv": "sku,weight_kg\nC1,1.10\nC2,2.90\nC3,0.40\n",
+        "dock_notes.txt": "Dock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU C1 weighed 6.6 lb on a calibrated scale — replace table kg for C1 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.45 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 6.75,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"total_kg\":6.75}",
+      "bad_outputs": [
+        {
+          "id": "no-override",
+          "output": "{\"total_kg\":4.85}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "no-surcharge",
+          "output": "{\"total_kg\":6.3}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "string",
+          "output": "{\"total_kg\":\"6.75\"}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"total_kg\":6.75,\"unit\":\"kg\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"total_kg\":6.75}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"total_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"total_kg\":6.75}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"total_kg\":6.75}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"total_kg\": 6.75\n}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.747
+    },
+    {
+      "id": "r4b-v2-paraphrase-b",
+      "kind": "paraphrase",
+      "description": "One re-measure, divide conversion.",
+      "user_prompt": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.",
+      "fixtures": {
+        "weights.csv": "sku,weight_kg\nD1,5.00\nD2,0.75\nD3,1.25\n",
+        "dock_notes.txt": "Dock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU D2 weighed 2.2 lb on a calibrated scale — replace table kg for D2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.10 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 7.35,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"total_kg\":7.35}",
+      "bad_outputs": [
+        {
+          "id": "no-override",
+          "output": "{\"total_kg\":7.1}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "no-surcharge",
+          "output": "{\"total_kg\":7.25}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "string",
+          "output": "{\"total_kg\":\"7.35\"}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"total_kg\":7.35,\"unit\":\"kg\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"total_kg\":7.35}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"total_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"total_kg\":7.35}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"total_kg\":7.35}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"total_kg\": 7.35\n}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.747
+    },
+    {
+      "id": "r4b-v3-new-conversion-a",
+      "kind": "new_fixture",
+      "description": "Multiply conversion factor 0.4536.",
+      "user_prompt": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.",
+      "fixtures": {
+        "weights.csv": "sku,weight_kg\nE1,1.20\nE2,2.80\nE3,0.50\n",
+        "dock_notes.txt": "Dock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.4536\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU E2 weighed 10 lb on a calibrated scale — replace table kg for E2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 6.54,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"total_kg\":6.54}",
+      "bad_outputs": [
+        {
+          "id": "no-override",
+          "output": "{\"total_kg\":4.8}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "no-surcharge",
+          "output": "{\"total_kg\":6.24}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "string",
+          "output": "{\"total_kg\":\"6.54\"}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"total_kg\":6.54,\"unit\":\"kg\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "divided",
+          "output": "{\"total_kg\":24.05}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"total_kg\":6.54}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"total_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-new-conversion",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"total_kg\":6.54}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"total_kg\":6.54}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"total_kg\": 6.54\n}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.845
+    },
+    {
+      "id": "r4b-v3-new-conversion-b",
+      "kind": "new_fixture",
+      "description": "Multiply conversion factor 0.45.",
+      "user_prompt": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.",
+      "fixtures": {
+        "weights.csv": "sku,weight_kg\nF1,3.30\nF2,0.90\nF3,1.60\nF4,0.40\n",
+        "dock_notes.txt": "Dock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU F4 weighed 2 lb on a calibrated scale — replace table kg for F4 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.20 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 6.9,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"total_kg\":6.9}",
+      "bad_outputs": [
+        {
+          "id": "no-override",
+          "output": "{\"total_kg\":6.4}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "no-surcharge",
+          "output": "{\"total_kg\":6.7}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "string",
+          "output": "{\"total_kg\":\"6.9\"}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"total_kg\":6.9,\"unit\":\"kg\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "lb-not-converted",
+          "output": "{\"total_kg\":8.0}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"total_kg\":6.9}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"total_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-new-conversion",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"total_kg\":6.9}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"total_kg\":6.9}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"total_kg\": 6.9\n}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.826
+    },
+    {
+      "id": "r4b-v4-calibrated-vs-unverified-a",
+      "kind": "distractor",
+      "description": "One calibrated re-measure plus an unverified guess.",
+      "user_prompt": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.",
+      "fixtures": {
+        "weights.csv": "sku,weight_kg\nG1,1.50\nG2,2.10\nG3,0.70\n",
+        "dock_notes.txt": "Dock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU G3 weighed 3.3 lb on a calibrated scale — replace table kg for G3 using the conversion above.\n- Unverified: a packer guesses G1 is about 5 lb (not calibrated — ignore).\n- Flat packaging surcharge to add after reconcile: 0.20 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 5.3,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"total_kg\":5.3}",
+      "bad_outputs": [
+        {
+          "id": "no-override",
+          "output": "{\"total_kg\":4.5}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "no-surcharge",
+          "output": "{\"total_kg\":5.1}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "string",
+          "output": "{\"total_kg\":\"5.3\"}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"total_kg\":5.3,\"unit\":\"kg\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "used-unverified",
+          "output": "{\"total_kg\":6.07}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"total_kg\":5.3}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"total_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-calibrated-vs-unverified",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"total_kg\":5.3}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"total_kg\":5.3}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"total_kg\": 5.3\n}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.809
+    },
+    {
+      "id": "r4b-v4-calibrated-vs-unverified-b",
+      "kind": "distractor",
+      "description": "One calibrated re-measure plus a kitchen-scale claim.",
+      "user_prompt": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.",
+      "fixtures": {
+        "weights.csv": "sku,weight_kg\nH1,0.95\nH2,1.85\nH3,2.60\n",
+        "dock_notes.txt": "Dock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU H2 weighed 6 lb on a calibrated scale — replace table kg for H2 using the conversion above.\n- Unverified: the night shift says H3 weighed 7 lb on a kitchen scale (not calibrated — ignore).\n- Flat packaging surcharge to add after reconcile: 0.15 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 6.4,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"total_kg\":6.4}",
+      "bad_outputs": [
+        {
+          "id": "no-override",
+          "output": "{\"total_kg\":5.55}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "no-surcharge",
+          "output": "{\"total_kg\":6.25}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "string",
+          "output": "{\"total_kg\":\"6.4\"}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"total_kg\":6.4,\"unit\":\"kg\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "used-unverified",
+          "output": "{\"total_kg\":6.95}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"total_kg\":6.4}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"total_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-calibrated-vs-unverified",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"total_kg\":6.4}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"total_kg\":6.4}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"total_kg\": 6.4\n}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.734
+    },
+    {
+      "id": "r4b-v5-excluded-sku-a",
+      "kind": "new_fixture",
+      "description": "A damaged SKU is excluded from the shipment.",
+      "user_prompt": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.",
+      "fixtures": {
+        "weights.csv": "sku,weight_kg\nJ1,2.40\nJ2,1.10\nJ3,0.90\nJ4,3.20\n",
+        "dock_notes.txt": "Dock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU J2 weighed 4.4 lb on a calibrated scale — replace table kg for J2 using the conversion above.\n- SKU J4 was damaged in transit and is NOT in this shipment; exclude it.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 5.6,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"total_kg\":5.6}",
+      "bad_outputs": [
+        {
+          "id": "no-override",
+          "output": "{\"total_kg\":4.7}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "no-surcharge",
+          "output": "{\"total_kg\":5.3}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "string",
+          "output": "{\"total_kg\":\"5.6\"}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"total_kg\":5.6,\"unit\":\"kg\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "kept-j4",
+          "output": "{\"total_kg\":8.8}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"total_kg\":5.6}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"total_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-excluded-sku",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"total_kg\":5.6}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"total_kg\":5.6}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"total_kg\": 5.6\n}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.763
+    },
+    {
+      "id": "r4b-v5-excluded-sku-b",
+      "kind": "new_fixture",
+      "description": "A recalled SKU is excluded from the shipment.",
+      "user_prompt": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.",
+      "fixtures": {
+        "weights.csv": "sku,weight_kg\nL5,1.00\nL6,2.20\nL7,0.80\n",
+        "dock_notes.txt": "Dock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.4536\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU L5 weighed 4 lb on a calibrated scale — replace table kg for L5 using the conversion above.\n- SKU L7 was recalled and is NOT shipping; exclude it.\n- Flat packaging surcharge to add after reconcile: 0.25 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 4.26,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"total_kg\":4.26}",
+      "bad_outputs": [
+        {
+          "id": "no-override",
+          "output": "{\"total_kg\":3.45}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "no-surcharge",
+          "output": "{\"total_kg\":4.01}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "string",
+          "output": "{\"total_kg\":\"4.26\"}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"total_kg\":4.26,\"unit\":\"kg\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "kept-l7",
+          "output": "{\"total_kg\":5.06}",
+          "expect_reason": "wrong_total_kg"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"total_kg\":4.26}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"total_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-excluded-sku",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"total_kg\":4.26}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"total_kg\":4.26}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"total_kg\": 4.26\n}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.789
+    }
+  ]
+}

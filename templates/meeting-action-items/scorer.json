@@ -1,0 +1,7 @@
+{
+  "builtin": "judge_compare@1",
+  "params": {
+    "judge_model": "openai/gpt-5.4-mini",
+    "criteria": "Pass if the candidate lists exactly the reference action items (same owners, same tasks, same due dates; wording may differ), with no extra items such as unowned suggestions, and uses the final owner for reassigned tasks. The candidate must be a JSON object with exactly one key, action_items, whose value is an array of strings in the format <Owner>: <task> (due <when>)."
+  }
+}

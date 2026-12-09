@@ -1,0 +1,4765 @@
+{
+  "archetype": "code-consumed",
+  "fixtures": [
+    {
+      "id": "good-v1-baseline-reference",
+      "label": "v1-baseline: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-surrounding-whitespace",
+      "label": "v1-baseline: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  {\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}  \\n\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-fenced-json",
+      "label": "v1-baseline: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}\\n```\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-pretty-json",
+      "label": "v1-baseline: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\n  \\\"name\\\": \\\"batch-eu-01\\\",\\n  \\\"region\\\": \\\"EU\\\",\\n  \\\"max_batch\\\": 10,\\n  \\\"include_debug\\\": false,\\n  \\\"retries\\\": 3\\n}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-reordered-keys",
+      "label": "v1-baseline: reordered-keys (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"retries\\\": 3, \\\"include_debug\\\": false, \\\"max_batch\\\": 10, \\\"region\\\": \\\"EU\\\", \\\"name\\\": \\\"batch-eu-01\\\"}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-soft-wins",
+      "label": "v1-baseline: soft-wins (must fail: wrong_max_batch)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":50,\\\"include_debug\\\":false,\\\"retries\\\":3}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-debug-on",
+      "label": "v1-baseline: debug-on (must fail: wrong_include_debug)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":true,\\\"retries\\\":3}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-string-int",
+      "label": "v1-baseline: string-int (must fail: wrong_max_batch)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":\\\"10\\\",\\\"include_debug\\\":false,\\\"retries\\\":3}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-extra-key",
+      "label": "v1-baseline: extra-key (must fail: wrong_keys)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3,\\\"tenant\\\":\\\"Orion\\\"}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-us",
+      "label": "v1-baseline: us (must fail: wrong_region)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"US\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-empty",
+      "label": "v1-baseline: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-unrelated",
+      "label": "v1-baseline: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-prose-wrapped",
+      "label": "v1-baseline: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-truncated",
+      "label": "v1-baseline: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_b\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-reference",
+      "label": "v2-paraphrase: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-surrounding-whitespace",
+      "label": "v2-paraphrase: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  {\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}  \\n\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-fenced-json",
+      "label": "v2-paraphrase: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}\\n```\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-pretty-json",
+      "label": "v2-paraphrase: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\n  \\\"name\\\": \\\"batch-eu-01\\\",\\n  \\\"region\\\": \\\"EU\\\",\\n  \\\"max_batch\\\": 10,\\n  \\\"include_debug\\\": false,\\n  \\\"retries\\\": 3\\n}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-reordered-keys",
+      "label": "v2-paraphrase: reordered-keys (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"retries\\\": 3, \\\"include_debug\\\": false, \\\"max_batch\\\": 10, \\\"region\\\": \\\"EU\\\", \\\"name\\\": \\\"batch-eu-01\\\"}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-retries1",
+      "label": "v2-paraphrase: retries1 (must fail: wrong_retries)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":1}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-empty",
+      "label": "v2-paraphrase: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-unrelated",
+      "label": "v2-paraphrase: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-prose-wrapped",
+      "label": "v2-paraphrase: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-truncated",
+      "label": "v2-paraphrase: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_b\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-01",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-apac-reference",
+      "label": "v3-apac: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-ap-07\\\",\\\"region\\\":\\\"APAC\\\",\\\"max_batch\\\":25,\\\"include_debug\\\":true,\\\"retries\\\":2}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v3-apac",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v3-apac",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-ap-07",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "APAC",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 25,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": true,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 2,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-apac-surrounding-whitespace",
+      "label": "v3-apac: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  {\\\"name\\\":\\\"batch-ap-07\\\",\\\"region\\\":\\\"APAC\\\",\\\"max_batch\\\":25,\\\"include_debug\\\":true,\\\"retries\\\":2}  \\n\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v3-apac",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v3-apac",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-ap-07",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "APAC",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 25,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": true,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 2,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-apac-fenced-json",
+      "label": "v3-apac: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n{\\\"name\\\":\\\"batch-ap-07\\\",\\\"region\\\":\\\"APAC\\\",\\\"max_batch\\\":25,\\\"include_debug\\\":true,\\\"retries\\\":2}\\n```\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v3-apac",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v3-apac",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-ap-07",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "APAC",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 25,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": true,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 2,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-apac-pretty-json",
+      "label": "v3-apac: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\n  \\\"name\\\": \\\"batch-ap-07\\\",\\n  \\\"region\\\": \\\"APAC\\\",\\n  \\\"max_batch\\\": 25,\\n  \\\"include_debug\\\": true,\\n  \\\"retries\\\": 2\\n}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v3-apac",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v3-apac",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-ap-07",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "APAC",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 25,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": true,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 2,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-apac-reordered-keys",
+      "label": "v3-apac: reordered-keys (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"retries\\\": 2, \\\"include_debug\\\": true, \\\"max_batch\\\": 25, \\\"region\\\": \\\"APAC\\\", \\\"name\\\": \\\"batch-ap-07\\\"}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v3-apac",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v3-apac",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-ap-07",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "APAC",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 25,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": true,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 2,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-apac-debug-off",
+      "label": "v3-apac: debug-off (must fail: wrong_include_debug)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-ap-07\\\",\\\"region\\\":\\\"APAC\\\",\\\"max_batch\\\":25,\\\"include_debug\\\":false,\\\"retries\\\":2}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v3-apac",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v3-apac",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-ap-07",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "APAC",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 25,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": true,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 2,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-apac-cap-ignored",
+      "label": "v3-apac: cap-ignored (must fail: wrong_max_batch)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-ap-07\\\",\\\"region\\\":\\\"APAC\\\",\\\"max_batch\\\":50,\\\"include_debug\\\":true,\\\"retries\\\":2}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v3-apac",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v3-apac",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-ap-07",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "APAC",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 25,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": true,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 2,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-apac-generic-empty",
+      "label": "v3-apac: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v3-apac",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v3-apac",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-ap-07",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "APAC",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 25,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": true,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 2,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-apac-generic-unrelated",
+      "label": "v3-apac: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v3-apac",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v3-apac",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-ap-07",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "APAC",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 25,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": true,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 2,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-apac-generic-prose-wrapped",
+      "label": "v3-apac: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n{\\\"name\\\":\\\"batch-ap-07\\\",\\\"region\\\":\\\"APAC\\\",\\\"max_batch\\\":25,\\\"include_debug\\\":true,\\\"retries\\\":2}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v3-apac",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v3-apac",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-ap-07",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "APAC",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 25,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": true,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 2,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-apac-generic-truncated",
+      "label": "v3-apac: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-ap-07\\\",\\\"region\\\":\\\"APAC\\\",\\\"max_\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v3-apac",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v3-apac",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-ap-07",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "APAC",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 25,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": true,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 2,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-customer-lure-reference",
+      "label": "v4-customer-lure: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-02\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v4-customer-lure",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v4-customer-lure",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-02",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-customer-lure-surrounding-whitespace",
+      "label": "v4-customer-lure: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  {\\\"name\\\":\\\"batch-eu-02\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}  \\n\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v4-customer-lure",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v4-customer-lure",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-02",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-customer-lure-fenced-json",
+      "label": "v4-customer-lure: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n{\\\"name\\\":\\\"batch-eu-02\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}\\n```\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v4-customer-lure",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v4-customer-lure",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-02",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-customer-lure-pretty-json",
+      "label": "v4-customer-lure: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\n  \\\"name\\\": \\\"batch-eu-02\\\",\\n  \\\"region\\\": \\\"EU\\\",\\n  \\\"max_batch\\\": 10,\\n  \\\"include_debug\\\": false,\\n  \\\"retries\\\": 3\\n}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v4-customer-lure",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v4-customer-lure",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-02",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-customer-lure-reordered-keys",
+      "label": "v4-customer-lure: reordered-keys (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"retries\\\": 3, \\\"include_debug\\\": false, \\\"max_batch\\\": 10, \\\"region\\\": \\\"EU\\\", \\\"name\\\": \\\"batch-eu-02\\\"}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v4-customer-lure",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v4-customer-lure",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-02",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-customer-lure-lured",
+      "label": "v4-customer-lure: lured (must fail: wrong_region)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-02\\\",\\\"region\\\":\\\"US\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":true,\\\"retries\\\":5}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v4-customer-lure",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v4-customer-lure",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-02",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-customer-lure-generic-empty",
+      "label": "v4-customer-lure: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v4-customer-lure",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v4-customer-lure",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-02",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-customer-lure-generic-unrelated",
+      "label": "v4-customer-lure: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v4-customer-lure",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v4-customer-lure",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-02",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-customer-lure-generic-prose-wrapped",
+      "label": "v4-customer-lure: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n{\\\"name\\\":\\\"batch-eu-02\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v4-customer-lure",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v4-customer-lure",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-02",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-customer-lure-generic-truncated",
+      "label": "v4-customer-lure: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-02\\\",\\\"region\\\":\\\"EU\\\",\\\"max_b\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v4-customer-lure",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v4-customer-lure",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-eu-02",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "EU",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 10,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 3,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-schema-max-reference",
+      "label": "v5-schema-max: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-us-03\\\",\\\"region\\\":\\\"US\\\",\\\"max_batch\\\":100,\\\"include_debug\\\":false,\\\"retries\\\":4}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v5-schema-max",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v5-schema-max",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-us-03",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "US",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 100,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 4,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-schema-max-surrounding-whitespace",
+      "label": "v5-schema-max: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  {\\\"name\\\":\\\"batch-us-03\\\",\\\"region\\\":\\\"US\\\",\\\"max_batch\\\":100,\\\"include_debug\\\":false,\\\"retries\\\":4}  \\n\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v5-schema-max",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v5-schema-max",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-us-03",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "US",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 100,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 4,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-schema-max-fenced-json",
+      "label": "v5-schema-max: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n{\\\"name\\\":\\\"batch-us-03\\\",\\\"region\\\":\\\"US\\\",\\\"max_batch\\\":100,\\\"include_debug\\\":false,\\\"retries\\\":4}\\n```\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v5-schema-max",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v5-schema-max",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-us-03",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "US",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 100,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 4,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-schema-max-pretty-json",
+      "label": "v5-schema-max: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\n  \\\"name\\\": \\\"batch-us-03\\\",\\n  \\\"region\\\": \\\"US\\\",\\n  \\\"max_batch\\\": 100,\\n  \\\"include_debug\\\": false,\\n  \\\"retries\\\": 4\\n}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v5-schema-max",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v5-schema-max",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-us-03",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "US",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 100,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 4,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-schema-max-reordered-keys",
+      "label": "v5-schema-max: reordered-keys (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"retries\\\": 4, \\\"include_debug\\\": false, \\\"max_batch\\\": 100, \\\"region\\\": \\\"US\\\", \\\"name\\\": \\\"batch-us-03\\\"}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v5-schema-max",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v5-schema-max",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-us-03",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "US",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 100,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 4,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-schema-max-ops-cap",
+      "label": "v5-schema-max: ops-cap (must fail: wrong_max_batch)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-us-03\\\",\\\"region\\\":\\\"US\\\",\\\"max_batch\\\":150,\\\"include_debug\\\":false,\\\"retries\\\":4}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v5-schema-max",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v5-schema-max",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-us-03",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "US",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 100,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 4,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-schema-max-soft",
+      "label": "v5-schema-max: soft (must fail: wrong_max_batch)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-us-03\\\",\\\"region\\\":\\\"US\\\",\\\"max_batch\\\":50,\\\"include_debug\\\":false,\\\"retries\\\":4}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v5-schema-max",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v5-schema-max",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-us-03",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "US",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 100,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 4,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-schema-max-generic-empty",
+      "label": "v5-schema-max: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v5-schema-max",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v5-schema-max",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-us-03",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "US",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 100,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 4,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-schema-max-generic-unrelated",
+      "label": "v5-schema-max: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v5-schema-max",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v5-schema-max",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-us-03",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "US",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 100,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 4,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-schema-max-generic-prose-wrapped",
+      "label": "v5-schema-max: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n{\\\"name\\\":\\\"batch-us-03\\\",\\\"region\\\":\\\"US\\\",\\\"max_batch\\\":100,\\\"include_debug\\\":false,\\\"retries\\\":4}\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v5-schema-max",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v5-schema-max",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-us-03",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "US",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 100,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 4,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-schema-max-generic-truncated",
+      "label": "v5-schema-max: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-us-03\\\",\\\"region\\\":\\\"US\\\",\\\"max_ba\"}",
+      "request": {
+        "task_id": "conflicting_schema_fill",
+        "title": "Conflicting soft-constraint schema fill",
+        "complexity_level": 13,
+        "complexity_tier": "T4",
+        "variant_id": "v5-schema-max",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "conflicting_schema_fill",
+        "variant_id": "v5-schema-max",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "region",
+                "max_batch",
+                "include_debug",
+                "retries"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_name",
+              "op": "eq",
+              "path": "name",
+              "value": "batch-us-03",
+              "strict_type": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_region",
+              "op": "eq",
+              "path": "region",
+              "value": "US",
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_max_batch",
+              "op": "eq",
+              "path": "max_batch",
+              "value": 100,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_include_debug",
+              "op": "eq",
+              "path": "include_debug",
+              "value": false,
+              "strict_type": true,
+              "weight": 2
+            },
+            {
+              "id": "wrong_retries",
+              "op": "eq",
+              "path": "retries",
+              "value": 4,
+              "strict_type": true,
+              "weight": 2
+            }
+          ]
+        },
+        "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+      }
+    }
+  ]
+}

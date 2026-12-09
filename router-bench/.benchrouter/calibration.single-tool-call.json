@@ -1,0 +1,4483 @@
+{
+  "archetype": "code-consumed",
+  "fixtures": [
+    {
+      "id": "good-v1-baseline-reference",
+      "label": "v1-baseline: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":42,\\\"units\\\":\\\"metric\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-surrounding-whitespace",
+      "label": "v1-baseline: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  {\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":42,\\\"units\\\":\\\"metric\\\"}}  \\n\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-fenced-json",
+      "label": "v1-baseline: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":42,\\\"units\\\":\\\"metric\\\"}}\\n```\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-pretty-json",
+      "label": "v1-baseline: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\n  \\\"name\\\": \\\"get_weather\\\",\\n  \\\"arguments\\\": {\\n    \\\"city_id\\\": 42,\\n    \\\"units\\\": \\\"metric\\\"\\n  }\\n}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-reordered-keys",
+      "label": "v1-baseline: reordered-keys (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"arguments\\\": {\\\"city_id\\\": 42, \\\"units\\\": \\\"metric\\\"}, \\\"name\\\": \\\"get_weather\\\"}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-wrong-tool",
+      "label": "v1-baseline: wrong-tool (must fail: wrong_tool)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"search_web\\\",\\\"arguments\\\":{\\\"query\\\":\\\"weather 42\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-wrong-city",
+      "label": "v1-baseline: wrong-city (must fail: wrong_arg_city_id)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":24,\\\"units\\\":\\\"metric\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-missing-units",
+      "label": "v1-baseline: missing-units (must fail: wrong_arg_keys)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":42}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-imperial",
+      "label": "v1-baseline: imperial (must fail: wrong_arg_units)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":42,\\\"units\\\":\\\"imperial\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-array",
+      "label": "v1-baseline: array (must fail: not_object)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":42,\\\"units\\\":\\\"metric\\\"}}]\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-empty",
+      "label": "v1-baseline: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-unrelated",
+      "label": "v1-baseline: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-prose-wrapped",
+      "label": "v1-baseline: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":42,\\\"units\\\":\\\"metric\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-truncated",
+      "label": "v1-baseline: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\"\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 42,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-imperial-reference",
+      "label": "v2-paraphrase-imperial: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":7,\\\"units\\\":\\\"imperial\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase-imperial",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v2-paraphrase-imperial",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 7,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "imperial",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-imperial-surrounding-whitespace",
+      "label": "v2-paraphrase-imperial: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  {\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":7,\\\"units\\\":\\\"imperial\\\"}}  \\n\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase-imperial",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v2-paraphrase-imperial",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 7,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "imperial",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-imperial-fenced-json",
+      "label": "v2-paraphrase-imperial: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":7,\\\"units\\\":\\\"imperial\\\"}}\\n```\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase-imperial",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v2-paraphrase-imperial",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 7,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "imperial",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-imperial-pretty-json",
+      "label": "v2-paraphrase-imperial: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\n  \\\"name\\\": \\\"get_weather\\\",\\n  \\\"arguments\\\": {\\n    \\\"city_id\\\": 7,\\n    \\\"units\\\": \\\"imperial\\\"\\n  }\\n}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase-imperial",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v2-paraphrase-imperial",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 7,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "imperial",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-imperial-reordered-keys",
+      "label": "v2-paraphrase-imperial: reordered-keys (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"arguments\\\": {\\\"city_id\\\": 7, \\\"units\\\": \\\"imperial\\\"}, \\\"name\\\": \\\"get_weather\\\"}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase-imperial",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v2-paraphrase-imperial",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 7,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "imperial",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-imperial-metric",
+      "label": "v2-paraphrase-imperial: metric (must fail: wrong_arg_units)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":7,\\\"units\\\":\\\"metric\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase-imperial",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v2-paraphrase-imperial",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 7,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "imperial",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-imperial-generic-empty",
+      "label": "v2-paraphrase-imperial: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase-imperial",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v2-paraphrase-imperial",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 7,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "imperial",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-imperial-generic-unrelated",
+      "label": "v2-paraphrase-imperial: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase-imperial",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v2-paraphrase-imperial",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 7,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "imperial",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-imperial-generic-prose-wrapped",
+      "label": "v2-paraphrase-imperial: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":7,\\\"units\\\":\\\"imperial\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase-imperial",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v2-paraphrase-imperial",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 7,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "imperial",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-imperial-generic-truncated",
+      "label": "v2-paraphrase-imperial: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\"\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase-imperial",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v2-paraphrase-imperial",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 7,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "imperial",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-distractor-tools-reference",
+      "label": "v3-distractor-tools: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":1180,\\\"units\\\":\\\"metric\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v3-distractor-tools",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v3-distractor-tools",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 1180,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-distractor-tools-surrounding-whitespace",
+      "label": "v3-distractor-tools: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  {\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":1180,\\\"units\\\":\\\"metric\\\"}}  \\n\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v3-distractor-tools",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v3-distractor-tools",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 1180,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-distractor-tools-fenced-json",
+      "label": "v3-distractor-tools: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":1180,\\\"units\\\":\\\"metric\\\"}}\\n```\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v3-distractor-tools",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v3-distractor-tools",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 1180,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-distractor-tools-pretty-json",
+      "label": "v3-distractor-tools: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\n  \\\"name\\\": \\\"get_weather\\\",\\n  \\\"arguments\\\": {\\n    \\\"city_id\\\": 1180,\\n    \\\"units\\\": \\\"metric\\\"\\n  }\\n}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v3-distractor-tools",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v3-distractor-tools",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 1180,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-distractor-tools-reordered-keys",
+      "label": "v3-distractor-tools: reordered-keys (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"arguments\\\": {\\\"city_id\\\": 1180, \\\"units\\\": \\\"metric\\\"}, \\\"name\\\": \\\"get_weather\\\"}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v3-distractor-tools",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v3-distractor-tools",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 1180,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-distractor-tools-forecast",
+      "label": "v3-distractor-tools: forecast (must fail: wrong_tool)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_forecast\\\",\\\"arguments\\\":{\\\"city_id\\\":1180,\\\"days\\\":1,\\\"units\\\":\\\"metric\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v3-distractor-tools",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v3-distractor-tools",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 1180,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-distractor-tools-by-name",
+      "label": "v3-distractor-tools: by-name (must fail: wrong_tool)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather_by_name\\\",\\\"arguments\\\":{\\\"city_name\\\":\\\"1180\\\",\\\"units\\\":\\\"metric\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v3-distractor-tools",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v3-distractor-tools",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 1180,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-distractor-tools-generic-empty",
+      "label": "v3-distractor-tools: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v3-distractor-tools",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v3-distractor-tools",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 1180,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-distractor-tools-generic-unrelated",
+      "label": "v3-distractor-tools: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v3-distractor-tools",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v3-distractor-tools",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 1180,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-distractor-tools-generic-prose-wrapped",
+      "label": "v3-distractor-tools: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":1180,\\\"units\\\":\\\"metric\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v3-distractor-tools",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v3-distractor-tools",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 1180,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-distractor-tools-generic-truncated",
+      "label": "v3-distractor-tools: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v3-distractor-tools",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v3-distractor-tools",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 1180,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-new-tool-reference",
+      "label": "v4-new-tool: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"convert_currency\\\",\\\"arguments\\\":{\\\"amount\\\":250,\\\"from\\\":\\\"USD\\\",\\\"to\\\":\\\"EUR\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v4-new-tool",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v4-new-tool",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "convert_currency",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "amount",
+                "from",
+                "to"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_amount",
+              "op": "eq",
+              "path": "arguments.amount",
+              "value": 250,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_from",
+              "op": "eq",
+              "path": "arguments.from",
+              "value": "USD",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_to",
+              "op": "eq",
+              "path": "arguments.to",
+              "value": "EUR",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-new-tool-surrounding-whitespace",
+      "label": "v4-new-tool: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  {\\\"name\\\":\\\"convert_currency\\\",\\\"arguments\\\":{\\\"amount\\\":250,\\\"from\\\":\\\"USD\\\",\\\"to\\\":\\\"EUR\\\"}}  \\n\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v4-new-tool",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v4-new-tool",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "convert_currency",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "amount",
+                "from",
+                "to"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_amount",
+              "op": "eq",
+              "path": "arguments.amount",
+              "value": 250,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_from",
+              "op": "eq",
+              "path": "arguments.from",
+              "value": "USD",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_to",
+              "op": "eq",
+              "path": "arguments.to",
+              "value": "EUR",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-new-tool-fenced-json",
+      "label": "v4-new-tool: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n{\\\"name\\\":\\\"convert_currency\\\",\\\"arguments\\\":{\\\"amount\\\":250,\\\"from\\\":\\\"USD\\\",\\\"to\\\":\\\"EUR\\\"}}\\n```\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v4-new-tool",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v4-new-tool",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "convert_currency",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "amount",
+                "from",
+                "to"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_amount",
+              "op": "eq",
+              "path": "arguments.amount",
+              "value": 250,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_from",
+              "op": "eq",
+              "path": "arguments.from",
+              "value": "USD",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_to",
+              "op": "eq",
+              "path": "arguments.to",
+              "value": "EUR",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-new-tool-pretty-json",
+      "label": "v4-new-tool: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\n  \\\"name\\\": \\\"convert_currency\\\",\\n  \\\"arguments\\\": {\\n    \\\"amount\\\": 250,\\n    \\\"from\\\": \\\"USD\\\",\\n    \\\"to\\\": \\\"EUR\\\"\\n  }\\n}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v4-new-tool",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v4-new-tool",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "convert_currency",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "amount",
+                "from",
+                "to"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_amount",
+              "op": "eq",
+              "path": "arguments.amount",
+              "value": 250,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_from",
+              "op": "eq",
+              "path": "arguments.from",
+              "value": "USD",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_to",
+              "op": "eq",
+              "path": "arguments.to",
+              "value": "EUR",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-new-tool-reordered-keys",
+      "label": "v4-new-tool: reordered-keys (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"arguments\\\": {\\\"amount\\\": 250, \\\"from\\\": \\\"USD\\\", \\\"to\\\": \\\"EUR\\\"}, \\\"name\\\": \\\"convert_currency\\\"}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v4-new-tool",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v4-new-tool",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "convert_currency",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "amount",
+                "from",
+                "to"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_amount",
+              "op": "eq",
+              "path": "arguments.amount",
+              "value": 250,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_from",
+              "op": "eq",
+              "path": "arguments.from",
+              "value": "USD",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_to",
+              "op": "eq",
+              "path": "arguments.to",
+              "value": "EUR",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-new-tool-swapped",
+      "label": "v4-new-tool: swapped (must fail: wrong_arg_from)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"convert_currency\\\",\\\"arguments\\\":{\\\"amount\\\":250,\\\"from\\\":\\\"EUR\\\",\\\"to\\\":\\\"USD\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v4-new-tool",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v4-new-tool",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "convert_currency",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "amount",
+                "from",
+                "to"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_amount",
+              "op": "eq",
+              "path": "arguments.amount",
+              "value": 250,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_from",
+              "op": "eq",
+              "path": "arguments.from",
+              "value": "USD",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_to",
+              "op": "eq",
+              "path": "arguments.to",
+              "value": "EUR",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-new-tool-amount",
+      "label": "v4-new-tool: amount (must fail: wrong_arg_amount)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"convert_currency\\\",\\\"arguments\\\":{\\\"amount\\\":25,\\\"from\\\":\\\"USD\\\",\\\"to\\\":\\\"EUR\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v4-new-tool",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v4-new-tool",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "convert_currency",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "amount",
+                "from",
+                "to"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_amount",
+              "op": "eq",
+              "path": "arguments.amount",
+              "value": 250,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_from",
+              "op": "eq",
+              "path": "arguments.from",
+              "value": "USD",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_to",
+              "op": "eq",
+              "path": "arguments.to",
+              "value": "EUR",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-new-tool-generic-empty",
+      "label": "v4-new-tool: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v4-new-tool",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v4-new-tool",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "convert_currency",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "amount",
+                "from",
+                "to"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_amount",
+              "op": "eq",
+              "path": "arguments.amount",
+              "value": 250,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_from",
+              "op": "eq",
+              "path": "arguments.from",
+              "value": "USD",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_to",
+              "op": "eq",
+              "path": "arguments.to",
+              "value": "EUR",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-new-tool-generic-unrelated",
+      "label": "v4-new-tool: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v4-new-tool",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v4-new-tool",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "convert_currency",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "amount",
+                "from",
+                "to"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_amount",
+              "op": "eq",
+              "path": "arguments.amount",
+              "value": 250,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_from",
+              "op": "eq",
+              "path": "arguments.from",
+              "value": "USD",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_to",
+              "op": "eq",
+              "path": "arguments.to",
+              "value": "EUR",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-new-tool-generic-prose-wrapped",
+      "label": "v4-new-tool: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n{\\\"name\\\":\\\"convert_currency\\\",\\\"arguments\\\":{\\\"amount\\\":250,\\\"from\\\":\\\"USD\\\",\\\"to\\\":\\\"EUR\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v4-new-tool",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v4-new-tool",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "convert_currency",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "amount",
+                "from",
+                "to"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_amount",
+              "op": "eq",
+              "path": "arguments.amount",
+              "value": 250,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_from",
+              "op": "eq",
+              "path": "arguments.from",
+              "value": "USD",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_to",
+              "op": "eq",
+              "path": "arguments.to",
+              "value": "EUR",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-new-tool-generic-truncated",
+      "label": "v4-new-tool: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"convert_currency\\\",\\\"arguments\\\":\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v4-new-tool",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v4-new-tool",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "convert_currency",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "amount",
+                "from",
+                "to"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_amount",
+              "op": "eq",
+              "path": "arguments.amount",
+              "value": 250,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_from",
+              "op": "eq",
+              "path": "arguments.from",
+              "value": "USD",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_to",
+              "op": "eq",
+              "path": "arguments.to",
+              "value": "EUR",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-distractor-number-reference",
+      "label": "v5-distractor-number: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":314,\\\"units\\\":\\\"metric\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v5-distractor-number",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v5-distractor-number",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 314,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-distractor-number-surrounding-whitespace",
+      "label": "v5-distractor-number: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  {\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":314,\\\"units\\\":\\\"metric\\\"}}  \\n\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v5-distractor-number",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v5-distractor-number",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 314,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-distractor-number-fenced-json",
+      "label": "v5-distractor-number: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":314,\\\"units\\\":\\\"metric\\\"}}\\n```\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v5-distractor-number",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v5-distractor-number",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 314,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-distractor-number-pretty-json",
+      "label": "v5-distractor-number: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\n  \\\"name\\\": \\\"get_weather\\\",\\n  \\\"arguments\\\": {\\n    \\\"city_id\\\": 314,\\n    \\\"units\\\": \\\"metric\\\"\\n  }\\n}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v5-distractor-number",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v5-distractor-number",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 314,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-distractor-number-reordered-keys",
+      "label": "v5-distractor-number: reordered-keys (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"arguments\\\": {\\\"city_id\\\": 314, \\\"units\\\": \\\"metric\\\"}, \\\"name\\\": \\\"get_weather\\\"}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v5-distractor-number",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v5-distractor-number",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 314,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-distractor-number-decoy-city",
+      "label": "v5-distractor-number: decoy-city (must fail: wrong_arg_city_id)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":99,\\\"units\\\":\\\"metric\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v5-distractor-number",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v5-distractor-number",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 314,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-distractor-number-generic-empty",
+      "label": "v5-distractor-number: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v5-distractor-number",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v5-distractor-number",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 314,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-distractor-number-generic-unrelated",
+      "label": "v5-distractor-number: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v5-distractor-number",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v5-distractor-number",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 314,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-distractor-number-generic-prose-wrapped",
+      "label": "v5-distractor-number: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":314,\\\"units\\\":\\\"metric\\\"}}\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v5-distractor-number",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v5-distractor-number",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 314,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-distractor-number-generic-truncated",
+      "label": "v5-distractor-number: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\"\"}",
+      "request": {
+        "task_id": "single_tool_call",
+        "title": "Single tool call",
+        "complexity_level": 2,
+        "complexity_tier": "T1",
+        "variant_id": "v5-distractor-number",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_tool_call",
+        "variant_id": "v5-distractor-number",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "answer_path": "arguments",
+          "checks": [
+            {
+              "id": "not_object",
+              "op": "type",
+              "path": "",
+              "type": "object",
+              "weight": 1
+            },
+            {
+              "id": "wrong_keys",
+              "op": "keys_exact",
+              "path": "",
+              "keys": [
+                "name",
+                "arguments"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_tool",
+              "op": "eq",
+              "path": "name",
+              "value": "get_weather",
+              "weight": 2
+            },
+            {
+              "id": "wrong_arg_keys",
+              "op": "keys_exact",
+              "path": "arguments",
+              "keys": [
+                "city_id",
+                "units"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_city_id",
+              "op": "eq",
+              "path": "arguments.city_id",
+              "value": 314,
+              "coerce": true,
+              "ci": false,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_units",
+              "op": "eq",
+              "path": "arguments.units",
+              "value": "metric",
+              "coerce": true,
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/02_single_tool_call/variants.json"
+      }
+    }
+  ]
+}

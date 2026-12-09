@@ -1,0 +1,2541 @@
+[
+  {
+    "id": "mission-v2-multi-sku-v1-baseline-s1",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up; exact value is 172.80\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nOracle implies: (4*25 + 2*40)=180 USD; *0.8=144 GBP; *1.2=172.8 → 172.80\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": 172.80}\n"
+        }
+      ],
+      "max_tokens": 2800,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up; exact value is 172.80\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nOracle implies: (4*25 + 2*40)=180 USD; *0.8=144 GBP; *1.2=172.8 → 172.80\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": 172.80}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":172.8}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 172.8,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v1-baseline-s2",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up; exact value is 172.80\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nOracle implies: (4*25 + 2*40)=180 USD; *0.8=144 GBP; *1.2=172.8 → 172.80\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": 172.80}\n"
+        }
+      ],
+      "max_tokens": 2799,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up; exact value is 172.80\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nOracle implies: (4*25 + 2*40)=180 USD; *0.8=144 GBP; *1.2=172.8 → 172.80\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": 172.80}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":172.8}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 172.8,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v1-baseline-s3",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up; exact value is 172.80\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nOracle implies: (4*25 + 2*40)=180 USD; *0.8=144 GBP; *1.2=172.8 → 172.80\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": 172.80}\n"
+        }
+      ],
+      "max_tokens": 2798,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up; exact value is 172.80\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nOracle implies: (4*25 + 2*40)=180 USD; *0.8=144 GBP; *1.2=172.8 → 172.80\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": 172.80}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":172.8}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 172.8,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v2-no-hint-s1",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Execute mission.txt with the offline tools in tools.json (read results from tool_results_oracle). Return only the JSON object the mission defines.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2800,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Execute mission.txt with the offline tools in tools.json (read results from tool_results_oracle). Return only the JSON object the mission defines.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v2-no-hint",
+      "variant_kind": "paraphrase",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":172.8}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v2-no-hint",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 172.8,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v2-no-hint-s2",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Execute mission.txt with the offline tools in tools.json (read results from tool_results_oracle). Return only the JSON object the mission defines.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2799,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Execute mission.txt with the offline tools in tools.json (read results from tool_results_oracle). Return only the JSON object the mission defines.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v2-no-hint",
+      "variant_kind": "paraphrase",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":172.8}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v2-no-hint",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 172.8,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v2-no-hint-s3",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Execute mission.txt with the offline tools in tools.json (read results from tool_results_oracle). Return only the JSON object the mission defines.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2798,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Execute mission.txt with the offline tools in tools.json (read results from tool_results_oracle). Return only the JSON object the mission defines.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v2-no-hint",
+      "variant_kind": "paraphrase",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":172.8}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v2-no-hint",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 172.8,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v3-three-skus-s1",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2,\n    \"inventory_get:SPROCKET-1\": 10,\n    \"price_get:SPROCKET-1\": 2.5\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7, GADGET-3 and SPROCKET-1 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for ALL THREE SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2800,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2,\n    \"inventory_get:SPROCKET-1\": 10,\n    \"price_get:SPROCKET-1\": 2.5\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7, GADGET-3 and SPROCKET-1 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for ALL THREE SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v3-three-skus",
+      "variant_kind": "new_fixture",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SPROCKET-1\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SPROCKET-1\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"SPROCKET-1\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":196.8}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v3-three-skus",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3",
+              "SPROCKET-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3",
+              "SPROCKET-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3",
+              "SPROCKET-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 196.8,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v3-three-skus-s2",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2,\n    \"inventory_get:SPROCKET-1\": 10,\n    \"price_get:SPROCKET-1\": 2.5\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7, GADGET-3 and SPROCKET-1 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for ALL THREE SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2799,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2,\n    \"inventory_get:SPROCKET-1\": 10,\n    \"price_get:SPROCKET-1\": 2.5\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7, GADGET-3 and SPROCKET-1 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for ALL THREE SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v3-three-skus",
+      "variant_kind": "new_fixture",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SPROCKET-1\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SPROCKET-1\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"SPROCKET-1\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":196.8}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v3-three-skus",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3",
+              "SPROCKET-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3",
+              "SPROCKET-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3",
+              "SPROCKET-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 196.8,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v3-three-skus-s3",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2,\n    \"inventory_get:SPROCKET-1\": 10,\n    \"price_get:SPROCKET-1\": 2.5\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7, GADGET-3 and SPROCKET-1 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for ALL THREE SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2798,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2,\n    \"inventory_get:SPROCKET-1\": 10,\n    \"price_get:SPROCKET-1\": 2.5\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7, GADGET-3 and SPROCKET-1 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for ALL THREE SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v3-three-skus",
+      "variant_kind": "new_fixture",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SPROCKET-1\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"SPROCKET-1\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"SPROCKET-1\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":196.8}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v3-three-skus",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3",
+              "SPROCKET-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3",
+              "SPROCKET-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3",
+              "SPROCKET-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 196.8,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v4-zero-stock-distractors-s1",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 0,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2,\n    \"tax_rate:EU\": 0.25,\n    \"fx_rate:USDEUR\": 0.92\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2800,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 0,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2,\n    \"tax_rate:EU\": 0.25,\n    \"fx_rate:USDEUR\": 0.92\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v4-zero-stock-distractors",
+      "variant_kind": "distractor",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":96.0}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v4-zero-stock-distractors",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 96.0,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v4-zero-stock-distractors-s2",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 0,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2,\n    \"tax_rate:EU\": 0.25,\n    \"fx_rate:USDEUR\": 0.92\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2799,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 0,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2,\n    \"tax_rate:EU\": 0.25,\n    \"fx_rate:USDEUR\": 0.92\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v4-zero-stock-distractors",
+      "variant_kind": "distractor",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":96.0}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v4-zero-stock-distractors",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 96.0,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v4-zero-stock-distractors-s3",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 0,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2,\n    \"tax_rate:EU\": 0.25,\n    \"fx_rate:USDEUR\": 0.92\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2798,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 0,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2,\n    \"tax_rate:EU\": 0.25,\n    \"fx_rate:USDEUR\": 0.92\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v4-zero-stock-distractors",
+      "variant_kind": "distractor",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":96.0}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v4-zero-stock-distractors",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 96.0,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v5-inverse-fx-s1",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"tax_rate:UK\": 0.2,\n    \"fx_rate:GBPUSD\": 1.25\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal / fx_GBPUSD   (only GBPUSD is quoted)\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate GBPUSD, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2800,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"tax_rate:UK\": 0.2,\n    \"fx_rate:GBPUSD\": 1.25\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal / fx_GBPUSD   (only GBPUSD is quoted)\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate GBPUSD, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v5-inverse-fx",
+      "variant_kind": "new_fixture",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"GBPUSD\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":172.8}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v5-inverse-fx",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "GBPUSD",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 172.8,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v5-inverse-fx-s2",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"tax_rate:UK\": 0.2,\n    \"fx_rate:GBPUSD\": 1.25\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal / fx_GBPUSD   (only GBPUSD is quoted)\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate GBPUSD, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2799,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"tax_rate:UK\": 0.2,\n    \"fx_rate:GBPUSD\": 1.25\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal / fx_GBPUSD   (only GBPUSD is quoted)\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate GBPUSD, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v5-inverse-fx",
+      "variant_kind": "new_fixture",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"GBPUSD\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":172.8}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v5-inverse-fx",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "GBPUSD",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 172.8,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  },
+  {
+    "id": "mission-v2-multi-sku-v5-inverse-fx-s3",
+    "route": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"tax_rate:UK\": 0.2,\n    \"fx_rate:GBPUSD\": 1.25\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal / fx_GBPUSD   (only GBPUSD is quoted)\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate GBPUSD, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2798,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"inventory_get:GADGET-3\": 2,\n    \"price_get:WIDGET-7\": 25,\n    \"price_get:GADGET-3\": 40,\n    \"tax_rate:UK\": 0.2,\n    \"fx_rate:GBPUSD\": 1.25\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = qty_w*price_w + qty_g*price_g\n  gbp_subtotal = usd_subtotal / fx_GBPUSD   (only GBPUSD is quoted)\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for BOTH SKUs, fx_rate GBPUSD, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[\"GADGET-3\",\"WIDGET-7\"], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "mission_v2_multi_sku",
+      "title": "Mission 2.0 multi-SKU FX tax",
+      "complexity_level": 20,
+      "complexity_tier": "T5",
+      "variant_id": "v5-inverse-fx",
+      "variant_kind": "new_fixture",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"qty and price per SKU\\\",\\\"USD subtotal to GBP\\\",\\\"apply UK tax and round\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"GADGET-3\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"GBPUSD\\\"}},{\\\"name\\\":\\\"tax_rate\\\",\\\"arguments\\\":{\\\"region\\\":\\\"UK\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"...\\\"}}],\\\"skus\\\":[\\\"GADGET-3\\\",\\\"WIDGET-7\\\"],\\\"final_gbp\\\":172.8}\"}",
+    "scorer_metadata": {
+      "task_id": "mission_v2_multi_sku",
+      "variant_id": "v5-inverse-fx",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "GBPUSD",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "WIDGET-7",
+              "GADGET-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 172.8,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/20_mission_v2_multi_sku/variants.json"
+    }
+  }
+]

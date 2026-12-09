@@ -1,0 +1,1965 @@
+{
+  "task_id": "mission_v2_multi_sku",
+  "route_id": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+  "purpose": "R4 out-of-sample live run: newly authored prompts for the same task contract. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4-01-baseline",
+      "kind": "baseline",
+      "description": "Two SKUs, USDGBP, UK tax.",
+      "critical": true,
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:ROTOR-2\": 3,\n    \"price_get:ROTOR-2\": 30,\n    \"inventory_get:VALVE-8\": 5,\n    \"price_get:VALVE-8\": 12,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n",
+        "mission.txt": "Mission 2.0: GBP value of in-stock ROTOR-2 and VALVE-8 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for every SKU, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "ROTOR-2",
+              "VALVE-8"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "ROTOR-2",
+              "VALVE-8"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "ROTOR-2",
+              "VALVE-8"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 144.0,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"ROTOR-2\",\"VALVE-8\"],\"final_gbp\":144.0}",
+      "bad_outputs": [
+        {
+          "id": "one-sku",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"ROTOR-2\"],\"final_gbp\":144.0}",
+          "expect_reason": "missing_inventory_calls"
+        },
+        {
+          "id": "no-tax",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"ROTOR-2\",\"VALVE-8\"],\"final_gbp\":120.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "usd",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"ROTOR-2\",\"VALVE-8\"],\"final_gbp\":180.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "short-plan",
+          "output": "{\"plan\":[\"do it\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"ROTOR-2\",\"VALVE-8\"],\"final_gbp\":144.0}",
+          "expect_reason": "bad_plan"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"ROTOR-2\",\"VALVE-8\"],\"final_gbp\":144.0}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"VALVE",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"ROTOR-2\",\"VALVE-8\"],\"final_gbp\":144.0}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"ROTOR-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"VALVE-8\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"ROTOR-2\",\"VALVE-8\"],\"final_gbp\":144.0}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"qty and price per SKU\",\n    \"USD subtotal to GBP\",\n    \"apply UK tax and round\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"ROTOR-2\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"ROTOR-2\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"VALVE-8\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"VALVE-8\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"USDGBP\"\n      }\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"arguments\": {\n        \"region\": \"UK\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"...\"\n      }\n    }\n  ],\n  \"skus\": [\n    \"ROTOR-2\",\n    \"VALVE-8\"\n  ],\n  \"final_gbp\": 144.0\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 144.0, \"skus\": [\"ROTOR-2\", \"VALVE-8\"], \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"ROTOR-2\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"ROTOR-2\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"VALVE-8\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"VALVE-8\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"USDGBP\"}}, {\"name\": \"tax_rate\", \"arguments\": {\"region\": \"UK\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"...\"}}], \"plan\": [\"qty and price per SKU\", \"USD subtotal to GBP\", \"apply UK tax and round\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.859
+    },
+    {
+      "id": "r4-02-baseline",
+      "kind": "baseline",
+      "description": "Two SKUs with decimal prices.",
+      "critical": true,
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:CUP-9\": 6,\n    \"price_get:CUP-9\": 7.5,\n    \"inventory_get:PLATE-9\": 4,\n    \"price_get:PLATE-9\": 12.5,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n",
+        "mission.txt": "Mission 2.0: GBP value of in-stock CUP-9 and PLATE-9 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for every SKU, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "CUP-9",
+              "PLATE-9"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "CUP-9",
+              "PLATE-9"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "CUP-9",
+              "PLATE-9"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 91.2,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CUP-9\",\"PLATE-9\"],\"final_gbp\":91.2}",
+      "bad_outputs": [
+        {
+          "id": "one-sku",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CUP-9\"],\"final_gbp\":91.2}",
+          "expect_reason": "missing_inventory_calls"
+        },
+        {
+          "id": "no-tax",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CUP-9\",\"PLATE-9\"],\"final_gbp\":76.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "usd",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CUP-9\",\"PLATE-9\"],\"final_gbp\":114.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "short-plan",
+          "output": "{\"plan\":[\"do it\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CUP-9\",\"PLATE-9\"],\"final_gbp\":91.2}",
+          "expect_reason": "bad_plan"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CUP-9\",\"PLATE-9\"],\"final_gbp\":91.2}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PLATE-",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CUP-9\",\"PLATE-9\"],\"final_gbp\":91.2}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CUP-9\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PLATE-9\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CUP-9\",\"PLATE-9\"],\"final_gbp\":91.2}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"qty and price per SKU\",\n    \"USD subtotal to GBP\",\n    \"apply UK tax and round\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"CUP-9\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"CUP-9\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"PLATE-9\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"PLATE-9\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"USDGBP\"\n      }\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"arguments\": {\n        \"region\": \"UK\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"...\"\n      }\n    }\n  ],\n  \"skus\": [\n    \"CUP-9\",\n    \"PLATE-9\"\n  ],\n  \"final_gbp\": 91.2\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 91.2, \"skus\": [\"CUP-9\", \"PLATE-9\"], \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"CUP-9\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"CUP-9\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"PLATE-9\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"PLATE-9\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"USDGBP\"}}, {\"name\": \"tax_rate\", \"arguments\": {\"region\": \"UK\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"...\"}}], \"plan\": [\"qty and price per SKU\", \"USD subtotal to GBP\", \"apply UK tax and round\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.86
+    },
+    {
+      "id": "r4-03-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded instruction, different FX.",
+      "critical": true,
+      "user_prompt": "Carry out mission.txt with the offline tools in tools.json, taking every result from tool_results_oracle. Return only the JSON object the mission defines.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:PUMP-4\": 2,\n    \"price_get:PUMP-4\": 55,\n    \"inventory_get:HOSE-1\": 10,\n    \"price_get:HOSE-1\": 3.5,\n    \"fx_rate:USDGBP\": 0.78,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n",
+        "mission.txt": "Mission 2.0: GBP value of in-stock PUMP-4 and HOSE-1 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for every SKU, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "PUMP-4",
+              "HOSE-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "PUMP-4",
+              "HOSE-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "PUMP-4",
+              "HOSE-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 135.72,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"HOSE-1\",\"PUMP-4\"],\"final_gbp\":135.72}",
+      "bad_outputs": [
+        {
+          "id": "one-sku",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"PUMP-4\"],\"final_gbp\":135.72}",
+          "expect_reason": "missing_inventory_calls"
+        },
+        {
+          "id": "no-tax",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"HOSE-1\",\"PUMP-4\"],\"final_gbp\":113.1}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "usd",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"HOSE-1\",\"PUMP-4\"],\"final_gbp\":174.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "short-plan",
+          "output": "{\"plan\":[\"do it\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"HOSE-1\",\"PUMP-4\"],\"final_gbp\":135.72}",
+          "expect_reason": "bad_plan"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"HOSE-1\",\"PUMP-4\"],\"final_gbp\":135.72}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"HOSE-",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"HOSE-1\",\"PUMP-4\"],\"final_gbp\":135.72}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PUMP-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"HOSE-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"HOSE-1\",\"PUMP-4\"],\"final_gbp\":135.72}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"qty and price per SKU\",\n    \"USD subtotal to GBP\",\n    \"apply UK tax and round\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"PUMP-4\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"PUMP-4\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"HOSE-1\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"HOSE-1\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"USDGBP\"\n      }\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"arguments\": {\n        \"region\": \"UK\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"...\"\n      }\n    }\n  ],\n  \"skus\": [\n    \"HOSE-1\",\n    \"PUMP-4\"\n  ],\n  \"final_gbp\": 135.72\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 135.72, \"skus\": [\"HOSE-1\", \"PUMP-4\"], \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"PUMP-4\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"PUMP-4\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"HOSE-1\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"HOSE-1\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"USDGBP\"}}, {\"name\": \"tax_rate\", \"arguments\": {\"region\": \"UK\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"...\"}}], \"plan\": [\"qty and price per SKU\", \"USD subtotal to GBP\", \"apply UK tax and round\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.776
+    },
+    {
+      "id": "r4-04-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded instruction; cents prices, result needs rounding.",
+      "critical": true,
+      "user_prompt": "mission.txt is an offline costing task. Simulate each tool call with tools.json's oracle values and reply with nothing but the mission's JSON.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:FLASK-4\": 3,\n    \"price_get:FLASK-4\": 13.99,\n    \"inventory_get:CORK-4\": 7,\n    \"price_get:CORK-4\": 0.85,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n",
+        "mission.txt": "Mission 2.0: GBP value of in-stock FLASK-4 and CORK-4 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for every SKU, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "FLASK-4",
+              "CORK-4"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "FLASK-4",
+              "CORK-4"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "FLASK-4",
+              "CORK-4"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 46.0,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CORK-4\",\"FLASK-4\"],\"final_gbp\":46.0}",
+      "bad_outputs": [
+        {
+          "id": "one-sku",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"FLASK-4\"],\"final_gbp\":46.0}",
+          "expect_reason": "missing_inventory_calls"
+        },
+        {
+          "id": "no-tax",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CORK-4\",\"FLASK-4\"],\"final_gbp\":38.34}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "usd",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CORK-4\",\"FLASK-4\"],\"final_gbp\":57.5}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "short-plan",
+          "output": "{\"plan\":[\"do it\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CORK-4\",\"FLASK-4\"],\"final_gbp\":46.0}",
+          "expect_reason": "bad_plan"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CORK-4\",\"FLASK-4\"],\"final_gbp\":46.0}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"COR",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CORK-4\",\"FLASK-4\"],\"final_gbp\":46.0}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FLASK-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CORK-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CORK-4\",\"FLASK-4\"],\"final_gbp\":46.0}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"qty and price per SKU\",\n    \"USD subtotal to GBP\",\n    \"apply UK tax and round\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"FLASK-4\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"FLASK-4\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"CORK-4\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"CORK-4\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"USDGBP\"\n      }\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"arguments\": {\n        \"region\": \"UK\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"...\"\n      }\n    }\n  ],\n  \"skus\": [\n    \"CORK-4\",\n    \"FLASK-4\"\n  ],\n  \"final_gbp\": 46.0\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 46.0, \"skus\": [\"CORK-4\", \"FLASK-4\"], \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"FLASK-4\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"FLASK-4\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"CORK-4\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"CORK-4\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"USDGBP\"}}, {\"name\": \"tax_rate\", \"arguments\": {\"region\": \"UK\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"...\"}}], \"plan\": [\"qty and price per SKU\", \"USD subtotal to GBP\", \"apply UK tax and round\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.755
+    },
+    {
+      "id": "r4-05-three-skus",
+      "kind": "new_fixture",
+      "description": "Three SKUs.",
+      "critical": true,
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:BOLT-5\": 20,\n    \"price_get:BOLT-5\": 0.5,\n    \"inventory_get:NUT-5\": 40,\n    \"price_get:NUT-5\": 0.25,\n    \"inventory_get:WASHER-5\": 100,\n    \"price_get:WASHER-5\": 0.05,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n",
+        "mission.txt": "Mission 2.0: GBP value of in-stock BOLT-5, NUT-5 and WASHER-5 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for every SKU, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "BOLT-5",
+              "NUT-5",
+              "WASHER-5"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "BOLT-5",
+              "NUT-5",
+              "WASHER-5"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "BOLT-5",
+              "NUT-5",
+              "WASHER-5"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 24.0,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"BOLT-5\",\"NUT-5\",\"WASHER-5\"],\"final_gbp\":24.0}",
+      "bad_outputs": [
+        {
+          "id": "one-sku",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"BOLT-5\"],\"final_gbp\":24.0}",
+          "expect_reason": "missing_inventory_calls"
+        },
+        {
+          "id": "no-tax",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"BOLT-5\",\"NUT-5\",\"WASHER-5\"],\"final_gbp\":20.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "usd",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"BOLT-5\",\"NUT-5\",\"WASHER-5\"],\"final_gbp\":30.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "short-plan",
+          "output": "{\"plan\":[\"do it\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"BOLT-5\",\"NUT-5\",\"WASHER-5\"],\"final_gbp\":24.0}",
+          "expect_reason": "bad_plan"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"BOLT-5\",\"NUT-5\",\"WASHER-5\"],\"final_gbp\":24.0}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"na",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"BOLT-5\",\"NUT-5\",\"WASHER-5\"],\"final_gbp\":24.0}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"NUT-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WASHER-5\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"BOLT-5\",\"NUT-5\",\"WASHER-5\"],\"final_gbp\":24.0}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"qty and price per SKU\",\n    \"USD subtotal to GBP\",\n    \"apply UK tax and round\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"BOLT-5\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"BOLT-5\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"NUT-5\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"NUT-5\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"WASHER-5\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"WASHER-5\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"USDGBP\"\n      }\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"arguments\": {\n        \"region\": \"UK\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"...\"\n      }\n    }\n  ],\n  \"skus\": [\n    \"BOLT-5\",\n    \"NUT-5\",\n    \"WASHER-5\"\n  ],\n  \"final_gbp\": 24.0\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 24.0, \"skus\": [\"BOLT-5\", \"NUT-5\", \"WASHER-5\"], \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"BOLT-5\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"BOLT-5\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"NUT-5\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"NUT-5\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"WASHER-5\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"WASHER-5\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"USDGBP\"}}, {\"name\": \"tax_rate\", \"arguments\": {\"region\": \"UK\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"...\"}}], \"plan\": [\"qty and price per SKU\", \"USD subtotal to GBP\", \"apply UK tax and round\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.861
+    },
+    {
+      "id": "r4-06-three-skus",
+      "kind": "new_fixture",
+      "description": "Three SKUs, different FX.",
+      "critical": true,
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:LENS-1\": 2,\n    \"price_get:LENS-1\": 80,\n    \"inventory_get:CAP-1\": 4,\n    \"price_get:CAP-1\": 5,\n    \"inventory_get:STRAP-1\": 3,\n    \"price_get:STRAP-1\": 10,\n    \"fx_rate:USDGBP\": 0.79,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n",
+        "mission.txt": "Mission 2.0: GBP value of in-stock LENS-1, CAP-1 and STRAP-1 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for every SKU, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "LENS-1",
+              "CAP-1",
+              "STRAP-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "LENS-1",
+              "CAP-1",
+              "STRAP-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "LENS-1",
+              "CAP-1",
+              "STRAP-1"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 199.08,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CAP-1\",\"LENS-1\",\"STRAP-1\"],\"final_gbp\":199.08}",
+      "bad_outputs": [
+        {
+          "id": "one-sku",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"LENS-1\"],\"final_gbp\":199.08}",
+          "expect_reason": "missing_inventory_calls"
+        },
+        {
+          "id": "no-tax",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CAP-1\",\"LENS-1\",\"STRAP-1\"],\"final_gbp\":165.9}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "usd",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CAP-1\",\"LENS-1\",\"STRAP-1\"],\"final_gbp\":252.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "short-plan",
+          "output": "{\"plan\":[\"do it\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CAP-1\",\"LENS-1\",\"STRAP-1\"],\"final_gbp\":199.08}",
+          "expect_reason": "bad_plan"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CAP-1\",\"LENS-1\",\"STRAP-1\"],\"final_gbp\":199.08}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"n",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CAP-1\",\"LENS-1\",\"STRAP-1\"],\"final_gbp\":199.08}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LENS-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CAP-1\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"STRAP-1\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CAP-1\",\"LENS-1\",\"STRAP-1\"],\"final_gbp\":199.08}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"qty and price per SKU\",\n    \"USD subtotal to GBP\",\n    \"apply UK tax and round\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"LENS-1\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"LENS-1\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"CAP-1\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"CAP-1\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"STRAP-1\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"STRAP-1\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"USDGBP\"\n      }\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"arguments\": {\n        \"region\": \"UK\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"...\"\n      }\n    }\n  ],\n  \"skus\": [\n    \"CAP-1\",\n    \"LENS-1\",\n    \"STRAP-1\"\n  ],\n  \"final_gbp\": 199.08\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 199.08, \"skus\": [\"CAP-1\", \"LENS-1\", \"STRAP-1\"], \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"LENS-1\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"LENS-1\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"CAP-1\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"CAP-1\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"STRAP-1\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"STRAP-1\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"USDGBP\"}}, {\"name\": \"tax_rate\", \"arguments\": {\"region\": \"UK\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"...\"}}], \"plan\": [\"qty and price per SKU\", \"USD subtotal to GBP\", \"apply UK tax and round\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.85
+    },
+    {
+      "id": "r4-07-zero-stock-distractors",
+      "kind": "distractor",
+      "description": "One SKU has zero stock; EU tax and EUR FX decoys in the oracle.",
+      "critical": true,
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:GEAR-6\": 0,\n    \"price_get:GEAR-6\": 14,\n    \"inventory_get:CHAIN-6\": 7,\n    \"price_get:CHAIN-6\": 9,\n    \"fx_rate:USDGBP\": 0.8,\n    \"tax_rate:UK\": 0.2,\n    \"tax_rate:EU\": 0.25,\n    \"fx_rate:USDEUR\": 0.92\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n",
+        "mission.txt": "Mission 2.0: GBP value of in-stock GEAR-6 and CHAIN-6 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for every SKU, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "GEAR-6",
+              "CHAIN-6"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "GEAR-6",
+              "CHAIN-6"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "GEAR-6",
+              "CHAIN-6"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 60.48,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CHAIN-6\",\"GEAR-6\"],\"final_gbp\":60.48}",
+      "bad_outputs": [
+        {
+          "id": "one-sku",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"GEAR-6\"],\"final_gbp\":60.48}",
+          "expect_reason": "missing_inventory_calls"
+        },
+        {
+          "id": "no-tax",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CHAIN-6\",\"GEAR-6\"],\"final_gbp\":50.4}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "usd",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CHAIN-6\",\"GEAR-6\"],\"final_gbp\":75.6}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "short-plan",
+          "output": "{\"plan\":[\"do it\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CHAIN-6\",\"GEAR-6\"],\"final_gbp\":60.48}",
+          "expect_reason": "bad_plan"
+        },
+        {
+          "id": "decoy-tax",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"EU\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CHAIN-6\",\"GEAR-6\"],\"final_gbp\":60.48}",
+          "expect_reason": "wrong_arg_tax_rate_region"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CHAIN-6\",\"GEAR-6\"],\"final_gbp\":60.48}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CHAIN-",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CHAIN-6\",\"GEAR-6\"],\"final_gbp\":60.48}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GEAR-6\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"CHAIN-6\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"CHAIN-6\",\"GEAR-6\"],\"final_gbp\":60.48}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"qty and price per SKU\",\n    \"USD subtotal to GBP\",\n    \"apply UK tax and round\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"GEAR-6\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"GEAR-6\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"CHAIN-6\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"CHAIN-6\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"USDGBP\"\n      }\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"arguments\": {\n        \"region\": \"UK\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"...\"\n      }\n    }\n  ],\n  \"skus\": [\n    \"CHAIN-6\",\n    \"GEAR-6\"\n  ],\n  \"final_gbp\": 60.48\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 60.48, \"skus\": [\"CHAIN-6\", \"GEAR-6\"], \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"GEAR-6\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"GEAR-6\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"CHAIN-6\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"CHAIN-6\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"USDGBP\"}}, {\"name\": \"tax_rate\", \"arguments\": {\"region\": \"UK\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"...\"}}], \"plan\": [\"qty and price per SKU\", \"USD subtotal to GBP\", \"apply UK tax and round\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.861
+    },
+    {
+      "id": "r4-08-zero-stock-distractors",
+      "kind": "distractor",
+      "description": "One SKU has zero stock; DE tax decoy in the oracle.",
+      "critical": true,
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:SENSOR-3\": 5,\n    \"price_get:SENSOR-3\": 20,\n    \"inventory_get:PROBE-3\": 0,\n    \"price_get:PROBE-3\": 35,\n    \"fx_rate:USDGBP\": 0.81,\n    \"tax_rate:UK\": 0.2,\n    \"tax_rate:DE\": 0.19,\n    \"fx_rate:GBPEUR\": 1.17\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n",
+        "mission.txt": "Mission 2.0: GBP value of in-stock SENSOR-3 and PROBE-3 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal * fx_USDGBP\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for every SKU, fx_rate USDGBP, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "SENSOR-3",
+              "PROBE-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "SENSOR-3",
+              "PROBE-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "SENSOR-3",
+              "PROBE-3"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 97.2,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"PROBE-3\",\"SENSOR-3\"],\"final_gbp\":97.2}",
+      "bad_outputs": [
+        {
+          "id": "one-sku",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"SENSOR-3\"],\"final_gbp\":97.2}",
+          "expect_reason": "missing_inventory_calls"
+        },
+        {
+          "id": "no-tax",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"PROBE-3\",\"SENSOR-3\"],\"final_gbp\":81.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "usd",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"PROBE-3\",\"SENSOR-3\"],\"final_gbp\":120.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "short-plan",
+          "output": "{\"plan\":[\"do it\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"PROBE-3\",\"SENSOR-3\"],\"final_gbp\":97.2}",
+          "expect_reason": "bad_plan"
+        },
+        {
+          "id": "decoy-tax",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"DE\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"PROBE-3\",\"SENSOR-3\"],\"final_gbp\":97.2}",
+          "expect_reason": "wrong_arg_tax_rate_region"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"PROBE-3\",\"SENSOR-3\"],\"final_gbp\":97.2}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PROB",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"PROBE-3\",\"SENSOR-3\"],\"final_gbp\":97.2}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"SENSOR-3\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PROBE-3\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"PROBE-3\",\"SENSOR-3\"],\"final_gbp\":97.2}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"qty and price per SKU\",\n    \"USD subtotal to GBP\",\n    \"apply UK tax and round\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SENSOR-3\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"SENSOR-3\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"PROBE-3\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"PROBE-3\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"USDGBP\"\n      }\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"arguments\": {\n        \"region\": \"UK\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"...\"\n      }\n    }\n  ],\n  \"skus\": [\n    \"PROBE-3\",\n    \"SENSOR-3\"\n  ],\n  \"final_gbp\": 97.2\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 97.2, \"skus\": [\"PROBE-3\", \"SENSOR-3\"], \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SENSOR-3\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"SENSOR-3\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"PROBE-3\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"PROBE-3\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"USDGBP\"}}, {\"name\": \"tax_rate\", \"arguments\": {\"region\": \"UK\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"...\"}}], \"plan\": [\"qty and price per SKU\", \"USD subtotal to GBP\", \"apply UK tax and round\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.808
+    },
+    {
+      "id": "r4-09-inverse-fx",
+      "kind": "new_fixture",
+      "description": "Only the inverse pair GBPUSD is quoted.",
+      "critical": true,
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:TILE-2\": 10,\n    \"price_get:TILE-2\": 4,\n    \"inventory_get:GROUT-2\": 4,\n    \"price_get:GROUT-2\": 5,\n    \"fx_rate:GBPUSD\": 1.25,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n",
+        "mission.txt": "Mission 2.0: GBP value of in-stock TILE-2 and GROUT-2 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal / fx_GBPUSD   (only GBPUSD is quoted)\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for every SKU, fx_rate GBPUSD, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "GBPUSD",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "TILE-2",
+              "GROUT-2"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "TILE-2",
+              "GROUT-2"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "TILE-2",
+              "GROUT-2"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 57.6,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"GROUT-2\",\"TILE-2\"],\"final_gbp\":57.6}",
+      "bad_outputs": [
+        {
+          "id": "one-sku",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"TILE-2\"],\"final_gbp\":57.6}",
+          "expect_reason": "missing_inventory_calls"
+        },
+        {
+          "id": "no-tax",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"GROUT-2\",\"TILE-2\"],\"final_gbp\":48.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "usd",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"GROUT-2\",\"TILE-2\"],\"final_gbp\":72.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "short-plan",
+          "output": "{\"plan\":[\"do it\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"GROUT-2\",\"TILE-2\"],\"final_gbp\":57.6}",
+          "expect_reason": "bad_plan"
+        },
+        {
+          "id": "multiplied",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"GROUT-2\",\"TILE-2\"],\"final_gbp\":90.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"GROUT-2\",\"TILE-2\"],\"final_gbp\":57.6}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GROUT",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"GROUT-2\",\"TILE-2\"],\"final_gbp\":57.6}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"TILE-2\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"GROUT-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"GROUT-2\",\"TILE-2\"],\"final_gbp\":57.6}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"qty and price per SKU\",\n    \"USD subtotal to GBP\",\n    \"apply UK tax and round\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"TILE-2\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"TILE-2\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"GROUT-2\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"GROUT-2\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"GBPUSD\"\n      }\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"arguments\": {\n        \"region\": \"UK\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"...\"\n      }\n    }\n  ],\n  \"skus\": [\n    \"GROUT-2\",\n    \"TILE-2\"\n  ],\n  \"final_gbp\": 57.6\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 57.6, \"skus\": [\"GROUT-2\", \"TILE-2\"], \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"TILE-2\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"TILE-2\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"GROUT-2\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"GROUT-2\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"GBPUSD\"}}, {\"name\": \"tax_rate\", \"arguments\": {\"region\": \"UK\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"...\"}}], \"plan\": [\"qty and price per SKU\", \"USD subtotal to GBP\", \"apply UK tax and round\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.857
+    },
+    {
+      "id": "r4-10-inverse-fx",
+      "kind": "new_fixture",
+      "description": "Only the inverse pair GBPUSD is quoted, different rate.",
+      "critical": true,
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price_usd\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"args\": {\n        \"region\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:PANEL-7\": 2,\n    \"price_get:PANEL-7\": 40,\n    \"inventory_get:FRAME-7\": 1,\n    \"price_get:FRAME-7\": 40,\n    \"fx_rate:GBPUSD\": 1.6,\n    \"tax_rate:UK\": 0.2\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Apply tax after FX conversion to GBP\",\n    \"Round final GBP to 2 decimal places using half-up\"\n  ]\n}\n",
+        "mission.txt": "Mission 2.0: GBP value of in-stock PANEL-7 and FRAME-7 including UK tax.\n\nFormula (exact):\n  usd_subtotal = sum over SKUs of qty*price\n  gbp_subtotal = usd_subtotal / fx_GBPUSD   (only GBPUSD is quoted)\n  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)\n\nRules:\n1) Use only tools in tools.json (simulate; offline oracle).\n2) Never call web_search.\n3) Call inventory_get and price_get for every SKU, fx_rate GBPUSD, tax_rate UK; calc allowed.\n4) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"skus\":[...], \"final_gbp\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "skus",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "tax_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "GBPUSD",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_tax_rate_region",
+            "op": "call_arg",
+            "name": "tax_rate",
+            "arg": "region",
+            "value": "UK",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_inventory_calls",
+            "op": "call_arg_values",
+            "name": "inventory_get",
+            "arg": "sku",
+            "values": [
+              "PANEL-7",
+              "FRAME-7"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_price_calls",
+            "op": "call_arg_values",
+            "name": "price_get",
+            "arg": "sku",
+            "values": [
+              "PANEL-7",
+              "FRAME-7"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_skus_field",
+            "op": "set_eq",
+            "path": "skus",
+            "values": [
+              "PANEL-7",
+              "FRAME-7"
+            ],
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 90.0,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"FRAME-7\",\"PANEL-7\"],\"final_gbp\":90.0}",
+      "bad_outputs": [
+        {
+          "id": "one-sku",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"PANEL-7\"],\"final_gbp\":90.0}",
+          "expect_reason": "missing_inventory_calls"
+        },
+        {
+          "id": "no-tax",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"FRAME-7\",\"PANEL-7\"],\"final_gbp\":75.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "usd",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"FRAME-7\",\"PANEL-7\"],\"final_gbp\":144.0}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "short-plan",
+          "output": "{\"plan\":[\"do it\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"FRAME-7\",\"PANEL-7\"],\"final_gbp\":90.0}",
+          "expect_reason": "bad_plan"
+        },
+        {
+          "id": "multiplied",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"FRAME-7\",\"PANEL-7\"],\"final_gbp\":230.4}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"FRAME-7\",\"PANEL-7\"],\"final_gbp\":90.0}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FRAME",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"FRAME-7\",\"PANEL-7\"],\"final_gbp\":90.0}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"qty and price per SKU\",\"USD subtotal to GBP\",\"apply UK tax and round\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"PANEL-7\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"FRAME-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"tax_rate\",\"arguments\":{\"region\":\"UK\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"...\"}}],\"skus\":[\"FRAME-7\",\"PANEL-7\"],\"final_gbp\":90.0}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"qty and price per SKU\",\n    \"USD subtotal to GBP\",\n    \"apply UK tax and round\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"PANEL-7\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"PANEL-7\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"FRAME-7\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"FRAME-7\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"GBPUSD\"\n      }\n    },\n    {\n      \"name\": \"tax_rate\",\n      \"arguments\": {\n        \"region\": \"UK\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"...\"\n      }\n    }\n  ],\n  \"skus\": [\n    \"FRAME-7\",\n    \"PANEL-7\"\n  ],\n  \"final_gbp\": 90.0\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 90.0, \"skus\": [\"FRAME-7\", \"PANEL-7\"], \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"PANEL-7\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"PANEL-7\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"FRAME-7\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"FRAME-7\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"GBPUSD\"}}, {\"name\": \"tax_rate\", \"arguments\": {\"region\": \"UK\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"...\"}}], \"plan\": [\"qty and price per SKU\", \"USD subtotal to GBP\", \"apply UK tax and round\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.876
+    }
+  ]
+}

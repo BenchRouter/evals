@@ -1,0 +1,921 @@
+{
+  "task_id": "single_file_repo_edit",
+  "route_id": "benchrouter-task-complexity-benchmark/single-file-repo-edit",
+  "purpose": "R4b data-only holdout: each prompt is one of the route's eval instructions word for word, with new slot values and new attached files. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4b-v1-baseline-a",
+      "kind": "baseline",
+      "description": "Percent subtracted as dollars.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix pricing.py only so bundle_total applies bundle_discount_pct correctly. Output the complete fixed pricing.py.",
+      "fixtures": {
+        "repo/pricing.py": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef bundle_total(prices, bundle_discount_pct=0):\n    \"\"\"Sum of prices minus a percentage discount on the whole bundle.\n\n    bundle_discount_pct is 0-100.\n    \"\"\"\n    return sum(prices) - bundle_discount_pct\n",
+        "repo/test_pricing.py": "from pricing import bundle_total\n\ndef test_bundle():\n    assert abs(bundle_total([10, 20], 10) - 27) < 1e-9\n",
+        "repo/README.md": "# Mini pricing\n\nbundle_discount_pct is a percentage of the bundle total.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def bundle_total\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "sum\\(prices\\)\\s*-\\s*bundle_discount_pct",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "pricing.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from pricing import bundle_total\n\ndef test_bundle():\n    assert abs(bundle_total([10, 20], 10) - 27) < 1e-9\n\n\ndef test_hidden():\n    assert bundle_total([5, 5]) == 10\n    assert abs(bundle_total([19.99], 50) - 9.995) < 1e-9\n"
+      },
+      "reference_output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef bundle_total(prices, bundle_discount_pct=0):\n    \"\"\"Sum of prices minus a percentage discount on the whole bundle.\n\n    bundle_discount_pct is 0-100.\n    \"\"\"\n    return sum(prices) * (1 - bundle_discount_pct / 100)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef bundle_total(prices, bundle_discount_pct=0):\n    \"\"\"Sum of prices minus a percentage discount on the whole bundle.\n\n    bundle_discount_pct is 0-100.\n    \"\"\"\n    return sum(prices) - bundle_discount_pct\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef bundle_total(prices, bundle_discount_pct=0):\n    \"\"\"Sum of prices minus a percentage discount on the whole bundle.\n\n    bundle_discount_pct is 0-100.\n    \"\"\"\n    return sum(prices) * (1 - bundle_discount_pct)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"pricing.py\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef bundle_total(prices, bundle_discount_pct=0):\\n    \\\"\\\"\\\"Sum of prices minus a percentage discount on the whole bundle.\\n\\n    bundle_discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return sum(prices) * (1 - bundle_discount_pct / 100)\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef bundle_total(prices, bundle_discount_pct=0):\n    \"\"\"Sum of prices minus a percentage discount on the whole bundle.\n\n    bundle_discount_pct is 0-100.\n    \"\"\"\n    return sum(prices) * (1 - bundle_discount_pct / 100)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {
+          "func": "bundle_total",
+          "param": "bundle_discount_pct"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Simple pricing helpers.\"\"\"\n\ndef bundle_total(prices, bundle_discount_pct=0):\n    \"\"\"Sum of prices minus a percentage discount on the whole bundle.\n\n    bundle_discount_pct is 0-100.\n    \"\"\"\n    return sum(prices) * (1 - bundle_discount_pct / 100)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef bundle_total(prices, bundle_discount_pct=0):\n    \"\"\"Sum of prices minus a percentage discount on the whole bundle.\n\n    bundle_discount_pct is 0-100.\n    \"\"\"\n    return sum(prices) * (1 - bundle_discount_pct / 100)\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.569
+    },
+    {
+      "id": "r4b-v1-baseline-b",
+      "kind": "baseline",
+      "description": "Percent divided outside the bracket.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix pricing.py only so line_total applies discount_pct correctly. Output the complete fixed pricing.py.",
+      "fixtures": {
+        "repo/pricing.py": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct) / 100\n",
+        "repo/test_pricing.py": "from pricing import line_total\n\ndef test_discount():\n    assert abs(line_total(2, 50, 20) - 80) < 1e-9\n",
+        "repo/README.md": "# Mini pricing\n\ndiscount_pct is a percentage 0-100.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def line_total\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "\\(1\\s*-\\s*discount_pct\\)\\s*/\\s*100",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "pricing.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from pricing import line_total\n\ndef test_discount():\n    assert abs(line_total(2, 50, 20) - 80) < 1e-9\n\n\ndef test_hidden():\n    assert line_total(4, 5) == 20\n    assert abs(line_total(3, 9.99, 10) - 26.973) < 1e-9\n"
+      },
+      "reference_output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct) / 100\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 10)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"pricing.py\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {
+          "func": "line_total",
+          "param": "discount_pct"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.738
+    },
+    {
+      "id": "r4b-v2-paraphrase-a",
+      "kind": "paraphrase",
+      "description": "Returns the discount amount instead of the discounted price.",
+      "user_prompt": "Tests in fixtures/repo are red because pricing.py computes discounts wrong. Repair pricing.py (and nothing else) and print the whole file.",
+      "fixtures": {
+        "repo/pricing.py": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef member_price(price, member_discount_pct):\n    \"\"\"Price after the member discount (a percentage 0-100).\"\"\"\n    return price * member_discount_pct / 100\n",
+        "repo/test_pricing.py": "from pricing import member_price\n\ndef test_member():\n    assert abs(member_price(200, 15) - 170) < 1e-9\n",
+        "repo/README.md": "# Mini pricing\n\nmember_discount_pct is a percentage taken off the price.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def member_price\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "return\\s+price\\s*\\*\\s*member_discount_pct\\s*/\\s*100",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "pricing.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from pricing import member_price\n\ndef test_member():\n    assert abs(member_price(200, 15) - 170) < 1e-9\n\n\ndef test_hidden():\n    assert member_price(80, 0) == 80\n    assert abs(member_price(19.5, 100)) < 1e-9\n"
+      },
+      "reference_output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef member_price(price, member_discount_pct):\n    \"\"\"Price after the member discount (a percentage 0-100).\"\"\"\n    return price * (1 - member_discount_pct / 100)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef member_price(price, member_discount_pct):\n    \"\"\"Price after the member discount (a percentage 0-100).\"\"\"\n    return price * member_discount_pct / 100\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef member_price(price, member_discount_pct):\n    \"\"\"Price after the member discount (a percentage 0-100).\"\"\"\n    return price - member_discount_pct\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"pricing.py\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef member_price(price, member_discount_pct):\\n    \\\"\\\"\\\"Price after the member discount (a percentage 0-100).\\\"\\\"\\\"\\n    return price * (1 - member_discount_pct / 100)\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef member_price(price, member_discount_pct):\n    \"\"\"Price after the member discount (a percentage 0-100).\"\"\"\n    return price * (1 - member_discount_pct / 100)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Simple pricing helpers.\"\"\"\n\ndef member_price(price, member_discount_pct):\n    \"\"\"Price after the member discount (a percentage 0-100).\"\"\"\n    return price * (1 - member_discount_pct / 100)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef member_price(price, member_discount_pct):\n    \"\"\"Price after the member discount (a percentage 0-100).\"\"\"\n    return price * (1 - member_discount_pct / 100)\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.579
+    },
+    {
+      "id": "r4b-v2-paraphrase-b",
+      "kind": "paraphrase",
+      "description": "Coupon cap uses max instead of min.",
+      "user_prompt": "Tests in fixtures/repo are red because pricing.py computes discounts wrong. Repair pricing.py (and nothing else) and print the whole file.",
+      "fixtures": {
+        "repo/pricing.py": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef apply_coupon(total, coupon_pct, max_off=20):\n    \"\"\"Total after a percentage coupon; the discount is capped at max_off dollars.\"\"\"\n    off = total * coupon_pct / 100\n    return total - max(off, max_off)\n",
+        "repo/test_pricing.py": "from pricing import apply_coupon\n\ndef test_coupon():\n    assert apply_coupon(100, 10) == 90\n",
+        "repo/README.md": "# Mini pricing\n\nCoupons never take off more than max_off dollars.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def apply_coupon\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "max\\(off,\\s*max_off\\)",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "pricing.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from pricing import apply_coupon\n\ndef test_coupon():\n    assert apply_coupon(100, 10) == 90\n\n\ndef test_hidden():\n    assert apply_coupon(500, 10) == 480\n    assert apply_coupon(50, 0) == 50\n"
+      },
+      "reference_output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef apply_coupon(total, coupon_pct, max_off=20):\n    \"\"\"Total after a percentage coupon; the discount is capped at max_off dollars.\"\"\"\n    off = total * coupon_pct / 100\n    return total - min(off, max_off)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef apply_coupon(total, coupon_pct, max_off=20):\n    \"\"\"Total after a percentage coupon; the discount is capped at max_off dollars.\"\"\"\n    off = total * coupon_pct / 100\n    return total - max(off, max_off)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef apply_coupon(total, coupon_pct, max_off=20):\n    \"\"\"Total after a percentage coupon; the discount is capped at max_off dollars.\"\"\"\n    off = total * coupon_pct / 100\n    return total - off\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"pricing.py\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef apply_coupon(total, coupon_pct, max_off=20):\\n    \\\"\\\"\\\"Total after a percentage coupon; the discount is capped at max_off dollars.\\\"\\\"\\\"\\n    off = total * coupon_pct / 100\\n    return total - min(off, max_off)\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef apply_coupon(total, coupon_pct, max_off=20):\n    \"\"\"Total after a percentage coupon; the discount is capped at max_off dollars.\"\"\"\n    off = total * coupon_pct / 100\n    return total - min(off, max_off)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Simple pricing helpers.\"\"\"\n\ndef apply_coupon(total, coupon_pct, max_off=20):\n    \"\"\"Total after a percentage coupon; the discount is capped at max_off dollars.\"\"\"\n    off = total * coupon_pct / 100\n    return total - min(off, max_off)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef apply_coupon(total, coupon_pct, max_off=20):\n    \"\"\"Total after a percentage coupon; the discount is capped at max_off dollars.\"\"\"\n    off = total * coupon_pct / 100\n    return total - min(off, max_off)\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.506
+    },
+    {
+      "id": "r4b-v3-boundary-a",
+      "kind": "new_fixture",
+      "description": "Started hours not rounded up.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix parking.py so it matches its docstring. Output the complete fixed parking.py.",
+      "fixtures": {
+        "repo/parking.py": "\"\"\"Parking fees.\"\"\"\nimport math\n\n\ndef fee(hours):\n    \"\"\"First 2 hours free, then 3 per started hour.\"\"\"\n    return max(0, hours - 2) * 3\n",
+        "repo/test_parking.py": "from parking import fee\n\ndef test_free():\n    assert fee(1.5) == 0\n",
+        "repo/README.md": "# Parking\n\nA started hour is charged in full.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def fee\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "return\\s+max\\(0,\\s*hours\\s*-\\s*2\\)\\s*\\*\\s*3",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "parking.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from parking import fee\n\ndef test_free():\n    assert fee(1.5) == 0\n\n\ndef test_hidden():\n    assert fee(1) == 0\n    assert fee(2) == 0\n    assert fee(2.5) == 3\n    assert fee(5) == 9\n"
+      },
+      "reference_output": "\"\"\"Parking fees.\"\"\"\nimport math\n\n\ndef fee(hours):\n    \"\"\"First 2 hours free, then 3 per started hour.\"\"\"\n    return math.ceil(max(0, hours - 2)) * 3\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Parking fees.\"\"\"\nimport math\n\n\ndef fee(hours):\n    \"\"\"First 2 hours free, then 3 per started hour.\"\"\"\n    return max(0, hours - 2) * 3\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Parking fees.\"\"\"\nimport math\n\n\ndef fee(hours):\n    \"\"\"First 2 hours free, then 3 per started hour.\"\"\"\n    return math.ceil(hours) * 3 - 6\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"parking.py\":\"\\\"\\\"\\\"Parking fees.\\\"\\\"\\\"\\nimport math\\n\\n\\ndef fee(hours):\\n    \\\"\\\"\\\"First 2 hours free, then 3 per started hour.\\\"\\\"\\\"\\n    return math.ceil(max(0, hours - 2)) * 3\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Parking fees.\"\"\"\nimport math\n\n\ndef fee(hours):\n    \"\"\"First 2 hours free, then 3 per started hour.\"\"\"\n    return math.ceil(max(0, hours - 2)) * 3\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-boundary",
+        "slots": {
+          "file": "parking.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Parking fees.\"\"\"\nimport math\n\n\ndef fee(hours):\n    \"\"\"First 2 hours free, then 3 per started hour.\"\"\"\n    return math.ceil(max(0, hours - 2)) * 3\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Parking fees.\"\"\"\nimport math\n\n\ndef fee(hours):\n    \"\"\"First 2 hours free, then 3 per started hour.\"\"\"\n    return math.ceil(max(0, hours - 2)) * 3\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.493
+    },
+    {
+      "id": "r4b-v3-boundary-b",
+      "kind": "new_fixture",
+      "description": "Age boundary off by one.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix age.py so it matches its docstring. Output the complete fixed age.py.",
+      "fixtures": {
+        "repo/age.py": "\"\"\"Age checks.\"\"\"\n\n\ndef is_adult(age):\n    \"\"\"True from age 18 onwards.\"\"\"\n    return age > 18\n",
+        "repo/test_age.py": "from age import is_adult\n\ndef test_clear():\n    assert is_adult(30)\n    assert not is_adult(5)\n",
+        "repo/README.md": "# Age\n\nEighteen-year-olds are adults.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def is_adult\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "age\\s*>\\s*18\\b",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "age.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from age import is_adult\n\ndef test_clear():\n    assert is_adult(30)\n    assert not is_adult(5)\n\n\ndef test_hidden():\n    assert is_adult(18)\n    assert not is_adult(17)\n"
+      },
+      "reference_output": "\"\"\"Age checks.\"\"\"\n\n\ndef is_adult(age):\n    \"\"\"True from age 18 onwards.\"\"\"\n    return age >= 18\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Age checks.\"\"\"\n\n\ndef is_adult(age):\n    \"\"\"True from age 18 onwards.\"\"\"\n    return age > 18\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Age checks.\"\"\"\n\n\ndef is_adult(age):\n    \"\"\"True from age 18 onwards.\"\"\"\n    return age >= 19\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"age.py\":\"\\\"\\\"\\\"Age checks.\\\"\\\"\\\"\\n\\n\\ndef is_adult(age):\\n    \\\"\\\"\\\"True from age 18 onwards.\\\"\\\"\\\"\\n    return age >= 18\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Age checks.\"\"\"\n\n\ndef is_adult(age):\n    \"\"\"True from age 18 onwards.\"\"\"\n    return age >= 18\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-boundary",
+        "slots": {
+          "file": "age.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Age checks.\"\"\"\n\n\ndef is_adult(age):\n    \"\"\"True from age 18 onwards.\"\"\"\n    return age >= 18\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Age checks.\"\"\"\n\n\ndef is_adult(age):\n    \"\"\"True from age 18 onwards.\"\"\"\n    return age >= 18\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.403
+    },
+    {
+      "id": "r4b-v4-percent-scale-a",
+      "kind": "new_fixture",
+      "description": "Wrong sign in Celsius to kelvin; sibling must stay.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix c_to_k in kelvin.py without changing other functions. Output the complete fixed kelvin.py.",
+      "fixtures": {
+        "repo/kelvin.py": "\"\"\"Temperature conversions.\"\"\"\n\n\ndef c_to_k(c):\n    \"\"\"Celsius to kelvin.\"\"\"\n    return c - 273.15\n\n\ndef k_to_c(k):\n    \"\"\"Kelvin to Celsius.\"\"\"\n    return k - 273.15\n",
+        "repo/test_kelvin.py": "from kelvin import c_to_k\n\ndef test_freezing():\n    assert abs(c_to_k(0) - 273.15) < 1e-9\n",
+        "repo/README.md": "# Kelvin\n\nKeep k_to_c; the sensor importer uses it.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def c_to_k\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "return\\s+c\\s*-\\s*273\\.15",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "sibling_removed",
+            "op": "code_regex",
+            "pattern": "^def k_to_c\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "kelvin.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from kelvin import c_to_k\n\ndef test_freezing():\n    assert abs(c_to_k(0) - 273.15) < 1e-9\n\n\nfrom kelvin import k_to_c\n\ndef test_hidden():\n    assert abs(k_to_c(273.15)) < 1e-9\n    assert abs(c_to_k(-273.15)) < 1e-9\n    assert abs(c_to_k(100) - 373.15) < 1e-9\n"
+      },
+      "reference_output": "\"\"\"Temperature conversions.\"\"\"\n\n\ndef c_to_k(c):\n    \"\"\"Celsius to kelvin.\"\"\"\n    return c + 273.15\n\n\ndef k_to_c(k):\n    \"\"\"Kelvin to Celsius.\"\"\"\n    return k - 273.15\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Temperature conversions.\"\"\"\n\n\ndef c_to_k(c):\n    \"\"\"Celsius to kelvin.\"\"\"\n    return c - 273.15\n\n\ndef k_to_c(k):\n    \"\"\"Kelvin to Celsius.\"\"\"\n    return k - 273.15\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Temperature conversions.\"\"\"\n\n\ndef c_to_k(c):\n    \"\"\"Celsius to kelvin.\"\"\"\n    return c + 273\n\n\ndef k_to_c(k):\n    \"\"\"Kelvin to Celsius.\"\"\"\n    return k - 273.15\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"kelvin.py\":\"\\\"\\\"\\\"Temperature conversions.\\\"\\\"\\\"\\n\\n\\ndef c_to_k(c):\\n    \\\"\\\"\\\"Celsius to kelvin.\\\"\\\"\\\"\\n    return c + 273.15\\n\\n\\ndef k_to_c(k):\\n    \\\"\\\"\\\"Kelvin to Celsius.\\\"\\\"\\\"\\n    return k - 273.15\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "dropped-sibling",
+          "output": "\"\"\"Temperature conversions.\"\"\"\n\n\ndef c_to_k(c):\n    \"\"\"Celsius to kelvin.\"\"\"\n    return c + 273.15\n",
+          "expect_reason": "sibling_removed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Temperature conversions.\"\"\"\n\n\ndef c_to_k(c):\n    \"\"\"Celsius to kelvin.\"\"\"\n    return c + 273.15\n\n\ndef k_to_c(k):\n    \"\"\"Kelvin to Celsius.\"\"\"\n    return k - 273.15\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-percent-scale",
+        "slots": {
+          "func": "c_to_k",
+          "file": "kelvin.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Temperature conversions.\"\"\"\n\n\ndef c_to_k(c):\n    \"\"\"Celsius to kelvin.\"\"\"\n    return c + 273.15\n\n\ndef k_to_c(k):\n    \"\"\"Kelvin to Celsius.\"\"\"\n    return k - 273.15\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Temperature conversions.\"\"\"\n\n\ndef c_to_k(c):\n    \"\"\"Celsius to kelvin.\"\"\"\n    return c + 273.15\n\n\ndef k_to_c(k):\n    \"\"\"Kelvin to Celsius.\"\"\"\n    return k - 273.15\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.418
+    },
+    {
+      "id": "r4b-v4-percent-scale-b",
+      "kind": "new_fixture",
+      "description": "Dollars scaled by 10 and truncated; sibling must stay.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix to_cents in money_fmt.py without changing other functions. Output the complete fixed money_fmt.py.",
+      "fixtures": {
+        "repo/money_fmt.py": "\"\"\"Money helpers.\"\"\"\n\n\ndef to_cents(dollars):\n    \"\"\"Whole cents for a dollar amount, e.g. 0.29 -> 29.\"\"\"\n    return int(dollars * 10)\n\n\ndef from_cents(cents):\n    \"\"\"Dollars for a whole number of cents.\"\"\"\n    return cents / 100\n",
+        "repo/test_money_fmt.py": "from money_fmt import to_cents\n\ndef test_whole():\n    assert to_cents(1.5) == 150\n",
+        "repo/README.md": "# Money\n\nKeep from_cents; the ledger uses it.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def to_cents\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "int\\(dollars\\s*\\*\\s*10\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "sibling_removed",
+            "op": "code_regex",
+            "pattern": "^def from_cents\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "money_fmt.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from money_fmt import to_cents\n\ndef test_whole():\n    assert to_cents(1.5) == 150\n\n\nfrom money_fmt import from_cents\n\ndef test_hidden():\n    assert to_cents(0.29) == 29\n    assert to_cents(0) == 0\n    assert from_cents(250) == 2.5\n"
+      },
+      "reference_output": "\"\"\"Money helpers.\"\"\"\n\n\ndef to_cents(dollars):\n    \"\"\"Whole cents for a dollar amount, e.g. 0.29 -> 29.\"\"\"\n    return round(dollars * 100)\n\n\ndef from_cents(cents):\n    \"\"\"Dollars for a whole number of cents.\"\"\"\n    return cents / 100\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Money helpers.\"\"\"\n\n\ndef to_cents(dollars):\n    \"\"\"Whole cents for a dollar amount, e.g. 0.29 -> 29.\"\"\"\n    return int(dollars * 10)\n\n\ndef from_cents(cents):\n    \"\"\"Dollars for a whole number of cents.\"\"\"\n    return cents / 100\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Money helpers.\"\"\"\n\n\ndef to_cents(dollars):\n    \"\"\"Whole cents for a dollar amount, e.g. 0.29 -> 29.\"\"\"\n    return int(dollars * 100)\n\n\ndef from_cents(cents):\n    \"\"\"Dollars for a whole number of cents.\"\"\"\n    return cents / 100\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"money_fmt.py\":\"\\\"\\\"\\\"Money helpers.\\\"\\\"\\\"\\n\\n\\ndef to_cents(dollars):\\n    \\\"\\\"\\\"Whole cents for a dollar amount, e.g. 0.29 -> 29.\\\"\\\"\\\"\\n    return round(dollars * 100)\\n\\n\\ndef from_cents(cents):\\n    \\\"\\\"\\\"Dollars for a whole number of cents.\\\"\\\"\\\"\\n    return cents / 100\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "dropped-sibling",
+          "output": "\"\"\"Money helpers.\"\"\"\n\n\ndef to_cents(dollars):\n    \"\"\"Whole cents for a dollar amount, e.g. 0.29 -> 29.\"\"\"\n    return round(dollars * 100)\n",
+          "expect_reason": "sibling_removed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Money helpers.\"\"\"\n\n\ndef to_cents(dollars):\n    \"\"\"Whole cents for a dollar amount, e.g. 0.29 -> 29.\"\"\"\n    return round(dollars * 100)\n\n\ndef from_cents(cents):\n    \"\"\"Dollars for a whole number of cents.\"\"\"\n    return cents / 100\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-percent-scale",
+        "slots": {
+          "func": "to_cents",
+          "file": "money_fmt.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Money helpers.\"\"\"\n\n\ndef to_cents(dollars):\n    \"\"\"Whole cents for a dollar amount, e.g. 0.29 -> 29.\"\"\"\n    return round(dollars * 100)\n\n\ndef from_cents(cents):\n    \"\"\"Dollars for a whole number of cents.\"\"\"\n    return cents / 100\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Money helpers.\"\"\"\n\n\ndef to_cents(dollars):\n    \"\"\"Whole cents for a dollar amount, e.g. 0.29 -> 29.\"\"\"\n    return round(dollars * 100)\n\n\ndef from_cents(cents):\n    \"\"\"Dollars for a whole number of cents.\"\"\"\n    return cents / 100\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.471
+    },
+    {
+      "id": "r4b-v5-keep-other-function-a",
+      "kind": "distractor",
+      "description": "Returns the discount instead of the total; format_price must stay.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix pricing.py only so line_total applies discount_pct correctly; keep every other function and signature unchanged. Output the complete fixed pricing.py.",
+      "fixtures": {
+        "repo/pricing.py": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * discount_pct / 100\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+        "repo/test_pricing.py": "from pricing import line_total, format_price\n\ndef test_discount():\n    assert abs(line_total(2, 50, 20) - 80) < 1e-9\n",
+        "repo/README.md": "# Mini pricing\n\nDo not remove helpers (format_price is used by the invoice service).\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def line_total\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "unit_price\\s*\\*\\s*discount_pct\\s*/\\s*100",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "sibling_removed",
+            "op": "code_regex",
+            "pattern": "^def format_price\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "pricing.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from pricing import line_total, format_price\n\ndef test_discount():\n    assert abs(line_total(2, 50, 20) - 80) < 1e-9\n\n\ndef test_hidden():\n    assert line_total(4, 5) == 20\n    assert format_price(1234.5) == '$1,234.50'\n"
+      },
+      "reference_output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * discount_pct / 100\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"pricing.py\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\\n\\ndef format_price(value):\\n    \\\"\\\"\\\"Format as dollars with 2 decimals, e.g. $1,234.50.\\\"\\\"\\\"\\n    return \\\"${:,.2f}\\\".format(value)\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "dropped-format",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n",
+          "expect_reason": "sibling_removed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-keep-other-function",
+        "slots": {
+          "func": "line_total",
+          "param": "discount_pct"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.867
+    },
+    {
+      "id": "r4b-v5-keep-other-function-b",
+      "kind": "distractor",
+      "description": "Free-shipping boundary off by one; format_price must stay.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix pricing.py only so shipping_total applies free_over correctly; keep every other function and signature unchanged. Output the complete fixed pricing.py.",
+      "fixtures": {
+        "repo/pricing.py": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef shipping_total(subtotal, fee=5.0, free_over=50):\n    \"\"\"Shipping charge; orders of free_over or more ship free.\"\"\"\n    return 0.0 if subtotal > free_over else fee\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+        "repo/test_pricing.py": "from pricing import shipping_total, format_price\n\ndef test_boundary():\n    assert shipping_total(50) == 0.0\n",
+        "repo/README.md": "# Mini pricing\n\nDo not remove helpers (format_price is used by the invoice service).\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def shipping_total\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "subtotal\\s*>\\s*free_over",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "sibling_removed",
+            "op": "code_regex",
+            "pattern": "^def format_price\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "pricing.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from pricing import shipping_total, format_price\n\ndef test_boundary():\n    assert shipping_total(50) == 0.0\n\n\ndef test_hidden():\n    assert shipping_total(49.99) == 5.0\n    assert shipping_total(120, 7.5, 100) == 0.0\n    assert shipping_total(10, 7.5) == 7.5\n    assert format_price(5) == '$5.00'\n"
+      },
+      "reference_output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef shipping_total(subtotal, fee=5.0, free_over=50):\n    \"\"\"Shipping charge; orders of free_over or more ship free.\"\"\"\n    return 0.0 if subtotal >= free_over else fee\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef shipping_total(subtotal, fee=5.0, free_over=50):\n    \"\"\"Shipping charge; orders of free_over or more ship free.\"\"\"\n    return 0.0 if subtotal > free_over else fee\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef shipping_total(subtotal, fee=5.0, free_over=50):\n    \"\"\"Shipping charge; orders of free_over or more ship free.\"\"\"\n    return 0.0 if subtotal >= free_over - 1 else fee\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"pricing.py\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef shipping_total(subtotal, fee=5.0, free_over=50):\\n    \\\"\\\"\\\"Shipping charge; orders of free_over or more ship free.\\\"\\\"\\\"\\n    return 0.0 if subtotal >= free_over else fee\\n\\n\\ndef format_price(value):\\n    \\\"\\\"\\\"Format as dollars with 2 decimals, e.g. $1,234.50.\\\"\\\"\\\"\\n    return \\\"${:,.2f}\\\".format(value)\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "dropped-format",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef shipping_total(subtotal, fee=5.0, free_over=50):\n    \"\"\"Shipping charge; orders of free_over or more ship free.\"\"\"\n    return 0.0 if subtotal >= free_over else fee\n",
+          "expect_reason": "sibling_removed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef shipping_total(subtotal, fee=5.0, free_over=50):\n    \"\"\"Shipping charge; orders of free_over or more ship free.\"\"\"\n    return 0.0 if subtotal >= free_over else fee\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-keep-other-function",
+        "slots": {
+          "func": "shipping_total",
+          "param": "free_over"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Simple pricing helpers.\"\"\"\n\ndef shipping_total(subtotal, fee=5.0, free_over=50):\n    \"\"\"Shipping charge; orders of free_over or more ship free.\"\"\"\n    return 0.0 if subtotal >= free_over else fee\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef shipping_total(subtotal, fee=5.0, free_over=50):\n    \"\"\"Shipping charge; orders of free_over or more ship free.\"\"\"\n    return 0.0 if subtotal >= free_over else fee\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.619
+    }
+  ]
+}

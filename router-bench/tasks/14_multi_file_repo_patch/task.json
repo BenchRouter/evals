@@ -1,0 +1,26 @@
+{
+  "id": "multi_file_repo_patch",
+  "complexity_level": 14,
+  "complexity_tier": "T4",
+  "complexity_tier_name": "Advanced",
+  "title": "Multi-file mini-repo patch",
+  "route_id": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+  "model": "x-ai/grok-4.6",
+  "temperature": 0.0,
+  "max_tokens": 3600,
+  "fixture_files": [
+    "repo/discount.py",
+    "repo/cart.py",
+    "repo/test_cart.py",
+    "repo/README.md"
+  ],
+  "system_prompt": "You patch a tiny multi-file Python repo. Output ONLY a JSON object mapping relative filenames to full file contents for the files you change. No markdown fences, no prose.",
+  "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix discount.py and cart.py (not test_cart.py) so all tests pass. Output JSON: {\"discount.py\": \"...full contents...\", \"cart.py\": \"...full contents...\"}.",
+  "expected": {
+    "files": [
+      "discount.py",
+      "cart.py"
+    ]
+  },
+  "variants_file": "variants.json"
+}

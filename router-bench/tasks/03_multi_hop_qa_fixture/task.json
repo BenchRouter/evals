@@ -1,0 +1,20 @@
+{
+  "id": "multi_hop_qa_fixture",
+  "complexity_level": 3,
+  "complexity_tier": "T1",
+  "complexity_tier_name": "Foundational",
+  "title": "Multi-hop QA (fixture)",
+  "route_id": "benchrouter-task-complexity-benchmark/multi-hop-qa",
+  "model": "x-ai/grok-4.6",
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "fixture_files": [
+    "passages.json"
+  ],
+  "system_prompt": "Answer using ONLY the provided passages. Reply with ONLY the final short answer. No explanation.",
+  "user_prompt": "Question: What year did the company founded by the inventor of the Analytical Engine idea's collaborator open its first lab in Toronto? Use passages.json. Output only the year.",
+  "expected": {
+    "answer": "2019"
+  },
+  "variants_file": "variants.json"
+}

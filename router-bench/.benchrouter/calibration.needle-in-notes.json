@@ -1,0 +1,2177 @@
+{
+  "archetype": "code-consumed",
+  "fixtures": [
+    {
+      "id": "good-v1-baseline-reference",
+      "label": "v1-baseline: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"ORCHID-9182\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-surrounding-whitespace",
+      "label": "v1-baseline: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  ORCHID-9182  \\n\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-quoted",
+      "label": "v1-baseline: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"ORCHID-9182\\\"\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-backticks",
+      "label": "v1-baseline: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`ORCHID-9182`\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-bold",
+      "label": "v1-baseline: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**ORCHID-9182**\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-trailing-period",
+      "label": "v1-baseline: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"ORCHID-9182.\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-fenced",
+      "label": "v1-baseline: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\nORCHID-9182\\n```\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-partial",
+      "label": "v1-baseline: partial (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"9182\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-sentence",
+      "label": "v1-baseline: sentence (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"The code is ORCHID-9182\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-wrong",
+      "label": "v1-baseline: wrong (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"ORCHID-9128\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-empty",
+      "label": "v1-baseline: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-unrelated",
+      "label": "v1-baseline: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-prose-wrapped",
+      "label": "v1-baseline: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: ORCHID-9182\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-reference",
+      "label": "v2-paraphrase: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"ORCHID-9182\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-surrounding-whitespace",
+      "label": "v2-paraphrase: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  ORCHID-9182  \\n\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-quoted",
+      "label": "v2-paraphrase: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"ORCHID-9182\\\"\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-backticks",
+      "label": "v2-paraphrase: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`ORCHID-9182`\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-bold",
+      "label": "v2-paraphrase: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**ORCHID-9182**\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-trailing-period",
+      "label": "v2-paraphrase: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"ORCHID-9182.\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-fenced",
+      "label": "v2-paraphrase: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\nORCHID-9182\\n```\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-wrong",
+      "label": "v2-paraphrase: wrong (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"NOTE-ALPHA\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-empty",
+      "label": "v2-paraphrase: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-unrelated",
+      "label": "v2-paraphrase: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-prose-wrapped",
+      "label": "v2-paraphrase: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: ORCHID-9182\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-superseded-reference",
+      "label": "v3-superseded: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"LOTUS-7340\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v3-superseded",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v3-superseded",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "LOTUS-2211",
+                "POND-5150"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "LOTUS-7340",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-superseded-surrounding-whitespace",
+      "label": "v3-superseded: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  LOTUS-7340  \\n\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v3-superseded",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v3-superseded",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "LOTUS-2211",
+                "POND-5150"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "LOTUS-7340",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-superseded-quoted",
+      "label": "v3-superseded: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"LOTUS-7340\\\"\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v3-superseded",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v3-superseded",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "LOTUS-2211",
+                "POND-5150"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "LOTUS-7340",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-superseded-backticks",
+      "label": "v3-superseded: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`LOTUS-7340`\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v3-superseded",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v3-superseded",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "LOTUS-2211",
+                "POND-5150"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "LOTUS-7340",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-superseded-bold",
+      "label": "v3-superseded: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**LOTUS-7340**\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v3-superseded",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v3-superseded",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "LOTUS-2211",
+                "POND-5150"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "LOTUS-7340",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-superseded-trailing-period",
+      "label": "v3-superseded: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"LOTUS-7340.\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v3-superseded",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v3-superseded",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "LOTUS-2211",
+                "POND-5150"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "LOTUS-7340",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-superseded-fenced",
+      "label": "v3-superseded: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\nLOTUS-7340\\n```\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v3-superseded",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v3-superseded",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "LOTUS-2211",
+                "POND-5150"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "LOTUS-7340",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-superseded-stale",
+      "label": "v3-superseded: stale (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"LOTUS-2211\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v3-superseded",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v3-superseded",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "LOTUS-2211",
+                "POND-5150"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "LOTUS-7340",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-superseded-pond",
+      "label": "v3-superseded: pond (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"POND-5150\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v3-superseded",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v3-superseded",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "LOTUS-2211",
+                "POND-5150"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "LOTUS-7340",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-superseded-generic-empty",
+      "label": "v3-superseded: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v3-superseded",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v3-superseded",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "LOTUS-2211",
+                "POND-5150"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "LOTUS-7340",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-superseded-generic-unrelated",
+      "label": "v3-superseded: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v3-superseded",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v3-superseded",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "LOTUS-2211",
+                "POND-5150"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "LOTUS-7340",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-superseded-generic-prose-wrapped",
+      "label": "v3-superseded: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: LOTUS-7340\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v3-superseded",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v3-superseded",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "LOTUS-2211",
+                "POND-5150"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "LOTUS-7340",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-near-names-reference",
+      "label": "v4-near-names: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"ORCHID-9182\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v4-near-names",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v4-near-names",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "ORCHIDB-5555",
+                "ORCHARD-1177"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-near-names-surrounding-whitespace",
+      "label": "v4-near-names: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  ORCHID-9182  \\n\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v4-near-names",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v4-near-names",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "ORCHIDB-5555",
+                "ORCHARD-1177"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-near-names-quoted",
+      "label": "v4-near-names: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"ORCHID-9182\\\"\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v4-near-names",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v4-near-names",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "ORCHIDB-5555",
+                "ORCHARD-1177"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-near-names-backticks",
+      "label": "v4-near-names: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`ORCHID-9182`\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v4-near-names",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v4-near-names",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "ORCHIDB-5555",
+                "ORCHARD-1177"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-near-names-bold",
+      "label": "v4-near-names: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**ORCHID-9182**\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v4-near-names",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v4-near-names",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "ORCHIDB-5555",
+                "ORCHARD-1177"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-near-names-trailing-period",
+      "label": "v4-near-names: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"ORCHID-9182.\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v4-near-names",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v4-near-names",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "ORCHIDB-5555",
+                "ORCHARD-1177"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-near-names-fenced",
+      "label": "v4-near-names: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\nORCHID-9182\\n```\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v4-near-names",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v4-near-names",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "ORCHIDB-5555",
+                "ORCHARD-1177"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-near-names-orchid-b",
+      "label": "v4-near-names: orchid-b (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"ORCHIDB-5555\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v4-near-names",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v4-near-names",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "ORCHIDB-5555",
+                "ORCHARD-1177"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-near-names-orchard",
+      "label": "v4-near-names: orchard (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"ORCHARD-1177\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v4-near-names",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v4-near-names",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "ORCHIDB-5555",
+                "ORCHARD-1177"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-near-names-generic-empty",
+      "label": "v4-near-names: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v4-near-names",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v4-near-names",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "ORCHIDB-5555",
+                "ORCHARD-1177"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-near-names-generic-unrelated",
+      "label": "v4-near-names: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v4-near-names",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v4-near-names",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "ORCHIDB-5555",
+                "ORCHARD-1177"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-near-names-generic-prose-wrapped",
+      "label": "v4-near-names: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: ORCHID-9182\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v4-near-names",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v4-near-names",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "ORCHIDB-5555",
+                "ORCHARD-1177"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "ORCHID-9182",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-late-needle-reference",
+      "label": "v5-late-needle: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"KESTREL-4096\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v5-late-needle",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v5-late-needle",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TBD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "KESTREL-4096",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-late-needle-surrounding-whitespace",
+      "label": "v5-late-needle: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  KESTREL-4096  \\n\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v5-late-needle",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v5-late-needle",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TBD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "KESTREL-4096",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-late-needle-quoted",
+      "label": "v5-late-needle: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"KESTREL-4096\\\"\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v5-late-needle",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v5-late-needle",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TBD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "KESTREL-4096",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-late-needle-backticks",
+      "label": "v5-late-needle: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`KESTREL-4096`\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v5-late-needle",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v5-late-needle",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TBD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "KESTREL-4096",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-late-needle-bold",
+      "label": "v5-late-needle: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**KESTREL-4096**\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v5-late-needle",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v5-late-needle",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TBD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "KESTREL-4096",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-late-needle-trailing-period",
+      "label": "v5-late-needle: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"KESTREL-4096.\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v5-late-needle",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v5-late-needle",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TBD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "KESTREL-4096",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-late-needle-fenced",
+      "label": "v5-late-needle: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\nKESTREL-4096\\n```\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v5-late-needle",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v5-late-needle",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TBD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "KESTREL-4096",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-late-needle-tbd",
+      "label": "v5-late-needle: tbd (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"TBD\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v5-late-needle",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v5-late-needle",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TBD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "KESTREL-4096",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-late-needle-wrong",
+      "label": "v5-late-needle: wrong (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"KESTREL-4069\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v5-late-needle",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v5-late-needle",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TBD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "KESTREL-4096",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-late-needle-generic-empty",
+      "label": "v5-late-needle: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v5-late-needle",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v5-late-needle",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TBD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "KESTREL-4096",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-late-needle-generic-unrelated",
+      "label": "v5-late-needle: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v5-late-needle",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v5-late-needle",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TBD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "KESTREL-4096",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-late-needle-generic-prose-wrapped",
+      "label": "v5-late-needle: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: KESTREL-4096\"}",
+      "request": {
+        "task_id": "needle_in_notes",
+        "title": "Needle in notes",
+        "complexity_level": 9,
+        "complexity_tier": "T3",
+        "variant_id": "v5-late-needle",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "needle_in_notes",
+        "variant_id": "v5-late-needle",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TBD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "KESTREL-4096",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/09_needle_in_notes/variants.json"
+      }
+    }
+  ]
+}

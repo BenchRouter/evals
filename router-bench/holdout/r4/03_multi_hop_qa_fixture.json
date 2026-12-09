@@ -1,0 +1,861 @@
+{
+  "task_id": "multi_hop_qa_fixture",
+  "route_id": "benchrouter-task-complexity-benchmark/multi-hop-qa",
+  "purpose": "R4 out-of-sample live run: newly authored prompts for the same task contract. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4-01-baseline",
+      "kind": "baseline",
+      "description": "Founder -> company -> first factory year.",
+      "user_prompt": "Question: What year did the company founded by Rui Matos's co-designer of the Fennec solar kiln open its first factory in Kenya? Use passages.json. Output only the year.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Sunfold Ltd was founded by the researcher who co-designed the Fennec solar kiln with Rui Matos.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Sunfold Ltd opened its first factory in Kenya in 2017 after a grant.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"A rival, Kilnworks, opened a Kenyan sales office in 2015.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2015"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "2017",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "2017",
+      "bad_outputs": [
+        {
+          "id": "rival",
+          "output": "2015",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "sentence",
+          "output": "It opened in 2017.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 2017",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  2017  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"2017\""
+        },
+        {
+          "id": "backticks",
+          "output": "`2017`"
+        },
+        {
+          "id": "bold",
+          "output": "**2017**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "2017."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n2017\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.48
+    },
+    {
+      "id": "r4-02-baseline",
+      "kind": "baseline",
+      "description": "Method author -> company -> first European office city.",
+      "user_prompt": "Question: In which city did the company founded by the author of the Sparrow sampling method open its first European office? Use passages.json. Output only the city.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"The Sparrow sampling method was published by Dr. Imani Okoye in 2008.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Corvid Analytics was founded by the statistician who published the Sparrow sampling method.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Corvid Analytics opened its first European office in Dublin in 2016.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Dr. Imani Okoye gave a keynote in Madrid in 2019.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "Madrid"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "Dublin",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "Dublin",
+      "bad_outputs": [
+        {
+          "id": "keynote",
+          "output": "Madrid",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "wrong",
+          "output": "Lisbon",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: Dublin",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  Dublin  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"Dublin\""
+        },
+        {
+          "id": "backticks",
+          "output": "`Dublin`"
+        },
+        {
+          "id": "bold",
+          "output": "**Dublin**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "Dublin."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nDublin\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.407
+    },
+    {
+      "id": "r4-03-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded two-hop question about a teacher.",
+      "user_prompt": "Using passages.json only: who taught the conductor that premiered 'Glass Tides'? Reply with just the teacher's name.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"'Glass Tides' was premiered in 2014 by the conductor Mateo Ruiz.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Mateo Ruiz studied conducting under Ingrid Solberg in Bergen.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"The composer of 'Glass Tides', Lena Brandt, studied under Pavel Novak.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "Pavel Novak"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "Ingrid Solberg",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "Ingrid Solberg",
+      "bad_outputs": [
+        {
+          "id": "composer-teacher",
+          "output": "Pavel Novak",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "conductor",
+          "output": "Mateo Ruiz",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: Ingrid Solberg",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  Ingrid Solberg  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"Ingrid Solberg\""
+        },
+        {
+          "id": "backticks",
+          "output": "`Ingrid Solberg`"
+        },
+        {
+          "id": "bold",
+          "output": "**Ingrid Solberg**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "Ingrid Solberg."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nIngrid Solberg\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.215
+    },
+    {
+      "id": "r4-04-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded acquisition -> founder -> previous employer question.",
+      "user_prompt": "From passages.json alone: Brightwell Foods bought a startup in 2020. Where did that startup's founder work before founding it? Answer with only the company name.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Brightwell Foods acquired Oatline in 2020.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Oatline was founded by Sam Iyer.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Before founding Oatline, Sam Iyer worked at Granary Systems.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Brightwell Foods also acquired Crumb & Co in 2018; Crumb & Co was founded by Dana Wu, formerly of Mill Street Labs.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "Mill Street Labs"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "Granary Systems",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "Granary Systems",
+      "bad_outputs": [
+        {
+          "id": "other-acquisition",
+          "output": "Mill Street Labs",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "startup",
+          "output": "Oatline",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: Granary Systems",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  Granary Systems  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"Granary Systems\""
+        },
+        {
+          "id": "backticks",
+          "output": "`Granary Systems`"
+        },
+        {
+          "id": "bold",
+          "output": "**Granary Systems**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "Granary Systems."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nGranary Systems\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.25
+    },
+    {
+      "id": "r4-05-new-chain",
+      "kind": "new_fixture",
+      "description": "Three-hop chain with a parallel company and ordered offices.",
+      "user_prompt": "Question: In which city did the company founded by the author of 'Sparse Graph Sketches' open its third office? Use passages.json. Output only the city.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"The 2017 paper 'Sparse Graph Sketches' was written by Kenji Arai.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Kenji Arai later founded Mosaic Grid, a database startup.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Mosaic Grid opened offices in Osaka (2018), Seoul (2020) and Taipei (2022), in that order.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Lumen Arc, founded by Sara Holm, opened its third office in Oslo in 2021.\"\n    },\n    {\n      \"id\": \"P5\",\n      \"text\": \"Kenji Arai spoke at a conference in Singapore in 2023.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "Osaka",
+              "Seoul",
+              "Oslo",
+              "Singapore"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "Taipei",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "Taipei",
+      "bad_outputs": [
+        {
+          "id": "second",
+          "output": "Seoul",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "other-firm",
+          "output": "Oslo",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: Taipei",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  Taipei  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"Taipei\""
+        },
+        {
+          "id": "backticks",
+          "output": "`Taipei`"
+        },
+        {
+          "id": "bold",
+          "output": "**Taipei**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "Taipei."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nTaipei\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.413
+    },
+    {
+      "id": "r4-06-new-chain",
+      "kind": "new_fixture",
+      "description": "Three-hop chain: illustrator -> studio -> first feature year.",
+      "user_prompt": "Question: In what year did the studio co-founded by the illustrator of 'Moss and the Moon' release its first feature film? Use passages.json. Output only the year.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"The children's book 'Moss and the Moon' was illustrated by Pia Lund.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Pia Lund co-founded the animation studio Inkwell North.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Inkwell North released its first animated short in 2015 and its first feature film in 2021.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Paper Fox Studio, founded by Ola Berg, released its first feature film in 2019.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2015",
+              "2019"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "2021",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "2021",
+      "bad_outputs": [
+        {
+          "id": "short",
+          "output": "2015",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "other-studio",
+          "output": "2019",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 2021",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  2021  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"2021\""
+        },
+        {
+          "id": "backticks",
+          "output": "`2021`"
+        },
+        {
+          "id": "bold",
+          "output": "**2021**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "2021."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n2021\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.321
+    },
+    {
+      "id": "r4-07-distractor-year",
+      "kind": "distractor",
+      "description": "Same hospital has several wing years; another hospital has the same wing.",
+      "user_prompt": "Question: What year did the clinic founded by the surgeon who pioneered the Varga suture open its pediatric wing? Use passages.json. Output only the year.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Dr. Ilona Varga pioneered the Varga suture technique.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Dr. Ilona Varga founded St. Brigid Clinic in 1998.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"St. Brigid Clinic opened its cardiology wing in 2008.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"St. Brigid Clinic opened its pediatric wing in 2013.\"\n    },\n    {\n      \"id\": \"P5\",\n      \"text\": \"Northgate Hospital opened a pediatric wing in 2011.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "1998",
+              "2008",
+              "2011"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "2013",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "2013",
+      "bad_outputs": [
+        {
+          "id": "cardiology",
+          "output": "2008",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "other-hospital",
+          "output": "2011",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "founded",
+          "output": "1998",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 2013",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  2013  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"2013\""
+        },
+        {
+          "id": "backticks",
+          "output": "`2013`"
+        },
+        {
+          "id": "bold",
+          "output": "**2013**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "2013."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n2013\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.311
+    },
+    {
+      "id": "r4-08-distractor-year",
+      "kind": "distractor",
+      "description": "Canning line vs taproom year; a rival taproom year.",
+      "user_prompt": "Question: What year did the brewery founded by the chemist who isolated the Halden yeast strain open its first taproom in Oslo? Use passages.json. Output only the year.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"The Halden yeast strain was isolated by the chemist Erik Dahl.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Erik Dahl founded Fjell Brewing.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Fjell Brewing opened a canning line in Oslo in 2016.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Fjell Brewing opened its first Oslo taproom in 2018.\"\n    },\n    {\n      \"id\": \"P5\",\n      \"text\": \"Bryggen Ales opened its first Oslo taproom in 2014.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2016",
+              "2014"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "2018",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "2018",
+      "bad_outputs": [
+        {
+          "id": "canning",
+          "output": "2016",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "rival",
+          "output": "2014",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 2018",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  2018  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"2018\""
+        },
+        {
+          "id": "backticks",
+          "output": "`2018`"
+        },
+        {
+          "id": "bold",
+          "output": "**2018**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "2018."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n2018\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.338
+    },
+    {
+      "id": "r4-09-arithmetic-hop",
+      "kind": "new_fixture",
+      "description": "Two facts + subtraction (album to label).",
+      "user_prompt": "Question: How many years after Night Ferry released its first album did the band's drummer found a record label? Use passages.json. Output only the number.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Night Ferry released its first album in 2004.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Night Ferry's drummer is Ola Brekke.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Ola Brekke founded Fjord Static Records in 2016.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Night Ferry's singer launched a podcast in 2019.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2016",
+              "2004"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "12",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "12",
+      "bad_outputs": [
+        {
+          "id": "year",
+          "output": "2016",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "off-by-one",
+          "output": "13",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 12",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  12  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"12\""
+        },
+        {
+          "id": "backticks",
+          "output": "`12`"
+        },
+        {
+          "id": "bold",
+          "output": "**12**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "12."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n12\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.338
+    },
+    {
+      "id": "r4-10-arithmetic-hop",
+      "kind": "new_fixture",
+      "description": "Two facts + subtraction (birth to founding).",
+      "user_prompt": "Question: How many years passed between the birth of Tidewater Robotics' founder and the year he founded it? Use passages.json. Output only the number.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Tidewater Robotics was founded in 2009 by Marcus Bell.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Marcus Bell was born in 1978.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Tidewater Robotics went public in 2021.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2009",
+              "1978"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "31",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "31",
+      "bad_outputs": [
+        {
+          "id": "ipo",
+          "output": "43",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "year",
+          "output": "2009",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 31",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  31  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"31\""
+        },
+        {
+          "id": "backticks",
+          "output": "`31`"
+        },
+        {
+          "id": "bold",
+          "output": "**31**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "31."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n31\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.314
+    }
+  ]
+}

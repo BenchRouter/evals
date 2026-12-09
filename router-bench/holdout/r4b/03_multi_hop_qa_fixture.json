@@ -1,0 +1,918 @@
+{
+  "task_id": "multi_hop_qa_fixture",
+  "route_id": "benchrouter-task-complexity-benchmark/multi-hop-qa",
+  "purpose": "R4b data-only holdout: each prompt is one of the route's eval instructions word for word, with new slot values and new attached files. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4b-v1-baseline-a",
+      "kind": "baseline",
+      "description": "Inventor -> partner -> company -> first plant year.",
+      "user_prompt": "Question: What year did the company founded by the inventor of the Kestrel water filter's business partner open its first plant in Chile? Use passages.json. Output only the year.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"The Kestrel water filter was invented by Noor Haddad.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Noor Haddad's business partner, Tomas Reyes, founded Clearline Systems.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Clearline Systems opened a sales office in Chile in 2009.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Clearline Systems opened its first plant in Chile in 2012.\"\n    },\n    {\n      \"id\": \"P5\",\n      \"text\": \"Noor Haddad's own company, Haddad Water, opened a plant in Chile in 2015.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2009",
+              "2015"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "2012",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "2012",
+      "bad_outputs": [
+        {
+          "id": "sales-office",
+          "output": "2009",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "sentence",
+          "output": "It opened in 2012.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 2012",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {
+          "q": "What year did the company founded by the inventor of the Kestrel water filter's business partner open its first plant in Chile?"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  2012  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"2012\""
+        },
+        {
+          "id": "backticks",
+          "output": "`2012`"
+        },
+        {
+          "id": "bold",
+          "output": "**2012**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "2012."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n2012\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.375
+    },
+    {
+      "id": "r4b-v1-baseline-b",
+      "kind": "baseline",
+      "description": "Author -> school -> first campus year.",
+      "user_prompt": "Question: What year did the school founded by the author of 'Notes on Tidal Clocks' open its first campus in Lagos? Use passages.json. Output only the year.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"'Notes on Tidal Clocks' was written by Bisi Adeyemi.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Bisi Adeyemi founded Harbor Academy.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Harbor Academy opened its first Lagos campus in 2006.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Harbor Academy opened a campus in Abuja in 2011.\"\n    },\n    {\n      \"id\": \"P5\",\n      \"text\": \"Coastline College opened its first Lagos campus in 2003.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2011",
+              "2003"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "2006",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "2006",
+      "bad_outputs": [
+        {
+          "id": "abuja",
+          "output": "2011",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "rival",
+          "output": "2003",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 2006",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {
+          "q": "What year did the school founded by the author of 'Notes on Tidal Clocks' open its first campus in Lagos?"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  2006  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"2006\""
+        },
+        {
+          "id": "backticks",
+          "output": "`2006`"
+        },
+        {
+          "id": "bold",
+          "output": "**2006**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "2006."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n2006\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.359
+    },
+    {
+      "id": "r4b-v2-paraphrase-a",
+      "kind": "paraphrase",
+      "description": "Co-designer -> company -> first workshop year.",
+      "user_prompt": "Using passages.json only: the engineer who co-designed the Wren glider with Ilse Brandt founded a company. In which year did that company open its first Munich workshop? Output only the year.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"The Wren glider was co-designed by Ilse Brandt and Karl Vogel.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Karl Vogel founded Aerolith GmbH.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Aerolith GmbH opened its first Munich workshop in 1994.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Ilse Brandt's firm, Brandt Avionics, opened a Munich workshop in 1990.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "1990"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "1994",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "1994",
+      "bad_outputs": [
+        {
+          "id": "other-designer",
+          "output": "1990",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 1994",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {
+          "q": "the engineer who co-designed the Wren glider with Ilse Brandt founded a company. In which year did that company open its first Munich workshop?"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  1994  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"1994\""
+        },
+        {
+          "id": "backticks",
+          "output": "`1994`"
+        },
+        {
+          "id": "bold",
+          "output": "**1994**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "1994."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n1994\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.417
+    },
+    {
+      "id": "r4b-v2-paraphrase-b",
+      "kind": "paraphrase",
+      "description": "Co-discoverer -> company -> first lab year.",
+      "user_prompt": "Using passages.json only: the chemist who discovered the Corvane dye with Paolo Ricci founded a company. In which year did that company open its first Milan laboratory? Output only the year.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"The Corvane dye was discovered by Paolo Ricci and Elena Moretti.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Elena Moretti founded Tintoria Moretti.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Tintoria Moretti opened a laboratory in Turin in 1979 and its first Milan laboratory in 1987.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Paolo Ricci's company opened a Milan laboratory in 1984.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "1979",
+              "1984"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "1987",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "1987",
+      "bad_outputs": [
+        {
+          "id": "turin",
+          "output": "1979",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "ricci",
+          "output": "1984",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 1987",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {
+          "q": "the chemist who discovered the Corvane dye with Paolo Ricci founded a company. In which year did that company open its first Milan laboratory?"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  1987  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"1987\""
+        },
+        {
+          "id": "backticks",
+          "output": "`1987`"
+        },
+        {
+          "id": "bold",
+          "output": "**1987**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "1987."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n1987\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.408
+    },
+    {
+      "id": "r4b-v3-new-chain-a",
+      "kind": "new_fixture",
+      "description": "Author -> company -> ordered offices; a rival's second office.",
+      "user_prompt": "Question: In which city did the company founded by the author of 'Queueing on Small Graphs' open its second office? Use passages.json. Answer with ONLY the final short answer.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"'Queueing on Small Graphs' was written by Lars Nyberg in 2012.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Lars Nyberg founded Fjordline Data.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Fjordline Data opened offices in Bergen (2015), Stockholm (2017) and Helsinki (2020), in that order.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Polar Byte, founded by Siri Dahl, opened its second office in Copenhagen.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "Bergen",
+              "Helsinki",
+              "Copenhagen"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "Stockholm",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "Stockholm",
+      "bad_outputs": [
+        {
+          "id": "first",
+          "output": "Bergen",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "rival",
+          "output": "Copenhagen",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: Stockholm",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-new-chain",
+        "slots": {
+          "q": "In which city did the company founded by the author of 'Queueing on Small Graphs' open its second office?"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  Stockholm  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"Stockholm\""
+        },
+        {
+          "id": "backticks",
+          "output": "`Stockholm`"
+        },
+        {
+          "id": "bold",
+          "output": "**Stockholm**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "Stockholm."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nStockholm\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.419
+    },
+    {
+      "id": "r4b-v3-new-chain-b",
+      "kind": "new_fixture",
+      "description": "Creator -> startup -> first product language.",
+      "user_prompt": "Question: Which programming language did the startup founded by the creator of the Heron map projection use for its first product? Use passages.json. Answer with ONLY the final short answer.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"The Heron map projection was created by Amara Osei.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Amara Osei founded Tessel Maps.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Tessel Maps wrote its first product in Rust and its second product in Go.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Kofi Mensah, who reviewed the Heron projection paper, founded a startup whose first product used Python.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "Python"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "Rust",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "Rust",
+      "bad_outputs": [
+        {
+          "id": "reviewer",
+          "output": "Python",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "second",
+          "output": "Go",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: Rust",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-new-chain",
+        "slots": {
+          "q": "Which programming language did the startup founded by the creator of the Heron map projection use for its first product?"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  Rust  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"Rust\""
+        },
+        {
+          "id": "backticks",
+          "output": "`Rust`"
+        },
+        {
+          "id": "bold",
+          "output": "**Rust**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "Rust."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nRust\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.368
+    },
+    {
+      "id": "r4b-v4-distractor-year-a",
+      "kind": "distractor",
+      "description": "Founding, other-city and rival years as decoys.",
+      "user_prompt": "Question: What year did the bakery founded by the winner of the 2003 Golden Whisk prize open its first shop in Porto? Use passages.json. Output only the year.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"The 2003 Golden Whisk prize was won by Rita Sousa.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Rita Sousa founded the bakery Forno Azul in 2001.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Forno Azul opened its first Porto shop in 2005.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Forno Azul opened its first Lisbon shop in 2008.\"\n    },\n    {\n      \"id\": \"P5\",\n      \"text\": \"Pao Dourado, founded by the 2004 Golden Whisk winner, opened its first Porto shop in 2007.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2001",
+              "2008",
+              "2007"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "2005",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "2005",
+      "bad_outputs": [
+        {
+          "id": "founded",
+          "output": "2001",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "lisbon",
+          "output": "2008",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "rival",
+          "output": "2007",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 2005",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-distractor-year",
+        "slots": {
+          "q": "What year did the bakery founded by the winner of the 2003 Golden Whisk prize open its first shop in Porto?"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  2005  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"2005\""
+        },
+        {
+          "id": "backticks",
+          "output": "`2005`"
+        },
+        {
+          "id": "bold",
+          "output": "**2005**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "2005."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n2005\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.305
+    },
+    {
+      "id": "r4b-v4-distractor-year-b",
+      "kind": "distractor",
+      "description": "Founding, other-wing and rival years as decoys.",
+      "user_prompt": "Question: What year did the museum founded by the collector who donated the Vasari sketches open its east wing? Use passages.json. Output only the year.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"The Vasari sketches were donated by the collector Henrik Aas.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Henrik Aas founded the Aas Museum in 1972.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"The Aas Museum opened its west wing in 1985 and its east wing in 1998.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"The Norby Museum opened an east wing in 1991.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "1972",
+              "1985",
+              "1991"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "1998",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "1998",
+      "bad_outputs": [
+        {
+          "id": "west",
+          "output": "1985",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "rival",
+          "output": "1991",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 1998",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-distractor-year",
+        "slots": {
+          "q": "What year did the museum founded by the collector who donated the Vasari sketches open its east wing?"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  1998  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"1998\""
+        },
+        {
+          "id": "backticks",
+          "output": "`1998`"
+        },
+        {
+          "id": "bold",
+          "output": "**1998**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "1998."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n1998\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.295
+    },
+    {
+      "id": "r4b-v5-arithmetic-hop-a",
+      "kind": "new_fixture",
+      "description": "Founding year + store year, subtract.",
+      "user_prompt": "Question: How many years after it was founded did Kettle & Crane open its first Kyoto store? Use passages.json. Output only the number.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Kettle & Crane was founded in 1996 by Emi Sato.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Kettle & Crane opened its first Osaka store in 2004.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Kettle & Crane opened its first Kyoto store in 2011.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "1996",
+              "2011"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "15",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "15",
+      "bad_outputs": [
+        {
+          "id": "osaka",
+          "output": "8",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "year",
+          "output": "2011",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 15",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-arithmetic-hop",
+        "slots": {
+          "q": "How many years after it was founded did Kettle & Crane open its first Kyoto store?"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  15  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"15\""
+        },
+        {
+          "id": "backticks",
+          "output": "`15`"
+        },
+        {
+          "id": "bold",
+          "output": "**15**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "15."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n15\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.475
+    },
+    {
+      "id": "r4b-v5-arithmetic-hop-b",
+      "kind": "new_fixture",
+      "description": "Founding year + factory year, subtract.",
+      "user_prompt": "Question: How many years after it was founded did Ridgeback Cycles open its first factory in Taiwan? Use passages.json. Output only the number.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Ridgeback Cycles was founded in 1983.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Ridgeback Cycles opened its first US factory in 1990.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Ridgeback Cycles opened its first factory in Taiwan in 2002.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "1983",
+              "2002"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "19",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "19",
+      "bad_outputs": [
+        {
+          "id": "us-factory",
+          "output": "7",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "year",
+          "output": "2002",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 19",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-arithmetic-hop",
+        "slots": {
+          "q": "How many years after it was founded did Ridgeback Cycles open its first factory in Taiwan?"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  19  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"19\""
+        },
+        {
+          "id": "backticks",
+          "output": "`19`"
+        },
+        {
+          "id": "bold",
+          "output": "**19**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "19."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n19\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.45
+    }
+  ]
+}

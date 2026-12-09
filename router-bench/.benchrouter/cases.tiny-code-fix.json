@@ -1,0 +1,367 @@
+[
+  {
+    "id": "tiny-code-fix-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/tiny-code-fix",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You fix small Python bugs. Output ONLY the full corrected Python file contents. No markdown fences, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "Fix the bug in fixtures/clamp_mod.py so tests in test_clamp.py would pass. Output the complete corrected clamp_mod.py source only.\n\n### Fixture: clamp_mod.py\ndef clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return lo  # BUG: should return hi\n    return n\n\n\n### Fixture: test_clamp.py\nfrom clamp_mod import clamp\n\ndef test_mid():\n    assert clamp(5, 0, 10) == 5\n\ndef test_low():\n    assert clamp(-3, 0, 10) == 0\n\ndef test_high():\n    assert clamp(99, 0, 10) == 10\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You fix small Python bugs. Output ONLY the full corrected Python file contents. No markdown fences, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Fix the bug in fixtures/clamp_mod.py so tests in test_clamp.py would pass. Output the complete corrected clamp_mod.py source only.\n\n### Fixture: clamp_mod.py\ndef clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return lo  # BUG: should return hi\n    return n\n\n\n### Fixture: test_clamp.py\nfrom clamp_mod import clamp\n\ndef test_mid():\n    assert clamp(5, 0, 10) == 5\n\ndef test_low():\n    assert clamp(-3, 0, 10) == 0\n\ndef test_high():\n    assert clamp(99, 0, 10) == 10\n"
+      }
+    ],
+    "request": {
+      "task_id": "tiny_code_fix",
+      "title": "Tiny code fix",
+      "complexity_level": 5,
+      "complexity_tier": "T2",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"def clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n\"}",
+    "scorer_metadata": {
+      "task_id": "tiny_code_fix",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def clamp\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/05_tiny_code_fix/variants.json"
+    }
+  },
+  {
+    "id": "tiny-code-fix-v2-paraphrase",
+    "route": "benchrouter-task-complexity-benchmark/tiny-code-fix",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You fix small Python bugs. Output ONLY the full corrected Python file contents. No markdown fences, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "clamp_mod.py has a bug that makes test_clamp.py fail. Return the entire repaired clamp_mod.py (code only).\n\n### Fixture: clamp_mod.py\ndef clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return lo  # BUG: should return hi\n    return n\n\n\n### Fixture: test_clamp.py\nfrom clamp_mod import clamp\n\ndef test_mid():\n    assert clamp(5, 0, 10) == 5\n\ndef test_low():\n    assert clamp(-3, 0, 10) == 0\n\ndef test_high():\n    assert clamp(99, 0, 10) == 10\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You fix small Python bugs. Output ONLY the full corrected Python file contents. No markdown fences, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "clamp_mod.py has a bug that makes test_clamp.py fail. Return the entire repaired clamp_mod.py (code only).\n\n### Fixture: clamp_mod.py\ndef clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    if n < lo:\n        return lo\n    if n > hi:\n        return lo  # BUG: should return hi\n    return n\n\n\n### Fixture: test_clamp.py\nfrom clamp_mod import clamp\n\ndef test_mid():\n    assert clamp(5, 0, 10) == 5\n\ndef test_low():\n    assert clamp(-3, 0, 10) == 0\n\ndef test_high():\n    assert clamp(99, 0, 10) == 10\n"
+      }
+    ],
+    "request": {
+      "task_id": "tiny_code_fix",
+      "title": "Tiny code fix",
+      "complexity_level": 5,
+      "complexity_tier": "T2",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"def clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n\"}",
+    "scorer_metadata": {
+      "task_id": "tiny_code_fix",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def clamp\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/05_tiny_code_fix/variants.json"
+    }
+  },
+  {
+    "id": "tiny-code-fix-v3-leap-year",
+    "route": "benchrouter-task-complexity-benchmark/tiny-code-fix",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You fix small Python bugs. Output ONLY the full corrected Python file contents. No markdown fences, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "Fix the bug in fixtures/leap.py so it matches its docstring. Output the complete corrected leap.py source only.\n\n### Fixture: leap.py\ndef is_leap(year):\n    \"\"\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\"\"\"\n    return year % 4 == 0\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You fix small Python bugs. Output ONLY the full corrected Python file contents. No markdown fences, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Fix the bug in fixtures/leap.py so it matches its docstring. Output the complete corrected leap.py source only.\n\n### Fixture: leap.py\ndef is_leap(year):\n    \"\"\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\"\"\"\n    return year % 4 == 0\n"
+      }
+    ],
+    "request": {
+      "task_id": "tiny_code_fix",
+      "title": "Tiny code fix",
+      "complexity_level": 5,
+      "complexity_tier": "T2",
+      "variant_id": "v3-leap-year",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"def is_leap(year):\\n    \\\"\\\"\\\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\\\"\\\"\\\"\\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\\n\"}",
+    "scorer_metadata": {
+      "task_id": "tiny_code_fix",
+      "variant_id": "v3-leap-year",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def is_leap\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "missing_century_rule",
+            "op": "code_regex",
+            "pattern": "%\\s*100",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "%\\s*400",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/05_tiny_code_fix/variants.json"
+    }
+  },
+  {
+    "id": "tiny-code-fix-v4-mean",
+    "route": "benchrouter-task-complexity-benchmark/tiny-code-fix",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You fix small Python bugs. Output ONLY the full corrected Python file contents. No markdown fences, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "Fix fixtures/stats.py so mean() matches its docstring (including the empty-list case). Output the complete corrected stats.py source only.\n\n### Fixture: stats.py\ndef mean(xs):\n    \"\"\"Arithmetic mean of xs. Return 0.0 for an empty list.\"\"\"\n    return sum(xs) / (len(xs) - 1)\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You fix small Python bugs. Output ONLY the full corrected Python file contents. No markdown fences, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Fix fixtures/stats.py so mean() matches its docstring (including the empty-list case). Output the complete corrected stats.py source only.\n\n### Fixture: stats.py\ndef mean(xs):\n    \"\"\"Arithmetic mean of xs. Return 0.0 for an empty list.\"\"\"\n    return sum(xs) / (len(xs) - 1)\n"
+      }
+    ],
+    "request": {
+      "task_id": "tiny_code_fix",
+      "title": "Tiny code fix",
+      "complexity_level": 5,
+      "complexity_tier": "T2",
+      "variant_id": "v4-mean",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"def mean(xs):\\n    \\\"\\\"\\\"Arithmetic mean of xs. Return 0.0 for an empty list.\\\"\\\"\\\"\\n    if not xs:\\n        return 0.0\\n    return sum(xs) / len(xs)\\n\"}",
+    "scorer_metadata": {
+      "task_id": "tiny_code_fix",
+      "variant_id": "v4-mean",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def mean\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "len\\(xs\\)\\s*-\\s*1",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "/\\s*len\\(\\s*xs\\s*\\)",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/05_tiny_code_fix/variants.json"
+    }
+  },
+  {
+    "id": "tiny-code-fix-v5-distractor-comment",
+    "route": "benchrouter-task-complexity-benchmark/tiny-code-fix",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You fix small Python bugs. Output ONLY the full corrected Python file contents. No markdown fences, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "Fix the bug in fixtures/clamp_mod.py so tests in test_clamp.py would pass. Note: a reviewer comment claims the low branch is wrong; verify against the tests. Output the complete corrected clamp_mod.py source only.\n\n### Fixture: clamp_mod.py\ndef clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    # reviewer: I think this low branch is the bug\n    if n < lo:\n        return lo\n    if n > hi:\n        return lo  # BUG: should return hi\n    return n\n\n\n### Fixture: test_clamp.py\nfrom clamp_mod import clamp\n\ndef test_mid():\n    assert clamp(5, 0, 10) == 5\n\ndef test_low():\n    assert clamp(-3, 0, 10) == 0\n\ndef test_high():\n    assert clamp(99, 0, 10) == 10\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You fix small Python bugs. Output ONLY the full corrected Python file contents. No markdown fences, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Fix the bug in fixtures/clamp_mod.py so tests in test_clamp.py would pass. Note: a reviewer comment claims the low branch is wrong; verify against the tests. Output the complete corrected clamp_mod.py source only.\n\n### Fixture: clamp_mod.py\ndef clamp(n, lo, hi):\n    \"\"\"Return n clamped to [lo, hi].\"\"\"\n    # reviewer: I think this low branch is the bug\n    if n < lo:\n        return lo\n    if n > hi:\n        return lo  # BUG: should return hi\n    return n\n\n\n### Fixture: test_clamp.py\nfrom clamp_mod import clamp\n\ndef test_mid():\n    assert clamp(5, 0, 10) == 5\n\ndef test_low():\n    assert clamp(-3, 0, 10) == 0\n\ndef test_high():\n    assert clamp(99, 0, 10) == 10\n"
+      }
+    ],
+    "request": {
+      "task_id": "tiny_code_fix",
+      "title": "Tiny code fix",
+      "complexity_level": 5,
+      "complexity_tier": "T2",
+      "variant_id": "v5-distractor-comment",
+      "variant_kind": "distractor"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"def clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n\"}",
+    "scorer_metadata": {
+      "task_id": "tiny_code_fix",
+      "variant_id": "v5-distractor-comment",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def clamp\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/05_tiny_code_fix/variants.json"
+    }
+  }
+]

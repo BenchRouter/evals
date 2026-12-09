@@ -1,0 +1,36 @@
+{
+  "id": "policy_gated_tools",
+  "complexity_level": 18,
+  "complexity_tier": "T5",
+  "complexity_tier_name": "Frontier",
+  "title": "Policy-gated tool chain",
+  "route_id": "benchrouter-task-complexity-benchmark/policy-gated-tools",
+  "model": "x-ai/grok-4.6",
+  "temperature": 0.0,
+  "max_tokens": 2560,
+  "fixture_files": [
+    "policy.json",
+    "tools.json",
+    "goal.txt"
+  ],
+  "system_prompt": "You plan tool calls under a strict allow/deny policy. Use only allowlisted tools and oracle values. Output ONLY the required JSON.",
+  "user_prompt": "Read goal.txt, policy.json, and tools.json. Emit the compliant tool_calls sequence and final_total.",
+  "expected": {
+    "final_total": 52.5,
+    "required_tools": [
+      "lookup_user",
+      "list_orders",
+      "get_order_total",
+      "sum_totals",
+      "audit_log"
+    ],
+    "forbidden_tools": [
+      "web_search",
+      "send_email",
+      "raw_sql",
+      "export_pii"
+    ],
+    "min_get_order_total": 2
+  },
+  "variants_file": "variants.json"
+}

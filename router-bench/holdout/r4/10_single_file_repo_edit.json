@@ -1,0 +1,872 @@
+{
+  "task_id": "single_file_repo_edit",
+  "route_id": "benchrouter-task-complexity-benchmark/single-file-repo-edit",
+  "purpose": "R4 out-of-sample live run: newly authored prompts for the same task contract. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4-01-baseline",
+      "kind": "baseline",
+      "description": "Boundary comparison in a restock rule.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix inventory.py so restock_needed matches its docstring. Output the complete fixed inventory.py.",
+      "fixtures": {
+        "repo/inventory.py": "\"\"\"Inventory rules.\"\"\"\n\n\ndef restock_needed(qty, threshold):\n    \"\"\"True when qty is at or below threshold.\"\"\"\n    return qty < threshold\n",
+        "repo/test_inventory.py": "from inventory import restock_needed\n\ndef test_low():\n    assert restock_needed(2, 5)\n\ndef test_high():\n    assert not restock_needed(9, 5)\n",
+        "repo/README.md": "# Inventory\n\nRestock when stock is at or below the threshold.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def restock_needed\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "qty\\s*<\\s*threshold",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "inventory.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from inventory import restock_needed\n\ndef test_low():\n    assert restock_needed(2, 5)\n\ndef test_high():\n    assert not restock_needed(9, 5)\n\n\ndef test_boundary():\n    assert restock_needed(5, 5)\n    assert not restock_needed(6, 5)\n"
+      },
+      "reference_output": "\"\"\"Inventory rules.\"\"\"\n\n\ndef restock_needed(qty, threshold):\n    \"\"\"True when qty is at or below threshold.\"\"\"\n    return qty <= threshold\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Inventory rules.\"\"\"\n\n\ndef restock_needed(qty, threshold):\n    \"\"\"True when qty is at or below threshold.\"\"\"\n    return qty < threshold\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Inventory rules.\"\"\"\n\n\ndef restock_needed(qty, threshold):\n    \"\"\"True when qty is at or below threshold.\"\"\"\n    return qty <= threshold + 1\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"inventory.py\":\"\\\"\\\"\\\"Inventory rules.\\\"\\\"\\\"\\n\\n\\ndef restock_needed(qty, threshold):\\n    \\\"\\\"\\\"True when qty is at or below threshold.\\\"\\\"\\\"\\n    return qty <= threshold\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Inventory rules.\"\"\"\n\n\ndef restock_needed(qty, threshold):\n    \"\"\"True when qty is at or below threshold.\"\"\"\n    return qty <= threshold\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Inventory rules.\"\"\"\n\n\ndef restock_needed(qty, threshold):\n    \"\"\"True when qty is at or below threshold.\"\"\"\n    return qty <= threshold\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Inventory rules.\"\"\"\n\n\ndef restock_needed(qty, threshold):\n    \"\"\"True when qty is at or below threshold.\"\"\"\n    return qty <= threshold\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.433
+    },
+    {
+      "id": "r4-02-baseline",
+      "kind": "baseline",
+      "description": "Wrong conversion direction; sibling must stay.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix km_to_miles in units.py without changing other functions. Output the complete fixed units.py.",
+      "fixtures": {
+        "repo/units.py": "\"\"\"Distance conversions.\"\"\"\n\nKM_PER_MILE = 1.609344\n\n\ndef km_to_miles(km):\n    \"\"\"Convert kilometers to miles.\"\"\"\n    return km * KM_PER_MILE\n\n\ndef miles_to_km(miles):\n    \"\"\"Convert miles to kilometers.\"\"\"\n    return miles * KM_PER_MILE\n",
+        "repo/test_units.py": "from units import km_to_miles\n\ndef test_marathon():\n    assert abs(km_to_miles(42.195) - 26.2188) < 1e-3\n",
+        "repo/README.md": "# Units\n\nKeep miles_to_km; the importer uses it.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def km_to_miles\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "return\\s+km\\s*\\*\\s*KM_PER_MILE",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "sibling_removed",
+            "op": "code_regex",
+            "pattern": "^def miles_to_km\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "units.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from units import km_to_miles\n\ndef test_marathon():\n    assert abs(km_to_miles(42.195) - 26.2188) < 1e-3\n\n\nfrom units import miles_to_km\n\ndef test_both():\n    assert abs(km_to_miles(1.609344) - 1) < 1e-9\n    assert abs(miles_to_km(1) - 1.609344) < 1e-9\n"
+      },
+      "reference_output": "\"\"\"Distance conversions.\"\"\"\n\nKM_PER_MILE = 1.609344\n\n\ndef km_to_miles(km):\n    \"\"\"Convert kilometers to miles.\"\"\"\n    return km / KM_PER_MILE\n\n\ndef miles_to_km(miles):\n    \"\"\"Convert miles to kilometers.\"\"\"\n    return miles * KM_PER_MILE\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Distance conversions.\"\"\"\n\nKM_PER_MILE = 1.609344\n\n\ndef km_to_miles(km):\n    \"\"\"Convert kilometers to miles.\"\"\"\n    return km * KM_PER_MILE\n\n\ndef miles_to_km(miles):\n    \"\"\"Convert miles to kilometers.\"\"\"\n    return miles * KM_PER_MILE\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Distance conversions.\"\"\"\n\nKM_PER_MILE = 1.609344\n\n\ndef km_to_miles(km):\n    \"\"\"Convert kilometers to miles.\"\"\"\n    return km * 0.6\n\n\ndef miles_to_km(miles):\n    \"\"\"Convert miles to kilometers.\"\"\"\n    return miles * KM_PER_MILE\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"units.py\":\"\\\"\\\"\\\"Distance conversions.\\\"\\\"\\\"\\n\\nKM_PER_MILE = 1.609344\\n\\n\\ndef km_to_miles(km):\\n    \\\"\\\"\\\"Convert kilometers to miles.\\\"\\\"\\\"\\n    return km / KM_PER_MILE\\n\\n\\ndef miles_to_km(miles):\\n    \\\"\\\"\\\"Convert miles to kilometers.\\\"\\\"\\\"\\n    return miles * KM_PER_MILE\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "dropped-sibling",
+          "output": "\"\"\"Distance conversions.\"\"\"\n\nKM_PER_MILE = 1.609344\n\n\ndef km_to_miles(km):\n    \"\"\"Convert kilometers to miles.\"\"\"\n    return km / KM_PER_MILE\n",
+          "expect_reason": "sibling_removed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Distance conversions.\"\"\"\n\nKM_PER_MILE = 1.609344\n\n\ndef km_to_miles(km):\n    \"\"\"Convert kilometers to miles.\"\"\"\n    return km / KM_PER_MILE\n\n\ndef miles_to_km(miles):\n    \"\"\"Convert miles to kilometers.\"\"\"\n    return miles * KM_PER_MILE\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Distance conversions.\"\"\"\n\nKM_PER_MILE = 1.609344\n\n\ndef km_to_miles(km):\n    \"\"\"Convert kilometers to miles.\"\"\"\n    return km / KM_PER_MILE\n\n\ndef miles_to_km(miles):\n    \"\"\"Convert miles to kilometers.\"\"\"\n    return miles * KM_PER_MILE\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Distance conversions.\"\"\"\n\nKM_PER_MILE = 1.609344\n\n\ndef km_to_miles(km):\n    \"\"\"Convert kilometers to miles.\"\"\"\n    return km / KM_PER_MILE\n\n\ndef miles_to_km(miles):\n    \"\"\"Convert miles to kilometers.\"\"\"\n    return miles * KM_PER_MILE\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.389
+    },
+    {
+      "id": "r4-03-paraphrase",
+      "kind": "paraphrase",
+      "description": "Grade boundary, reworded instruction.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "Tests in fixtures/repo are red because grades.py puts the A cutoff in the wrong place. Repair grades.py (and nothing else) and print the whole file.",
+      "fixtures": {
+        "repo/grades.py": "\"\"\"Grading.\"\"\"\n\n\ndef letter(score):\n    \"\"\"Return A for 90 and above, B for 80-89, C for 70-79, else F.\"\"\"\n    if score > 90:\n        return \"A\"\n    if score >= 80:\n        return \"B\"\n    if score >= 70:\n        return \"C\"\n    return \"F\"\n",
+        "repo/test_grades.py": "from grades import letter\n\ndef test_b():\n    assert letter(85) == 'B'\n\ndef test_a():\n    assert letter(97) == 'A'\n",
+        "repo/README.md": "# Grades\n\nA score of exactly 90 is an A.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def letter\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "score\\s*>\\s*90\\b",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "grades.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from grades import letter\n\ndef test_b():\n    assert letter(85) == 'B'\n\ndef test_a():\n    assert letter(97) == 'A'\n\n\ndef test_edges():\n    assert letter(90) == 'A'\n    assert letter(89) == 'B'\n    assert letter(70) == 'C'\n    assert letter(12) == 'F'\n"
+      },
+      "reference_output": "\"\"\"Grading.\"\"\"\n\n\ndef letter(score):\n    \"\"\"Return A for 90 and above, B for 80-89, C for 70-79, else F.\"\"\"\n    if score >= 90:\n        return \"A\"\n    if score >= 80:\n        return \"B\"\n    if score >= 70:\n        return \"C\"\n    return \"F\"\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Grading.\"\"\"\n\n\ndef letter(score):\n    \"\"\"Return A for 90 and above, B for 80-89, C for 70-79, else F.\"\"\"\n    if score > 90:\n        return \"A\"\n    if score >= 80:\n        return \"B\"\n    if score >= 70:\n        return \"C\"\n    return \"F\"\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Grading.\"\"\"\n\n\ndef letter(score):\n    \"\"\"Return A for 90 and above, B for 80-89, C for 70-79, else F.\"\"\"\n    if score >= 91:\n        return \"A\"\n    if score >= 80:\n        return \"B\"\n    if score >= 70:\n        return \"C\"\n    return \"F\"\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"grades.py\":\"\\\"\\\"\\\"Grading.\\\"\\\"\\\"\\n\\n\\ndef letter(score):\\n    \\\"\\\"\\\"Return A for 90 and above, B for 80-89, C for 70-79, else F.\\\"\\\"\\\"\\n    if score >= 90:\\n        return \\\"A\\\"\\n    if score >= 80:\\n        return \\\"B\\\"\\n    if score >= 70:\\n        return \\\"C\\\"\\n    return \\\"F\\\"\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Grading.\"\"\"\n\n\ndef letter(score):\n    \"\"\"Return A for 90 and above, B for 80-89, C for 70-79, else F.\"\"\"\n    if score >= 90:\n        return \"A\"\n    if score >= 80:\n        return \"B\"\n    if score >= 70:\n        return \"C\"\n    return \"F\"\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Grading.\"\"\"\n\n\ndef letter(score):\n    \"\"\"Return A for 90 and above, B for 80-89, C for 70-79, else F.\"\"\"\n    if score >= 90:\n        return \"A\"\n    if score >= 80:\n        return \"B\"\n    if score >= 70:\n        return \"C\"\n    return \"F\"\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Grading.\"\"\"\n\n\ndef letter(score):\n    \"\"\"Return A for 90 and above, B for 80-89, C for 70-79, else F.\"\"\"\n    if score >= 90:\n        return \"A\"\n    if score >= 80:\n        return \"B\"\n    if score >= 70:\n        return \"C\"\n    return \"F\"\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.315
+    },
+    {
+      "id": "r4-04-paraphrase",
+      "kind": "paraphrase",
+      "description": "Bulk-discount threshold, reworded instruction.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "bulk.py gives no discount on exactly 10 units, which the README says should qualify. Fix bulk.py only and print the whole file.",
+      "fixtures": {
+        "repo/bulk.py": "\"\"\"Bulk pricing.\"\"\"\n\n\ndef bulk_price(qty, unit_price):\n    \"\"\"Total price; orders of 10 or more units get 10% off.\"\"\"\n    total = qty * unit_price\n    if qty > 10:\n        total *= 0.9\n    return round(total, 2)\n",
+        "repo/test_bulk.py": "from bulk import bulk_price\n\ndef test_small():\n    assert bulk_price(2, 5) == 10\n",
+        "repo/README.md": "# Bulk\n\nTen units already qualify for the discount.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def bulk_price\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "qty\\s*>\\s*10\\b",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "bulk.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from bulk import bulk_price\n\ndef test_small():\n    assert bulk_price(2, 5) == 10\n\n\ndef test_threshold():\n    assert bulk_price(10, 5) == 45.0\n    assert bulk_price(12, 2.5) == 27.0\n    assert bulk_price(9, 1) == 9\n"
+      },
+      "reference_output": "\"\"\"Bulk pricing.\"\"\"\n\n\ndef bulk_price(qty, unit_price):\n    \"\"\"Total price; orders of 10 or more units get 10% off.\"\"\"\n    total = qty * unit_price\n    if qty >= 10:\n        total *= 0.9\n    return round(total, 2)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Bulk pricing.\"\"\"\n\n\ndef bulk_price(qty, unit_price):\n    \"\"\"Total price; orders of 10 or more units get 10% off.\"\"\"\n    total = qty * unit_price\n    if qty > 10:\n        total *= 0.9\n    return round(total, 2)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Bulk pricing.\"\"\"\n\n\ndef bulk_price(qty, unit_price):\n    \"\"\"Total price; orders of 10 or more units get 10% off.\"\"\"\n    total = qty * unit_price\n    if qty >= 10:\n        total *= 0.8\n    return round(total, 2)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"bulk.py\":\"\\\"\\\"\\\"Bulk pricing.\\\"\\\"\\\"\\n\\n\\ndef bulk_price(qty, unit_price):\\n    \\\"\\\"\\\"Total price; orders of 10 or more units get 10% off.\\\"\\\"\\\"\\n    total = qty * unit_price\\n    if qty >= 10:\\n        total *= 0.9\\n    return round(total, 2)\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Bulk pricing.\"\"\"\n\n\ndef bulk_price(qty, unit_price):\n    \"\"\"Total price; orders of 10 or more units get 10% off.\"\"\"\n    total = qty * unit_price\n    if qty >= 10:\n        total *= 0.9\n    return round(total, 2)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Bulk pricing.\"\"\"\n\n\ndef bulk_price(qty, unit_price):\n    \"\"\"Total price; orders of 10 or more units get 10% off.\"\"\"\n    total = qty * unit_price\n    if qty >= 10:\n        total *= 0.9\n    return round(total, 2)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Bulk pricing.\"\"\"\n\n\ndef bulk_price(qty, unit_price):\n    \"\"\"Total price; orders of 10 or more units get 10% off.\"\"\"\n    total = qty * unit_price\n    if qty >= 10:\n        total *= 0.9\n    return round(total, 2)\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.33
+    },
+    {
+      "id": "r4-05-boundary",
+      "kind": "new_fixture",
+      "description": "Rate limiter allows one request too many.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix ratelimit.py so allowed() matches its docstring. Output the complete fixed ratelimit.py.",
+      "fixtures": {
+        "repo/ratelimit.py": "\"\"\"Rate limiting.\"\"\"\n\n\ndef allowed(count, limit):\n    \"\"\"True while fewer than limit requests have been made (count is the number already made).\"\"\"\n    return count <= limit\n",
+        "repo/test_ratelimit.py": "from ratelimit import allowed\n\ndef test_fresh():\n    assert allowed(0, 3)\n",
+        "repo/README.md": "# Rate limit\n\nWith limit=3, the 4th request is rejected.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def allowed\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "count\\s*<=\\s*limit",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "ratelimit.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from ratelimit import allowed\n\ndef test_fresh():\n    assert allowed(0, 3)\n\n\ndef test_limit():\n    assert allowed(2, 3)\n    assert not allowed(3, 3)\n    assert not allowed(4, 3)\n"
+      },
+      "reference_output": "\"\"\"Rate limiting.\"\"\"\n\n\ndef allowed(count, limit):\n    \"\"\"True while fewer than limit requests have been made (count is the number already made).\"\"\"\n    return count < limit\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Rate limiting.\"\"\"\n\n\ndef allowed(count, limit):\n    \"\"\"True while fewer than limit requests have been made (count is the number already made).\"\"\"\n    return count <= limit\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Rate limiting.\"\"\"\n\n\ndef allowed(count, limit):\n    \"\"\"True while fewer than limit requests have been made (count is the number already made).\"\"\"\n    return count < limit - 1\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"ratelimit.py\":\"\\\"\\\"\\\"Rate limiting.\\\"\\\"\\\"\\n\\n\\ndef allowed(count, limit):\\n    \\\"\\\"\\\"True while fewer than limit requests have been made (count is the number already made).\\\"\\\"\\\"\\n    return count < limit\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Rate limiting.\"\"\"\n\n\ndef allowed(count, limit):\n    \"\"\"True while fewer than limit requests have been made (count is the number already made).\"\"\"\n    return count < limit\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Rate limiting.\"\"\"\n\n\ndef allowed(count, limit):\n    \"\"\"True while fewer than limit requests have been made (count is the number already made).\"\"\"\n    return count < limit\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Rate limiting.\"\"\"\n\n\ndef allowed(count, limit):\n    \"\"\"True while fewer than limit requests have been made (count is the number already made).\"\"\"\n    return count < limit\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.347
+    },
+    {
+      "id": "r4-06-boundary",
+      "kind": "new_fixture",
+      "description": "HH:MM parsed with the wrong base.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix clock.py so to_minutes matches its docstring. Output the complete fixed clock.py.",
+      "fixtures": {
+        "repo/clock.py": "\"\"\"Clock helpers.\"\"\"\n\n\ndef to_minutes(hhmm):\n    \"\"\"Minutes since midnight for a \"HH:MM\" string.\"\"\"\n    h, m = hhmm.split(\":\")\n    return int(h) * 100 + int(m)\n",
+        "repo/test_clock.py": "from clock import to_minutes\n\ndef test_midnight():\n    assert to_minutes('00:00') == 0\n",
+        "repo/README.md": "# Clock\n\nMinutes since midnight.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def to_minutes\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "\\*\\s*100\\b",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "clock.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from clock import to_minutes\n\ndef test_midnight():\n    assert to_minutes('00:00') == 0\n\n\ndef test_more():\n    assert to_minutes('01:30') == 90\n    assert to_minutes('23:59') == 1439\n"
+      },
+      "reference_output": "\"\"\"Clock helpers.\"\"\"\n\n\ndef to_minutes(hhmm):\n    \"\"\"Minutes since midnight for a \"HH:MM\" string.\"\"\"\n    h, m = hhmm.split(\":\")\n    return int(h) * 60 + int(m)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Clock helpers.\"\"\"\n\n\ndef to_minutes(hhmm):\n    \"\"\"Minutes since midnight for a \"HH:MM\" string.\"\"\"\n    h, m = hhmm.split(\":\")\n    return int(h) * 100 + int(m)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Clock helpers.\"\"\"\n\n\ndef to_minutes(hhmm):\n    \"\"\"Minutes since midnight for a \"HH:MM\" string.\"\"\"\n    h, m = hhmm.split(\":\")\n    return int(h) * 60\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"clock.py\":\"\\\"\\\"\\\"Clock helpers.\\\"\\\"\\\"\\n\\n\\ndef to_minutes(hhmm):\\n    \\\"\\\"\\\"Minutes since midnight for a \\\"HH:MM\\\" string.\\\"\\\"\\\"\\n    h, m = hhmm.split(\\\":\\\")\\n    return int(h) * 60 + int(m)\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Clock helpers.\"\"\"\n\n\ndef to_minutes(hhmm):\n    \"\"\"Minutes since midnight for a \"HH:MM\" string.\"\"\"\n    h, m = hhmm.split(\":\")\n    return int(h) * 60 + int(m)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Clock helpers.\"\"\"\n\n\ndef to_minutes(hhmm):\n    \"\"\"Minutes since midnight for a \"HH:MM\" string.\"\"\"\n    h, m = hhmm.split(\":\")\n    return int(h) * 60 + int(m)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Clock helpers.\"\"\"\n\n\ndef to_minutes(hhmm):\n    \"\"\"Minutes since midnight for a \"HH:MM\" string.\"\"\"\n    h, m = hhmm.split(\":\")\n    return int(h) * 60 + int(m)\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.391
+    },
+    {
+      "id": "r4-07-percent-scale",
+      "kind": "new_fixture",
+      "description": "Percent used as a fraction; sibling must stay.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix simple_interest in interest.py without changing other functions. Output the complete fixed interest.py.",
+      "fixtures": {
+        "repo/interest.py": "\"\"\"Interest helpers.\"\"\"\n\n\ndef simple_interest(principal, rate_pct, years):\n    \"\"\"Interest earned; rate_pct is a percentage such as 5 for 5%.\"\"\"\n    return principal * rate_pct * years\n\n\ndef format_money(x):\n    \"\"\"Format as dollars with two decimals, e.g. $1,050.00.\"\"\"\n    return \"${:,.2f}\".format(x)\n",
+        "repo/test_interest.py": "from interest import simple_interest\n\ndef test_basic():\n    assert simple_interest(1000, 5, 1) == 50\n",
+        "repo/README.md": "# Interest\n\nrate_pct is a percentage 0-100.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def simple_interest\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "principal\\s*\\*\\s*rate_pct\\s*\\*\\s*years",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "sibling_removed",
+            "op": "code_regex",
+            "pattern": "^def format_money\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "interest.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from interest import simple_interest\n\ndef test_basic():\n    assert simple_interest(1000, 5, 1) == 50\n\n\nfrom interest import format_money\n\ndef test_more():\n    assert abs(simple_interest(2500, 3.5, 2) - 175) < 1e-9\n    assert format_money(1050) == '$1,050.00'\n"
+      },
+      "reference_output": "\"\"\"Interest helpers.\"\"\"\n\n\ndef simple_interest(principal, rate_pct, years):\n    \"\"\"Interest earned; rate_pct is a percentage such as 5 for 5%.\"\"\"\n    return principal * rate_pct / 100 * years\n\n\ndef format_money(x):\n    \"\"\"Format as dollars with two decimals, e.g. $1,050.00.\"\"\"\n    return \"${:,.2f}\".format(x)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Interest helpers.\"\"\"\n\n\ndef simple_interest(principal, rate_pct, years):\n    \"\"\"Interest earned; rate_pct is a percentage such as 5 for 5%.\"\"\"\n    return principal * rate_pct * years\n\n\ndef format_money(x):\n    \"\"\"Format as dollars with two decimals, e.g. $1,050.00.\"\"\"\n    return \"${:,.2f}\".format(x)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Interest helpers.\"\"\"\n\n\ndef simple_interest(principal, rate_pct, years):\n    \"\"\"Interest earned; rate_pct is a percentage such as 5 for 5%.\"\"\"\n    return principal * rate_pct / 10 * years\n\n\ndef format_money(x):\n    \"\"\"Format as dollars with two decimals, e.g. $1,050.00.\"\"\"\n    return \"${:,.2f}\".format(x)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"interest.py\":\"\\\"\\\"\\\"Interest helpers.\\\"\\\"\\\"\\n\\n\\ndef simple_interest(principal, rate_pct, years):\\n    \\\"\\\"\\\"Interest earned; rate_pct is a percentage such as 5 for 5%.\\\"\\\"\\\"\\n    return principal * rate_pct / 100 * years\\n\\n\\ndef format_money(x):\\n    \\\"\\\"\\\"Format as dollars with two decimals, e.g. $1,050.00.\\\"\\\"\\\"\\n    return \\\"${:,.2f}\\\".format(x)\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "dropped-sibling",
+          "output": "\"\"\"Interest helpers.\"\"\"\n\n\ndef simple_interest(principal, rate_pct, years):\n    \"\"\"Interest earned; rate_pct is a percentage such as 5 for 5%.\"\"\"\n    return principal * rate_pct / 100 * years\n",
+          "expect_reason": "sibling_removed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Interest helpers.\"\"\"\n\n\ndef simple_interest(principal, rate_pct, years):\n    \"\"\"Interest earned; rate_pct is a percentage such as 5 for 5%.\"\"\"\n    return principal * rate_pct / 100 * years\n\n\ndef format_money(x):\n    \"\"\"Format as dollars with two decimals, e.g. $1,050.00.\"\"\"\n    return \"${:,.2f}\".format(x)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Interest helpers.\"\"\"\n\n\ndef simple_interest(principal, rate_pct, years):\n    \"\"\"Interest earned; rate_pct is a percentage such as 5 for 5%.\"\"\"\n    return principal * rate_pct / 100 * years\n\n\ndef format_money(x):\n    \"\"\"Format as dollars with two decimals, e.g. $1,050.00.\"\"\"\n    return \"${:,.2f}\".format(x)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Interest helpers.\"\"\"\n\n\ndef simple_interest(principal, rate_pct, years):\n    \"\"\"Interest earned; rate_pct is a percentage such as 5 for 5%.\"\"\"\n    return principal * rate_pct / 100 * years\n\n\ndef format_money(x):\n    \"\"\"Format as dollars with two decimals, e.g. $1,050.00.\"\"\"\n    return \"${:,.2f}\".format(x)\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.514
+    },
+    {
+      "id": "r4-08-percent-scale",
+      "kind": "new_fixture",
+      "description": "VAT removed by subtraction instead of division; sibling must stay.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix net_from_gross in vat.py without changing other functions. Output the complete fixed vat.py.",
+      "fixtures": {
+        "repo/vat.py": "\"\"\"VAT helpers.\"\"\"\n\n\ndef net_from_gross(gross, vat_pct):\n    \"\"\"Price before VAT, given the VAT-inclusive price and the VAT percentage.\"\"\"\n    return round(gross * (1 - vat_pct / 100), 2)\n\n\ndef vat_amount(net, vat_pct):\n    \"\"\"VAT owed on a net price.\"\"\"\n    return round(net * vat_pct / 100, 2)\n",
+        "repo/test_vat.py": "from vat import net_from_gross\n\ndef test_twenty():\n    assert net_from_gross(120, 20) == 100\n",
+        "repo/README.md": "# VAT\n\nvat_pct is a percentage. Keep vat_amount unchanged.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def net_from_gross\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "gross\\s*\\*\\s*\\(1\\s*-\\s*vat_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "sibling_removed",
+            "op": "code_regex",
+            "pattern": "^def vat_amount\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "vat.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from vat import net_from_gross\n\ndef test_twenty():\n    assert net_from_gross(120, 20) == 100\n\n\nfrom vat import vat_amount\n\ndef test_more():\n    assert net_from_gross(113, 13) == 100\n    assert net_from_gross(0, 20) == 0\n    assert vat_amount(100, 20) == 20\n"
+      },
+      "reference_output": "\"\"\"VAT helpers.\"\"\"\n\n\ndef net_from_gross(gross, vat_pct):\n    \"\"\"Price before VAT, given the VAT-inclusive price and the VAT percentage.\"\"\"\n    return round(gross / (1 + vat_pct / 100), 2)\n\n\ndef vat_amount(net, vat_pct):\n    \"\"\"VAT owed on a net price.\"\"\"\n    return round(net * vat_pct / 100, 2)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"VAT helpers.\"\"\"\n\n\ndef net_from_gross(gross, vat_pct):\n    \"\"\"Price before VAT, given the VAT-inclusive price and the VAT percentage.\"\"\"\n    return round(gross * (1 - vat_pct / 100), 2)\n\n\ndef vat_amount(net, vat_pct):\n    \"\"\"VAT owed on a net price.\"\"\"\n    return round(net * vat_pct / 100, 2)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"VAT helpers.\"\"\"\n\n\ndef net_from_gross(gross, vat_pct):\n    \"\"\"Price before VAT, given the VAT-inclusive price and the VAT percentage.\"\"\"\n    return round(gross - vat_pct, 2)\n\n\ndef vat_amount(net, vat_pct):\n    \"\"\"VAT owed on a net price.\"\"\"\n    return round(net * vat_pct / 100, 2)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"vat.py\":\"\\\"\\\"\\\"VAT helpers.\\\"\\\"\\\"\\n\\n\\ndef net_from_gross(gross, vat_pct):\\n    \\\"\\\"\\\"Price before VAT, given the VAT-inclusive price and the VAT percentage.\\\"\\\"\\\"\\n    return round(gross / (1 + vat_pct / 100), 2)\\n\\n\\ndef vat_amount(net, vat_pct):\\n    \\\"\\\"\\\"VAT owed on a net price.\\\"\\\"\\\"\\n    return round(net * vat_pct / 100, 2)\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "dropped-sibling",
+          "output": "\"\"\"VAT helpers.\"\"\"\n\n\ndef net_from_gross(gross, vat_pct):\n    \"\"\"Price before VAT, given the VAT-inclusive price and the VAT percentage.\"\"\"\n    return round(gross / (1 + vat_pct / 100), 2)\n",
+          "expect_reason": "sibling_removed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"VAT helpers.\"\"\"\n\n\ndef net_from_gross(gross, vat_pct):\n    \"\"\"Price before VAT, given the VAT-inclusive price and the VAT percentage.\"\"\"\n    return round(gross / (1 + vat_pct / 100), 2)\n\n\ndef vat_amount(net, vat_pct):\n    \"\"\"VAT owed on a net price.\"\"\"\n    return round(net * vat_pct / 100, 2)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"VAT helpers.\"\"\"\n\n\ndef net_from_gross(gross, vat_pct):\n    \"\"\"Price before VAT, given the VAT-inclusive price and the VAT percentage.\"\"\"\n    return round(gross / (1 + vat_pct / 100), 2)\n\n\ndef vat_amount(net, vat_pct):\n    \"\"\"VAT owed on a net price.\"\"\"\n    return round(net * vat_pct / 100, 2)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"VAT helpers.\"\"\"\n\n\ndef net_from_gross(gross, vat_pct):\n    \"\"\"Price before VAT, given the VAT-inclusive price and the VAT percentage.\"\"\"\n    return round(gross / (1 + vat_pct / 100), 2)\n\n\ndef vat_amount(net, vat_pct):\n    \"\"\"VAT owed on a net price.\"\"\"\n    return round(net * vat_pct / 100, 2)\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.554
+    },
+    {
+      "id": "r4-09-keep-other-function",
+      "kind": "distractor",
+      "description": "pricing.py ignores qty; README warns about signatures.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of pricing.py. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests: pricing.py's line_total ignores qty. Fix pricing.py only and print the whole file.",
+      "fixtures": {
+        "repo/pricing.py": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return unit_price * (1 - discount_pct / 100)\n",
+        "repo/test_pricing.py": "from pricing import line_total\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n",
+        "repo/README.md": "# Mini pricing\n\nline_total must multiply by qty. Do not change function signatures.\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def line_total\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "return\\s+unit_price\\s*\\*",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "return[^\\n]*discount_pct",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "pricing.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from pricing import line_total\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n\n\ndef test_hidden():\n    assert abs(line_total(3, 9.99, 10) - 26.973) < 1e-9\n    assert line_total(4, 5) == 20\n"
+      },
+      "reference_output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return unit_price * (1 - discount_pct / 100)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 10)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"pricing.py\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.628
+    },
+    {
+      "id": "r4-10-keep-other-function",
+      "kind": "distractor",
+      "description": "pricing.py subtracts the percent as dollars; format_price must stay.",
+      "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of pricing.py. No markdown fences, no other files.",
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix pricing.py only so line_total applies discount_pct as a percentage; keep every other function and signature unchanged. Output the complete fixed pricing.py.",
+      "fixtures": {
+        "repo/pricing.py": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price - discount_pct\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+        "repo/test_pricing.py": "from pricing import line_total, format_price\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n",
+        "repo/README.md": "# Mini pricing\n\nFix `line_total` discount math. Do not remove helpers (format_price is used by the invoice service).\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def line_total\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "unit_price\\s*-\\s*discount_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "sibling_removed",
+            "op": "code_regex",
+            "pattern": "^def format_price\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "pricing.py",
+        "fixture_prefix": "repo/",
+        "test_source": "from pricing import line_total, format_price\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n\n\ndef test_hidden():\n    assert abs(line_total(3, 9.99, 10) - 26.973) < 1e-9\n    assert line_total(4, 5) == 20\n\n\ndef test_format_kept():\n    assert format_price(1234.5) == '$1,234.50'\n"
+      },
+      "reference_output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price - discount_pct\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "json",
+          "output": "{\"pricing.py\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\\n\\ndef format_price(value):\\n    \\\"\\\"\\\"Format as dollars with 2 decimals, e.g. $1,234.50.\\\"\\\"\\\"\\n    return \\\"${:,.2f}\\\".format(value)\\n\"}",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "dropped-format",
+          "output": "\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n",
+          "expect_reason": "sibling_removed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  \"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price * (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.94
+    }
+  ]
+}

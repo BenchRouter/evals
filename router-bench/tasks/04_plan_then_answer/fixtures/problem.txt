@@ -1,0 +1,1 @@
+A bin starts with 10 widgets. Each hour, 4 widgets are added and then 1 widget is removed for QA. After 8 hours, how many widgets are in the bin?

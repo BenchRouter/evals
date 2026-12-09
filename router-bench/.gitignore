@@ -1,0 +1,27 @@
+.env
+.env.local
+*.env
+!/.env.example
+results/*.jsonl
+results/*.json
+!results/.gitkeep
+# curated summaries that are meant to be committed
+!results/published/
+!results/published/**
+node_modules/
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.envrc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.DS_Store
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+results/router_bench/

@@ -1,0 +1,131 @@
+PASS | Across 50 synthetic tasks, per-task search found a cheaper model with an equal or better eval score on all 50, at a median 29× lower cost (23× in total). | computed (50, 50, 28.99295976759923, 23.17700638711469)
+PASS | On 400 held-out cases the search never saw, those picks passed 99.2% of calls against 99.5% for the incumbent—a difference we cannot tell from chance—at 4.4% of the cost per call and 2.6× faster median latency, while single cheap models used everywhere dropped to 94.8%–98.2% with large task-specific failures. | computed (400, 0.9916666666666667, 0.995, 0.043781818212345565, 2.5516453382084094, 0.9483333333333334, 0.9816666666666667)
+PASS | Filled marks: the 400 held-out cases, 3 runs each. | computed (400, 3)
+PASS | Passing all 32–85 selection cases is harder than passing 8 held-out cases | computed (32, 85, 8)
+PASS | Each dot is a model measured on the route's 40-case eval | computed 40
+PASS | on this route paying more buys more passes (38 of 40 cases at $0.0012, 39 at $0.0019, 40 at $0.0052) | computed (38, 40, 0.0011790000000000006, 39, 0.0019010000000000003, 40, 0.005185)
+PASS | BenchRouter selects DeepSeek V4.1 Flash, which passes all 40 cases, one more than the incumbent, at 19.3% of its cost | computed (40, 0.19347014925373138)
+PASS | ## 2. Fifty tasks, fifty cheaper models | computed (50, 50)
+PASS | The task gallery has 50 synthetic templates | computed 50
+PASS | Each has 32–85 selection cases (2,259 in total) | computed (32, 85, 2259)
+PASS | Each template got one BenchRouter search. | computed 1
+PASS | All 50 searches ran in one 13-hour window in November 2026 | computed (50, 12.974766388888888, datetime.datetime(2026, 11, 18, 18, 28, 26, 456000, tzinfo=datetime.timezone.utc))
+PASS | no stored result was reused. | computed 0
+PASS | The searches measured 83 models, 610 template–model pairs in all, and cost $9.28. | computed (83, 610, 9.283969)
+PASS | Cost and pass pattern for all 50 tasks on their selection cases | computed 50
+PASS | the dashed line is the median, 3.45%. | computed 0.03449134386062121
+PASS | Pass rate of the six models the searches measured on the most tasks | computed 6
+PASS | The bottom row marks the 14 tasks whose pick is another model | computed 14
+PASS | Claude Haiku 5.5 and Ling 3.0 Flash on 3 each | computed 3
+PASS | GLM 5.3 Flash and Gemma 4 31B on 2 each | computed 2
+PASS | Ling 3.0 Flash VL, MiMo V2.6 Flash, Gemini 3.5 Flash-Lite and GPT-6 Luna on 1 each | computed 1
+PASS | On 48 templates the pick passed every selection case. | computed 48
+PASS | On the other two, both judge-scored, the pick missed one case | computed (2, 2, 1)
+PASS | release-notes summary (42 of 43 against 39) | computed (42, 43, 39)
+PASS | search-query rewrite (39 of 40 against 34) | computed (39, 40, 34)
+PASS | The incumbent missed at least one case on 5 templates. | computed 5
+PASS | The median pick cost 3.45% as much as the incumbent, 29× less | computed (0.03449134386062121, 28.99295976759923)
+PASS | ranging from 61× less on IBAN extraction to 5.2× less on PII detection | computed (61.13023255813954, 5.168756027000963)
+PASS | Over all 50 templates together, the picks cost $0.072 against $1.67, 23.2× less. | computed (50, 0.07202, 1.669208, 23.17700638711469)
+PASS | Twelve different models are picks (Figure 4b), led by Particle-1 on 18 templates and Hy4 Flash on 14. | computed (12, 18, 14)
+PASS | Particle-1 passes every selection case on only 33 of the 41 templates where it was measured. | computed (33, 41)
+PASS | On a typical template seven cheaper models passed every case, but which seven changed | computed (7.0, 7.0)
+PASS | use the same 400 cases, three runs each, for every row; the incumbent at minimal reasoning was added after a review. | computed (400, 3)
+PASS | Gemini 3.5 Flash-Lite averages 95.9% on the 16 other templates where it was measured. | computed (0.9585168454733672, 16)
+PASS | it missed 42 of the 43 cart-total selection cases and all 24 held-out cart-total calls. | computed (42, 43, 24)
+PASS | off by $0.17 to $14.26, and the total changed from run to run. | computed (0.1700000000000017, 14.260000000000005)
+PASS | It used no reasoning tokens on a multi-step calculation | computed 0
+PASS | Among the three cheap models, Flash-Lite had the only two selection failures below 80%, cart total and timezone conversion (33 of 44 cases), and both repeated on held-out cases (0 and 18 of 24 calls). | computed (3, 2, 33, 44, 0, 18, 24)
+PASS | of 77 model–case pairs that failed at least once in three held-out runs, 54 passed on another run. | computed (77, 3, 54)
+PASS | with an AUC of 0.648 (596 pairs; 0.5 is chance and 1 is perfect). | computed (0.648, 596)
+PASS | those averaging at least 95% (490 pairs), 29.6% of measurements still missed a case | computed (490, 0.29591836734693877)
+PASS | the average predicted which ones with an AUC of only 0.526, close to chance | computed 0.526
+PASS | Pass rates also barely correlate between templates (mean Spearman 0.122). | computed 0.12220420445881008
+PASS | the search measured a median of 9 models per template | computed 9.0
+PASS | answering "do not escalate" on all three runs of a case that should escalate. | computed 3
+PASS | left the required `tier` field out of two lead-scoring answers | computed 2
+PASS | returned one empty answer on meeting action items. | computed (1, 1)
+PASS | each template has 8 held-out cases, drawn at random before the search and never used by it: 400 in total. | computed (8, 400)
+PASS | the incumbent and three cheap models (GLM 5.3 Flash, MiMo V2.6 Flash and Gemini 3.5 Flash-Lite) on every held-out case, three times each. | computed (3, 3)
+PASS | and no call failed. Each pick used the settings from its search | computed 0
+PASS | The picks passed 99.2% of 1,200 held-out calls and the incumbent 99.5%. | computed (0.9916666666666667, 1200, 0.995)
+PASS | the incumbent alone passed 8 calls and the pick alone 4 | computed (8, 4)
+PASS | (p = 0.32; 95% interval of the difference, −0.8 to +0.1 points). | computed (0.3169841507924604, -0.8333333333333334, 0.08333333333333333)
+PASS | The incumbent did better on 4 templates, by 1 or 2 calls of 24, the pick on 1, and they tied on 45. | computed (4, 1, 2, 24, 1, 45)
+PASS | The picks cost 4.4% as much per call ($0.000033 against $0.000744) and were 2.6× faster at median latency (1.1 s against 2.8 s; p95 4.4 s against 7.5 s), while avoiding MiMo V2.6 Flash's 12.6 s p95 tail (Table 1). | computed (0.043781818212345565, 3.2595043750000004e-05, 0.000744488125, 2.5516453382084094, 1.094, 2.7915, 4.427299999999998, 7.479899999999992, 12.580849999999998)
+PASS | MiMo V2.6 Flash passed 98.2%, GLM 5.3 Flash 97.0% and Flash-Lite 94.8%. | computed (0.9816666666666667, 0.97, 0.9483333333333334)
+PASS | The picks beat GLM 5.3 Flash (34 calls to 8; p = 0.003) | computed (34, 8, 0.0033498325083745812)
+PASS | and Flash-Lite (59 to 7; p = 0.012), and cost slightly less | computed (59, 7, 0.011649417529123544)
+PASS | (4.4% of the incumbent's cost against 4.8%). | computed (0.043781818212345565, 0.04794113517033375)
+PASS | They passed 1.0 point more than MiMo V2.6 Flash, which is not significant (19 to 7; p = 0.29), and MiMo cost slightly less (3.9%). | computed (1.0000000000000009, 19, 7, 0.29493525323733816, 0.039349119235447844)
+PASS | Flash-Lite passed 0 of 24 calls on cart total, 17 on lead scoring and 18 each on ticket triage and timezone conversion, where the picks passed all 24. | computed (0, 24, 17, 18, 24)
+PASS | All three cheap models also lost calls on release-notes summary (12 to 20 of 24), a judge-scored template where the pick passed 20 and the incumbent 21. | computed (3, 12, 20, 24, 20, 21)
+PASS | on the same calls: it passed 99.2% at a third of its default cost, and the picks cost 7.6× less than that. | computed (0.9916666666666667, 0.33086575423886044, 7.557149697030242)
+PASS | An LLM agent drafted the 50 templates, their cases and expected answers | computed 50
+PASS | Each template's 8 held-out cases were drawn at random with a fixed seed (`paper/heldout/split.py`), leaving 2,259 selection cases and 400 held-out cases. | computed (8, 2259, 400)
+PASS | No case was marked critical. | computed 0
+PASS | Each template got one search, in which BenchRouter | computed 1
+PASS | The number of models measured is an outcome of the search: 9 to 13 on 47 templates, and 24, 66 and 81 on three where few models qualified. | computed (9, 13, 47, [24, 66, 81], 3)
+PASS | On timezone conversion four challengers were left unmeasured because their providers timed out, two of them repeatedly. | computed (4, 2)
+PASS | **Scoring.** 45 templates are scored by exact match on named JSON fields | computed 45
+PASS | and JSON repair by exact match of the whole object, including key order. | computed (1, True)
+PASS | The other 4 (meeting action items, release-notes summary, search-query rewrite and support-reply summarization) use an LLM judge | computed 4
+PASS | the incumbent and the three cheap models were called at provider defaults | computed 3
+PASS | the incumbent reasoned on 1,199 of 1,200 held-out calls (median 123 reasoning tokens) and Flash-Lite never did. | computed (1199, 1200, 123.0, 0)
+PASS | Each selection result is one run over 32–85 cases; one case in 40 is 2.5 points. | computed (1, 32, 85, 2.5)
+PASS | the held-out run's three repeats (54 of 77 pairs that failed at least once passed on another run) | computed (3, 54, 77)
+PASS | the held-out comparison with the incumbent (0.3 points behind; interval −0.8 to +0.1) | computed (0.33333333333332993, -0.8333333333333334, 0.08333333333333333)
+PASS | 54 full-pass measurements were excluded for latency | computed 54
+PASS | full-pass measurements were excluded for latency and 3 for cost; | computed 3
+PASS | At minimal reasoning it cost a third as much, so the picks' saving against it is 7.6×, not 23×. | computed (0.33086575423886044, 7.557149697030242, 22.840531545535967)
+PASS | | Incumbent (Gemini 3.8 Flash) | 45 of 50 | 99.5% | 47 of 50 | 100% | 2.8 s / 7.5 s | | computed (45, 50, 0.995, 47, 50, 1.0, 2.7915, 7.479899999999992)
+PASS | | Incumbent at minimal reasoning | — | 99.2% | 47 of 50 | 33.1% | 1.8 s / 3.8 s | | computed (0.9916666666666667, 47, 50, 0.33086575423886044, 1.764, 3.7762499999999997)
+PASS | | MiMo V2.6 Flash | 19 of 24 measured | 98.2% | 43 of 50 | 3.9% | 1.1 s / 12.6 s | | computed (19, 24, 0.9816666666666667, 43, 50, 0.039349119235447844, 1.06, 12.580849999999998)
+PASS | | GLM 5.3 Flash | 12 of 20 measured | 97.0% | 33 of 50 | 4.8% | 0.7 s / 1.9 s | | computed (12, 20, 0.97, 33, 50, 0.04794113517033375, 0.7035, 1.9262499999999998)
+PASS | | Gemini 3.5 Flash-Lite | 9 of 17 measured | 94.8% | 39 of 50 | 11.0% | 0.7 s / 1.0 s | | computed (9, 17, 0.9483333333333334, 39, 50, 0.1096718858566974, 0.721, 0.9602999999999997)
+PASS | | **BenchRouter per-task search** | **48 of 50** | **99.2%** | **45 of 50** | **4.4%** | **1.1 s / 4.4 s** | | computed (48, 50, 0.9916666666666667, 45, 50, 0.043781818212345565, 1.094, 4.427299999999998)
+PASS | In live calls on 20 agent tasks, BenchRouter passed 96.7% of calls against 97.8% for the incumbent (Grok 4.6) at 1/75 of the cost, and against 98.0%–99.3% for TypeSafe's Jev Router at 1/85 to 1/44 of the cost, with no significant pass-rate difference by task. | computed (20, 0.9666666666666667, 0.9783333333333334, 74.73021284230829, 0.98, 0.9933333333333333, 84.70420638302643, 43.81436478951264)
+PASS | All tasks are synthetic, and the method targets version-locked prompts: on prompts with a reworded instruction BenchRouter passed 89.8% of calls. | computed 0.8983050847457628
+PASS | We ran live API calls on synthetic prompts for 20 agentic routes, a separate benchmark of 633 route–model pairs over 76 models with incumbent Grok 4.6. | computed (20, 633, 76)
+PASS | We also called the incumbent, Grok 4.6, on every call, as a team without BenchRouter would. | computed We also called the incumbent, Grok 4.6, on every call, as a team without BenchRouter would.
+PASS | Each run made 600 calls per arm, 30 per route. | computed (600, 30)
+PASS | each of 200 prompts, 10 per route, uses one of the route's eval instructions word for word | computed (200, 10)
+PASS | with the same system prompt and new data (4 routes reuse an eval's attached file). | computed 4
+PASS | One prompt turned out to nearly repeat an eval case; dropping it changes no conclusion. | computed 1
+PASS | Each arm ran each prompt 3 times. | computed 3
+PASS | BenchRouter's calls ran on November 5, Jev Router's on November 23 and Grok 4.6's on November 24 (Section 7). | computed (5, 23, 24)
+PASS | | Arm | Calls passed | Cost per pass | Latency (p50 / p95) | Routes where BenchRouter passed more / fewer | Routes where BenchRouter cost less per pass | | computed | Arm | Calls passed | Cost per pass | Latency (p50 / p95) | Routes where BenchRouter passed more / fewer | Routes where BenchRouter cost less per pass |
+PASS | | **BenchRouter** | **96.7%** | **$0.000077** | **2.7 s / 9.6 s** | — | — | | computed (0.9666666666666667, 7.687413793103448e-05, 2.694, 9.55705)
+PASS | | Grok 4.6 (incumbent), every call | 97.8% | $0.00568 | 5.1 s / 21.2 s | 3 / 4 (p = 1) | 20 of 20 | | computed (0.9783333333333334, 0.005676313458262351, 5.131, 21.154199999999975, 3, 4, 1.0, 20, 20)
+PASS | | Jev Router, low | 99.3% | $0.00328 | 4.2 s / 13.1 s | 2 / 4 (p = 0.69) | 20 of 20 | | computed (0.9933333333333333, 0.003277770273271812, 4.1515, 13.13165, 2, 4, 0.6875, 20, 20)
+PASS | | Jev Router, medium | 98.7% | $0.00331 | 4.0 s / 14.0 s | 4 / 4 (p = 1) | 20 of 20 | | computed (0.9866666666666667, 0.0033096561592736483, 3.979, 13.989899999999995, 4, 4, 1.0, 20, 20)
+PASS | | Jev Router, high | 98.0% | $0.00642 | 4.1 s / 12.0 s | 4 / 3 (p = 1) | 20 of 20 | | computed (0.98, 0.006422970153061224, 4.0865, 12.011599999999993, 4, 3, 1.0, 20, 20)
+PASS | *Table 2. The 200 new-input prompts, 3 runs each, the same 600 calls for every arm. Cost per pass is reported cost divided by calls passed; latency is p50 / p95 per call. p: exact sign test over routes; every cost difference has p < 0.0001.* | computed (200, 3, 600, 0.0001)
+PASS | BenchRouter passed about as many calls as the incumbent it replaced: Grok 4.6 passed 19 calls that BenchRouter failed, against 12 the other way, and by route BenchRouter passed more on 3 and fewer on 4. | computed (19, 12, 3, 4)
+PASS | Grok 4.6 cost 75× as much in total and more per pass on every route. | computed 74.73021284230829
+PASS | BenchRouter was also faster at median and p95 latency than Grok 4.6 (2.7 s against 5.1 s; p95 9.6 s against 21.2 s) and every Jev Router tier (4.0–4.2 s; p95 12.0–14.0 s). | computed (2.694, 5.131, 9.55705, 21.154199999999975, 3.979, 4.1515, 12.011599999999993, 13.989899999999995)
+PASS | Jev Router passed more calls than BenchRouter at every tier: at the low tier, 19 calls that BenchRouter failed against 3 the other way. | computed (19, 3)
+PASS | By route, no tier differed significantly. | computed By route, no tier differed significantly.
+PASS | It cost 44×, 44× and 85× as much in total and more per pass on every route. | computed (43.81436478951264, 43.94367071769798, 84.70420638302643)
+PASS | It sent 590 to 600 of each tier's 600 calls to models outside the route's list: Muse Spark 1.2, on no route's list, took 354 to 368, GPT-6 Luna most of the rest at low and medium, and Gemini 4 Hydrogen at high, which also sent 54 calls to Claude models. | computed (590, 600, 600, 354, 368, 54)
+PASS | Gemma 4 26B and Mistral Nemo took 330 of its 600 calls. | computed (330, 600)
+PASS | Jev Router's extra 1.3 to 2.7 points cost about 44 to 85 times as much. | computed (1.3333333333333333, 2.6666666666666665, 43.81436478951264, 84.70420638302643)
+PASS | Missed calls out of 30 on new inputs, by route complexity. | computed 30
+PASS | The rule was posted before any call but not committed or hashed | computed The rule was posted before any call but not committed or hashed
+PASS | temperature 0 (dropped by BenchRouter for GPT-6 Luna), `max_tokens` 2,048 (2,560 to 3,600 on three routes) | computed (0.0, 2048, 2560, 3600, 3)
+PASS | and no reasoning parameter. | computed and no reasoning parameter.
+PASS | **Live routes.** The 20 agentic routes | computed 20
+PASS | A route's list is the route's candidate pool in the benchmark, plus its November 5 pick, less models no longer offered. | computed 5
+PASS | Jev Router calls sent only the cost tier, with no model list or price cap. | computed Jev Router calls sent only the cost tier, with no model list or price cap.
+PASS | **Live comparison.** The live runs use 20 synthetic routes and one day of calls each. | computed (20, 1)
+PASS | In an earlier run, on 59 prompts that reworded the route's instruction, BenchRouter passed 89.8% of calls; | computed (59, 0.8983050847457628)
+PASS | BenchRouter's new-input calls ran on November 5, Jev Router's on November 23 and Grok 4.6's on November 24. | computed (5, 23, 24)
+PASS | As a check on drift, OpenRouter's Auto Router at its low tier, limited to each route's list, passed 92.7% of the same calls on November 5 and 93.7% on November 22. | computed (0.9266666666666666, 5, 0.9366666666666666, 22)
+PASS | With no list, Jev Router chose models outside BenchRouter's lists. | computed With no list, Jev Router chose models outside BenchRouter's lists.
+SKIP | Figure, table, section and panel identifiers, model names and item labels are references.
+SKIP | One model per policy and one pass over the cases define the comparison and cost unit. Figure 3's one route and Figure 4's −k are a plot example and notation.
+SKIP | Section 2.3's 80% and 95% cutoffs and the 95% interval levels specify the analysis. AUC 0.5 and 1 are theoretical reference values.
+SKIP | Section 2.4's two kinds of misses are prose categories. Section 5's one author is an attribution.
+SKIP | The batch size and stopping threshold of four in Table 1 and Sections 5 and 7 describe the search policy. A snapshot of its measurements does not specify those settings.
+SKIP | Section 7's one case in 40 is an illustrative denominator. The resulting 2.5 points are checked.
+124 claims: 124 PASS, 0 FAIL, 6 SKIP

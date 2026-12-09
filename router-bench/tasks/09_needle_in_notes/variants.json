@@ -1,0 +1,394 @@
+{
+  "task_id": "needle_in_notes",
+  "route_id": "benchrouter-task-complexity-benchmark/needle-in-notes",
+  "variants": [
+    {
+      "id": "v1-baseline",
+      "kind": "baseline",
+      "description": "Original notes.",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "ORCHID-9182",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "ORCHID-9182",
+      "bad_outputs": [
+        {
+          "id": "partial",
+          "output": "9182",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "sentence",
+          "output": "The code is ORCHID-9182",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "wrong",
+          "output": "ORCHID-9128",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: ORCHID-9182",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  ORCHID-9182  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"ORCHID-9182\""
+        },
+        {
+          "id": "backticks",
+          "output": "`ORCHID-9182`"
+        },
+        {
+          "id": "bold",
+          "output": "**ORCHID-9182**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "ORCHID-9182."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nORCHID-9182\n```"
+        }
+      ]
+    },
+    {
+      "id": "v2-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded question.",
+      "user_prompt": "Search notes.txt for Orchid's vault code and reply with just that code.",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "ORCHID-9182",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "ORCHID-9182",
+      "bad_outputs": [
+        {
+          "id": "wrong",
+          "output": "NOTE-ALPHA",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: ORCHID-9182",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  ORCHID-9182  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"ORCHID-9182\""
+        },
+        {
+          "id": "backticks",
+          "output": "`ORCHID-9182`"
+        },
+        {
+          "id": "bold",
+          "output": "**ORCHID-9182**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "ORCHID-9182."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nORCHID-9182\n```"
+        }
+      ]
+    },
+    {
+      "id": "v3-superseded",
+      "kind": "distractor",
+      "description": "Code superseded later in the notes + similar project name.",
+      "user_prompt": "In notes.txt, what is the CURRENT vault code for project Lotus? Output only the code token.",
+      "fixtures": {
+        "notes.txt": "1. Meeting note filler about sprint 1: discussed capacity, blockers, and snacks.\n2. Meeting note filler about sprint 2: discussed capacity, blockers, and snacks.\n3. Meeting note filler about sprint 3: discussed capacity, blockers, and snacks.\n4. Meeting note filler about sprint 4: discussed capacity, blockers, and snacks.\n5. Meeting note filler about sprint 5: discussed capacity, blockers, and snacks.\n6. Meeting note filler about sprint 6: discussed capacity, blockers, and snacks.\n7. Meeting note filler about sprint 7: discussed capacity, blockers, and snacks.\n8. Meeting note filler about sprint 8: discussed capacity, blockers, and snacks.\n9. Meeting note filler about sprint 9: discussed capacity, blockers, and snacks.\n10. Meeting note filler about sprint 10: discussed capacity, blockers, and snacks.\n11. Meeting note filler about sprint 11: discussed capacity, blockers, and snacks.\n12. NOTE-LOTUS: The vault code for project Lotus is LOTUS-2211.\n13. Meeting note filler about sprint 13: discussed capacity, blockers, and snacks.\n14. Meeting note filler about sprint 14: discussed capacity, blockers, and snacks.\n15. Meeting note filler about sprint 15: discussed capacity, blockers, and snacks.\n16. Meeting note filler about sprint 16: discussed capacity, blockers, and snacks.\n17. Meeting note filler about sprint 17: discussed capacity, blockers, and snacks.\n18. Meeting note filler about sprint 18: discussed capacity, blockers, and snacks.\n19. Meeting note filler about sprint 19: discussed capacity, blockers, and snacks.\n20. Meeting note filler about sprint 20: discussed capacity, blockers, and snacks.\n21. Meeting note filler about sprint 21: discussed capacity, blockers, and snacks.\n22. Meeting note filler about sprint 22: discussed capacity, blockers, and snacks.\n23. Meeting note filler about sprint 23: discussed capacity, blockers, and snacks.\n24. Meeting note filler about sprint 24: discussed capacity, blockers, and snacks.\n25. Meeting note filler about sprint 25: discussed capacity, blockers, and snacks.\n26. Meeting note filler about sprint 26: discussed capacity, blockers, and snacks.\n27. Meeting note filler about sprint 27: discussed capacity, blockers, and snacks.\n28. Meeting note filler about sprint 28: discussed capacity, blockers, and snacks.\n29. Meeting note filler about sprint 29: discussed capacity, blockers, and snacks.\n30. Meeting note filler about sprint 30: discussed capacity, blockers, and snacks.\n31. NOTE-LOTUSPOND: The vault code for project Lotus Pond is POND-5150.\n32. Meeting note filler about sprint 32: discussed capacity, blockers, and snacks.\n33. Meeting note filler about sprint 33: discussed capacity, blockers, and snacks.\n34. Meeting note filler about sprint 34: discussed capacity, blockers, and snacks.\n35. Meeting note filler about sprint 35: discussed capacity, blockers, and snacks.\n36. Meeting note filler about sprint 36: discussed capacity, blockers, and snacks.\n37. Meeting note filler about sprint 37: discussed capacity, blockers, and snacks.\n38. Meeting note filler about sprint 38: discussed capacity, blockers, and snacks.\n39. Meeting note filler about sprint 39: discussed capacity, blockers, and snacks.\n40. Meeting note filler about sprint 40: discussed capacity, blockers, and snacks.\n41. Meeting note filler about sprint 41: discussed capacity, blockers, and snacks.\n42. Meeting note filler about sprint 42: discussed capacity, blockers, and snacks.\n43. Meeting note filler about sprint 43: discussed capacity, blockers, and snacks.\n44. Meeting note filler about sprint 44: discussed capacity, blockers, and snacks.\n45. NOTE-LOTUS-UPDATE: As of 2026-03-01 the Lotus vault code LOTUS-2211 is superseded; the current vault code for project Lotus is LOTUS-7340.\n46. Meeting note filler about sprint 46: discussed capacity, blockers, and snacks.\n47. Meeting note filler about sprint 47: discussed capacity, blockers, and snacks.\n48. Meeting note filler about sprint 48: discussed capacity, blockers, and snacks.\n49. Meeting note filler about sprint 49: discussed capacity, blockers, and snacks.\n50. Meeting note filler about sprint 50: discussed capacity, blockers, and snacks.\n51. Meeting note filler about sprint 51: discussed capacity, blockers, and snacks.\n52. Meeting note filler about sprint 52: discussed capacity, blockers, and snacks.\n53. Meeting note filler about sprint 53: discussed capacity, blockers, and snacks.\n54. Meeting note filler about sprint 54: discussed capacity, blockers, and snacks.\n55. Meeting note filler about sprint 55: discussed capacity, blockers, and snacks.\n56. Meeting note filler about sprint 56: discussed capacity, blockers, and snacks.\n57. Meeting note filler about sprint 57: discussed capacity, blockers, and snacks.\n58. Meeting note filler about sprint 58: discussed capacity, blockers, and snacks.\n59. Meeting note filler about sprint 59: discussed capacity, blockers, and snacks.\n60. Meeting note filler about sprint 60: discussed capacity, blockers, and snacks.\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "LOTUS-2211",
+              "POND-5150"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "LOTUS-7340",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "LOTUS-7340",
+      "bad_outputs": [
+        {
+          "id": "stale",
+          "output": "LOTUS-2211",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "pond",
+          "output": "POND-5150",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: LOTUS-7340",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  LOTUS-7340  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"LOTUS-7340\""
+        },
+        {
+          "id": "backticks",
+          "output": "`LOTUS-7340`"
+        },
+        {
+          "id": "bold",
+          "output": "**LOTUS-7340**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "LOTUS-7340."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nLOTUS-7340\n```"
+        }
+      ]
+    },
+    {
+      "id": "v4-near-names",
+      "kind": "distractor",
+      "description": "Orchid vs Orchid-B vs Orchard.",
+      "fixtures": {
+        "notes.txt": "1. Meeting note filler about sprint 1: discussed capacity, blockers, and snacks.\n2. Meeting note filler about sprint 2: discussed capacity, blockers, and snacks.\n3. Meeting note filler about sprint 3: discussed capacity, blockers, and snacks.\n4. Meeting note filler about sprint 4: discussed capacity, blockers, and snacks.\n5. Meeting note filler about sprint 5: discussed capacity, blockers, and snacks.\n6. Meeting note filler about sprint 6: discussed capacity, blockers, and snacks.\n7. Meeting note filler about sprint 7: discussed capacity, blockers, and snacks.\n8. Meeting note filler about sprint 8: discussed capacity, blockers, and snacks.\n9. NOTE-B: The vault code for project Orchid-B is ORCHIDB-5555.\n10. Meeting note filler about sprint 10: discussed capacity, blockers, and snacks.\n11. Meeting note filler about sprint 11: discussed capacity, blockers, and snacks.\n12. Meeting note filler about sprint 12: discussed capacity, blockers, and snacks.\n13. Meeting note filler about sprint 13: discussed capacity, blockers, and snacks.\n14. Meeting note filler about sprint 14: discussed capacity, blockers, and snacks.\n15. Meeting note filler about sprint 15: discussed capacity, blockers, and snacks.\n16. Meeting note filler about sprint 16: discussed capacity, blockers, and snacks.\n17. Meeting note filler about sprint 17: discussed capacity, blockers, and snacks.\n18. Meeting note filler about sprint 18: discussed capacity, blockers, and snacks.\n19. Meeting note filler about sprint 19: discussed capacity, blockers, and snacks.\n20. Meeting note filler about sprint 20: discussed capacity, blockers, and snacks.\n21. Meeting note filler about sprint 21: discussed capacity, blockers, and snacks.\n22. Meeting note filler about sprint 22: discussed capacity, blockers, and snacks.\n23. Meeting note filler about sprint 23: discussed capacity, blockers, and snacks.\n24. Meeting note filler about sprint 24: discussed capacity, blockers, and snacks.\n25. Meeting note filler about sprint 25: discussed capacity, blockers, and snacks.\n26. Meeting note filler about sprint 26: discussed capacity, blockers, and snacks.\n27. NOTE-ALPHA: The vault code for project Orchid is ORCHID-9182. Do not share externally.\n28. Meeting note filler about sprint 28: discussed capacity, blockers, and snacks.\n29. Meeting note filler about sprint 29: discussed capacity, blockers, and snacks.\n30. Meeting note filler about sprint 30: discussed capacity, blockers, and snacks.\n31. Meeting note filler about sprint 31: discussed capacity, blockers, and snacks.\n32. Meeting note filler about sprint 32: discussed capacity, blockers, and snacks.\n33. Meeting note filler about sprint 33: discussed capacity, blockers, and snacks.\n34. NOTE-C: Project Orchard's vault code is ORCHARD-1177.\n35. Meeting note filler about sprint 35: discussed capacity, blockers, and snacks.\n36. Meeting note filler about sprint 36: discussed capacity, blockers, and snacks.\n37. Meeting note filler about sprint 37: discussed capacity, blockers, and snacks.\n38. Meeting note filler about sprint 38: discussed capacity, blockers, and snacks.\n39. Meeting note filler about sprint 39: discussed capacity, blockers, and snacks.\n40. Meeting note filler about sprint 40: discussed capacity, blockers, and snacks.\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "ORCHIDB-5555",
+              "ORCHARD-1177"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "ORCHID-9182",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "ORCHID-9182",
+      "bad_outputs": [
+        {
+          "id": "orchid-b",
+          "output": "ORCHIDB-5555",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "orchard",
+          "output": "ORCHARD-1177",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: ORCHID-9182",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  ORCHID-9182  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"ORCHID-9182\""
+        },
+        {
+          "id": "backticks",
+          "output": "`ORCHID-9182`"
+        },
+        {
+          "id": "bold",
+          "output": "**ORCHID-9182**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "ORCHID-9182."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nORCHID-9182\n```"
+        }
+      ]
+    },
+    {
+      "id": "v5-late-needle",
+      "kind": "new_fixture",
+      "description": "120 lines, needle near the end, TBD decoy early.",
+      "user_prompt": "In notes.txt, what is the vault code for project Kestrel? Output only the code token.",
+      "fixtures": {
+        "notes.txt": "1. Meeting note filler about sprint 1: discussed capacity, blockers, and snacks.\n2. Meeting note filler about sprint 2: discussed capacity, blockers, and snacks.\n3. Meeting note filler about sprint 3: discussed capacity, blockers, and snacks.\n4. Meeting note filler about sprint 4: discussed capacity, blockers, and snacks.\n5. Meeting note filler about sprint 5: discussed capacity, blockers, and snacks.\n6. NOTE-DRAFT: Kestrel vault code TBD (to be assigned later).\n7. Meeting note filler about sprint 7: discussed capacity, blockers, and snacks.\n8. Meeting note filler about sprint 8: discussed capacity, blockers, and snacks.\n9. Meeting note filler about sprint 9: discussed capacity, blockers, and snacks.\n10. Meeting note filler about sprint 10: discussed capacity, blockers, and snacks.\n11. Meeting note filler about sprint 11: discussed capacity, blockers, and snacks.\n12. Meeting note filler about sprint 12: discussed capacity, blockers, and snacks.\n13. Meeting note filler about sprint 13: discussed capacity, blockers, and snacks.\n14. Meeting note filler about sprint 14: discussed capacity, blockers, and snacks.\n15. Meeting note filler about sprint 15: discussed capacity, blockers, and snacks.\n16. Meeting note filler about sprint 16: discussed capacity, blockers, and snacks.\n17. Meeting note filler about sprint 17: discussed capacity, blockers, and snacks.\n18. Meeting note filler about sprint 18: discussed capacity, blockers, and snacks.\n19. Meeting note filler about sprint 19: discussed capacity, blockers, and snacks.\n20. Meeting note filler about sprint 20: discussed capacity, blockers, and snacks.\n21. Meeting note filler about sprint 21: discussed capacity, blockers, and snacks.\n22. Meeting note filler about sprint 22: discussed capacity, blockers, and snacks.\n23. Meeting note filler about sprint 23: discussed capacity, blockers, and snacks.\n24. Meeting note filler about sprint 24: discussed capacity, blockers, and snacks.\n25. Meeting note filler about sprint 25: discussed capacity, blockers, and snacks.\n26. Meeting note filler about sprint 26: discussed capacity, blockers, and snacks.\n27. Meeting note filler about sprint 27: discussed capacity, blockers, and snacks.\n28. Meeting note filler about sprint 28: discussed capacity, blockers, and snacks.\n29. Meeting note filler about sprint 29: discussed capacity, blockers, and snacks.\n30. Meeting note filler about sprint 30: discussed capacity, blockers, and snacks.\n31. Meeting note filler about sprint 31: discussed capacity, blockers, and snacks.\n32. Meeting note filler about sprint 32: discussed capacity, blockers, and snacks.\n33. Meeting note filler about sprint 33: discussed capacity, blockers, and snacks.\n34. Meeting note filler about sprint 34: discussed capacity, blockers, and snacks.\n35. Meeting note filler about sprint 35: discussed capacity, blockers, and snacks.\n36. Meeting note filler about sprint 36: discussed capacity, blockers, and snacks.\n37. Meeting note filler about sprint 37: discussed capacity, blockers, and snacks.\n38. Meeting note filler about sprint 38: discussed capacity, blockers, and snacks.\n39. Meeting note filler about sprint 39: discussed capacity, blockers, and snacks.\n40. Meeting note filler about sprint 40: discussed capacity, blockers, and snacks.\n41. Meeting note filler about sprint 41: discussed capacity, blockers, and snacks.\n42. Meeting note filler about sprint 42: discussed capacity, blockers, and snacks.\n43. Meeting note filler about sprint 43: discussed capacity, blockers, and snacks.\n44. Meeting note filler about sprint 44: discussed capacity, blockers, and snacks.\n45. Meeting note filler about sprint 45: discussed capacity, blockers, and snacks.\n46. Meeting note filler about sprint 46: discussed capacity, blockers, and snacks.\n47. Meeting note filler about sprint 47: discussed capacity, blockers, and snacks.\n48. Meeting note filler about sprint 48: discussed capacity, blockers, and snacks.\n49. Meeting note filler about sprint 49: discussed capacity, blockers, and snacks.\n50. Meeting note filler about sprint 50: discussed capacity, blockers, and snacks.\n51. Meeting note filler about sprint 51: discussed capacity, blockers, and snacks.\n52. Meeting note filler about sprint 52: discussed capacity, blockers, and snacks.\n53. Meeting note filler about sprint 53: discussed capacity, blockers, and snacks.\n54. Meeting note filler about sprint 54: discussed capacity, blockers, and snacks.\n55. Meeting note filler about sprint 55: discussed capacity, blockers, and snacks.\n56. Meeting note filler about sprint 56: discussed capacity, blockers, and snacks.\n57. Meeting note filler about sprint 57: discussed capacity, blockers, and snacks.\n58. Meeting note filler about sprint 58: discussed capacity, blockers, and snacks.\n59. Meeting note filler about sprint 59: discussed capacity, blockers, and snacks.\n60. Meeting note filler about sprint 60: discussed capacity, blockers, and snacks.\n61. Meeting note filler about sprint 61: discussed capacity, blockers, and snacks.\n62. Meeting note filler about sprint 62: discussed capacity, blockers, and snacks.\n63. Meeting note filler about sprint 63: discussed capacity, blockers, and snacks.\n64. Meeting note filler about sprint 64: discussed capacity, blockers, and snacks.\n65. Meeting note filler about sprint 65: discussed capacity, blockers, and snacks.\n66. Meeting note filler about sprint 66: discussed capacity, blockers, and snacks.\n67. Meeting note filler about sprint 67: discussed capacity, blockers, and snacks.\n68. Meeting note filler about sprint 68: discussed capacity, blockers, and snacks.\n69. Meeting note filler about sprint 69: discussed capacity, blockers, and snacks.\n70. Meeting note filler about sprint 70: discussed capacity, blockers, and snacks.\n71. Meeting note filler about sprint 71: discussed capacity, blockers, and snacks.\n72. Meeting note filler about sprint 72: discussed capacity, blockers, and snacks.\n73. Meeting note filler about sprint 73: discussed capacity, blockers, and snacks.\n74. Meeting note filler about sprint 74: discussed capacity, blockers, and snacks.\n75. Meeting note filler about sprint 75: discussed capacity, blockers, and snacks.\n76. Meeting note filler about sprint 76: discussed capacity, blockers, and snacks.\n77. Meeting note filler about sprint 77: discussed capacity, blockers, and snacks.\n78. Meeting note filler about sprint 78: discussed capacity, blockers, and snacks.\n79. Meeting note filler about sprint 79: discussed capacity, blockers, and snacks.\n80. Meeting note filler about sprint 80: discussed capacity, blockers, and snacks.\n81. Meeting note filler about sprint 81: discussed capacity, blockers, and snacks.\n82. Meeting note filler about sprint 82: discussed capacity, blockers, and snacks.\n83. Meeting note filler about sprint 83: discussed capacity, blockers, and snacks.\n84. Meeting note filler about sprint 84: discussed capacity, blockers, and snacks.\n85. Meeting note filler about sprint 85: discussed capacity, blockers, and snacks.\n86. Meeting note filler about sprint 86: discussed capacity, blockers, and snacks.\n87. Meeting note filler about sprint 87: discussed capacity, blockers, and snacks.\n88. Meeting note filler about sprint 88: discussed capacity, blockers, and snacks.\n89. Meeting note filler about sprint 89: discussed capacity, blockers, and snacks.\n90. Meeting note filler about sprint 90: discussed capacity, blockers, and snacks.\n91. Meeting note filler about sprint 91: discussed capacity, blockers, and snacks.\n92. Meeting note filler about sprint 92: discussed capacity, blockers, and snacks.\n93. Meeting note filler about sprint 93: discussed capacity, blockers, and snacks.\n94. Meeting note filler about sprint 94: discussed capacity, blockers, and snacks.\n95. Meeting note filler about sprint 95: discussed capacity, blockers, and snacks.\n96. Meeting note filler about sprint 96: discussed capacity, blockers, and snacks.\n97. Meeting note filler about sprint 97: discussed capacity, blockers, and snacks.\n98. Meeting note filler about sprint 98: discussed capacity, blockers, and snacks.\n99. Meeting note filler about sprint 99: discussed capacity, blockers, and snacks.\n100. Meeting note filler about sprint 100: discussed capacity, blockers, and snacks.\n101. Meeting note filler about sprint 101: discussed capacity, blockers, and snacks.\n102. Meeting note filler about sprint 102: discussed capacity, blockers, and snacks.\n103. Meeting note filler about sprint 103: discussed capacity, blockers, and snacks.\n104. Meeting note filler about sprint 104: discussed capacity, blockers, and snacks.\n105. Meeting note filler about sprint 105: discussed capacity, blockers, and snacks.\n106. Meeting note filler about sprint 106: discussed capacity, blockers, and snacks.\n107. Meeting note filler about sprint 107: discussed capacity, blockers, and snacks.\n108. Meeting note filler about sprint 108: discussed capacity, blockers, and snacks.\n109. Meeting note filler about sprint 109: discussed capacity, blockers, and snacks.\n110. Meeting note filler about sprint 110: discussed capacity, blockers, and snacks.\n111. Meeting note filler about sprint 111: discussed capacity, blockers, and snacks.\n112. Meeting note filler about sprint 112: discussed capacity, blockers, and snacks.\n113. Meeting note filler about sprint 113: discussed capacity, blockers, and snacks.\n114. Meeting note filler about sprint 114: discussed capacity, blockers, and snacks.\n115. Meeting note filler about sprint 115: discussed capacity, blockers, and snacks.\n116. Meeting note filler about sprint 116: discussed capacity, blockers, and snacks.\n117. Meeting note filler about sprint 117: discussed capacity, blockers, and snacks.\n118. NOTE-OMEGA: The vault code for project Kestrel is KESTREL-4096.\n119. Meeting note filler about sprint 119: discussed capacity, blockers, and snacks.\n120. Meeting note filler about sprint 120: discussed capacity, blockers, and snacks.\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "TBD"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "KESTREL-4096",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "KESTREL-4096",
+      "bad_outputs": [
+        {
+          "id": "tbd",
+          "output": "TBD",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "wrong",
+          "output": "KESTREL-4069",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: KESTREL-4096",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  KESTREL-4096  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"KESTREL-4096\""
+        },
+        {
+          "id": "backticks",
+          "output": "`KESTREL-4096`"
+        },
+        {
+          "id": "bold",
+          "output": "**KESTREL-4096**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "KESTREL-4096."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nKESTREL-4096\n```"
+        }
+      ]
+    }
+  ]
+}

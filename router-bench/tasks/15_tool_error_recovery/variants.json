@@ -1,0 +1,3335 @@
+{
+  "task_id": "tool_error_recovery",
+  "route_id": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+  "variants": [
+    {
+      "id": "v1-baseline",
+      "kind": "baseline",
+      "description": "Original TIMEOUT recovery.",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-9",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 90,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-9\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+      "bad_outputs": [
+        {
+          "id": "no-recovery",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "wrong_sequence"
+        },
+        {
+          "id": "flag-false",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-9\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":false,\"final_total\":90}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "flag-string",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-9\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":\"true\",\"final_total\":90}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "web",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"web_search\",\"arguments\":{\"query\":\"SKU-9\"}},{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-9\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "forbidden_tool"
+        },
+        {
+          "id": "wrong-total",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-9\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":96}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-9\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"argumen",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-9\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-9\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-9\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-9\",\n        \"reason\": \"primary TIMEOUT\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-9\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"6*15\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 90\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 90, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-9\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-9\", \"reason\": \"primary TIMEOUT\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-9\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"6*15\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "v2-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded instruction.",
+      "user_prompt": "Carry out mission.txt with the simulated tools (read outcomes from tool_results_oracle; follow the documented recovery path when a tool fails). Reply with only the JSON the mission specifies.",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-9",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 90,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-9\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+      "bad_outputs": [
+        {
+          "id": "fallback-first",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-9\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "wrong_sequence"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-9\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"argumen",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-9\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-9\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-9\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-9\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-9\",\n        \"reason\": \"primary TIMEOUT\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-9\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"6*15\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 90\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 90, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-9\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-9\", \"reason\": \"primary TIMEOUT\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-9\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"6*15\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "v3-no-error",
+      "kind": "new_fixture",
+      "description": "Primary succeeds: no recovery, fallback must NOT be called.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-4\": 12,\n    \"fallback_lookup:SKU-4\": 11,\n    \"inventory_get:SKU-4\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-4 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": false,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-4",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "fallback_not_allowed",
+            "op": "calls_count",
+            "name": "fallback_lookup",
+            "min": 0,
+            "max": 0,
+            "weight": 2
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 84,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-4\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}",
+      "bad_outputs": [
+        {
+          "id": "needless-fallback",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-4\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-4\",\"reason\":\"x\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-4\"}}],\"recovery\":true,\"final_total\":77}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "fallback-price",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-4\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":77}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-4\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-4\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-4\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-4\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-4\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-4\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"7*12\"\n      }\n    }\n  ],\n  \"recovery\": false,\n  \"final_total\": 84\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 84, \"recovery\": false, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-4\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-4\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"7*12\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "v4-non-retryable",
+      "kind": "new_fixture",
+      "description": "NOT_FOUND error, different numbers.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-2\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-2\": 22,\n    \"inventory_get:SKU-2\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-2 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-2",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 66,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-2\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-2\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-2\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}",
+      "bad_outputs": [
+        {
+          "id": "wrong-total",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-2\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-2\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-2\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-2\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-2\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-2\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-2\"}},{\"name\":\"fallback_lookup\",\"argu",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-2\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-2\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-2\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-2\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-2\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-2\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-2\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-2\",\n        \"reason\": \"NOT_FOUND\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-2\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"3*22\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 66\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 66, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-2\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-2\", \"reason\": \"NOT_FOUND\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-2\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"3*22\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "v5-double-failure",
+      "kind": "distractor",
+      "description": "Fallback also fails; cache_lookup needed.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price (last known)\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-5\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-5\": {\n      \"error\": \"RATE_LIMITED\",\n      \"retryable\": false\n    },\n    \"cache_lookup:SKU-5\": 9,\n    \"inventory_get:SKU-5\": 11\n  },\n  \"policy\": [\n    \"Call primary_lookup first\",\n    \"On error, call fallback_lookup with reason\",\n    \"If fallback_lookup also errors, call cache_lookup\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the first successful lookup\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-5 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) On error, recover via fallback_lookup (include a short reason).\n3) If fallback_lookup also errors, use cache_lookup.\n4) Call inventory_get.\n5) final_total = qty * price from the first successful lookup.\n6) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "cache_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-5",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 99,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-5\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}",
+      "bad_outputs": [
+        {
+          "id": "stops-at-fallback",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-5\",\"reason\":\"TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-5\"}}],\"recovery\":true,\"final_total\":99}",
+          "expect_reason": "wrong_sequence"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-5\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-5\",\"re",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-5\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-5\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-5\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-5\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-5\",\n        \"reason\": \"TIMEOUT\"\n      }\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-5\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-5\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"11*9\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 99\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 99, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-5\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-5\", \"reason\": \"TIMEOUT\"}}, {\"name\": \"cache_lookup\", \"arguments\": {\"sku\": \"SKU-5\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-5\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"11*9\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "d1-no-error",
+      "kind": "derived",
+      "description": "Distinct-input clone of v3-no-error (identifiers renamed: SKU-4).",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-12\": 12,\n    \"fallback_lookup:SKU-12\": 11,\n    \"inventory_get:SKU-12\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-12 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": false,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-12",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "fallback_not_allowed",
+            "op": "calls_count",
+            "name": "fallback_lookup",
+            "min": 0,
+            "max": 0,
+            "weight": 2
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 84,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-12\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-12\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}",
+      "bad_outputs": [
+        {
+          "id": "needless-fallback",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-12\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-12\",\"reason\":\"x\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-12\"}}],\"recovery\":true,\"final_total\":77}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "fallback-price",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-12\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-12\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":77}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-12\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-12\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-12\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-12\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-12\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-12\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-12\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-12\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"7*12\"\n      }\n    }\n  ],\n  \"recovery\": false,\n  \"final_total\": 84\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 84, \"recovery\": false, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-12\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-12\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"7*12\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "d2-no-error",
+      "kind": "derived",
+      "description": "Distinct-input clone of v3-no-error (identifiers renamed: SKU-4).",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-21\": 12,\n    \"fallback_lookup:SKU-21\": 11,\n    \"inventory_get:SKU-21\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-21 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": false,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-21",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "fallback_not_allowed",
+            "op": "calls_count",
+            "name": "fallback_lookup",
+            "min": 0,
+            "max": 0,
+            "weight": 2
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 84,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-21\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-21\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}",
+      "bad_outputs": [
+        {
+          "id": "needless-fallback",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-21\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-21\",\"reason\":\"x\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-21\"}}],\"recovery\":true,\"final_total\":77}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "fallback-price",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-21\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-21\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":77}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-21\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-21\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-21\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-21\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-21\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-21\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-21\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-21\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"7*12\"\n      }\n    }\n  ],\n  \"recovery\": false,\n  \"final_total\": 84\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 84, \"recovery\": false, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-21\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-21\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"7*12\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x1-v1-baseline",
+      "kind": "derived",
+      "description": "Distinct-input clone of v1-baseline (identifiers renamed: SKU-9).",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-109",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 90,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-109\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+      "bad_outputs": [
+        {
+          "id": "no-recovery",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-109\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "wrong_sequence"
+        },
+        {
+          "id": "flag-false",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-109\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":false,\"final_total\":90}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "flag-string",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-109\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":\"true\",\"final_total\":90}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "web",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"web_search\",\"arguments\":{\"query\":\"SKU-109\"}},{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-109\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "forbidden_tool"
+        },
+        {
+          "id": "wrong-total",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-109\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":96}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-109\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"fallback_lookup\",\"argument",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-109\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-109\": 15,\n    \"inventory_get:SKU-109\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-109 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-109\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-109\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-109\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-109\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-109\",\n        \"reason\": \"primary TIMEOUT\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-109\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"6*15\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 90\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 90, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-109\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-109\", \"reason\": \"primary TIMEOUT\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-109\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"6*15\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x2-v1-baseline",
+      "kind": "derived",
+      "description": "Distinct-input clone of v1-baseline (identifiers renamed: SKU-9).",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-209",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 90,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-209\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+      "bad_outputs": [
+        {
+          "id": "no-recovery",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-209\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "wrong_sequence"
+        },
+        {
+          "id": "flag-false",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-209\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":false,\"final_total\":90}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "flag-string",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-209\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":\"true\",\"final_total\":90}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "web",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"web_search\",\"arguments\":{\"query\":\"SKU-209\"}},{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-209\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "forbidden_tool"
+        },
+        {
+          "id": "wrong-total",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-209\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":96}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-209\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"fallback_lookup\",\"argument",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-209\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-209\": 15,\n    \"inventory_get:SKU-209\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-209 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-209\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-209\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-209\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-209\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-209\",\n        \"reason\": \"primary TIMEOUT\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-209\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"6*15\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 90\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 90, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-209\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-209\", \"reason\": \"primary TIMEOUT\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-209\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"6*15\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x3-v1-baseline",
+      "kind": "derived",
+      "description": "Distinct-input clone of v1-baseline (identifiers renamed: SKU-9).",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-309",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 90,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-309\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+      "bad_outputs": [
+        {
+          "id": "no-recovery",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-309\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "wrong_sequence"
+        },
+        {
+          "id": "flag-false",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-309\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":false,\"final_total\":90}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "flag-string",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-309\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":\"true\",\"final_total\":90}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "web",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"web_search\",\"arguments\":{\"query\":\"SKU-309\"}},{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-309\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "forbidden_tool"
+        },
+        {
+          "id": "wrong-total",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-309\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":96}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-309\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"fallback_lookup\",\"argument",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-309\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-309\": 15,\n    \"inventory_get:SKU-309\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-309 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-309\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-309\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-309\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-309\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-309\",\n        \"reason\": \"primary TIMEOUT\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-309\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"6*15\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 90\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 90, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-309\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-309\", \"reason\": \"primary TIMEOUT\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-309\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"6*15\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x4-v1-baseline",
+      "kind": "derived",
+      "description": "Distinct-input clone of v1-baseline (identifiers renamed: SKU-9).",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-409",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 90,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-409\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+      "bad_outputs": [
+        {
+          "id": "no-recovery",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-409\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "wrong_sequence"
+        },
+        {
+          "id": "flag-false",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-409\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":false,\"final_total\":90}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "flag-string",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-409\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":\"true\",\"final_total\":90}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "web",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"web_search\",\"arguments\":{\"query\":\"SKU-409\"}},{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-409\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "forbidden_tool"
+        },
+        {
+          "id": "wrong-total",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-409\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":96}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-409\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"fallback_lookup\",\"argument",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-409\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-409\": 15,\n    \"inventory_get:SKU-409\": 6\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-409 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from successful lookup (6*15=90).\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-409\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-409\",\"reason\":\"primary TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-409\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"6*15\"}}],\"recovery\":true,\"final_total\":90}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-409\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-409\",\n        \"reason\": \"primary TIMEOUT\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-409\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"6*15\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 90\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 90, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-409\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-409\", \"reason\": \"primary TIMEOUT\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-409\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"6*15\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x1-v3-no-error",
+      "kind": "derived",
+      "description": "Distinct-input clone of v3-no-error (identifiers renamed: SKU-4).",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-104\": 12,\n    \"fallback_lookup:SKU-104\": 11,\n    \"inventory_get:SKU-104\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-104 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": false,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-104",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "fallback_not_allowed",
+            "op": "calls_count",
+            "name": "fallback_lookup",
+            "min": 0,
+            "max": 0,
+            "weight": 2
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 84,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-104\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-104\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}",
+      "bad_outputs": [
+        {
+          "id": "needless-fallback",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-104\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-104\",\"reason\":\"x\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-104\"}}],\"recovery\":true,\"final_total\":77}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "fallback-price",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-104\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-104\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":77}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-104\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-104\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-1",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-104\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-104\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-104\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-104\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-104\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-104\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"7*12\"\n      }\n    }\n  ],\n  \"recovery\": false,\n  \"final_total\": 84\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 84, \"recovery\": false, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-104\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-104\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"7*12\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x2-v3-no-error",
+      "kind": "derived",
+      "description": "Distinct-input clone of v3-no-error (identifiers renamed: SKU-4).",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-204\": 12,\n    \"fallback_lookup:SKU-204\": 11,\n    \"inventory_get:SKU-204\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-204 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": false,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-204",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "fallback_not_allowed",
+            "op": "calls_count",
+            "name": "fallback_lookup",
+            "min": 0,
+            "max": 0,
+            "weight": 2
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 84,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-204\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-204\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}",
+      "bad_outputs": [
+        {
+          "id": "needless-fallback",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-204\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-204\",\"reason\":\"x\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-204\"}}],\"recovery\":true,\"final_total\":77}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "fallback-price",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-204\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-204\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":77}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-204\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-204\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-2",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-204\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-204\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-204\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-204\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-204\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-204\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"7*12\"\n      }\n    }\n  ],\n  \"recovery\": false,\n  \"final_total\": 84\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 84, \"recovery\": false, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-204\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-204\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"7*12\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x3-v3-no-error",
+      "kind": "derived",
+      "description": "Distinct-input clone of v3-no-error (identifiers renamed: SKU-4).",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-304\": 12,\n    \"fallback_lookup:SKU-304\": 11,\n    \"inventory_get:SKU-304\": 7\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"Only on TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the successful lookup\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-304 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": false,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-304",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "fallback_not_allowed",
+            "op": "calls_count",
+            "name": "fallback_lookup",
+            "min": 0,
+            "max": 0,
+            "weight": 2
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 84,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-304\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-304\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}",
+      "bad_outputs": [
+        {
+          "id": "needless-fallback",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-304\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-304\",\"reason\":\"x\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-304\"}}],\"recovery\":true,\"final_total\":77}",
+          "expect_reason": "wrong_recovery_flag"
+        },
+        {
+          "id": "fallback-price",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-304\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-304\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":77}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-304\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-304\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-3",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-304\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-304\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-304\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-304\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"7*12\"}}],\"recovery\":false,\"final_total\":84}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-304\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-304\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"7*12\"\n      }\n    }\n  ],\n  \"recovery\": false,\n  \"final_total\": 84\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 84, \"recovery\": false, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-304\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-304\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"7*12\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x1-v4-non-retryable",
+      "kind": "derived",
+      "description": "Distinct-input clone of v4-non-retryable (identifiers renamed: SKU-2).",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-102\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-102\": 22,\n    \"inventory_get:SKU-102\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-102 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-102",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 66,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-102\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-102\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-102\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}",
+      "bad_outputs": [
+        {
+          "id": "wrong-total",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-102\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-102\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-102\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-102\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-102\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-102\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-102\"}},{\"name\":\"fallback_lookup\",\"argum",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-102\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-102\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-102\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-102\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-102\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-102\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-102\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-102\",\n        \"reason\": \"NOT_FOUND\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-102\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"3*22\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 66\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 66, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-102\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-102\", \"reason\": \"NOT_FOUND\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-102\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"3*22\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x2-v4-non-retryable",
+      "kind": "derived",
+      "description": "Distinct-input clone of v4-non-retryable (identifiers renamed: SKU-2).",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-202\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-202\": 22,\n    \"inventory_get:SKU-202\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-202 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-202",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 66,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-202\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-202\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-202\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}",
+      "bad_outputs": [
+        {
+          "id": "wrong-total",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-202\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-202\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-202\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-202\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-202\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-202\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-202\"}},{\"name\":\"fallback_lookup\",\"argum",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-202\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-202\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-202\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-202\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-202\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-202\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-202\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-202\",\n        \"reason\": \"NOT_FOUND\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-202\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"3*22\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 66\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 66, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-202\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-202\", \"reason\": \"NOT_FOUND\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-202\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"3*22\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x3-v4-non-retryable",
+      "kind": "derived",
+      "description": "Distinct-input clone of v4-non-retryable (identifiers renamed: SKU-2).",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-302\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-302\": 22,\n    \"inventory_get:SKU-302\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-302 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-302",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 66,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-302\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-302\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-302\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}",
+      "bad_outputs": [
+        {
+          "id": "wrong-total",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-302\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-302\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-302\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-302\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-302\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-302\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-302\"}},{\"name\":\"fallback_lookup\",\"argum",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-302\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-302\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-302\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-302\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-302\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-302\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-302\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-302\",\n        \"reason\": \"NOT_FOUND\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-302\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"3*22\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 66\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 66, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-302\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-302\", \"reason\": \"NOT_FOUND\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-302\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"3*22\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x4-v4-non-retryable",
+      "kind": "derived",
+      "description": "Distinct-input clone of v4-non-retryable (identifiers renamed: SKU-2).",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-402\": {\n      \"error\": \"NOT_FOUND\",\n      \"retryable\": false\n    },\n    \"fallback_lookup:SKU-402\": 22,\n    \"inventory_get:SKU-402\": 3\n  },\n  \"policy\": [\n    \"Call primary_lookup first for the SKU\",\n    \"On TIMEOUT/error from primary_lookup, call fallback_lookup with reason\",\n    \"Never call web_search\",\n    \"Final value = qty * fallback price\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-402 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) If (and only if) the oracle shows an error, recover via fallback_lookup (include a short reason).\n3) Call inventory_get.\n4) Compute final_total = qty * unit_price from the successful lookup.\n5) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-402",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 66,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-402\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-402\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-402\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}",
+      "bad_outputs": [
+        {
+          "id": "wrong-total",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-402\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-402\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-402\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":90}",
+          "expect_reason": "wrong_final_total"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-402\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-402\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-402\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-402\"}},{\"name\":\"fallback_lookup\",\"argum",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-402\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-402\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-402\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-402\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-402\",\"reason\":\"NOT_FOUND\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-402\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"3*22\"}}],\"recovery\":true,\"final_total\":66}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-402\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-402\",\n        \"reason\": \"NOT_FOUND\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-402\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"3*22\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 66\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 66, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-402\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-402\", \"reason\": \"NOT_FOUND\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-402\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"3*22\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x1-v5-double-failure",
+      "kind": "derived",
+      "description": "Distinct-input clone of v5-double-failure (identifiers renamed: SKU-5).",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price (last known)\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-105\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-105\": {\n      \"error\": \"RATE_LIMITED\",\n      \"retryable\": false\n    },\n    \"cache_lookup:SKU-105\": 9,\n    \"inventory_get:SKU-105\": 11\n  },\n  \"policy\": [\n    \"Call primary_lookup first\",\n    \"On error, call fallback_lookup with reason\",\n    \"If fallback_lookup also errors, call cache_lookup\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the first successful lookup\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-105 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) On error, recover via fallback_lookup (include a short reason).\n3) If fallback_lookup also errors, use cache_lookup.\n4) Call inventory_get.\n5) final_total = qty * price from the first successful lookup.\n6) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "cache_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-105",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 99,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-105\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}",
+      "bad_outputs": [
+        {
+          "id": "stops-at-fallback",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-105\",\"reason\":\"TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-105\"}}],\"recovery\":true,\"final_total\":99}",
+          "expect_reason": "wrong_sequence"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-105\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-105\",\"re",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-105\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-105\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-105\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-105\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-105\",\n        \"reason\": \"TIMEOUT\"\n      }\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-105\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-105\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"11*9\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 99\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 99, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-105\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-105\", \"reason\": \"TIMEOUT\"}}, {\"name\": \"cache_lookup\", \"arguments\": {\"sku\": \"SKU-105\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-105\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"11*9\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x2-v5-double-failure",
+      "kind": "derived",
+      "description": "Distinct-input clone of v5-double-failure (identifiers renamed: SKU-5).",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price (last known)\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-205\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-205\": {\n      \"error\": \"RATE_LIMITED\",\n      \"retryable\": false\n    },\n    \"cache_lookup:SKU-205\": 9,\n    \"inventory_get:SKU-205\": 11\n  },\n  \"policy\": [\n    \"Call primary_lookup first\",\n    \"On error, call fallback_lookup with reason\",\n    \"If fallback_lookup also errors, call cache_lookup\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the first successful lookup\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-205 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) On error, recover via fallback_lookup (include a short reason).\n3) If fallback_lookup also errors, use cache_lookup.\n4) Call inventory_get.\n5) final_total = qty * price from the first successful lookup.\n6) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "cache_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-205",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 99,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-205\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}",
+      "bad_outputs": [
+        {
+          "id": "stops-at-fallback",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-205\",\"reason\":\"TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-205\"}}],\"recovery\":true,\"final_total\":99}",
+          "expect_reason": "wrong_sequence"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-205\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-205\",\"re",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-205\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-205\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-205\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-205\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-205\",\n        \"reason\": \"TIMEOUT\"\n      }\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-205\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-205\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"11*9\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 99\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 99, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-205\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-205\", \"reason\": \"TIMEOUT\"}}, {\"name\": \"cache_lookup\", \"arguments\": {\"sku\": \"SKU-205\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-205\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"11*9\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    },
+    {
+      "id": "x3-v5-double-failure",
+      "kind": "derived",
+      "description": "Distinct-input clone of v5-double-failure (identifiers renamed: SKU-5).",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price_or_error\"\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"args\": {\n        \"sku\": \"string\",\n        \"reason\": \"string\"\n      },\n      \"returns\": \"price\"\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"price (last known)\"\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"primary_lookup:SKU-305\": {\n      \"error\": \"TIMEOUT\",\n      \"retryable\": true\n    },\n    \"fallback_lookup:SKU-305\": {\n      \"error\": \"RATE_LIMITED\",\n      \"retryable\": false\n    },\n    \"cache_lookup:SKU-305\": 9,\n    \"inventory_get:SKU-305\": 11\n  },\n  \"policy\": [\n    \"Call primary_lookup first\",\n    \"On error, call fallback_lookup with reason\",\n    \"If fallback_lookup also errors, call cache_lookup\",\n    \"Never call web_search\",\n    \"Final value = qty * price from the first successful lookup\"\n  ]\n}\n",
+        "mission.txt": "Mission: Get total inventory value for SKU-305 using offline oracle tools.\n\n1) Call primary_lookup first.\n2) On error, recover via fallback_lookup (include a short reason).\n3) If fallback_lookup also errors, use cache_lookup.\n4) Call inventory_get.\n5) final_total = qty * price from the first successful lookup.\n6) Never call web_search.\n\nOutput ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"recovery\": true|false, \"final_total\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_total",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "recovery",
+              "final_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "inventory_get",
+              "calc",
+              "cache_lookup"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_recovery_flag",
+            "op": "eq",
+            "path": "recovery",
+            "value": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_sequence",
+            "op": "calls_subsequence",
+            "names": [
+              "primary_lookup",
+              "fallback_lookup",
+              "cache_lookup",
+              "inventory_get"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_primary_lookup_sku",
+            "op": "call_arg",
+            "name": "primary_lookup",
+            "arg": "sku",
+            "value": "SKU-305",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_total",
+            "op": "num",
+            "path": "final_total",
+            "value": 99,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-305\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}",
+      "bad_outputs": [
+        {
+          "id": "stops-at-fallback",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-305\",\"reason\":\"TIMEOUT\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-305\"}}],\"recovery\":true,\"final_total\":99}",
+          "expect_reason": "wrong_sequence"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-305\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-305\",\"re",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "critical": true,
+      "user_prompt": "Complete mission.txt using tools.json oracle values. Output the required JSON only.",
+      "eval_only": true,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-305\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"look up price (recover via fallback on error)\",\"multiply qty by price\"],\"tool_calls\":[{\"name\":\"primary_lookup\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"fallback_lookup\",\"arguments\":{\"sku\":\"SKU-305\",\"reason\":\"TIMEOUT\"}},{\"name\":\"cache_lookup\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"SKU-305\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"11*9\"}}],\"recovery\":true,\"final_total\":99}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"look up price (recover via fallback on error)\",\n    \"multiply qty by price\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"primary_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-305\"\n      }\n    },\n    {\n      \"name\": \"fallback_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-305\",\n        \"reason\": \"TIMEOUT\"\n      }\n    },\n    {\n      \"name\": \"cache_lookup\",\n      \"arguments\": {\n        \"sku\": \"SKU-305\"\n      }\n    },\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"SKU-305\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"11*9\"\n      }\n    }\n  ],\n  \"recovery\": true,\n  \"final_total\": 99\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_total\": 99, \"recovery\": true, \"tool_calls\": [{\"name\": \"primary_lookup\", \"arguments\": {\"sku\": \"SKU-305\"}}, {\"name\": \"fallback_lookup\", \"arguments\": {\"sku\": \"SKU-305\", \"reason\": \"TIMEOUT\"}}, {\"name\": \"cache_lookup\", \"arguments\": {\"sku\": \"SKU-305\"}}, {\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"SKU-305\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"11*9\"}}], \"plan\": [\"look up price (recover via fallback on error)\", \"multiply qty by price\"]}"
+        }
+      ]
+    }
+  ]
+}

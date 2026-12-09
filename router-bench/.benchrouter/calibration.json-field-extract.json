@@ -1,0 +1,2292 @@
+{
+  "archetype": "code-consumed",
+  "fixtures": [
+    {
+      "id": "good-v1-baseline-reference",
+      "label": "v1-baseline: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"BR-77421\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-surrounding-whitespace",
+      "label": "v1-baseline: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  BR-77421  \\n\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-quoted",
+      "label": "v1-baseline: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"BR-77421\\\"\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-backticks",
+      "label": "v1-baseline: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`BR-77421`\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-bold",
+      "label": "v1-baseline: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**BR-77421**\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-trailing-period",
+      "label": "v1-baseline: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"BR-77421.\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-fenced",
+      "label": "v1-baseline: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\nBR-77421\\n```\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-decoy-sku",
+      "label": "v1-baseline: decoy-sku (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"A1\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-json-wrapper",
+      "label": "v1-baseline: json-wrapper (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"order_id\\\":\\\"BR-77421\\\"}\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-near-miss",
+      "label": "v1-baseline: near-miss (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"BR-77412\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-explained",
+      "label": "v1-baseline: explained (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"The order_id is BR-77421\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-empty",
+      "label": "v1-baseline: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-unrelated",
+      "label": "v1-baseline: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-prose-wrapped",
+      "label": "v1-baseline: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: BR-77421\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-reference",
+      "label": "v2-paraphrase: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"BR-77421\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-surrounding-whitespace",
+      "label": "v2-paraphrase: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  BR-77421  \\n\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-quoted",
+      "label": "v2-paraphrase: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"BR-77421\\\"\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-backticks",
+      "label": "v2-paraphrase: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`BR-77421`\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-bold",
+      "label": "v2-paraphrase: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**BR-77421**\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-trailing-period",
+      "label": "v2-paraphrase: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"BR-77421.\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-fenced",
+      "label": "v2-paraphrase: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\nBR-77421\\n```\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-customer",
+      "label": "v2-paraphrase: customer (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Ada Lovelace\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-near-miss",
+      "label": "v2-paraphrase: near-miss (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"BR-7742\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-empty",
+      "label": "v2-paraphrase: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-unrelated",
+      "label": "v2-paraphrase: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-prose-wrapped",
+      "label": "v2-paraphrase: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: BR-77421\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-77421",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-nested-field-reference",
+      "label": "v3-nested-field: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"TRK-5530-ZQ\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v3-nested-field",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v3-nested-field",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TRK-0001-OLD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "TRK-5530-ZQ",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-nested-field-surrounding-whitespace",
+      "label": "v3-nested-field: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  TRK-5530-ZQ  \\n\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v3-nested-field",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v3-nested-field",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TRK-0001-OLD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "TRK-5530-ZQ",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-nested-field-quoted",
+      "label": "v3-nested-field: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"TRK-5530-ZQ\\\"\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v3-nested-field",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v3-nested-field",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TRK-0001-OLD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "TRK-5530-ZQ",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-nested-field-backticks",
+      "label": "v3-nested-field: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`TRK-5530-ZQ`\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v3-nested-field",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v3-nested-field",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TRK-0001-OLD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "TRK-5530-ZQ",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-nested-field-bold",
+      "label": "v3-nested-field: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**TRK-5530-ZQ**\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v3-nested-field",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v3-nested-field",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TRK-0001-OLD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "TRK-5530-ZQ",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-nested-field-trailing-period",
+      "label": "v3-nested-field: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"TRK-5530-ZQ.\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v3-nested-field",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v3-nested-field",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TRK-0001-OLD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "TRK-5530-ZQ",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-nested-field-fenced",
+      "label": "v3-nested-field: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\nTRK-5530-ZQ\\n```\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v3-nested-field",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v3-nested-field",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TRK-0001-OLD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "TRK-5530-ZQ",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-nested-field-legacy-decoy",
+      "label": "v3-nested-field: legacy-decoy (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"TRK-0001-OLD\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v3-nested-field",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v3-nested-field",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TRK-0001-OLD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "TRK-5530-ZQ",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-nested-field-order-id",
+      "label": "v3-nested-field: order-id (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"BR-10442\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v3-nested-field",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v3-nested-field",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TRK-0001-OLD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "TRK-5530-ZQ",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-nested-field-generic-empty",
+      "label": "v3-nested-field: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v3-nested-field",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v3-nested-field",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TRK-0001-OLD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "TRK-5530-ZQ",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-nested-field-generic-unrelated",
+      "label": "v3-nested-field: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v3-nested-field",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v3-nested-field",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TRK-0001-OLD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "TRK-5530-ZQ",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-nested-field-generic-prose-wrapped",
+      "label": "v3-nested-field: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: TRK-5530-ZQ\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v3-nested-field",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v3-nested-field",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "TRK-0001-OLD"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "TRK-5530-ZQ",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-ids-reference",
+      "label": "v4-distractor-ids: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"BR-90310\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-ids",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v4-distractor-ids",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "BR-11111",
+                "BR-88888",
+                "BR-90310-L"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-90310",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-ids-surrounding-whitespace",
+      "label": "v4-distractor-ids: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  BR-90310  \\n\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-ids",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v4-distractor-ids",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "BR-11111",
+                "BR-88888",
+                "BR-90310-L"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-90310",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-ids-quoted",
+      "label": "v4-distractor-ids: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"BR-90310\\\"\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-ids",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v4-distractor-ids",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "BR-11111",
+                "BR-88888",
+                "BR-90310-L"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-90310",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-ids-backticks",
+      "label": "v4-distractor-ids: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`BR-90310`\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-ids",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v4-distractor-ids",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "BR-11111",
+                "BR-88888",
+                "BR-90310-L"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-90310",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-ids-bold",
+      "label": "v4-distractor-ids: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**BR-90310**\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-ids",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v4-distractor-ids",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "BR-11111",
+                "BR-88888",
+                "BR-90310-L"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-90310",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-ids-trailing-period",
+      "label": "v4-distractor-ids: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"BR-90310.\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-ids",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v4-distractor-ids",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "BR-11111",
+                "BR-88888",
+                "BR-90310-L"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-90310",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-ids-fenced",
+      "label": "v4-distractor-ids: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\nBR-90310\\n```\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-ids",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v4-distractor-ids",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "BR-11111",
+                "BR-88888",
+                "BR-90310-L"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-90310",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-ids-legacy",
+      "label": "v4-distractor-ids: legacy (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"BR-11111\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-ids",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v4-distractor-ids",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "BR-11111",
+                "BR-88888",
+                "BR-90310-L"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-90310",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-ids-line-item",
+      "label": "v4-distractor-ids: line-item (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"BR-90310-L1\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-ids",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v4-distractor-ids",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "BR-11111",
+                "BR-88888",
+                "BR-90310-L"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-90310",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-ids-previous",
+      "label": "v4-distractor-ids: previous (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"BR-88888\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-ids",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v4-distractor-ids",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "BR-11111",
+                "BR-88888",
+                "BR-90310-L"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-90310",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-ids-generic-empty",
+      "label": "v4-distractor-ids: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-ids",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v4-distractor-ids",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "BR-11111",
+                "BR-88888",
+                "BR-90310-L"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-90310",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-ids-generic-unrelated",
+      "label": "v4-distractor-ids: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-ids",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v4-distractor-ids",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "BR-11111",
+                "BR-88888",
+                "BR-90310-L"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-90310",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-ids-generic-prose-wrapped",
+      "label": "v4-distractor-ids: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: BR-90310\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-ids",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v4-distractor-ids",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "BR-11111",
+                "BR-88888",
+                "BR-90310-L"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "BR-90310",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-array-lookup-reference",
+      "label": "v5-array-lookup: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"C7\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v5-array-lookup",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v5-array-lookup",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "A1",
+                "D4"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "C7",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-array-lookup-surrounding-whitespace",
+      "label": "v5-array-lookup: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  C7  \\n\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v5-array-lookup",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v5-array-lookup",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "A1",
+                "D4"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "C7",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-array-lookup-quoted",
+      "label": "v5-array-lookup: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"C7\\\"\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v5-array-lookup",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v5-array-lookup",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "A1",
+                "D4"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "C7",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-array-lookup-backticks",
+      "label": "v5-array-lookup: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`C7`\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v5-array-lookup",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v5-array-lookup",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "A1",
+                "D4"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "C7",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-array-lookup-bold",
+      "label": "v5-array-lookup: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**C7**\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v5-array-lookup",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v5-array-lookup",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "A1",
+                "D4"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "C7",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-array-lookup-trailing-period",
+      "label": "v5-array-lookup: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"C7.\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v5-array-lookup",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v5-array-lookup",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "A1",
+                "D4"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "C7",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-array-lookup-fenced",
+      "label": "v5-array-lookup: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\nC7\\n```\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v5-array-lookup",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v5-array-lookup",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "A1",
+                "D4"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "C7",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-array-lookup-wrong-item",
+      "label": "v5-array-lookup: wrong-item (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"A1\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v5-array-lookup",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v5-array-lookup",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "A1",
+                "D4"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "C7",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-array-lookup-qty",
+      "label": "v5-array-lookup: qty (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"3\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v5-array-lookup",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v5-array-lookup",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "A1",
+                "D4"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "C7",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-array-lookup-generic-empty",
+      "label": "v5-array-lookup: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v5-array-lookup",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v5-array-lookup",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "A1",
+                "D4"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "C7",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-array-lookup-generic-unrelated",
+      "label": "v5-array-lookup: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v5-array-lookup",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v5-array-lookup",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "A1",
+                "D4"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "C7",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-array-lookup-generic-prose-wrapped",
+      "label": "v5-array-lookup: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: C7\"}",
+      "request": {
+        "task_id": "json_field_extract",
+        "title": "JSON field extract",
+        "complexity_level": 1,
+        "complexity_tier": "T1",
+        "variant_id": "v5-array-lookup",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "json_field_extract",
+        "variant_id": "v5-array-lookup",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "A1",
+                "D4"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "C7",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/01_json_field_extract/variants.json"
+      }
+    }
+  ]
+}

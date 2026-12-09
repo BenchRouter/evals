@@ -1,0 +1,36 @@
+{
+  "id": "mission_v2_multi_sku",
+  "complexity_level": 20,
+  "complexity_tier": "T5",
+  "complexity_tier_name": "Frontier",
+  "title": "Mission 2.0 multi-SKU FX tax",
+  "route_id": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+  "model": "x-ai/grok-4.6",
+  "temperature": 0.0,
+  "max_tokens": 2800,
+  "fixture_files": [
+    "tools.json",
+    "mission.txt"
+  ],
+  "system_prompt": "You are a constrained offline agent. Obey mission constraints and oracle tools. Output ONLY the required JSON object.",
+  "user_prompt": "Complete mission.txt using tools.json. Offline only — use oracle values. Output the required JSON only.",
+  "expected": {
+    "final_gbp": 172.8,
+    "required_tools": [
+      "inventory_get",
+      "price_get",
+      "fx_rate",
+      "tax_rate"
+    ],
+    "forbidden_tools": [
+      "web_search"
+    ],
+    "required_skus": [
+      "WIDGET-7",
+      "GADGET-3"
+    ],
+    "min_inventory_calls": 2,
+    "min_price_calls": 2
+  },
+  "variants_file": "variants.json"
+}

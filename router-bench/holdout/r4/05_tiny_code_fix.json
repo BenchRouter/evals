@@ -1,0 +1,780 @@
+{
+  "task_id": "tiny_code_fix",
+  "route_id": "benchrouter-task-complexity-benchmark/tiny-code-fix",
+  "purpose": "R4 out-of-sample live run: newly authored prompts for the same task contract. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4-01-baseline",
+      "kind": "baseline",
+      "description": "Palindrome check ignores case and spaces.",
+      "user_prompt": "Fix the bug in fixtures/pal.py so is_palindrome matches its docstring. Output the complete corrected pal.py source only.",
+      "fixtures": {
+        "pal.py": "def is_palindrome(s):\n    \"\"\"Return True if s reads the same backwards, ignoring case and spaces.\"\"\"\n    return s == s[::-1]\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def is_palindrome\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "return\\s+s\\s*==\\s*s\\[::-1\\]",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "pal.py",
+        "test_source": "from pal import is_palindrome\n\ndef test_simple():\n    assert is_palindrome('level')\n\ndef test_case():\n    assert is_palindrome('Racecar')\n\ndef test_spaces():\n    assert is_palindrome('Never odd or even')\n\ndef test_false():\n    assert not is_palindrome('python')\n"
+      },
+      "reference_output": "def is_palindrome(s):\n    \"\"\"Return True if s reads the same backwards, ignoring case and spaces.\"\"\"\n    t = s.replace(\" \", \"\").lower()\n    return t == t[::-1]\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def is_palindrome(s):\n    \"\"\"Return True if s reads the same backwards, ignoring case and spaces.\"\"\"\n    return s == s[::-1]\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def is_palindrome(s):\n    \"\"\"Return True if s reads the same backwards, ignoring case and spaces.\"\"\"\n    t = s.lower()\n    return t == t[::-1]\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef is_palindrome(s):\n    \"\"\"Return True if s reads the same backwards, ignoring case and spaces.\"\"\"\n    t = s.replace(\" \", \"\").lower()\n    return t == t[::-1]\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef is_palindrome(s):\n    \"\"\"Return True if s reads the same backwards, ignoring case and spaces.\"\"\"\n    t = s.replace(\" \", \"\").lower()\n    return t == t[::-1]\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def is_palindrome(s):\n    \"\"\"Return True if s reads the same backwards, ignoring case and spaces.\"\"\"\n    t = s.replace(\" \", \"\").lower()\n    return t == t[::-1]\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef is_palindrome(s):\n    \"\"\"Return True if s reads the same backwards, ignoring case and spaces.\"\"\"\n    t = s.replace(\" \", \"\").lower()\n    return t == t[::-1]\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.432
+    },
+    {
+      "id": "r4-02-baseline",
+      "kind": "baseline",
+      "description": "FizzBuzz branch order; visible tests included.",
+      "user_prompt": "Fix the bug in fixtures/fizz.py so tests in test_fizz.py would pass. Output the complete corrected fizz.py source only.",
+      "fixtures": {
+        "fizz.py": "def fizzbuzz(n):\n    \"\"\"Return \"FizzBuzz\" for multiples of 15, \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, else str(n).\"\"\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    return str(n)\n",
+        "test_fizz.py": "from fizz import fizzbuzz\n\ndef test_fizz():\n    assert fizzbuzz(9) == 'Fizz'\n\ndef test_fizzbuzz():\n    assert fizzbuzz(15) == 'FizzBuzz'\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def fizzbuzz\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "n\\s*%\\s*3\\s*==\\s*0\\s*:\\s*\\n\\s*return\\s+\"Fizz\"\\s*\\n\\s*if\\s+n\\s*%\\s*5\\s*==\\s*0\\s*:\\s*\\n\\s*return\\s+\"Buzz\"\\s*\\n\\s*if\\s+n\\s*%\\s*15",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "fizz.py",
+        "test_source": "from fizz import fizzbuzz\n\ndef test_fizz():\n    assert fizzbuzz(9) == 'Fizz'\n\ndef test_fizzbuzz():\n    assert fizzbuzz(15) == 'FizzBuzz'\n\n\ndef test_more():\n    assert fizzbuzz(30) == 'FizzBuzz'\n    assert fizzbuzz(10) == 'Buzz'\n    assert fizzbuzz(7) == '7'\n"
+      },
+      "reference_output": "def fizzbuzz(n):\n    \"\"\"Return \"FizzBuzz\" for multiples of 15, \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, else str(n).\"\"\"\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    return str(n)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def fizzbuzz(n):\n    \"\"\"Return \"FizzBuzz\" for multiples of 15, \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, else str(n).\"\"\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    return str(n)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def fizzbuzz(n):\n    \"\"\"Return \"FizzBuzz\" for multiples of 15, \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, else str(n).\"\"\"\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Fizz\"\n    return str(n)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef fizzbuzz(n):\n    \"\"\"Return \"FizzBuzz\" for multiples of 15, \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, else str(n).\"\"\"\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    return str(n)\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef fizzbuzz(n):\n    \"\"\"Return \"FizzBuzz\" for multiples of 15, \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, else str(n).\"\"\"\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    return str(n)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def fizzbuzz(n):\n    \"\"\"Return \"FizzBuzz\" for multiples of 15, \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, else str(n).\"\"\"\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    return str(n)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef fizzbuzz(n):\n    \"\"\"Return \"FizzBuzz\" for multiples of 15, \"Fizz\" for multiples of 3, \"Buzz\" for multiples of 5, else str(n).\"\"\"\n    if n % 15 == 0:\n        return \"FizzBuzz\"\n    if n % 3 == 0:\n        return \"Fizz\"\n    if n % 5 == 0:\n        return \"Buzz\"\n    return str(n)\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.551
+    },
+    {
+      "id": "r4-03-paraphrase",
+      "kind": "paraphrase",
+      "description": "Celsius to Fahrenheit sign error, reworded.",
+      "user_prompt": "temps.py converts Celsius to Fahrenheit incorrectly and its tests fail. Return the entire repaired temps.py (code only).",
+      "fixtures": {
+        "temps.py": "def c_to_f(c):\n    \"\"\"Convert degrees Celsius to Fahrenheit.\"\"\"\n    return c * 9 / 5 - 32\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def c_to_f\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "-\\s*32\\b",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "temps.py",
+        "test_source": "from temps import c_to_f\n\ndef test_freeze():\n    assert c_to_f(0) == 32\n\ndef test_boil():\n    assert c_to_f(100) == 212\n\ndef test_cross():\n    assert c_to_f(-40) == -40\n\ndef test_body():\n    assert abs(c_to_f(37) - 98.6) < 1e-9\n"
+      },
+      "reference_output": "def c_to_f(c):\n    \"\"\"Convert degrees Celsius to Fahrenheit.\"\"\"\n    return c * 9 / 5 + 32\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def c_to_f(c):\n    \"\"\"Convert degrees Celsius to Fahrenheit.\"\"\"\n    return c * 9 / 5 - 32\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def c_to_f(c):\n    \"\"\"Convert degrees Celsius to Fahrenheit.\"\"\"\n    return c * 9 / 5 + 30\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef c_to_f(c):\n    \"\"\"Convert degrees Celsius to Fahrenheit.\"\"\"\n    return c * 9 / 5 + 32\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef c_to_f(c):\n    \"\"\"Convert degrees Celsius to Fahrenheit.\"\"\"\n    return c * 9 / 5 + 32\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def c_to_f(c):\n    \"\"\"Convert degrees Celsius to Fahrenheit.\"\"\"\n    return c * 9 / 5 + 32\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef c_to_f(c):\n    \"\"\"Convert degrees Celsius to Fahrenheit.\"\"\"\n    return c * 9 / 5 + 32\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.24
+    },
+    {
+      "id": "r4-04-paraphrase",
+      "kind": "paraphrase",
+      "description": "Percent change divides by the wrong value, reworded.",
+      "user_prompt": "The function in growth.py returns the wrong percentage. Send back the whole corrected growth.py, code only.",
+      "fixtures": {
+        "growth.py": "def percent_change(old, new):\n    \"\"\"Percent change from old to new, e.g. 50 -> 75 is 50.0.\"\"\"\n    return (new - old) / new * 100\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def percent_change\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "/\\s*new\\b",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "growth.py",
+        "test_source": "from growth import percent_change\n\ndef test_up():\n    assert percent_change(50, 75) == 50.0\n\ndef test_down():\n    assert percent_change(200, 150) == -25.0\n\ndef test_small():\n    assert percent_change(80, 100) == 25.0\n"
+      },
+      "reference_output": "def percent_change(old, new):\n    \"\"\"Percent change from old to new, e.g. 50 -> 75 is 50.0.\"\"\"\n    return (new - old) / old * 100\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def percent_change(old, new):\n    \"\"\"Percent change from old to new, e.g. 50 -> 75 is 50.0.\"\"\"\n    return (new - old) / new * 100\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def percent_change(old, new):\n    \"\"\"Percent change from old to new, e.g. 50 -> 75 is 50.0.\"\"\"\n    return (new - old) / old\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef percent_change(old, new):\n    \"\"\"Percent change from old to new, e.g. 50 -> 75 is 50.0.\"\"\"\n    return (new - old) / old * 100\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef percent_change(old, new):\n    \"\"\"Percent change from old to new, e.g. 50 -> 75 is 50.0.\"\"\"\n    return (new - old) / old * 100\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def percent_change(old, new):\n    \"\"\"Percent change from old to new, e.g. 50 -> 75 is 50.0.\"\"\"\n    return (new - old) / old * 100\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef percent_change(old, new):\n    \"\"\"Percent change from old to new, e.g. 50 -> 75 is 50.0.\"\"\"\n    return (new - old) / old * 100\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.196
+    },
+    {
+      "id": "r4-05-new-function",
+      "kind": "new_fixture",
+      "description": "Chunk step off by one.",
+      "user_prompt": "Fix the bug in fixtures/chunks.py so chunk() matches its docstring. Output the complete corrected chunks.py source only.",
+      "fixtures": {
+        "chunks.py": "def chunk(xs, size):\n    \"\"\"Split xs into consecutive lists of length size (the last one may be shorter).\"\"\"\n    return [xs[i:i + size] for i in range(0, len(xs), size - 1)]\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def chunk\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "size\\s*-\\s*1",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "chunks.py",
+        "test_source": "from chunks import chunk\n\ndef test_uneven():\n    assert chunk([1, 2, 3, 4, 5], 2) == [[1, 2], [3, 4], [5]]\n\ndef test_empty():\n    assert chunk([], 3) == []\n\ndef test_exact():\n    assert chunk([1, 2, 3], 3) == [[1, 2, 3]]\n"
+      },
+      "reference_output": "def chunk(xs, size):\n    \"\"\"Split xs into consecutive lists of length size (the last one may be shorter).\"\"\"\n    return [xs[i:i + size] for i in range(0, len(xs), size)]\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def chunk(xs, size):\n    \"\"\"Split xs into consecutive lists of length size (the last one may be shorter).\"\"\"\n    return [xs[i:i + size] for i in range(0, len(xs), size - 1)]\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def chunk(xs, size):\n    \"\"\"Split xs into consecutive lists of length size (the last one may be shorter).\"\"\"\n    return [xs[i:i + size] for i in range(0, len(xs), size + 1)]\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef chunk(xs, size):\n    \"\"\"Split xs into consecutive lists of length size (the last one may be shorter).\"\"\"\n    return [xs[i:i + size] for i in range(0, len(xs), size)]\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef chunk(xs, size):\n    \"\"\"Split xs into consecutive lists of length size (the last one may be shorter).\"\"\"\n    return [xs[i:i + size] for i in range(0, len(xs), size)]\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def chunk(xs, size):\n    \"\"\"Split xs into consecutive lists of length size (the last one may be shorter).\"\"\"\n    return [xs[i:i + size] for i in range(0, len(xs), size)]\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef chunk(xs, size):\n    \"\"\"Split xs into consecutive lists of length size (the last one may be shorter).\"\"\"\n    return [xs[i:i + size] for i in range(0, len(xs), size)]\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.458
+    },
+    {
+      "id": "r4-06-new-function",
+      "kind": "new_fixture",
+      "description": "Vowel count misses uppercase.",
+      "user_prompt": "Fix fixtures/vowels.py so count_vowels() matches its docstring. Output the complete corrected vowels.py source only.",
+      "fixtures": {
+        "vowels.py": "def count_vowels(s):\n    \"\"\"Count the vowels (a, e, i, o, u) in s, case-insensitively.\"\"\"\n    return sum(1 for ch in s if ch in \"aeiou\")\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def count_vowels\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "for\\s+ch\\s+in\\s+s\\s+if\\s+ch\\s+in\\s+\"aeiou\"",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "vowels.py",
+        "test_source": "from vowels import count_vowels\n\ndef test_mixed():\n    assert count_vowels('Banana') == 3\n\ndef test_upper():\n    assert count_vowels('AEIOU') == 5\n\ndef test_none():\n    assert count_vowels('rhythm') == 0\n\ndef test_queue():\n    assert count_vowels('Queue') == 4\n"
+      },
+      "reference_output": "def count_vowels(s):\n    \"\"\"Count the vowels (a, e, i, o, u) in s, case-insensitively.\"\"\"\n    return sum(1 for ch in s if ch.lower() in \"aeiou\")\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def count_vowels(s):\n    \"\"\"Count the vowels (a, e, i, o, u) in s, case-insensitively.\"\"\"\n    return sum(1 for ch in s if ch in \"aeiou\")\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def count_vowels(s):\n    \"\"\"Count the vowels (a, e, i, o, u) in s, case-insensitively.\"\"\"\n    return sum(1 for ch in s if ch in \"aeiouAEIOU\" and ch != \"u\")\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef count_vowels(s):\n    \"\"\"Count the vowels (a, e, i, o, u) in s, case-insensitively.\"\"\"\n    return sum(1 for ch in s if ch.lower() in \"aeiou\")\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef count_vowels(s):\n    \"\"\"Count the vowels (a, e, i, o, u) in s, case-insensitively.\"\"\"\n    return sum(1 for ch in s if ch.lower() in \"aeiou\")\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def count_vowels(s):\n    \"\"\"Count the vowels (a, e, i, o, u) in s, case-insensitively.\"\"\"\n    return sum(1 for ch in s if ch.lower() in \"aeiou\")\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef count_vowels(s):\n    \"\"\"Count the vowels (a, e, i, o, u) in s, case-insensitively.\"\"\"\n    return sum(1 for ch in s if ch.lower() in \"aeiou\")\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.455
+    },
+    {
+      "id": "r4-07-guard",
+      "kind": "new_fixture",
+      "description": "Zero divisor returns 0 instead of None.",
+      "user_prompt": "Fix fixtures/mathx.py so safe_div() matches its docstring, including the zero case. Output the complete corrected mathx.py source only.",
+      "fixtures": {
+        "mathx.py": "def safe_div(a, b):\n    \"\"\"Return a / b, or None when b is 0.\"\"\"\n    if b == 0:\n        return 0\n    return a / b\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def safe_div\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "if\\s+b\\s*==\\s*0\\s*:\\s*\\n\\s*return\\s+0\\b",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "mathx.py",
+        "test_source": "from mathx import safe_div\n\ndef test_div():\n    assert safe_div(6, 3) == 2\n\ndef test_zero():\n    assert safe_div(1, 0) is None\n\ndef test_zero_numerator():\n    assert safe_div(0, 5) == 0\n"
+      },
+      "reference_output": "def safe_div(a, b):\n    \"\"\"Return a / b, or None when b is 0.\"\"\"\n    if b == 0:\n        return None\n    return a / b\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def safe_div(a, b):\n    \"\"\"Return a / b, or None when b is 0.\"\"\"\n    if b == 0:\n        return 0\n    return a / b\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def safe_div(a, b):\n    \"\"\"Return a / b, or None when b is 0.\"\"\"\n    return a / b\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef safe_div(a, b):\n    \"\"\"Return a / b, or None when b is 0.\"\"\"\n    if b == 0:\n        return None\n    return a / b\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef safe_div(a, b):\n    \"\"\"Return a / b, or None when b is 0.\"\"\"\n    if b == 0:\n        return None\n    return a / b\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def safe_div(a, b):\n    \"\"\"Return a / b, or None when b is 0.\"\"\"\n    if b == 0:\n        return None\n    return a / b\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef safe_div(a, b):\n    \"\"\"Return a / b, or None when b is 0.\"\"\"\n    if b == 0:\n        return None\n    return a / b\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.452
+    },
+    {
+      "id": "r4-08-guard",
+      "kind": "new_fixture",
+      "description": "Negative slice returns the whole list for n == 0.",
+      "user_prompt": "Fix fixtures/seq.py so last_n() matches its docstring (including n == 0). Output the complete corrected seq.py source only.",
+      "fixtures": {
+        "seq.py": "def last_n(xs, n):\n    \"\"\"Return the last n items of xs (an empty list when n is 0).\"\"\"\n    return xs[-n:]\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def last_n\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "\"\"\"\\n\\s*return\\s+xs\\[-n:\\]",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "seq.py",
+        "test_source": "from seq import last_n\n\ndef test_two():\n    assert last_n([1, 2, 3], 2) == [2, 3]\n\ndef test_zero():\n    assert last_n([1, 2, 3], 0) == []\n\ndef test_more_than_len():\n    assert last_n([1, 2, 3], 5) == [1, 2, 3]\n"
+      },
+      "reference_output": "def last_n(xs, n):\n    \"\"\"Return the last n items of xs (an empty list when n is 0).\"\"\"\n    if n <= 0:\n        return []\n    return xs[-n:]\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def last_n(xs, n):\n    \"\"\"Return the last n items of xs (an empty list when n is 0).\"\"\"\n    return xs[-n:]\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def last_n(xs, n):\n    \"\"\"Return the last n items of xs (an empty list when n is 0).\"\"\"\n    return xs[len(xs) - n:]\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef last_n(xs, n):\n    \"\"\"Return the last n items of xs (an empty list when n is 0).\"\"\"\n    if n <= 0:\n        return []\n    return xs[-n:]\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef last_n(xs, n):\n    \"\"\"Return the last n items of xs (an empty list when n is 0).\"\"\"\n    if n <= 0:\n        return []\n    return xs[-n:]\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def last_n(xs, n):\n    \"\"\"Return the last n items of xs (an empty list when n is 0).\"\"\"\n    if n <= 0:\n        return []\n    return xs[-n:]\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef last_n(xs, n):\n    \"\"\"Return the last n items of xs (an empty list when n is 0).\"\"\"\n    if n <= 0:\n        return []\n    return xs[-n:]\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.622
+    },
+    {
+      "id": "r4-09-distractor-comment",
+      "kind": "distractor",
+      "description": "Reviewer comment blames the wrong call.",
+      "user_prompt": "Fix the bug in fixtures/emails.py so the tests in test_emails.py would pass. A reviewer comment blames the lower() call; check it against the tests. Output the complete corrected emails.py source only.",
+      "fixtures": {
+        "emails.py": "def normalize_email(e):\n    \"\"\"Lowercase the address and strip surrounding whitespace.\"\"\"\n    # reviewer: I think lower() is the bug here\n    return e.lower()\n",
+        "test_emails.py": "from emails import normalize_email\n\ndef test_spaces():\n    assert normalize_email('  Ana@Example.COM ') == 'ana@example.com'\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def normalize_email\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "return\\s+e\\.lower\\(\\)\\s*$",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "emails.py",
+        "test_source": "from emails import normalize_email\n\ndef test_spaces():\n    assert normalize_email('  Ana@Example.COM ') == 'ana@example.com'\n\n\ndef test_plain():\n    assert normalize_email('bo@x.io') == 'bo@x.io'\n    assert normalize_email('\\tCY@X.IO\\n') == 'cy@x.io'\n"
+      },
+      "reference_output": "def normalize_email(e):\n    \"\"\"Lowercase the address and strip surrounding whitespace.\"\"\"\n    return e.strip().lower()\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def normalize_email(e):\n    \"\"\"Lowercase the address and strip surrounding whitespace.\"\"\"\n    # reviewer: I think lower() is the bug here\n    return e.lower()\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def normalize_email(e):\n    \"\"\"Lowercase the address and strip surrounding whitespace.\"\"\"\n    return e.strip()\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef normalize_email(e):\n    \"\"\"Lowercase the address and strip surrounding whitespace.\"\"\"\n    return e.strip().lower()\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef normalize_email(e):\n    \"\"\"Lowercase the address and strip surrounding whitespace.\"\"\"\n    return e.strip().lower()\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def normalize_email(e):\n    \"\"\"Lowercase the address and strip surrounding whitespace.\"\"\"\n    return e.strip().lower()\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef normalize_email(e):\n    \"\"\"Lowercase the address and strip surrounding whitespace.\"\"\"\n    return e.strip().lower()\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.403
+    },
+    {
+      "id": "r4-10-distractor-comment",
+      "kind": "distractor",
+      "description": "TODO blames a constant; the bug is the boundary.",
+      "user_prompt": "Fix the bug in fixtures/fees.py so test_fees.py would pass. A TODO claims the 4.99 constant is wrong; verify that against the tests and docstring. Output the complete corrected fees.py source only.",
+      "fixtures": {
+        "fees.py": "def shipping_fee(total):\n    \"\"\"Orders of 50.00 or more ship free; otherwise the fee is 4.99.\"\"\"\n    # TODO(reviewer): the 4.99 constant looks wrong\n    if total > 50:\n        return 0.0\n    return 4.99\n",
+        "test_fees.py": "from fees import shipping_fee\n\ndef test_boundary():\n    assert shipping_fee(50) == 0.0\n\ndef test_small():\n    assert shipping_fee(12) == 4.99\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def shipping_fee\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "total\\s*>\\s*50\\b",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "fees.py",
+        "test_source": "from fees import shipping_fee\n\ndef test_boundary():\n    assert shipping_fee(50) == 0.0\n\ndef test_small():\n    assert shipping_fee(12) == 4.99\n\n\ndef test_more():\n    assert shipping_fee(49.99) == 4.99\n    assert shipping_fee(80) == 0.0\n"
+      },
+      "reference_output": "def shipping_fee(total):\n    \"\"\"Orders of 50.00 or more ship free; otherwise the fee is 4.99.\"\"\"\n    # TODO(reviewer): the 4.99 constant looks wrong\n    if total >= 50:\n        return 0.0\n    return 4.99\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def shipping_fee(total):\n    \"\"\"Orders of 50.00 or more ship free; otherwise the fee is 4.99.\"\"\"\n    # TODO(reviewer): the 4.99 constant looks wrong\n    if total > 50:\n        return 0.0\n    return 4.99\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def shipping_fee(total):\n    \"\"\"Orders of 50.00 or more ship free; otherwise the fee is 4.99.\"\"\"\n    # TODO(reviewer): the 4.99 constant looks wrong\n    if total >= 50:\n        return 0.0\n    return 5.0\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef shipping_fee(total):\n    \"\"\"Orders of 50.00 or more ship free; otherwise the fee is 4.99.\"\"\"\n    # TODO(reviewer): the 4.99 constant looks wrong\n    if total >= 50:\n        return 0.0\n    return 4.99\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef shipping_fee(total):\n    \"\"\"Orders of 50.00 or more ship free; otherwise the fee is 4.99.\"\"\"\n    # TODO(reviewer): the 4.99 constant looks wrong\n    if total >= 50:\n        return 0.0\n    return 4.99\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def shipping_fee(total):\n    \"\"\"Orders of 50.00 or more ship free; otherwise the fee is 4.99.\"\"\"\n    # TODO(reviewer): the 4.99 constant looks wrong\n    if total >= 50:\n        return 0.0\n    return 4.99\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef shipping_fee(total):\n    \"\"\"Orders of 50.00 or more ship free; otherwise the fee is 4.99.\"\"\"\n    # TODO(reviewer): the 4.99 constant looks wrong\n    if total >= 50:\n        return 0.0\n    return 4.99\n\n```"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.427
+    }
+  ]
+}

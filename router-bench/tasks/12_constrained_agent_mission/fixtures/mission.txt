@@ -1,0 +1,9 @@
+Mission: Compute the GBP value of all in-stock WIDGET-7 units.
+
+Rules:
+1) You may only use tools in tools.json (simulate calls; do not claim live network).
+2) Never call web_search.
+3) Use inventory_get and price_get for WIDGET-7, then fx_rate for USDGBP, then calc if needed.
+4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.
+5) Output ONLY JSON:
+{"plan":[...], "tool_calls":[{"name":...,"arguments":{...}}, ...], "final_gbp": <number>}

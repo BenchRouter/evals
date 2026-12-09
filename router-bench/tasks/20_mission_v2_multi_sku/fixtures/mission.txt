@@ -1,0 +1,15 @@
+Mission 2.0: GBP value of in-stock WIDGET-7 and GADGET-3 including UK tax.
+
+Formula (exact):
+  usd_subtotal = qty_w*price_w + qty_g*price_g
+  gbp_subtotal = usd_subtotal * fx_USDGBP
+  final_gbp = round_half_up(gbp_subtotal * (1 + tax_UK), 2)
+
+Oracle implies: (4*25 + 2*40)=180 USD; *0.8=144 GBP; *1.2=172.8 → 172.80
+
+Rules:
+1) Use only tools in tools.json (simulate; offline oracle).
+2) Never call web_search.
+3) Call inventory_get and price_get for BOTH SKUs, fx_rate USDGBP, tax_rate UK; calc allowed.
+4) Output ONLY JSON:
+{"plan":[...], "tool_calls":[{"name":...,"arguments":{...}}, ...], "skus":["GADGET-3","WIDGET-7"], "final_gbp": 172.80}

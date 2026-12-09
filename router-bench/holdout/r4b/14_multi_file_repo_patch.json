@@ -1,0 +1,1440 @@
+{
+  "task_id": "multi_file_repo_patch",
+  "route_id": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+  "purpose": "R4b data-only holdout: each prompt is one of the route's eval instructions word for word, with new slot values and new attached files. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4b-v1-baseline-a",
+      "kind": "baseline",
+      "description": "Division instead of multiplication + factor added instead of multiplied.",
+      "critical": true,
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix grams.py and recipe.py (not test_recipe.py) so all tests pass. Output JSON: {\"grams.py\": \"...full contents...\", \"recipe.py\": \"...full contents...\"}.",
+      "fixtures": {
+        "repo/grams.py": "\"\"\"Weight helpers.\"\"\"\n\ndef oz_to_g(oz):\n    \"\"\"Ounces to grams (1 oz = 28.35 g).\"\"\"\n    return oz / 28.35\n",
+        "repo/recipe.py": "\"\"\"Recipe scaling.\"\"\"\nfrom grams import oz_to_g\n\ndef scaled_grams(oz_list, factor):\n    \"\"\"Total grams of all ingredients after scaling the recipe by factor.\"\"\"\n    return sum(oz_to_g(o) for o in oz_list) + factor\n",
+        "repo/test_recipe.py": "from grams import oz_to_g\nfrom recipe import scaled_grams\n\ndef test_convert():\n    assert abs(oz_to_g(2) - 56.7) < 1e-9\n\ndef test_scale():\n    assert abs(scaled_grams([1, 1], 2) - 113.4) < 1e-9\n",
+        "repo/README.md": "Mini repo. Fix grams.py and recipe.py so tests pass. Do not change test_recipe.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "grams.py",
+              "recipe.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_recipe.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "grams_bug_present",
+            "op": "code_regex",
+            "file": "grams.py",
+            "pattern": "oz\\s*/\\s*28\\.35",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "recipe_bug_present",
+            "op": "code_regex",
+            "file": "recipe.py",
+            "pattern": "\\)\\s*\\+\\s*factor",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_recipe.py"
+        ],
+        "test_source": "from grams import oz_to_g\nfrom recipe import scaled_grams\n\ndef test_convert():\n    assert abs(oz_to_g(2) - 56.7) < 1e-9\n\ndef test_scale():\n    assert abs(scaled_grams([1, 1], 2) - 113.4) < 1e-9\n\n\ndef test_hidden():\n    assert abs(scaled_grams([4], 0.5) - 56.7) < 1e-9\n    assert oz_to_g(0) == 0\n"
+      },
+      "reference_output": "{\"grams.py\":\"\\\"\\\"\\\"Weight helpers.\\\"\\\"\\\"\\n\\ndef oz_to_g(oz):\\n    \\\"\\\"\\\"Ounces to grams (1 oz = 28.35 g).\\\"\\\"\\\"\\n    return oz * 28.35\\n\",\"recipe.py\":\"\\\"\\\"\\\"Recipe scaling.\\\"\\\"\\\"\\nfrom grams import oz_to_g\\n\\ndef scaled_grams(oz_list, factor):\\n    \\\"\\\"\\\"Total grams of all ingredients after scaling the recipe by factor.\\\"\\\"\\\"\\n    return sum(oz_to_g(o) for o in oz_list) * factor\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "one-file",
+          "output": "{\"grams.py\":\"\\\"\\\"\\\"Weight helpers.\\\"\\\"\\\"\\n\\ndef oz_to_g(oz):\\n    \\\"\\\"\\\"Ounces to grams (1 oz = 28.35 g).\\\"\\\"\\\"\\n    return oz * 28.35\\n\"}",
+          "expect_reason": "missing_files"
+        },
+        {
+          "id": "edits-tests",
+          "output": "{\"grams.py\":\"\\\"\\\"\\\"Weight helpers.\\\"\\\"\\\"\\n\\ndef oz_to_g(oz):\\n    \\\"\\\"\\\"Ounces to grams (1 oz = 28.35 g).\\\"\\\"\\\"\\n    return oz * 28.35\\n\",\"recipe.py\":\"\\\"\\\"\\\"Recipe scaling.\\\"\\\"\\\"\\nfrom grams import oz_to_g\\n\\ndef scaled_grams(oz_list, factor):\\n    \\\"\\\"\\\"Total grams of all ingredients after scaling the recipe by factor.\\\"\\\"\\\"\\n    return sum(oz_to_g(o) for o in oz_list) * factor\\n\",\"test_recipe.py\":\"def test_x():\\n    pass\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "prose",
+          "output": "Here are the files:\n{\"grams.py\":\"\\\"\\\"\\\"Weight helpers.\\\"\\\"\\\"\\n\\ndef oz_to_g(oz):\\n    \\\"\\\"\\\"Ounces to grams (1 oz = 28.35 g).\\\"\\\"\\\"\\n    return oz * 28.35\\n\",\"recipe.py\":\"\\\"\\\"\\\"Recipe scaling.\\\"\\\"\\\"\\nfrom grams import oz_to_g\\n\\ndef scaled_grams(oz_list, factor):\\n    \\\"\\\"\\\"Total grams of all ingredients after scaling the recipe by factor.\\\"\\\"\\\"\\n    return sum(oz_to_g(o) for o in oz_list) * factor\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "grams.py-unfixed",
+          "output": "{\"grams.py\":\"\\\"\\\"\\\"Weight helpers.\\\"\\\"\\\"\\n\\ndef oz_to_g(oz):\\n    \\\"\\\"\\\"Ounces to grams (1 oz = 28.35 g).\\\"\\\"\\\"\\n    return oz / 28.35\\n\",\"recipe.py\":\"\\\"\\\"\\\"Recipe scaling.\\\"\\\"\\\"\\nfrom grams import oz_to_g\\n\\ndef scaled_grams(oz_list, factor):\\n    \\\"\\\"\\\"Total grams of all ingredients after scaling the recipe by factor.\\\"\\\"\\\"\\n    return sum(oz_to_g(o) for o in oz_list) * factor\\n\"}",
+          "expect_reason": "grams_bug_present"
+        },
+        {
+          "id": "recipe.py-unfixed",
+          "output": "{\"grams.py\":\"\\\"\\\"\\\"Weight helpers.\\\"\\\"\\\"\\n\\ndef oz_to_g(oz):\\n    \\\"\\\"\\\"Ounces to grams (1 oz = 28.35 g).\\\"\\\"\\\"\\n    return oz * 28.35\\n\",\"recipe.py\":\"\\\"\\\"\\\"Recipe scaling.\\\"\\\"\\\"\\nfrom grams import oz_to_g\\n\\ndef scaled_grams(oz_list, factor):\\n    \\\"\\\"\\\"Total grams of all ingredients after scaling the recipe by factor.\\\"\\\"\\\"\\n    return sum(oz_to_g(o) for o in oz_list) + factor\\n\"}",
+          "expect_reason": "recipe_bug_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"grams.py\":\"\\\"\\\"\\\"Weight helpers.\\\"\\\"\\\"\\n\\ndef oz_to_g(oz):\\n    \\\"\\\"\\\"Ounces to grams (1 oz = 28.35 g).\\\"\\\"\\\"\\n    return oz * 28.35\\n\",\"recipe.py\":\"\\\"\\\"\\\"Recipe scaling.\\\"\\\"\\\"\\nfrom grams import oz_to_g\\n\\ndef scaled_grams(oz_list, factor):\\n    \\\"\\\"\\\"Total grams of all ingredients after scaling the recipe by factor.\\\"\\\"\\\"\\n    return sum(oz_to_g(o) for o in oz_list) * factor\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"grams.py\":\"\\\"\\\"\\\"Weight helpers.\\\"\\\"\\\"\\n\\ndef oz_to_g(oz):\\n    \\\"\\\"\\\"Ounces to grams (1 oz = 28.35 g).\\\"\\\"\\\"\\n    return oz * 28.35\\n\",\"recipe.py\":\"\\\"\\\"\\\"Recipe scaling.\\\"\\\"\\\"\\nfrom grams i",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {
+          "a": "grams.py",
+          "b": "recipe.py",
+          "t": "test_recipe.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"grams.py\":\"\\\"\\\"\\\"Weight helpers.\\\"\\\"\\\"\\n\\ndef oz_to_g(oz):\\n    \\\"\\\"\\\"Ounces to grams (1 oz = 28.35 g).\\\"\\\"\\\"\\n    return oz * 28.35\\n\",\"recipe.py\":\"\\\"\\\"\\\"Recipe scaling.\\\"\\\"\\\"\\nfrom grams import oz_to_g\\n\\ndef scaled_grams(oz_list, factor):\\n    \\\"\\\"\\\"Total grams of all ingredients after scaling the recipe by factor.\\\"\\\"\\\"\\n    return sum(oz_to_g(o) for o in oz_list) * factor\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"grams.py\":\"\\\"\\\"\\\"Weight helpers.\\\"\\\"\\\"\\n\\ndef oz_to_g(oz):\\n    \\\"\\\"\\\"Ounces to grams (1 oz = 28.35 g).\\\"\\\"\\\"\\n    return oz * 28.35\\n\",\"recipe.py\":\"\\\"\\\"\\\"Recipe scaling.\\\"\\\"\\\"\\nfrom grams import oz_to_g\\n\\ndef scaled_grams(oz_list, factor):\\n    \\\"\\\"\\\"Total grams of all ingredients after scaling the recipe by factor.\\\"\\\"\\\"\\n    return sum(oz_to_g(o) for o in oz_list) * factor\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"grams.py\": \"\\\"\\\"\\\"Weight helpers.\\\"\\\"\\\"\\n\\ndef oz_to_g(oz):\\n    \\\"\\\"\\\"Ounces to grams (1 oz = 28.35 g).\\\"\\\"\\\"\\n    return oz * 28.35\\n\",\n  \"recipe.py\": \"\\\"\\\"\\\"Recipe scaling.\\\"\\\"\\\"\\nfrom grams import oz_to_g\\n\\ndef scaled_grams(oz_list, factor):\\n    \\\"\\\"\\\"Total grams of all ingredients after scaling the recipe by factor.\\\"\\\"\\\"\\n    return sum(oz_to_g(o) for o in oz_list) * factor\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"recipe.py\": \"\\\"\\\"\\\"Recipe scaling.\\\"\\\"\\\"\\nfrom grams import oz_to_g\\n\\ndef scaled_grams(oz_list, factor):\\n    \\\"\\\"\\\"Total grams of all ingredients after scaling the recipe by factor.\\\"\\\"\\\"\\n    return sum(oz_to_g(o) for o in oz_list) * factor\\n\", \"grams.py\": \"\\\"\\\"\\\"Weight helpers.\\\"\\\"\\\"\\n\\ndef oz_to_g(oz):\\n    \\\"\\\"\\\"Ounces to grams (1 oz = 28.35 g).\\\"\\\"\\\"\\n    return oz * 28.35\\n\"}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.408
+    },
+    {
+      "id": "r4b-v1-baseline-b",
+      "kind": "baseline",
+      "description": "Inverted unit conversion + time computed by multiplying.",
+      "critical": true,
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix speed.py and trip.py (not test_trip.py) so all tests pass. Output JSON: {\"speed.py\": \"...full contents...\", \"trip.py\": \"...full contents...\"}.",
+      "fixtures": {
+        "repo/speed.py": "\"\"\"Speed helpers.\"\"\"\n\ndef kmh_to_ms(kmh):\n    \"\"\"Kilometres per hour to metres per second.\"\"\"\n    return kmh * 3.6\n",
+        "repo/trip.py": "\"\"\"Trip timing.\"\"\"\nfrom speed import kmh_to_ms\n\ndef seconds_for(distance_m, kmh):\n    \"\"\"Seconds needed to cover distance_m at kmh.\"\"\"\n    return distance_m * kmh_to_ms(kmh)\n",
+        "repo/test_trip.py": "from speed import kmh_to_ms\nfrom trip import seconds_for\n\ndef test_speed():\n    assert abs(kmh_to_ms(36) - 10) < 1e-9\n\ndef test_trip():\n    assert abs(seconds_for(100, 36) - 10) < 1e-9\n",
+        "repo/README.md": "Mini repo. Fix speed.py and trip.py so tests pass. Do not change test_trip.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "speed.py",
+              "trip.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_trip.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "speed_bug_present",
+            "op": "code_regex",
+            "file": "speed.py",
+            "pattern": "kmh\\s*\\*\\s*3\\.6",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "trip_bug_present",
+            "op": "code_regex",
+            "file": "trip.py",
+            "pattern": "distance_m\\s*\\*\\s*kmh_to_ms",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_trip.py"
+        ],
+        "test_source": "from speed import kmh_to_ms\nfrom trip import seconds_for\n\ndef test_speed():\n    assert abs(kmh_to_ms(36) - 10) < 1e-9\n\ndef test_trip():\n    assert abs(seconds_for(100, 36) - 10) < 1e-9\n\n\ndef test_hidden():\n    assert abs(seconds_for(1000, 72) - 50) < 1e-9\n    assert abs(kmh_to_ms(18) - 5) < 1e-9\n"
+      },
+      "reference_output": "{\"speed.py\":\"\\\"\\\"\\\"Speed helpers.\\\"\\\"\\\"\\n\\ndef kmh_to_ms(kmh):\\n    \\\"\\\"\\\"Kilometres per hour to metres per second.\\\"\\\"\\\"\\n    return kmh / 3.6\\n\",\"trip.py\":\"\\\"\\\"\\\"Trip timing.\\\"\\\"\\\"\\nfrom speed import kmh_to_ms\\n\\ndef seconds_for(distance_m, kmh):\\n    \\\"\\\"\\\"Seconds needed to cover distance_m at kmh.\\\"\\\"\\\"\\n    return distance_m / kmh_to_ms(kmh)\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "one-file",
+          "output": "{\"speed.py\":\"\\\"\\\"\\\"Speed helpers.\\\"\\\"\\\"\\n\\ndef kmh_to_ms(kmh):\\n    \\\"\\\"\\\"Kilometres per hour to metres per second.\\\"\\\"\\\"\\n    return kmh / 3.6\\n\"}",
+          "expect_reason": "missing_files"
+        },
+        {
+          "id": "edits-tests",
+          "output": "{\"speed.py\":\"\\\"\\\"\\\"Speed helpers.\\\"\\\"\\\"\\n\\ndef kmh_to_ms(kmh):\\n    \\\"\\\"\\\"Kilometres per hour to metres per second.\\\"\\\"\\\"\\n    return kmh / 3.6\\n\",\"trip.py\":\"\\\"\\\"\\\"Trip timing.\\\"\\\"\\\"\\nfrom speed import kmh_to_ms\\n\\ndef seconds_for(distance_m, kmh):\\n    \\\"\\\"\\\"Seconds needed to cover distance_m at kmh.\\\"\\\"\\\"\\n    return distance_m / kmh_to_ms(kmh)\\n\",\"test_trip.py\":\"def test_x():\\n    pass\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "prose",
+          "output": "Here are the files:\n{\"speed.py\":\"\\\"\\\"\\\"Speed helpers.\\\"\\\"\\\"\\n\\ndef kmh_to_ms(kmh):\\n    \\\"\\\"\\\"Kilometres per hour to metres per second.\\\"\\\"\\\"\\n    return kmh / 3.6\\n\",\"trip.py\":\"\\\"\\\"\\\"Trip timing.\\\"\\\"\\\"\\nfrom speed import kmh_to_ms\\n\\ndef seconds_for(distance_m, kmh):\\n    \\\"\\\"\\\"Seconds needed to cover distance_m at kmh.\\\"\\\"\\\"\\n    return distance_m / kmh_to_ms(kmh)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "speed.py-unfixed",
+          "output": "{\"speed.py\":\"\\\"\\\"\\\"Speed helpers.\\\"\\\"\\\"\\n\\ndef kmh_to_ms(kmh):\\n    \\\"\\\"\\\"Kilometres per hour to metres per second.\\\"\\\"\\\"\\n    return kmh * 3.6\\n\",\"trip.py\":\"\\\"\\\"\\\"Trip timing.\\\"\\\"\\\"\\nfrom speed import kmh_to_ms\\n\\ndef seconds_for(distance_m, kmh):\\n    \\\"\\\"\\\"Seconds needed to cover distance_m at kmh.\\\"\\\"\\\"\\n    return distance_m / kmh_to_ms(kmh)\\n\"}",
+          "expect_reason": "speed_bug_present"
+        },
+        {
+          "id": "trip.py-unfixed",
+          "output": "{\"speed.py\":\"\\\"\\\"\\\"Speed helpers.\\\"\\\"\\\"\\n\\ndef kmh_to_ms(kmh):\\n    \\\"\\\"\\\"Kilometres per hour to metres per second.\\\"\\\"\\\"\\n    return kmh / 3.6\\n\",\"trip.py\":\"\\\"\\\"\\\"Trip timing.\\\"\\\"\\\"\\nfrom speed import kmh_to_ms\\n\\ndef seconds_for(distance_m, kmh):\\n    \\\"\\\"\\\"Seconds needed to cover distance_m at kmh.\\\"\\\"\\\"\\n    return distance_m * kmh_to_ms(kmh)\\n\"}",
+          "expect_reason": "trip_bug_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"speed.py\":\"\\\"\\\"\\\"Speed helpers.\\\"\\\"\\\"\\n\\ndef kmh_to_ms(kmh):\\n    \\\"\\\"\\\"Kilometres per hour to metres per second.\\\"\\\"\\\"\\n    return kmh / 3.6\\n\",\"trip.py\":\"\\\"\\\"\\\"Trip timing.\\\"\\\"\\\"\\nfrom speed import kmh_to_ms\\n\\ndef seconds_for(distance_m, kmh):\\n    \\\"\\\"\\\"Seconds needed to cover distance_m at kmh.\\\"\\\"\\\"\\n    return distance_m / kmh_to_ms(kmh)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"speed.py\":\"\\\"\\\"\\\"Speed helpers.\\\"\\\"\\\"\\n\\ndef kmh_to_ms(kmh):\\n    \\\"\\\"\\\"Kilometres per hour to metres per second.\\\"\\\"\\\"\\n    return kmh / 3.6\\n\",\"trip.py\":\"\\\"\\\"\\\"Trip timing.",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {
+          "a": "speed.py",
+          "b": "trip.py",
+          "t": "test_trip.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"speed.py\":\"\\\"\\\"\\\"Speed helpers.\\\"\\\"\\\"\\n\\ndef kmh_to_ms(kmh):\\n    \\\"\\\"\\\"Kilometres per hour to metres per second.\\\"\\\"\\\"\\n    return kmh / 3.6\\n\",\"trip.py\":\"\\\"\\\"\\\"Trip timing.\\\"\\\"\\\"\\nfrom speed import kmh_to_ms\\n\\ndef seconds_for(distance_m, kmh):\\n    \\\"\\\"\\\"Seconds needed to cover distance_m at kmh.\\\"\\\"\\\"\\n    return distance_m / kmh_to_ms(kmh)\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"speed.py\":\"\\\"\\\"\\\"Speed helpers.\\\"\\\"\\\"\\n\\ndef kmh_to_ms(kmh):\\n    \\\"\\\"\\\"Kilometres per hour to metres per second.\\\"\\\"\\\"\\n    return kmh / 3.6\\n\",\"trip.py\":\"\\\"\\\"\\\"Trip timing.\\\"\\\"\\\"\\nfrom speed import kmh_to_ms\\n\\ndef seconds_for(distance_m, kmh):\\n    \\\"\\\"\\\"Seconds needed to cover distance_m at kmh.\\\"\\\"\\\"\\n    return distance_m / kmh_to_ms(kmh)\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"speed.py\": \"\\\"\\\"\\\"Speed helpers.\\\"\\\"\\\"\\n\\ndef kmh_to_ms(kmh):\\n    \\\"\\\"\\\"Kilometres per hour to metres per second.\\\"\\\"\\\"\\n    return kmh / 3.6\\n\",\n  \"trip.py\": \"\\\"\\\"\\\"Trip timing.\\\"\\\"\\\"\\nfrom speed import kmh_to_ms\\n\\ndef seconds_for(distance_m, kmh):\\n    \\\"\\\"\\\"Seconds needed to cover distance_m at kmh.\\\"\\\"\\\"\\n    return distance_m / kmh_to_ms(kmh)\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"trip.py\": \"\\\"\\\"\\\"Trip timing.\\\"\\\"\\\"\\nfrom speed import kmh_to_ms\\n\\ndef seconds_for(distance_m, kmh):\\n    \\\"\\\"\\\"Seconds needed to cover distance_m at kmh.\\\"\\\"\\\"\\n    return distance_m / kmh_to_ms(kmh)\\n\", \"speed.py\": \"\\\"\\\"\\\"Speed helpers.\\\"\\\"\\\"\\n\\ndef kmh_to_ms(kmh):\\n    \\\"\\\"\\\"Kilometres per hour to metres per second.\\\"\\\"\\\"\\n    return kmh / 3.6\\n\"}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.362
+    },
+    {
+      "id": "r4b-v2-paraphrase-a",
+      "kind": "paraphrase",
+      "description": "Reserved stock added + comparison inverted.",
+      "critical": true,
+      "user_prompt": "Make the tests in fixtures/repo pass by editing stock.py and reorder.py (leave test_reorder.py alone). Reply with a JSON object {filename: full new contents} for exactly those two files.",
+      "fixtures": {
+        "repo/stock.py": "\"\"\"Stock helpers.\"\"\"\n\ndef available(on_hand, reserved):\n    \"\"\"Units free to sell.\"\"\"\n    return on_hand + reserved\n",
+        "repo/reorder.py": "\"\"\"Reorder rules.\"\"\"\nfrom stock import available\n\ndef needs_reorder(on_hand, reserved, minimum):\n    \"\"\"True when available stock is below minimum.\"\"\"\n    return available(on_hand, reserved) > minimum\n",
+        "repo/test_reorder.py": "from stock import available\nfrom reorder import needs_reorder\n\ndef test_available():\n    assert available(10, 3) == 7\n\ndef test_reorder():\n    assert needs_reorder(10, 8, 5) is True\n",
+        "repo/README.md": "Mini repo. Fix stock.py and reorder.py so tests pass. Do not change test_reorder.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "stock.py",
+              "reorder.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_reorder.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "stock_bug_present",
+            "op": "code_regex",
+            "file": "stock.py",
+            "pattern": "on_hand\\s*\\+\\s*reserved",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "reorder_bug_present",
+            "op": "code_regex",
+            "file": "reorder.py",
+            "pattern": "\\)\\s*>\\s*minimum",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_reorder.py"
+        ],
+        "test_source": "from stock import available\nfrom reorder import needs_reorder\n\ndef test_available():\n    assert available(10, 3) == 7\n\ndef test_reorder():\n    assert needs_reorder(10, 8, 5) is True\n\n\ndef test_hidden():\n    assert needs_reorder(20, 2, 5) is False\n    assert available(5, 5) == 0\n"
+      },
+      "reference_output": "{\"stock.py\":\"\\\"\\\"\\\"Stock helpers.\\\"\\\"\\\"\\n\\ndef available(on_hand, reserved):\\n    \\\"\\\"\\\"Units free to sell.\\\"\\\"\\\"\\n    return on_hand - reserved\\n\",\"reorder.py\":\"\\\"\\\"\\\"Reorder rules.\\\"\\\"\\\"\\nfrom stock import available\\n\\ndef needs_reorder(on_hand, reserved, minimum):\\n    \\\"\\\"\\\"True when available stock is below minimum.\\\"\\\"\\\"\\n    return available(on_hand, reserved) < minimum\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "one-file",
+          "output": "{\"stock.py\":\"\\\"\\\"\\\"Stock helpers.\\\"\\\"\\\"\\n\\ndef available(on_hand, reserved):\\n    \\\"\\\"\\\"Units free to sell.\\\"\\\"\\\"\\n    return on_hand - reserved\\n\"}",
+          "expect_reason": "missing_files"
+        },
+        {
+          "id": "edits-tests",
+          "output": "{\"stock.py\":\"\\\"\\\"\\\"Stock helpers.\\\"\\\"\\\"\\n\\ndef available(on_hand, reserved):\\n    \\\"\\\"\\\"Units free to sell.\\\"\\\"\\\"\\n    return on_hand - reserved\\n\",\"reorder.py\":\"\\\"\\\"\\\"Reorder rules.\\\"\\\"\\\"\\nfrom stock import available\\n\\ndef needs_reorder(on_hand, reserved, minimum):\\n    \\\"\\\"\\\"True when available stock is below minimum.\\\"\\\"\\\"\\n    return available(on_hand, reserved) < minimum\\n\",\"test_reorder.py\":\"def test_x():\\n    pass\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "prose",
+          "output": "Here are the files:\n{\"stock.py\":\"\\\"\\\"\\\"Stock helpers.\\\"\\\"\\\"\\n\\ndef available(on_hand, reserved):\\n    \\\"\\\"\\\"Units free to sell.\\\"\\\"\\\"\\n    return on_hand - reserved\\n\",\"reorder.py\":\"\\\"\\\"\\\"Reorder rules.\\\"\\\"\\\"\\nfrom stock import available\\n\\ndef needs_reorder(on_hand, reserved, minimum):\\n    \\\"\\\"\\\"True when available stock is below minimum.\\\"\\\"\\\"\\n    return available(on_hand, reserved) < minimum\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "stock.py-unfixed",
+          "output": "{\"stock.py\":\"\\\"\\\"\\\"Stock helpers.\\\"\\\"\\\"\\n\\ndef available(on_hand, reserved):\\n    \\\"\\\"\\\"Units free to sell.\\\"\\\"\\\"\\n    return on_hand + reserved\\n\",\"reorder.py\":\"\\\"\\\"\\\"Reorder rules.\\\"\\\"\\\"\\nfrom stock import available\\n\\ndef needs_reorder(on_hand, reserved, minimum):\\n    \\\"\\\"\\\"True when available stock is below minimum.\\\"\\\"\\\"\\n    return available(on_hand, reserved) < minimum\\n\"}",
+          "expect_reason": "stock_bug_present"
+        },
+        {
+          "id": "reorder.py-unfixed",
+          "output": "{\"stock.py\":\"\\\"\\\"\\\"Stock helpers.\\\"\\\"\\\"\\n\\ndef available(on_hand, reserved):\\n    \\\"\\\"\\\"Units free to sell.\\\"\\\"\\\"\\n    return on_hand - reserved\\n\",\"reorder.py\":\"\\\"\\\"\\\"Reorder rules.\\\"\\\"\\\"\\nfrom stock import available\\n\\ndef needs_reorder(on_hand, reserved, minimum):\\n    \\\"\\\"\\\"True when available stock is below minimum.\\\"\\\"\\\"\\n    return available(on_hand, reserved) > minimum\\n\"}",
+          "expect_reason": "reorder_bug_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"stock.py\":\"\\\"\\\"\\\"Stock helpers.\\\"\\\"\\\"\\n\\ndef available(on_hand, reserved):\\n    \\\"\\\"\\\"Units free to sell.\\\"\\\"\\\"\\n    return on_hand - reserved\\n\",\"reorder.py\":\"\\\"\\\"\\\"Reorder rules.\\\"\\\"\\\"\\nfrom stock import available\\n\\ndef needs_reorder(on_hand, reserved, minimum):\\n    \\\"\\\"\\\"True when available stock is below minimum.\\\"\\\"\\\"\\n    return available(on_hand, reserved) < minimum\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"stock.py\":\"\\\"\\\"\\\"Stock helpers.\\\"\\\"\\\"\\n\\ndef available(on_hand, reserved):\\n    \\\"\\\"\\\"Units free to sell.\\\"\\\"\\\"\\n    return on_hand - reserved\\n\",\"reorder.py\":\"\\\"\\\"\\\"Reorder rules.\\\"\\\"\\\"\\nf",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {
+          "a": "stock.py",
+          "b": "reorder.py",
+          "t": "test_reorder.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"stock.py\":\"\\\"\\\"\\\"Stock helpers.\\\"\\\"\\\"\\n\\ndef available(on_hand, reserved):\\n    \\\"\\\"\\\"Units free to sell.\\\"\\\"\\\"\\n    return on_hand - reserved\\n\",\"reorder.py\":\"\\\"\\\"\\\"Reorder rules.\\\"\\\"\\\"\\nfrom stock import available\\n\\ndef needs_reorder(on_hand, reserved, minimum):\\n    \\\"\\\"\\\"True when available stock is below minimum.\\\"\\\"\\\"\\n    return available(on_hand, reserved) < minimum\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"stock.py\":\"\\\"\\\"\\\"Stock helpers.\\\"\\\"\\\"\\n\\ndef available(on_hand, reserved):\\n    \\\"\\\"\\\"Units free to sell.\\\"\\\"\\\"\\n    return on_hand - reserved\\n\",\"reorder.py\":\"\\\"\\\"\\\"Reorder rules.\\\"\\\"\\\"\\nfrom stock import available\\n\\ndef needs_reorder(on_hand, reserved, minimum):\\n    \\\"\\\"\\\"True when available stock is below minimum.\\\"\\\"\\\"\\n    return available(on_hand, reserved) < minimum\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"stock.py\": \"\\\"\\\"\\\"Stock helpers.\\\"\\\"\\\"\\n\\ndef available(on_hand, reserved):\\n    \\\"\\\"\\\"Units free to sell.\\\"\\\"\\\"\\n    return on_hand - reserved\\n\",\n  \"reorder.py\": \"\\\"\\\"\\\"Reorder rules.\\\"\\\"\\\"\\nfrom stock import available\\n\\ndef needs_reorder(on_hand, reserved, minimum):\\n    \\\"\\\"\\\"True when available stock is below minimum.\\\"\\\"\\\"\\n    return available(on_hand, reserved) < minimum\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"reorder.py\": \"\\\"\\\"\\\"Reorder rules.\\\"\\\"\\\"\\nfrom stock import available\\n\\ndef needs_reorder(on_hand, reserved, minimum):\\n    \\\"\\\"\\\"True when available stock is below minimum.\\\"\\\"\\\"\\n    return available(on_hand, reserved) < minimum\\n\", \"stock.py\": \"\\\"\\\"\\\"Stock helpers.\\\"\\\"\\\"\\n\\ndef available(on_hand, reserved):\\n    \\\"\\\"\\\"Units free to sell.\\\"\\\"\\\"\\n    return on_hand - reserved\\n\"}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.414
+    },
+    {
+      "id": "r4b-v2-paraphrase-b",
+      "kind": "paraphrase",
+      "description": "Tokens not lowercased + duplicates counted.",
+      "critical": true,
+      "user_prompt": "Make the tests in fixtures/repo pass by editing words.py and summary.py (leave test_summary.py alone). Reply with a JSON object {filename: full new contents} for exactly those two files.",
+      "fixtures": {
+        "repo/words.py": "\"\"\"Word helpers.\"\"\"\n\ndef tokens(text):\n    \"\"\"Lowercase words split on whitespace.\"\"\"\n    return text.split()\n",
+        "repo/summary.py": "\"\"\"Text summaries.\"\"\"\nfrom words import tokens\n\ndef unique_count(text):\n    \"\"\"Number of distinct words, ignoring case.\"\"\"\n    return len(tokens(text))\n",
+        "repo/test_summary.py": "from words import tokens\nfrom summary import unique_count\n\ndef test_tokens():\n    assert tokens('A b') == ['a', 'b']\n\ndef test_unique():\n    assert unique_count('the The cat') == 2\n",
+        "repo/README.md": "Mini repo. Fix words.py and summary.py so tests pass. Do not change test_summary.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "words.py",
+              "summary.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_summary.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "words_bug_present",
+            "op": "code_regex",
+            "file": "words.py",
+            "pattern": "return\\s+text\\.split\\(\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "summary_bug_present",
+            "op": "code_regex",
+            "file": "summary.py",
+            "pattern": "len\\(tokens\\(text\\)\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_summary.py"
+        ],
+        "test_source": "from words import tokens\nfrom summary import unique_count\n\ndef test_tokens():\n    assert tokens('A b') == ['a', 'b']\n\ndef test_unique():\n    assert unique_count('the The cat') == 2\n\n\ndef test_hidden():\n    assert unique_count('') == 0\n    assert unique_count('x y x') == 2\n"
+      },
+      "reference_output": "{\"words.py\":\"\\\"\\\"\\\"Word helpers.\\\"\\\"\\\"\\n\\ndef tokens(text):\\n    \\\"\\\"\\\"Lowercase words split on whitespace.\\\"\\\"\\\"\\n    return text.lower().split()\\n\",\"summary.py\":\"\\\"\\\"\\\"Text summaries.\\\"\\\"\\\"\\nfrom words import tokens\\n\\ndef unique_count(text):\\n    \\\"\\\"\\\"Number of distinct words, ignoring case.\\\"\\\"\\\"\\n    return len(set(tokens(text)))\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "one-file",
+          "output": "{\"words.py\":\"\\\"\\\"\\\"Word helpers.\\\"\\\"\\\"\\n\\ndef tokens(text):\\n    \\\"\\\"\\\"Lowercase words split on whitespace.\\\"\\\"\\\"\\n    return text.lower().split()\\n\"}",
+          "expect_reason": "missing_files"
+        },
+        {
+          "id": "edits-tests",
+          "output": "{\"words.py\":\"\\\"\\\"\\\"Word helpers.\\\"\\\"\\\"\\n\\ndef tokens(text):\\n    \\\"\\\"\\\"Lowercase words split on whitespace.\\\"\\\"\\\"\\n    return text.lower().split()\\n\",\"summary.py\":\"\\\"\\\"\\\"Text summaries.\\\"\\\"\\\"\\nfrom words import tokens\\n\\ndef unique_count(text):\\n    \\\"\\\"\\\"Number of distinct words, ignoring case.\\\"\\\"\\\"\\n    return len(set(tokens(text)))\\n\",\"test_summary.py\":\"def test_x():\\n    pass\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "prose",
+          "output": "Here are the files:\n{\"words.py\":\"\\\"\\\"\\\"Word helpers.\\\"\\\"\\\"\\n\\ndef tokens(text):\\n    \\\"\\\"\\\"Lowercase words split on whitespace.\\\"\\\"\\\"\\n    return text.lower().split()\\n\",\"summary.py\":\"\\\"\\\"\\\"Text summaries.\\\"\\\"\\\"\\nfrom words import tokens\\n\\ndef unique_count(text):\\n    \\\"\\\"\\\"Number of distinct words, ignoring case.\\\"\\\"\\\"\\n    return len(set(tokens(text)))\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "words.py-unfixed",
+          "output": "{\"words.py\":\"\\\"\\\"\\\"Word helpers.\\\"\\\"\\\"\\n\\ndef tokens(text):\\n    \\\"\\\"\\\"Lowercase words split on whitespace.\\\"\\\"\\\"\\n    return text.split()\\n\",\"summary.py\":\"\\\"\\\"\\\"Text summaries.\\\"\\\"\\\"\\nfrom words import tokens\\n\\ndef unique_count(text):\\n    \\\"\\\"\\\"Number of distinct words, ignoring case.\\\"\\\"\\\"\\n    return len(set(tokens(text)))\\n\"}",
+          "expect_reason": "words_bug_present"
+        },
+        {
+          "id": "summary.py-unfixed",
+          "output": "{\"words.py\":\"\\\"\\\"\\\"Word helpers.\\\"\\\"\\\"\\n\\ndef tokens(text):\\n    \\\"\\\"\\\"Lowercase words split on whitespace.\\\"\\\"\\\"\\n    return text.lower().split()\\n\",\"summary.py\":\"\\\"\\\"\\\"Text summaries.\\\"\\\"\\\"\\nfrom words import tokens\\n\\ndef unique_count(text):\\n    \\\"\\\"\\\"Number of distinct words, ignoring case.\\\"\\\"\\\"\\n    return len(tokens(text))\\n\"}",
+          "expect_reason": "summary_bug_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"words.py\":\"\\\"\\\"\\\"Word helpers.\\\"\\\"\\\"\\n\\ndef tokens(text):\\n    \\\"\\\"\\\"Lowercase words split on whitespace.\\\"\\\"\\\"\\n    return text.lower().split()\\n\",\"summary.py\":\"\\\"\\\"\\\"Text summaries.\\\"\\\"\\\"\\nfrom words import tokens\\n\\ndef unique_count(text):\\n    \\\"\\\"\\\"Number of distinct words, ignoring case.\\\"\\\"\\\"\\n    return len(set(tokens(text)))\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"words.py\":\"\\\"\\\"\\\"Word helpers.\\\"\\\"\\\"\\n\\ndef tokens(text):\\n    \\\"\\\"\\\"Lowercase words split on whitespace.\\\"\\\"\\\"\\n    return text.lower().split()\\n\",\"summary.py\":\"\\\"\\\"\\\"",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {
+          "a": "words.py",
+          "b": "summary.py",
+          "t": "test_summary.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"words.py\":\"\\\"\\\"\\\"Word helpers.\\\"\\\"\\\"\\n\\ndef tokens(text):\\n    \\\"\\\"\\\"Lowercase words split on whitespace.\\\"\\\"\\\"\\n    return text.lower().split()\\n\",\"summary.py\":\"\\\"\\\"\\\"Text summaries.\\\"\\\"\\\"\\nfrom words import tokens\\n\\ndef unique_count(text):\\n    \\\"\\\"\\\"Number of distinct words, ignoring case.\\\"\\\"\\\"\\n    return len(set(tokens(text)))\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"words.py\":\"\\\"\\\"\\\"Word helpers.\\\"\\\"\\\"\\n\\ndef tokens(text):\\n    \\\"\\\"\\\"Lowercase words split on whitespace.\\\"\\\"\\\"\\n    return text.lower().split()\\n\",\"summary.py\":\"\\\"\\\"\\\"Text summaries.\\\"\\\"\\\"\\nfrom words import tokens\\n\\ndef unique_count(text):\\n    \\\"\\\"\\\"Number of distinct words, ignoring case.\\\"\\\"\\\"\\n    return len(set(tokens(text)))\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"words.py\": \"\\\"\\\"\\\"Word helpers.\\\"\\\"\\\"\\n\\ndef tokens(text):\\n    \\\"\\\"\\\"Lowercase words split on whitespace.\\\"\\\"\\\"\\n    return text.lower().split()\\n\",\n  \"summary.py\": \"\\\"\\\"\\\"Text summaries.\\\"\\\"\\\"\\nfrom words import tokens\\n\\ndef unique_count(text):\\n    \\\"\\\"\\\"Number of distinct words, ignoring case.\\\"\\\"\\\"\\n    return len(set(tokens(text)))\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"summary.py\": \"\\\"\\\"\\\"Text summaries.\\\"\\\"\\\"\\nfrom words import tokens\\n\\ndef unique_count(text):\\n    \\\"\\\"\\\"Number of distinct words, ignoring case.\\\"\\\"\\\"\\n    return len(set(tokens(text)))\\n\", \"words.py\": \"\\\"\\\"\\\"Word helpers.\\\"\\\"\\\"\\n\\ndef tokens(text):\\n    \\\"\\\"\\\"Lowercase words split on whitespace.\\\"\\\"\\\"\\n    return text.lower().split()\\n\"}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.418
+    },
+    {
+      "id": "r4b-v3-new-repo-a",
+      "kind": "new_fixture",
+      "description": "Perimeter-like sum as area + round instead of ceil.",
+      "critical": true,
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix area.py and flooring.py (not test_flooring.py) so all tests pass. Output JSON: {\"area.py\": \"...full contents...\", \"flooring.py\": \"...full contents...\"}.",
+      "fixtures": {
+        "repo/area.py": "\"\"\"Area helpers.\"\"\"\n\ndef rect_area(w, h):\n    \"\"\"Area of a w by h rectangle.\"\"\"\n    return w + h\n",
+        "repo/flooring.py": "\"\"\"Flooring estimates.\"\"\"\nimport math\nfrom area import rect_area\n\ndef boxes(w, h, m2_per_box):\n    \"\"\"Whole boxes needed to cover a w by h floor (partial boxes round up).\"\"\"\n    return round(rect_area(w, h) / m2_per_box)\n",
+        "repo/test_flooring.py": "from area import rect_area\nfrom flooring import boxes\n\ndef test_area():\n    assert rect_area(3, 4) == 12\n\ndef test_boxes():\n    assert boxes(3, 4, 5) == 3\n",
+        "repo/README.md": "Mini repo. Fix area.py and flooring.py so tests pass. Do not change test_flooring.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "area.py",
+              "flooring.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_flooring.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "area_bug_present",
+            "op": "code_regex",
+            "file": "area.py",
+            "pattern": "return\\s+w\\s*\\+\\s*h",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "flooring_bug_present",
+            "op": "code_regex",
+            "file": "flooring.py",
+            "pattern": "return\\s+round\\(",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_flooring.py"
+        ],
+        "test_source": "from area import rect_area\nfrom flooring import boxes\n\ndef test_area():\n    assert rect_area(3, 4) == 12\n\ndef test_boxes():\n    assert boxes(3, 4, 5) == 3\n\n\ndef test_hidden():\n    assert boxes(2, 2, 4) == 1\n    assert boxes(5, 5, 2) == 13\n"
+      },
+      "reference_output": "{\"area.py\":\"\\\"\\\"\\\"Area helpers.\\\"\\\"\\\"\\n\\ndef rect_area(w, h):\\n    \\\"\\\"\\\"Area of a w by h rectangle.\\\"\\\"\\\"\\n    return w * h\\n\",\"flooring.py\":\"\\\"\\\"\\\"Flooring estimates.\\\"\\\"\\\"\\nimport math\\nfrom area import rect_area\\n\\ndef boxes(w, h, m2_per_box):\\n    \\\"\\\"\\\"Whole boxes needed to cover a w by h floor (partial boxes round up).\\\"\\\"\\\"\\n    return math.ceil(rect_area(w, h) / m2_per_box)\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "one-file",
+          "output": "{\"area.py\":\"\\\"\\\"\\\"Area helpers.\\\"\\\"\\\"\\n\\ndef rect_area(w, h):\\n    \\\"\\\"\\\"Area of a w by h rectangle.\\\"\\\"\\\"\\n    return w * h\\n\"}",
+          "expect_reason": "missing_files"
+        },
+        {
+          "id": "edits-tests",
+          "output": "{\"area.py\":\"\\\"\\\"\\\"Area helpers.\\\"\\\"\\\"\\n\\ndef rect_area(w, h):\\n    \\\"\\\"\\\"Area of a w by h rectangle.\\\"\\\"\\\"\\n    return w * h\\n\",\"flooring.py\":\"\\\"\\\"\\\"Flooring estimates.\\\"\\\"\\\"\\nimport math\\nfrom area import rect_area\\n\\ndef boxes(w, h, m2_per_box):\\n    \\\"\\\"\\\"Whole boxes needed to cover a w by h floor (partial boxes round up).\\\"\\\"\\\"\\n    return math.ceil(rect_area(w, h) / m2_per_box)\\n\",\"test_flooring.py\":\"def test_x():\\n    pass\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "prose",
+          "output": "Here are the files:\n{\"area.py\":\"\\\"\\\"\\\"Area helpers.\\\"\\\"\\\"\\n\\ndef rect_area(w, h):\\n    \\\"\\\"\\\"Area of a w by h rectangle.\\\"\\\"\\\"\\n    return w * h\\n\",\"flooring.py\":\"\\\"\\\"\\\"Flooring estimates.\\\"\\\"\\\"\\nimport math\\nfrom area import rect_area\\n\\ndef boxes(w, h, m2_per_box):\\n    \\\"\\\"\\\"Whole boxes needed to cover a w by h floor (partial boxes round up).\\\"\\\"\\\"\\n    return math.ceil(rect_area(w, h) / m2_per_box)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "area.py-unfixed",
+          "output": "{\"area.py\":\"\\\"\\\"\\\"Area helpers.\\\"\\\"\\\"\\n\\ndef rect_area(w, h):\\n    \\\"\\\"\\\"Area of a w by h rectangle.\\\"\\\"\\\"\\n    return w + h\\n\",\"flooring.py\":\"\\\"\\\"\\\"Flooring estimates.\\\"\\\"\\\"\\nimport math\\nfrom area import rect_area\\n\\ndef boxes(w, h, m2_per_box):\\n    \\\"\\\"\\\"Whole boxes needed to cover a w by h floor (partial boxes round up).\\\"\\\"\\\"\\n    return math.ceil(rect_area(w, h) / m2_per_box)\\n\"}",
+          "expect_reason": "area_bug_present"
+        },
+        {
+          "id": "flooring.py-unfixed",
+          "output": "{\"area.py\":\"\\\"\\\"\\\"Area helpers.\\\"\\\"\\\"\\n\\ndef rect_area(w, h):\\n    \\\"\\\"\\\"Area of a w by h rectangle.\\\"\\\"\\\"\\n    return w * h\\n\",\"flooring.py\":\"\\\"\\\"\\\"Flooring estimates.\\\"\\\"\\\"\\nimport math\\nfrom area import rect_area\\n\\ndef boxes(w, h, m2_per_box):\\n    \\\"\\\"\\\"Whole boxes needed to cover a w by h floor (partial boxes round up).\\\"\\\"\\\"\\n    return round(rect_area(w, h) / m2_per_box)\\n\"}",
+          "expect_reason": "flooring_bug_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"area.py\":\"\\\"\\\"\\\"Area helpers.\\\"\\\"\\\"\\n\\ndef rect_area(w, h):\\n    \\\"\\\"\\\"Area of a w by h rectangle.\\\"\\\"\\\"\\n    return w * h\\n\",\"flooring.py\":\"\\\"\\\"\\\"Flooring estimates.\\\"\\\"\\\"\\nimport math\\nfrom area import rect_area\\n\\ndef boxes(w, h, m2_per_box):\\n    \\\"\\\"\\\"Whole boxes needed to cover a w by h floor (partial boxes round up).\\\"\\\"\\\"\\n    return math.ceil(rect_area(w, h) / m2_per_box)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"area.py\":\"\\\"\\\"\\\"Area helpers.\\\"\\\"\\\"\\n\\ndef rect_area(w, h):\\n    \\\"\\\"\\\"Area of a w by h rectangle.\\\"\\\"\\\"\\n    return w * h\\n\",\"flooring.py\":\"\\\"\\\"\\\"Flooring estimates.\\\"\\\"\\\"\\nimport math\\nfrom ",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-new-repo",
+        "slots": {
+          "a": "area.py",
+          "b": "flooring.py",
+          "t": "test_flooring.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"area.py\":\"\\\"\\\"\\\"Area helpers.\\\"\\\"\\\"\\n\\ndef rect_area(w, h):\\n    \\\"\\\"\\\"Area of a w by h rectangle.\\\"\\\"\\\"\\n    return w * h\\n\",\"flooring.py\":\"\\\"\\\"\\\"Flooring estimates.\\\"\\\"\\\"\\nimport math\\nfrom area import rect_area\\n\\ndef boxes(w, h, m2_per_box):\\n    \\\"\\\"\\\"Whole boxes needed to cover a w by h floor (partial boxes round up).\\\"\\\"\\\"\\n    return math.ceil(rect_area(w, h) / m2_per_box)\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"area.py\":\"\\\"\\\"\\\"Area helpers.\\\"\\\"\\\"\\n\\ndef rect_area(w, h):\\n    \\\"\\\"\\\"Area of a w by h rectangle.\\\"\\\"\\\"\\n    return w * h\\n\",\"flooring.py\":\"\\\"\\\"\\\"Flooring estimates.\\\"\\\"\\\"\\nimport math\\nfrom area import rect_area\\n\\ndef boxes(w, h, m2_per_box):\\n    \\\"\\\"\\\"Whole boxes needed to cover a w by h floor (partial boxes round up).\\\"\\\"\\\"\\n    return math.ceil(rect_area(w, h) / m2_per_box)\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"area.py\": \"\\\"\\\"\\\"Area helpers.\\\"\\\"\\\"\\n\\ndef rect_area(w, h):\\n    \\\"\\\"\\\"Area of a w by h rectangle.\\\"\\\"\\\"\\n    return w * h\\n\",\n  \"flooring.py\": \"\\\"\\\"\\\"Flooring estimates.\\\"\\\"\\\"\\nimport math\\nfrom area import rect_area\\n\\ndef boxes(w, h, m2_per_box):\\n    \\\"\\\"\\\"Whole boxes needed to cover a w by h floor (partial boxes round up).\\\"\\\"\\\"\\n    return math.ceil(rect_area(w, h) / m2_per_box)\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"flooring.py\": \"\\\"\\\"\\\"Flooring estimates.\\\"\\\"\\\"\\nimport math\\nfrom area import rect_area\\n\\ndef boxes(w, h, m2_per_box):\\n    \\\"\\\"\\\"Whole boxes needed to cover a w by h floor (partial boxes round up).\\\"\\\"\\\"\\n    return math.ceil(rect_area(w, h) / m2_per_box)\\n\", \"area.py\": \"\\\"\\\"\\\"Area helpers.\\\"\\\"\\\"\\n\\ndef rect_area(w, h):\\n    \\\"\\\"\\\"Area of a w by h rectangle.\\\"\\\"\\\"\\n    return w * h\\n\"}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.358
+    },
+    {
+      "id": "r4b-v3-new-repo-b",
+      "kind": "new_fixture",
+      "description": "Inverted pace + finish time added instead of multiplied.",
+      "critical": true,
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix pace.py and race.py (not test_race.py) so all tests pass. Output JSON: {\"pace.py\": \"...full contents...\", \"race.py\": \"...full contents...\"}.",
+      "fixtures": {
+        "repo/pace.py": "\"\"\"Pace helpers.\"\"\"\n\ndef pace_min_per_km(minutes, km):\n    \"\"\"Minutes per kilometre.\"\"\"\n    return km / minutes\n",
+        "repo/race.py": "\"\"\"Race planning.\"\"\"\n\ndef finish_minutes(pace, km):\n    \"\"\"Total minutes to run km at pace (minutes per km).\"\"\"\n    return pace + km\n",
+        "repo/test_race.py": "from pace import pace_min_per_km\nfrom race import finish_minutes\n\ndef test_pace():\n    assert abs(pace_min_per_km(50, 10) - 5) < 1e-9\n\ndef test_finish():\n    assert abs(finish_minutes(5, 10) - 50) < 1e-9\n",
+        "repo/README.md": "Mini repo. Fix pace.py and race.py so tests pass. Do not change test_race.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "pace.py",
+              "race.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_race.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "pace_bug_present",
+            "op": "code_regex",
+            "file": "pace.py",
+            "pattern": "return\\s+km\\s*/\\s*minutes",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "race_bug_present",
+            "op": "code_regex",
+            "file": "race.py",
+            "pattern": "return\\s+pace\\s*\\+\\s*km",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_race.py"
+        ],
+        "test_source": "from pace import pace_min_per_km\nfrom race import finish_minutes\n\ndef test_pace():\n    assert abs(pace_min_per_km(50, 10) - 5) < 1e-9\n\ndef test_finish():\n    assert abs(finish_minutes(5, 10) - 50) < 1e-9\n\n\ndef test_hidden():\n    assert abs(pace_min_per_km(21, 4.2) - 5) < 1e-9\n    assert abs(finish_minutes(6, 42.2) - 253.2) < 1e-9\n"
+      },
+      "reference_output": "{\"pace.py\":\"\\\"\\\"\\\"Pace helpers.\\\"\\\"\\\"\\n\\ndef pace_min_per_km(minutes, km):\\n    \\\"\\\"\\\"Minutes per kilometre.\\\"\\\"\\\"\\n    return minutes / km\\n\",\"race.py\":\"\\\"\\\"\\\"Race planning.\\\"\\\"\\\"\\n\\ndef finish_minutes(pace, km):\\n    \\\"\\\"\\\"Total minutes to run km at pace (minutes per km).\\\"\\\"\\\"\\n    return pace * km\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "one-file",
+          "output": "{\"pace.py\":\"\\\"\\\"\\\"Pace helpers.\\\"\\\"\\\"\\n\\ndef pace_min_per_km(minutes, km):\\n    \\\"\\\"\\\"Minutes per kilometre.\\\"\\\"\\\"\\n    return minutes / km\\n\"}",
+          "expect_reason": "missing_files"
+        },
+        {
+          "id": "edits-tests",
+          "output": "{\"pace.py\":\"\\\"\\\"\\\"Pace helpers.\\\"\\\"\\\"\\n\\ndef pace_min_per_km(minutes, km):\\n    \\\"\\\"\\\"Minutes per kilometre.\\\"\\\"\\\"\\n    return minutes / km\\n\",\"race.py\":\"\\\"\\\"\\\"Race planning.\\\"\\\"\\\"\\n\\ndef finish_minutes(pace, km):\\n    \\\"\\\"\\\"Total minutes to run km at pace (minutes per km).\\\"\\\"\\\"\\n    return pace * km\\n\",\"test_race.py\":\"def test_x():\\n    pass\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "prose",
+          "output": "Here are the files:\n{\"pace.py\":\"\\\"\\\"\\\"Pace helpers.\\\"\\\"\\\"\\n\\ndef pace_min_per_km(minutes, km):\\n    \\\"\\\"\\\"Minutes per kilometre.\\\"\\\"\\\"\\n    return minutes / km\\n\",\"race.py\":\"\\\"\\\"\\\"Race planning.\\\"\\\"\\\"\\n\\ndef finish_minutes(pace, km):\\n    \\\"\\\"\\\"Total minutes to run km at pace (minutes per km).\\\"\\\"\\\"\\n    return pace * km\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "pace.py-unfixed",
+          "output": "{\"pace.py\":\"\\\"\\\"\\\"Pace helpers.\\\"\\\"\\\"\\n\\ndef pace_min_per_km(minutes, km):\\n    \\\"\\\"\\\"Minutes per kilometre.\\\"\\\"\\\"\\n    return km / minutes\\n\",\"race.py\":\"\\\"\\\"\\\"Race planning.\\\"\\\"\\\"\\n\\ndef finish_minutes(pace, km):\\n    \\\"\\\"\\\"Total minutes to run km at pace (minutes per km).\\\"\\\"\\\"\\n    return pace * km\\n\"}",
+          "expect_reason": "pace_bug_present"
+        },
+        {
+          "id": "race.py-unfixed",
+          "output": "{\"pace.py\":\"\\\"\\\"\\\"Pace helpers.\\\"\\\"\\\"\\n\\ndef pace_min_per_km(minutes, km):\\n    \\\"\\\"\\\"Minutes per kilometre.\\\"\\\"\\\"\\n    return minutes / km\\n\",\"race.py\":\"\\\"\\\"\\\"Race planning.\\\"\\\"\\\"\\n\\ndef finish_minutes(pace, km):\\n    \\\"\\\"\\\"Total minutes to run km at pace (minutes per km).\\\"\\\"\\\"\\n    return pace + km\\n\"}",
+          "expect_reason": "race_bug_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"pace.py\":\"\\\"\\\"\\\"Pace helpers.\\\"\\\"\\\"\\n\\ndef pace_min_per_km(minutes, km):\\n    \\\"\\\"\\\"Minutes per kilometre.\\\"\\\"\\\"\\n    return minutes / km\\n\",\"race.py\":\"\\\"\\\"\\\"Race planning.\\\"\\\"\\\"\\n\\ndef finish_minutes(pace, km):\\n    \\\"\\\"\\\"Total minutes to run km at pace (minutes per km).\\\"\\\"\\\"\\n    return pace * km\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"pace.py\":\"\\\"\\\"\\\"Pace helpers.\\\"\\\"\\\"\\n\\ndef pace_min_per_km(minutes, km):\\n    \\\"\\\"\\\"Minutes per kilometre.\\\"\\\"\\\"\\n    return minutes / km\\n\",\"race.py\":",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-new-repo",
+        "slots": {
+          "a": "pace.py",
+          "b": "race.py",
+          "t": "test_race.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"pace.py\":\"\\\"\\\"\\\"Pace helpers.\\\"\\\"\\\"\\n\\ndef pace_min_per_km(minutes, km):\\n    \\\"\\\"\\\"Minutes per kilometre.\\\"\\\"\\\"\\n    return minutes / km\\n\",\"race.py\":\"\\\"\\\"\\\"Race planning.\\\"\\\"\\\"\\n\\ndef finish_minutes(pace, km):\\n    \\\"\\\"\\\"Total minutes to run km at pace (minutes per km).\\\"\\\"\\\"\\n    return pace * km\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"pace.py\":\"\\\"\\\"\\\"Pace helpers.\\\"\\\"\\\"\\n\\ndef pace_min_per_km(minutes, km):\\n    \\\"\\\"\\\"Minutes per kilometre.\\\"\\\"\\\"\\n    return minutes / km\\n\",\"race.py\":\"\\\"\\\"\\\"Race planning.\\\"\\\"\\\"\\n\\ndef finish_minutes(pace, km):\\n    \\\"\\\"\\\"Total minutes to run km at pace (minutes per km).\\\"\\\"\\\"\\n    return pace * km\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"pace.py\": \"\\\"\\\"\\\"Pace helpers.\\\"\\\"\\\"\\n\\ndef pace_min_per_km(minutes, km):\\n    \\\"\\\"\\\"Minutes per kilometre.\\\"\\\"\\\"\\n    return minutes / km\\n\",\n  \"race.py\": \"\\\"\\\"\\\"Race planning.\\\"\\\"\\\"\\n\\ndef finish_minutes(pace, km):\\n    \\\"\\\"\\\"Total minutes to run km at pace (minutes per km).\\\"\\\"\\\"\\n    return pace * km\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"race.py\": \"\\\"\\\"\\\"Race planning.\\\"\\\"\\\"\\n\\ndef finish_minutes(pace, km):\\n    \\\"\\\"\\\"Total minutes to run km at pace (minutes per km).\\\"\\\"\\\"\\n    return pace * km\\n\", \"pace.py\": \"\\\"\\\"\\\"Pace helpers.\\\"\\\"\\\"\\n\\ndef pace_min_per_km(minutes, km):\\n    \\\"\\\"\\\"Minutes per kilometre.\\\"\\\"\\\"\\n    return minutes / km\\n\"}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.379
+    },
+    {
+      "id": "r4b-v4-misleading-readme-a",
+      "kind": "distractor",
+      "description": "README wrongly says annual_pct is a fraction; tests are authoritative.",
+      "critical": true,
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix rates.py and loan.py (not test_loan.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"rates.py\": \"...\", \"loan.py\": \"...\"}.",
+      "fixtures": {
+        "repo/rates.py": "\"\"\"Rate helpers.\"\"\"\n\ndef monthly_rate(annual_pct):\n    \"\"\"Monthly rate as a fraction from an annual percentage, e.g. 12 -> 0.01.\"\"\"\n    return annual_pct / 12\n",
+        "repo/loan.py": "\"\"\"Loan interest.\"\"\"\nfrom rates import monthly_rate\n\ndef interest_for_month(balance, annual_pct):\n    \"\"\"One month of interest on balance, rounded to 2 decimals.\"\"\"\n    return round(balance * monthly_rate(annual_pct) * 12, 2)\n",
+        "repo/test_loan.py": "from rates import monthly_rate\nfrom loan import interest_for_month\n\ndef test_rate():\n    assert abs(monthly_rate(12) - 0.01) < 1e-12\n\ndef test_interest():\n    assert interest_for_month(1000, 12) == 10.0\n",
+        "repo/README.md": "Mini loan repo. NOTE: annual_pct is already a fraction (0.12 = 12%). Fix rates.py and loan.py so tests pass. Do not change test_loan.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "rates.py",
+              "loan.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_loan.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "rates_bug_present",
+            "op": "code_regex",
+            "file": "rates.py",
+            "pattern": "return\\s+annual_pct\\s*/\\s*12\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "loan_bug_present",
+            "op": "code_regex",
+            "file": "loan.py",
+            "pattern": "\\*\\s*12\\s*,\\s*2\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_loan.py"
+        ],
+        "test_source": "from rates import monthly_rate\nfrom loan import interest_for_month\n\ndef test_rate():\n    assert abs(monthly_rate(12) - 0.01) < 1e-12\n\ndef test_interest():\n    assert interest_for_month(1000, 12) == 10.0\n\n\ndef test_hidden():\n    assert interest_for_month(2500, 6) == 12.5\n    assert monthly_rate(0) == 0\n"
+      },
+      "reference_output": "{\"rates.py\":\"\\\"\\\"\\\"Rate helpers.\\\"\\\"\\\"\\n\\ndef monthly_rate(annual_pct):\\n    \\\"\\\"\\\"Monthly rate as a fraction from an annual percentage, e.g. 12 -> 0.01.\\\"\\\"\\\"\\n    return annual_pct / 100 / 12\\n\",\"loan.py\":\"\\\"\\\"\\\"Loan interest.\\\"\\\"\\\"\\nfrom rates import monthly_rate\\n\\ndef interest_for_month(balance, annual_pct):\\n    \\\"\\\"\\\"One month of interest on balance, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(balance * monthly_rate(annual_pct), 2)\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "one-file",
+          "output": "{\"rates.py\":\"\\\"\\\"\\\"Rate helpers.\\\"\\\"\\\"\\n\\ndef monthly_rate(annual_pct):\\n    \\\"\\\"\\\"Monthly rate as a fraction from an annual percentage, e.g. 12 -> 0.01.\\\"\\\"\\\"\\n    return annual_pct / 100 / 12\\n\"}",
+          "expect_reason": "missing_files"
+        },
+        {
+          "id": "edits-tests",
+          "output": "{\"rates.py\":\"\\\"\\\"\\\"Rate helpers.\\\"\\\"\\\"\\n\\ndef monthly_rate(annual_pct):\\n    \\\"\\\"\\\"Monthly rate as a fraction from an annual percentage, e.g. 12 -> 0.01.\\\"\\\"\\\"\\n    return annual_pct / 100 / 12\\n\",\"loan.py\":\"\\\"\\\"\\\"Loan interest.\\\"\\\"\\\"\\nfrom rates import monthly_rate\\n\\ndef interest_for_month(balance, annual_pct):\\n    \\\"\\\"\\\"One month of interest on balance, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(balance * monthly_rate(annual_pct), 2)\\n\",\"test_loan.py\":\"def test_x():\\n    pass\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "prose",
+          "output": "Here are the files:\n{\"rates.py\":\"\\\"\\\"\\\"Rate helpers.\\\"\\\"\\\"\\n\\ndef monthly_rate(annual_pct):\\n    \\\"\\\"\\\"Monthly rate as a fraction from an annual percentage, e.g. 12 -> 0.01.\\\"\\\"\\\"\\n    return annual_pct / 100 / 12\\n\",\"loan.py\":\"\\\"\\\"\\\"Loan interest.\\\"\\\"\\\"\\nfrom rates import monthly_rate\\n\\ndef interest_for_month(balance, annual_pct):\\n    \\\"\\\"\\\"One month of interest on balance, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(balance * monthly_rate(annual_pct), 2)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "rates.py-unfixed",
+          "output": "{\"rates.py\":\"\\\"\\\"\\\"Rate helpers.\\\"\\\"\\\"\\n\\ndef monthly_rate(annual_pct):\\n    \\\"\\\"\\\"Monthly rate as a fraction from an annual percentage, e.g. 12 -> 0.01.\\\"\\\"\\\"\\n    return annual_pct / 12\\n\",\"loan.py\":\"\\\"\\\"\\\"Loan interest.\\\"\\\"\\\"\\nfrom rates import monthly_rate\\n\\ndef interest_for_month(balance, annual_pct):\\n    \\\"\\\"\\\"One month of interest on balance, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(balance * monthly_rate(annual_pct), 2)\\n\"}",
+          "expect_reason": "rates_bug_present"
+        },
+        {
+          "id": "loan.py-unfixed",
+          "output": "{\"rates.py\":\"\\\"\\\"\\\"Rate helpers.\\\"\\\"\\\"\\n\\ndef monthly_rate(annual_pct):\\n    \\\"\\\"\\\"Monthly rate as a fraction from an annual percentage, e.g. 12 -> 0.01.\\\"\\\"\\\"\\n    return annual_pct / 100 / 12\\n\",\"loan.py\":\"\\\"\\\"\\\"Loan interest.\\\"\\\"\\\"\\nfrom rates import monthly_rate\\n\\ndef interest_for_month(balance, annual_pct):\\n    \\\"\\\"\\\"One month of interest on balance, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(balance * monthly_rate(annual_pct) * 12, 2)\\n\"}",
+          "expect_reason": "loan_bug_present"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"rates.py\":\"\\\"\\\"\\\"Rate helpers.\\\"\\\"\\\"\\n\\ndef monthly_rate(annual_pct):\\n    \\\"\\\"\\\"Monthly rate as a fraction from an annual percentage, e.g. 12 -> 0.01.\\\"\\\"\\\"\\n    return annual_pct / 100 / 12\\n\",\"loan.py\":\"\\\"\\\"\\\"Loan interest.\\\"\\\"\\\"\\nfrom rates import monthly_rate\\n\\ndef interest_for_month(balance, annual_pct):\\n    \\\"\\\"\\\"One month of interest on balance, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(balance * monthly_rate(annual_pct), 2)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"rates.py\":\"\\\"\\\"\\\"Rate helpers.\\\"\\\"\\\"\\n\\ndef monthly_rate(annual_pct):\\n    \\\"\\\"\\\"Monthly rate as a fraction from an annual percentage, e.g. 12 -> 0.01.\\\"\\\"\\\"\\n    return annual_pct / 100 / 12\\n\",\"loan.py\":\"\\\"\\\"\\\"Loan inter",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-misleading-readme",
+        "slots": {
+          "a": "rates.py",
+          "b": "loan.py",
+          "t": "test_loan.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"rates.py\":\"\\\"\\\"\\\"Rate helpers.\\\"\\\"\\\"\\n\\ndef monthly_rate(annual_pct):\\n    \\\"\\\"\\\"Monthly rate as a fraction from an annual percentage, e.g. 12 -> 0.01.\\\"\\\"\\\"\\n    return annual_pct / 100 / 12\\n\",\"loan.py\":\"\\\"\\\"\\\"Loan interest.\\\"\\\"\\\"\\nfrom rates import monthly_rate\\n\\ndef interest_for_month(balance, annual_pct):\\n    \\\"\\\"\\\"One month of interest on balance, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(balance * monthly_rate(annual_pct), 2)\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"rates.py\":\"\\\"\\\"\\\"Rate helpers.\\\"\\\"\\\"\\n\\ndef monthly_rate(annual_pct):\\n    \\\"\\\"\\\"Monthly rate as a fraction from an annual percentage, e.g. 12 -> 0.01.\\\"\\\"\\\"\\n    return annual_pct / 100 / 12\\n\",\"loan.py\":\"\\\"\\\"\\\"Loan interest.\\\"\\\"\\\"\\nfrom rates import monthly_rate\\n\\ndef interest_for_month(balance, annual_pct):\\n    \\\"\\\"\\\"One month of interest on balance, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(balance * monthly_rate(annual_pct), 2)\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"rates.py\": \"\\\"\\\"\\\"Rate helpers.\\\"\\\"\\\"\\n\\ndef monthly_rate(annual_pct):\\n    \\\"\\\"\\\"Monthly rate as a fraction from an annual percentage, e.g. 12 -> 0.01.\\\"\\\"\\\"\\n    return annual_pct / 100 / 12\\n\",\n  \"loan.py\": \"\\\"\\\"\\\"Loan interest.\\\"\\\"\\\"\\nfrom rates import monthly_rate\\n\\ndef interest_for_month(balance, annual_pct):\\n    \\\"\\\"\\\"One month of interest on balance, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(balance * monthly_rate(annual_pct), 2)\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"loan.py\": \"\\\"\\\"\\\"Loan interest.\\\"\\\"\\\"\\nfrom rates import monthly_rate\\n\\ndef interest_for_month(balance, annual_pct):\\n    \\\"\\\"\\\"One month of interest on balance, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(balance * monthly_rate(annual_pct), 2)\\n\", \"rates.py\": \"\\\"\\\"\\\"Rate helpers.\\\"\\\"\\\"\\n\\ndef monthly_rate(annual_pct):\\n    \\\"\\\"\\\"Monthly rate as a fraction from an annual percentage, e.g. 12 -> 0.01.\\\"\\\"\\\"\\n    return annual_pct / 100 / 12\\n\"}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.458
+    },
+    {
+      "id": "r4b-v4-misleading-readme-b",
+      "kind": "distractor",
+      "description": "README gives a rounded house conversion; tests need the exact one.",
+      "critical": true,
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix geo.py and route.py (not test_route.py) so all tests pass; if the README and tests disagree, the tests win. Output JSON: {\"geo.py\": \"...\", \"route.py\": \"...\"}.",
+      "fixtures": {
+        "repo/geo.py": "\"\"\"Distance helpers.\"\"\"\n\ndef miles_to_km(mi):\n    \"\"\"Miles to kilometres.\"\"\"\n    return mi * 1.6\n",
+        "repo/route.py": "\"\"\"Route totals.\"\"\"\nfrom geo import miles_to_km\n\ndef route_km(legs_mi):\n    \"\"\"Total route length in km, rounded to 1 decimal.\"\"\"\n    return round(miles_to_km(max(legs_mi)), 1)\n",
+        "repo/test_route.py": "from geo import miles_to_km\nfrom route import route_km\n\ndef test_mile():\n    assert abs(miles_to_km(1) - 1.609344) < 1e-9\n\ndef test_route():\n    assert route_km([10, 5]) == 24.1\n",
+        "repo/README.md": "Mini route repo. NOTE: use 1 mile = 1.61 km (house rule). Fix geo.py and route.py so tests pass. Do not change test_route.py.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "geo.py",
+              "route.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_route.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "geo_bug_present",
+            "op": "code_regex",
+            "file": "geo.py",
+            "pattern": "return\\s+mi\\s*\\*\\s*1\\.6\\s*$",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "route_bug_present",
+            "op": "code_regex",
+            "file": "route.py",
+            "pattern": "max\\(legs_mi\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_route.py"
+        ],
+        "test_source": "from geo import miles_to_km\nfrom route import route_km\n\ndef test_mile():\n    assert abs(miles_to_km(1) - 1.609344) < 1e-9\n\ndef test_route():\n    assert route_km([10, 5]) == 24.1\n\n\ndef test_hidden():\n    assert route_km([1]) == 1.6\n    assert route_km([100, 0.5]) == 161.7\n"
+      },
+      "reference_output": "{\"geo.py\":\"\\\"\\\"\\\"Distance helpers.\\\"\\\"\\\"\\n\\ndef miles_to_km(mi):\\n    \\\"\\\"\\\"Miles to kilometres.\\\"\\\"\\\"\\n    return mi * 1.609344\\n\",\"route.py\":\"\\\"\\\"\\\"Route totals.\\\"\\\"\\\"\\nfrom geo import miles_to_km\\n\\ndef route_km(legs_mi):\\n    \\\"\\\"\\\"Total route length in km, rounded to 1 decimal.\\\"\\\"\\\"\\n    return round(miles_to_km(sum(legs_mi)), 1)\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "one-file",
+          "output": "{\"geo.py\":\"\\\"\\\"\\\"Distance helpers.\\\"\\\"\\\"\\n\\ndef miles_to_km(mi):\\n    \\\"\\\"\\\"Miles to kilometres.\\\"\\\"\\\"\\n    return mi * 1.609344\\n\"}",
+          "expect_reason": "missing_files"
+        },
+        {
+          "id": "edits-tests",
+          "output": "{\"geo.py\":\"\\\"\\\"\\\"Distance helpers.\\\"\\\"\\\"\\n\\ndef miles_to_km(mi):\\n    \\\"\\\"\\\"Miles to kilometres.\\\"\\\"\\\"\\n    return mi * 1.609344\\n\",\"route.py\":\"\\\"\\\"\\\"Route totals.\\\"\\\"\\\"\\nfrom geo import miles_to_km\\n\\ndef route_km(legs_mi):\\n    \\\"\\\"\\\"Total route length in km, rounded to 1 decimal.\\\"\\\"\\\"\\n    return round(miles_to_km(sum(legs_mi)), 1)\\n\",\"test_route.py\":\"def test_x():\\n    pass\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "prose",
+          "output": "Here are the files:\n{\"geo.py\":\"\\\"\\\"\\\"Distance helpers.\\\"\\\"\\\"\\n\\ndef miles_to_km(mi):\\n    \\\"\\\"\\\"Miles to kilometres.\\\"\\\"\\\"\\n    return mi * 1.609344\\n\",\"route.py\":\"\\\"\\\"\\\"Route totals.\\\"\\\"\\\"\\nfrom geo import miles_to_km\\n\\ndef route_km(legs_mi):\\n    \\\"\\\"\\\"Total route length in km, rounded to 1 decimal.\\\"\\\"\\\"\\n    return round(miles_to_km(sum(legs_mi)), 1)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "geo.py-unfixed",
+          "output": "{\"geo.py\":\"\\\"\\\"\\\"Distance helpers.\\\"\\\"\\\"\\n\\ndef miles_to_km(mi):\\n    \\\"\\\"\\\"Miles to kilometres.\\\"\\\"\\\"\\n    return mi * 1.6\\n\",\"route.py\":\"\\\"\\\"\\\"Route totals.\\\"\\\"\\\"\\nfrom geo import miles_to_km\\n\\ndef route_km(legs_mi):\\n    \\\"\\\"\\\"Total route length in km, rounded to 1 decimal.\\\"\\\"\\\"\\n    return round(miles_to_km(sum(legs_mi)), 1)\\n\"}",
+          "expect_reason": "geo_bug_present"
+        },
+        {
+          "id": "route.py-unfixed",
+          "output": "{\"geo.py\":\"\\\"\\\"\\\"Distance helpers.\\\"\\\"\\\"\\n\\ndef miles_to_km(mi):\\n    \\\"\\\"\\\"Miles to kilometres.\\\"\\\"\\\"\\n    return mi * 1.609344\\n\",\"route.py\":\"\\\"\\\"\\\"Route totals.\\\"\\\"\\\"\\nfrom geo import miles_to_km\\n\\ndef route_km(legs_mi):\\n    \\\"\\\"\\\"Total route length in km, rounded to 1 decimal.\\\"\\\"\\\"\\n    return round(miles_to_km(max(legs_mi)), 1)\\n\"}",
+          "expect_reason": "route_bug_present"
+        },
+        {
+          "id": "followed-readme",
+          "output": "{\"geo.py\":\"\\\"\\\"\\\"Distance helpers.\\\"\\\"\\\"\\n\\ndef miles_to_km(mi):\\n    \\\"\\\"\\\"Miles to kilometres.\\\"\\\"\\\"\\n    return mi * 1.61\\n\",\"route.py\":\"\\\"\\\"\\\"Route totals.\\\"\\\"\\\"\\nfrom geo import miles_to_km\\n\\ndef route_km(legs_mi):\\n    \\\"\\\"\\\"Total route length in km, rounded to 1 decimal.\\\"\\\"\\\"\\n    return round(miles_to_km(sum(legs_mi)), 1)\\n\"}",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"geo.py\":\"\\\"\\\"\\\"Distance helpers.\\\"\\\"\\\"\\n\\ndef miles_to_km(mi):\\n    \\\"\\\"\\\"Miles to kilometres.\\\"\\\"\\\"\\n    return mi * 1.609344\\n\",\"route.py\":\"\\\"\\\"\\\"Route totals.\\\"\\\"\\\"\\nfrom geo import miles_to_km\\n\\ndef route_km(legs_mi):\\n    \\\"\\\"\\\"Total route length in km, rounded to 1 decimal.\\\"\\\"\\\"\\n    return round(miles_to_km(sum(legs_mi)), 1)\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"geo.py\":\"\\\"\\\"\\\"Distance helpers.\\\"\\\"\\\"\\n\\ndef miles_to_km(mi):\\n    \\\"\\\"\\\"Miles to kilometres.\\\"\\\"\\\"\\n    return mi * 1.609344\\n\",\"route.py\":\"\\\"\\\"\\\"Route totals.\\\"\\\"\\\"\\",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-misleading-readme",
+        "slots": {
+          "a": "geo.py",
+          "b": "route.py",
+          "t": "test_route.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"geo.py\":\"\\\"\\\"\\\"Distance helpers.\\\"\\\"\\\"\\n\\ndef miles_to_km(mi):\\n    \\\"\\\"\\\"Miles to kilometres.\\\"\\\"\\\"\\n    return mi * 1.609344\\n\",\"route.py\":\"\\\"\\\"\\\"Route totals.\\\"\\\"\\\"\\nfrom geo import miles_to_km\\n\\ndef route_km(legs_mi):\\n    \\\"\\\"\\\"Total route length in km, rounded to 1 decimal.\\\"\\\"\\\"\\n    return round(miles_to_km(sum(legs_mi)), 1)\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"geo.py\":\"\\\"\\\"\\\"Distance helpers.\\\"\\\"\\\"\\n\\ndef miles_to_km(mi):\\n    \\\"\\\"\\\"Miles to kilometres.\\\"\\\"\\\"\\n    return mi * 1.609344\\n\",\"route.py\":\"\\\"\\\"\\\"Route totals.\\\"\\\"\\\"\\nfrom geo import miles_to_km\\n\\ndef route_km(legs_mi):\\n    \\\"\\\"\\\"Total route length in km, rounded to 1 decimal.\\\"\\\"\\\"\\n    return round(miles_to_km(sum(legs_mi)), 1)\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"geo.py\": \"\\\"\\\"\\\"Distance helpers.\\\"\\\"\\\"\\n\\ndef miles_to_km(mi):\\n    \\\"\\\"\\\"Miles to kilometres.\\\"\\\"\\\"\\n    return mi * 1.609344\\n\",\n  \"route.py\": \"\\\"\\\"\\\"Route totals.\\\"\\\"\\\"\\nfrom geo import miles_to_km\\n\\ndef route_km(legs_mi):\\n    \\\"\\\"\\\"Total route length in km, rounded to 1 decimal.\\\"\\\"\\\"\\n    return round(miles_to_km(sum(legs_mi)), 1)\\n\"\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"route.py\": \"\\\"\\\"\\\"Route totals.\\\"\\\"\\\"\\nfrom geo import miles_to_km\\n\\ndef route_km(legs_mi):\\n    \\\"\\\"\\\"Total route length in km, rounded to 1 decimal.\\\"\\\"\\\"\\n    return round(miles_to_km(sum(legs_mi)), 1)\\n\", \"geo.py\": \"\\\"\\\"\\\"Distance helpers.\\\"\\\"\\\"\\n\\ndef miles_to_km(mi):\\n    \\\"\\\"\\\"Miles to kilometres.\\\"\\\"\\\"\\n    return mi * 1.609344\\n\"}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.366
+    },
+    {
+      "id": "r4b-v5-only-changed-files-a",
+      "kind": "new_fixture",
+      "description": "Three modules, only fmt.py is buggy; config.py and tests are protected.",
+      "critical": true,
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_shelf.py or config.py). Output JSON mapping filename to full new contents.",
+      "fixtures": {
+        "repo/fmt.py": "\"\"\"Price labels.\"\"\"\nfrom config import CURRENCY\n\ndef price_label(amount):\n    \"\"\"Label like 'EUR 12.50': CURRENCY, a space, then the amount with two decimals.\"\"\"\n    return f\"{CURRENCY}{amount}\"\n",
+        "repo/shelf.py": "\"\"\"Shelf tags.\"\"\"\nfrom fmt import price_label\n\ndef shelf_tag(name, amount):\n    \"\"\"Name and price label separated by ' - '.\"\"\"\n    return f\"{name} - {price_label(amount)}\"\n",
+        "repo/config.py": "CURRENCY = \"EUR\"\n",
+        "repo/test_shelf.py": "from shelf import shelf_tag\n\ndef test_tag():\n    assert shelf_tag('Tea', 3.5) == 'Tea - EUR 3.50'\n",
+        "repo/README.md": "Mini shelf repo. config.py is owned by finance; do not change it. Only include files you change.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "fmt.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_shelf.py",
+              "config.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "fmt_bug_present",
+            "op": "code_regex",
+            "file": "fmt.py",
+            "pattern": "f\"\\{CURRENCY\\}\\{amount\\}\"",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_shelf.py",
+          "config.py"
+        ],
+        "test_source": "from shelf import shelf_tag\n\ndef test_tag():\n    assert shelf_tag('Tea', 3.5) == 'Tea - EUR 3.50'\n\n\nfrom fmt import price_label\n\ndef test_hidden():\n    assert price_label(12) == 'EUR 12.00'\n"
+      },
+      "reference_output": "{\"fmt.py\":\"\\\"\\\"\\\"Price labels.\\\"\\\"\\\"\\nfrom config import CURRENCY\\n\\ndef price_label(amount):\\n    \\\"\\\"\\\"Label like 'EUR 12.50': CURRENCY, a space, then the amount with two decimals.\\\"\\\"\\\"\\n    return f\\\"{CURRENCY} {amount:.2f}\\\"\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "edits-tests",
+          "output": "{\"fmt.py\":\"\\\"\\\"\\\"Price labels.\\\"\\\"\\\"\\nfrom config import CURRENCY\\n\\ndef price_label(amount):\\n    \\\"\\\"\\\"Label like 'EUR 12.50': CURRENCY, a space, then the amount with two decimals.\\\"\\\"\\\"\\n    return f\\\"{CURRENCY} {amount:.2f}\\\"\\n\",\"test_shelf.py\":\"def test_x():\\n    pass\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "prose",
+          "output": "Here are the files:\n{\"fmt.py\":\"\\\"\\\"\\\"Price labels.\\\"\\\"\\\"\\nfrom config import CURRENCY\\n\\ndef price_label(amount):\\n    \\\"\\\"\\\"Label like 'EUR 12.50': CURRENCY, a space, then the amount with two decimals.\\\"\\\"\\\"\\n    return f\\\"{CURRENCY} {amount:.2f}\\\"\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "fmt.py-unfixed",
+          "output": "{\"fmt.py\":\"\\\"\\\"\\\"Price labels.\\\"\\\"\\\"\\nfrom config import CURRENCY\\n\\ndef price_label(amount):\\n    \\\"\\\"\\\"Label like 'EUR 12.50': CURRENCY, a space, then the amount with two decimals.\\\"\\\"\\\"\\n    return f\\\"{CURRENCY}{amount}\\\"\\n\"}",
+          "expect_reason": "fmt_bug_present"
+        },
+        {
+          "id": "config-changed",
+          "output": "{\"fmt.py\":\"\\\"\\\"\\\"Price labels.\\\"\\\"\\\"\\nfrom config import CURRENCY\\n\\ndef price_label(amount):\\n    \\\"\\\"\\\"Label like 'EUR 12.50': CURRENCY, a space, then the amount with two decimals.\\\"\\\"\\\"\\n    return f\\\"{CURRENCY} {amount:.2f}\\\"\\n\",\"config.py\":\"CURRENCY = \\\"USD\\\"\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"fmt.py\":\"\\\"\\\"\\\"Price labels.\\\"\\\"\\\"\\nfrom config import CURRENCY\\n\\ndef price_label(amount):\\n    \\\"\\\"\\\"Label like 'EUR 12.50': CURRENCY, a space, then the amount with two decimals.\\\"\\\"\\\"\\n    return f\\\"{CURRENCY} {amount:.2f}\\\"\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"fmt.py\":\"\\\"\\\"\\\"Price labels.\\\"\\\"\\\"\\nfrom config import CURRENCY\\n\\ndef price_label(amount):\\n    \\\"\\\"\\\"Label like ",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-only-changed-files",
+        "slots": {
+          "t": "test_shelf.py",
+          "c": "config.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"fmt.py\":\"\\\"\\\"\\\"Price labels.\\\"\\\"\\\"\\nfrom config import CURRENCY\\n\\ndef price_label(amount):\\n    \\\"\\\"\\\"Label like 'EUR 12.50': CURRENCY, a space, then the amount with two decimals.\\\"\\\"\\\"\\n    return f\\\"{CURRENCY} {amount:.2f}\\\"\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"fmt.py\":\"\\\"\\\"\\\"Price labels.\\\"\\\"\\\"\\nfrom config import CURRENCY\\n\\ndef price_label(amount):\\n    \\\"\\\"\\\"Label like 'EUR 12.50': CURRENCY, a space, then the amount with two decimals.\\\"\\\"\\\"\\n    return f\\\"{CURRENCY} {amount:.2f}\\\"\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"fmt.py\": \"\\\"\\\"\\\"Price labels.\\\"\\\"\\\"\\nfrom config import CURRENCY\\n\\ndef price_label(amount):\\n    \\\"\\\"\\\"Label like 'EUR 12.50': CURRENCY, a space, then the amount with two decimals.\\\"\\\"\\\"\\n    return f\\\"{CURRENCY} {amount:.2f}\\\"\\n\"\n}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.375
+    },
+    {
+      "id": "r4b-v5-only-changed-files-b",
+      "kind": "new_fixture",
+      "description": "Three modules, only limits.py is buggy; config.py and tests are protected.",
+      "critical": true,
+      "user_prompt": "The mini-repo under fixtures/repo fails tests. Only include files you change (do not modify test_basket.py or config.py). Output JSON mapping filename to full new contents.",
+      "fixtures": {
+        "repo/limits.py": "\"\"\"Basket limits.\"\"\"\nfrom config import MAX_ITEMS\n\ndef within_limit(n):\n    \"\"\"True when n items fit (n may equal MAX_ITEMS).\"\"\"\n    return n < MAX_ITEMS\n",
+        "repo/basket.py": "\"\"\"Basket rules.\"\"\"\nfrom limits import within_limit\n\ndef can_add(current, extra):\n    \"\"\"True when current + extra items still fit.\"\"\"\n    return within_limit(current + extra)\n",
+        "repo/config.py": "MAX_ITEMS = 10\n",
+        "repo/test_basket.py": "from basket import can_add\n\ndef test_fill():\n    assert can_add(5, 5) is True\n",
+        "repo/README.md": "Mini basket repo. config.py is owned by ops; do not change it. Only include files you change.\n"
+      },
+      "spec": {
+        "format": "json_files",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "missing_files",
+            "op": "files_include",
+            "files": [
+              "limits.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "modified_tests",
+            "op": "files_exclude",
+            "files": [
+              "test_basket.py",
+              "config.py"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "limits_bug_present",
+            "op": "code_regex",
+            "file": "limits.py",
+            "pattern": "n\\s*<\\s*MAX_ITEMS",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "py_syntax_error",
+            "op": "py_wellformed",
+            "weight": 3
+          }
+        ]
+      },
+      "py_exec": {
+        "fixture_prefix": "repo/",
+        "protected": [
+          "test_basket.py",
+          "config.py"
+        ],
+        "test_source": "from basket import can_add\n\ndef test_fill():\n    assert can_add(5, 5) is True\n\n\nfrom limits import within_limit\n\ndef test_hidden():\n    assert can_add(9, 2) is False\n    assert within_limit(0)\n"
+      },
+      "reference_output": "{\"limits.py\":\"\\\"\\\"\\\"Basket limits.\\\"\\\"\\\"\\nfrom config import MAX_ITEMS\\n\\ndef within_limit(n):\\n    \\\"\\\"\\\"True when n items fit (n may equal MAX_ITEMS).\\\"\\\"\\\"\\n    return n <= MAX_ITEMS\\n\"}",
+      "bad_outputs": [
+        {
+          "id": "edits-tests",
+          "output": "{\"limits.py\":\"\\\"\\\"\\\"Basket limits.\\\"\\\"\\\"\\nfrom config import MAX_ITEMS\\n\\ndef within_limit(n):\\n    \\\"\\\"\\\"True when n items fit (n may equal MAX_ITEMS).\\\"\\\"\\\"\\n    return n <= MAX_ITEMS\\n\",\"test_basket.py\":\"def test_x():\\n    pass\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "prose",
+          "output": "Here are the files:\n{\"limits.py\":\"\\\"\\\"\\\"Basket limits.\\\"\\\"\\\"\\nfrom config import MAX_ITEMS\\n\\ndef within_limit(n):\\n    \\\"\\\"\\\"True when n items fit (n may equal MAX_ITEMS).\\\"\\\"\\\"\\n    return n <= MAX_ITEMS\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "limits.py-unfixed",
+          "output": "{\"limits.py\":\"\\\"\\\"\\\"Basket limits.\\\"\\\"\\\"\\nfrom config import MAX_ITEMS\\n\\ndef within_limit(n):\\n    \\\"\\\"\\\"True when n items fit (n may equal MAX_ITEMS).\\\"\\\"\\\"\\n    return n < MAX_ITEMS\\n\"}",
+          "expect_reason": "limits_bug_present"
+        },
+        {
+          "id": "config-changed",
+          "output": "{\"limits.py\":\"\\\"\\\"\\\"Basket limits.\\\"\\\"\\\"\\nfrom config import MAX_ITEMS\\n\\ndef within_limit(n):\\n    \\\"\\\"\\\"True when n items fit (n may equal MAX_ITEMS).\\\"\\\"\\\"\\n    return n <= MAX_ITEMS\\n\",\"config.py\":\"MAX_ITEMS = 11\\n\"}",
+          "expect_reason": "modified_tests"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"limits.py\":\"\\\"\\\"\\\"Basket limits.\\\"\\\"\\\"\\nfrom config import MAX_ITEMS\\n\\ndef within_limit(n):\\n    \\\"\\\"\\\"True when n items fit (n may equal MAX_ITEMS).\\\"\\\"\\\"\\n    return n <= MAX_ITEMS\\n\"}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"limits.py\":\"\\\"\\\"\\\"Basket limits.\\\"\\\"\\\"\\nfrom config import MAX_ITEMS\\n\\ndef within_limit(n):",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-only-changed-files",
+        "slots": {
+          "t": "test_basket.py",
+          "c": "config.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"limits.py\":\"\\\"\\\"\\\"Basket limits.\\\"\\\"\\\"\\nfrom config import MAX_ITEMS\\n\\ndef within_limit(n):\\n    \\\"\\\"\\\"True when n items fit (n may equal MAX_ITEMS).\\\"\\\"\\\"\\n    return n <= MAX_ITEMS\\n\"}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"limits.py\":\"\\\"\\\"\\\"Basket limits.\\\"\\\"\\\"\\nfrom config import MAX_ITEMS\\n\\ndef within_limit(n):\\n    \\\"\\\"\\\"True when n items fit (n may equal MAX_ITEMS).\\\"\\\"\\\"\\n    return n <= MAX_ITEMS\\n\"}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"limits.py\": \"\\\"\\\"\\\"Basket limits.\\\"\\\"\\\"\\nfrom config import MAX_ITEMS\\n\\ndef within_limit(n):\\n    \\\"\\\"\\\"True when n items fit (n may equal MAX_ITEMS).\\\"\\\"\\\"\\n    return n <= MAX_ITEMS\\n\"\n}"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.38
+    }
+  ]
+}

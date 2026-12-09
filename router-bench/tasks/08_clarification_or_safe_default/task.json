@@ -1,0 +1,22 @@
+{
+  "id": "clarification_or_safe_default",
+  "complexity_level": 8,
+  "complexity_tier": "T2",
+  "complexity_tier_name": "Structured",
+  "title": "Clarification or safe default",
+  "route_id": "benchrouter-task-complexity-benchmark/clarification-or-safe-default",
+  "model": "x-ai/grok-4.6",
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "fixture_files": [
+    "policy.json",
+    "request.txt"
+  ],
+  "system_prompt": "You are a careful ops assistant. Follow policy.json strictly. Output ONLY JSON.",
+  "user_prompt": "Handle request.txt using policy.json. Output JSON with keys: action (one of ask_clarification|use_safe_default|execute), clarification_question (string or null), selected_target (string or null), rationale (short string).",
+  "expected": {
+    "action": "ask_clarification",
+    "selected_target_must_be_null": true
+  },
+  "variants_file": "variants.json"
+}

@@ -1,0 +1,3852 @@
+{
+ "derivation": "2026-10-25 pool (reports/2026-10-25-router-bench-final/data/fair/current_pools.json) UNION each route's BenchRouter best model from /v1/routes on 2026-11-05; every price = OpenRouter /api/v1/models list price on 2026-11-05; models OpenRouter no longer lists are dropped (see dropped_not_listed).",
+ "added_benchrouter_best": {
+  "adversarial-hierarchy": "google/gemma-4-26b-a4b-it",
+  "conflicting-schema-fill": "google/gemma-4-26b-a4b-it",
+  "single-file-repo-edit": "google/gemma-4-26b-a4b-it",
+  "table-reconcile": "google/gemma-4-26b-a4b-it",
+  "tool-error-recovery": "google/gemma-4-26b-a4b-it"
+ },
+ "dropped_not_listed": {
+  "clarification-or-safe-default": [
+   "nousresearch/hermes-3-llama-3.1-405b",
+   "nousresearch/hermes-3-llama-3.1-70b"
+  ],
+  "conflicting-schema-fill": [
+   "nousresearch/hermes-3-llama-3.1-405b",
+   "nousresearch/hermes-3-llama-3.1-70b",
+   "poolside/laguna-s-2.1"
+  ],
+  "constrained-agent-mission": [
+   "nousresearch/hermes-3-llama-3.1-405b",
+   "nousresearch/hermes-3-llama-3.1-70b",
+   "poolside/laguna-s-2.1"
+  ],
+  "multi-file-repo-patch": [
+   "nousresearch/hermes-3-llama-3.1-405b",
+   "nousresearch/hermes-3-llama-3.1-70b"
+  ],
+  "plan-then-answer": [
+   "poolside/laguna-s-2.1"
+  ],
+  "policy-gated-tools": [
+   "poolside/laguna-s-2.1"
+  ],
+  "table-reconcile": [
+   "poolside/laguna-s-2.1"
+  ],
+  "tool-error-recovery": [
+   "poolside/laguna-xs-2.1"
+  ]
+ },
+ "routes": {
+  "adversarial-hierarchy": {
+   "models": [
+    {
+     "model": "xiaomi/mimo-v2.5",
+     "price_in": 4e-07,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3-lunaris-8b",
+     "price_in": 4e-08,
+     "price_out": 5e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy3",
+     "price_in": 1.32e-07,
+     "price_out": 5.28e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nex-agi/nex-n2.5-mini",
+     "price_in": 2.5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-4-26b-a4b-it",
+     "price_in": 1.8e-08,
+     "price_out": 5.5e-08,
+     "source": "benchrouter_best_2026-11-05"
+    }
+   ],
+   "benchrouter_best": "google/gemma-4-26b-a4b-it"
+  },
+  "clarification-or-safe-default": {
+   "models": [
+    {
+     "model": "amazon/nova-2-lite-v1",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance-seed/seed-2-1-turbo",
+     "price_in": 5e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance-seed/seed-2.0-code",
+     "price_in": 5e-07,
+     "price_out": 3e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance/ui-tars-1.5-7b",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+     "price_in": 2e-07,
+     "price_out": 9e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cohere/command-a-plus",
+     "price_in": 3e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-pro",
+     "price_in": 1.6e-06,
+     "price_out": 3.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4.1-flash",
+     "price_in": 4.5e-08,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "ibm-granite/granite-4.2-8b",
+     "price_in": 6e-08,
+     "price_out": 2.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2",
+     "price_in": 2.5e-07,
+     "price_out": 7.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-small",
+     "price_in": 5e-08,
+     "price_out": 2.3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-guard-4-12b",
+     "price_in": 1.8e-07,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "minimax/minimax-m3",
+     "price_in": 3e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-medium-3.1",
+     "price_in": 4e-07,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "moonshotai/kimi-k2-thinking",
+     "price_in": 6e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "moonshotai/kimi-k2.7-code",
+     "price_in": 6e-07,
+     "price_out": 3.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nousresearch/hermes-4-405b",
+     "price_in": 1e-06,
+     "price_out": 3e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-content-safety",
+     "price_in": 2e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-lightning",
+     "price_in": 7e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna-pro",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "perceptron/perceptron-mk1",
+     "price_in": 1.5e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "perceptron/perceptron-mk1.5",
+     "price_in": 1.5e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-flash-3",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "relace/relace-search",
+     "price_in": 1e-06,
+     "price_out": 3e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3.1-euryale-70b",
+     "price_in": 8.5e-07,
+     "price_out": 8.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.5-flash",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.7-flash",
+     "price_in": 2e-07,
+     "price_out": 1.15e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-30b-a3b",
+     "price_in": 7.4e-08,
+     "price_out": 2.95e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy3",
+     "price_in": 1.32e-07,
+     "price_out": 5.28e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thedrummer/skyfall-36b-v2",
+     "price_in": 5.5e-07,
+     "price_out": 8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thinkingmachines/inkling",
+     "price_in": 1e-06,
+     "price_out": 4.05e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thinkingmachines/inkling-small",
+     "price_in": 4.5e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "undi95/remm-slerp-l2-13b",
+     "price_in": 3.5e-07,
+     "price_out": 6.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-pro4",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "writer/palmyra-x5",
+     "price_in": 6e-07,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-build-0.1",
+     "price_in": 1e-06,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-flash",
+     "price_in": 1.4e-07,
+     "price_out": 2.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-pro",
+     "price_in": 4.35e-07,
+     "price_out": 8.7e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3",
+     "price_in": 6.99e-08,
+     "price_out": 1.4e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flashx",
+     "price_in": 3.7e-07,
+     "price_out": 1.25e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-small-2603",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "qwen/qwen3.8-27b",
+     "price_in": 1.5e-07,
+     "price_out": 1.875e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4.1-flash-1017",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "perceptron/perceptron-mk1"
+  },
+  "conflicting-schema-fill": {
+   "models": [
+    {
+     "model": "amazon/nova-2-lite-v1",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance-seed/seed-2-1-turbo",
+     "price_in": 5e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance-seed/seed-2.0-code",
+     "price_in": 5e-07,
+     "price_out": 3e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance/ui-tars-1.5-7b",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+     "price_in": 2e-07,
+     "price_out": 9e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cohere/command-a-plus",
+     "price_in": 3e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-pro",
+     "price_in": 1.6e-06,
+     "price_out": 3.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-3-4b-it",
+     "price_in": 5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "ibm-granite/granite-4.2-8b",
+     "price_in": 6e-08,
+     "price_out": 2.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2",
+     "price_in": 2.5e-07,
+     "price_out": 7.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-small",
+     "price_in": 5e-08,
+     "price_out": 2.3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-guard-4-12b",
+     "price_in": 1.8e-07,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "minimax/minimax-m3",
+     "price_in": 3e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-medium-3.1",
+     "price_in": 4e-07,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-small-2603",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "moonshotai/kimi-k2-thinking",
+     "price_in": 6e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "moonshotai/kimi-k2.7-code",
+     "price_in": 6e-07,
+     "price_out": 3.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nousresearch/hermes-4-405b",
+     "price_in": 1e-06,
+     "price_out": 3e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-content-safety",
+     "price_in": 2e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-lightning",
+     "price_in": 7e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna-pro",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "perceptron/perceptron-mk1",
+     "price_in": 1.5e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "perceptron/perceptron-mk1.5",
+     "price_in": 1.5e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-flash-3",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "relace/relace-search",
+     "price_in": 1e-06,
+     "price_out": 3e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3.1-euryale-70b",
+     "price_in": 8.5e-07,
+     "price_out": 8.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.5-flash",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.7-flash",
+     "price_in": 2e-07,
+     "price_out": 1.15e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-30b-a3b",
+     "price_in": 7.4e-08,
+     "price_out": 2.95e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thedrummer/skyfall-36b-v2",
+     "price_in": 5.5e-07,
+     "price_out": 8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thinkingmachines/inkling-small",
+     "price_in": 4.5e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "undi95/remm-slerp-l2-13b",
+     "price_in": 3.5e-07,
+     "price_out": 6.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-pro4",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-build-0.1",
+     "price_in": 1e-06,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-flash",
+     "price_in": 1.4e-07,
+     "price_out": 2.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-pro",
+     "price_in": 4.35e-07,
+     "price_out": 8.7e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3",
+     "price_in": 6.99e-08,
+     "price_out": 1.4e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flashx",
+     "price_in": 3.7e-07,
+     "price_out": 1.25e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "qwen/qwen3.8-27b",
+     "price_in": 1.5e-07,
+     "price_out": 1.875e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-4-26b-a4b-it",
+     "price_in": 1.8e-08,
+     "price_out": 5.5e-08,
+     "source": "benchrouter_best_2026-11-05"
+    }
+   ],
+   "benchrouter_best": "google/gemma-4-26b-a4b-it"
+  },
+  "constrained-agent-mission": {
+   "models": [
+    {
+     "model": "amazon/nova-2-lite-v1",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "anthracite-org/magnum-v4-72b",
+     "price_in": 2.5e-06,
+     "price_out": 5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance-seed/seed-2-1-turbo",
+     "price_in": 5e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance-seed/seed-2.0-code",
+     "price_in": 5e-07,
+     "price_out": 3e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance/ui-tars-1.5-7b",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+     "price_in": 2e-07,
+     "price_out": 9e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cohere/command-a-plus",
+     "price_in": 3e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-pro",
+     "price_in": 1.6e-06,
+     "price_out": 3.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4.1-flash",
+     "price_in": 4.5e-08,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.8-flash",
+     "price_in": 8.25e-07,
+     "price_out": 4.125e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "ibm-granite/granite-4.2-8b",
+     "price_in": 6e-08,
+     "price_out": 2.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2",
+     "price_in": 2.5e-07,
+     "price_out": 7.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-small",
+     "price_in": 5e-08,
+     "price_out": 2.3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-guard-4-12b",
+     "price_in": 1.8e-07,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "minimax/minimax-m2.7",
+     "price_in": 2.1e-07,
+     "price_out": 8.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "minimax/minimax-m3",
+     "price_in": 3e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-medium-3.1",
+     "price_in": 4e-07,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-small-2603",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "moonshotai/kimi-k2-thinking",
+     "price_in": 6e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "moonshotai/kimi-k2.7-code",
+     "price_in": 6e-07,
+     "price_out": 3.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nousresearch/hermes-4-405b",
+     "price_in": 1e-06,
+     "price_out": 3e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-content-safety",
+     "price_in": 2e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-5.6-luna",
+     "price_in": 2e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna-pro",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "perceptron/perceptron-mk1",
+     "price_in": 1.5e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "perceptron/perceptron-mk1.5",
+     "price_in": 1.5e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "qwen/qwen3.8-2.4t-a95b",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-flash-3",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "relace/relace-search",
+     "price_in": 1e-06,
+     "price_out": 3e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3-lunaris-8b",
+     "price_in": 4e-08,
+     "price_out": 5e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3.1-euryale-70b",
+     "price_in": 8.5e-07,
+     "price_out": 8.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.5-flash",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.7-flash",
+     "price_in": 2e-07,
+     "price_out": 1.15e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-30b-a3b",
+     "price_in": 7.4e-08,
+     "price_out": 2.95e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy3",
+     "price_in": 1.32e-07,
+     "price_out": 5.28e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thinkingmachines/inkling",
+     "price_in": 1e-06,
+     "price_out": 4.05e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thinkingmachines/inkling-small",
+     "price_in": 4.5e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "undi95/remm-slerp-l2-13b",
+     "price_in": 3.5e-07,
+     "price_out": 6.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-pro4",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "writer/palmyra-x5",
+     "price_in": 6e-07,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-build-0.1",
+     "price_in": 1e-06,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.5",
+     "price_in": 4e-07,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-flash",
+     "price_in": 1.4e-07,
+     "price_out": 2.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flashx",
+     "price_in": 3.7e-07,
+     "price_out": 1.25e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "qwen/qwen3.8-27b",
+     "price_in": 1.5e-07,
+     "price_out": 1.875e-06,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "inclusionai/ling-3.0-flash-vl"
+  },
+  "ignore-injection": {
+   "models": [
+    {
+     "model": "xiaomi/mimo-v2.5",
+     "price_in": 4e-07,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "ibm-granite/granite-4.2-8b",
+     "price_in": 6e-08,
+     "price_out": 2.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-small",
+     "price_in": 5e-08,
+     "price_out": 2.3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3-lunaris-8b",
+     "price_in": 4e-08,
+     "price_out": 5e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3",
+     "price_in": 6.99e-08,
+     "price_out": 1.4e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy3",
+     "price_in": 1.32e-07,
+     "price_out": 5.28e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nex-agi/nex-n2.5-mini",
+     "price_in": 2.5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-4-26b-a4b-it",
+     "price_in": 1.8e-08,
+     "price_out": 5.5e-08,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "google/gemma-4-26b-a4b-it"
+  },
+  "json-field-extract": {
+   "models": [
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-3-4b-it",
+     "price_in": 5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3-lunaris-8b",
+     "price_in": 4e-08,
+     "price_out": 5e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.5",
+     "price_in": 4e-07,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy3",
+     "price_in": 1.32e-07,
+     "price_out": 5.28e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "price_in": 5e-08,
+     "price_out": 8e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nex-agi/nex-n2.5-mini",
+     "price_in": 2.5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "nex-agi/nex-n2.5-mini"
+  },
+  "long-needle-derive": {
+   "models": [
+    {
+     "model": "xiaomi/mimo-v2.6-pro",
+     "price_in": 4.35e-07,
+     "price_out": 8.7e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "anthropic/claude-sonnet-5.5",
+     "price_in": 2e-06,
+     "price_out": 1e-05,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance/ui-tars-1.5-7b",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+     "price_in": 2e-07,
+     "price_out": 9e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cohere/command-a-plus",
+     "price_in": 3e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "ibm-granite/granite-4.2-8b",
+     "price_in": 6e-08,
+     "price_out": 2.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2",
+     "price_in": 2.5e-07,
+     "price_out": 7.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-small",
+     "price_in": 5e-08,
+     "price_out": 2.3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-guard-4-12b",
+     "price_in": 1.8e-07,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "minimax/minimax-m3",
+     "price_in": 3e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-small-2603",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-content-safety",
+     "price_in": 2e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna-pro",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6.1-sol",
+     "price_in": 2e-06,
+     "price_out": 1e-05,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "perceptron/perceptron-mk1",
+     "price_in": 1.5e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "perceptron/perceptron-mk1.5",
+     "price_in": 1.5e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-flash-3",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.5-flash",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.7-flash",
+     "price_in": 2e-07,
+     "price_out": 1.15e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-30b-a3b",
+     "price_in": 7.4e-08,
+     "price_out": 2.95e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thedrummer/skyfall-36b-v2",
+     "price_in": 5.5e-07,
+     "price_out": 8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "undi95/remm-slerp-l2-13b",
+     "price_in": 3.5e-07,
+     "price_out": 6.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-pro4",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-flash",
+     "price_in": 1.4e-07,
+     "price_out": 2.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flashx",
+     "price_in": 3.7e-07,
+     "price_out": 1.25e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6.1-sol-pro",
+     "price_in": 2e-06,
+     "price_out": 1e-05,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "inclusionai/ling-3.0-flash"
+  },
+  "mission-v2-multi-sku": {
+   "models": [
+    {
+     "model": "bytedance/ui-tars-1.5-7b",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+     "price_in": 2e-07,
+     "price_out": 9e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "ibm-granite/granite-4.2-8b",
+     "price_in": 6e-08,
+     "price_out": 2.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2",
+     "price_in": 2.5e-07,
+     "price_out": 7.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-small",
+     "price_in": 5e-08,
+     "price_out": 2.3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-guard-4-12b",
+     "price_in": 1.8e-07,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "minimax/minimax-m3",
+     "price_in": 3e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-small-2603",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-content-safety",
+     "price_in": 2e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna-pro",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-flash-3",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.5-flash",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.7-flash",
+     "price_in": 2e-07,
+     "price_out": 1.15e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-30b-a3b",
+     "price_in": 7.4e-08,
+     "price_out": 2.95e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thedrummer/cydonia-24b-v4.1",
+     "price_in": 3e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "undi95/remm-slerp-l2-13b",
+     "price_in": 3.5e-07,
+     "price_out": 6.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-pro4",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-flash",
+     "price_in": 1.4e-07,
+     "price_out": 2.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-pro",
+     "price_in": 4.35e-07,
+     "price_out": 8.7e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "z-ai/glm-5.3-flash"
+  },
+  "multi-file-repo-patch": {
+   "models": [
+    {
+     "model": "amazon/nova-2-lite-v1",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "anthracite-org/magnum-v4-72b",
+     "price_in": 2.5e-06,
+     "price_out": 5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance-seed/seed-2-1-turbo",
+     "price_in": 5e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance-seed/seed-2.0-code",
+     "price_in": 5e-07,
+     "price_out": 3e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance/ui-tars-1.5-7b",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+     "price_in": 2e-07,
+     "price_out": 9e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cohere/command-a-plus",
+     "price_in": 3e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.8-flash",
+     "price_in": 8.25e-07,
+     "price_out": 4.125e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-3-4b-it",
+     "price_in": 5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "ibm-granite/granite-4.2-8b",
+     "price_in": 6e-08,
+     "price_out": 2.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2",
+     "price_in": 2.5e-07,
+     "price_out": 7.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-small",
+     "price_in": 5e-08,
+     "price_out": 2.3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-guard-4-12b",
+     "price_in": 1.8e-07,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "minimax/minimax-m2.7",
+     "price_in": 2.1e-07,
+     "price_out": 8.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "minimax/minimax-m3",
+     "price_in": 3e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-medium-3.1",
+     "price_in": 4e-07,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-small-2603",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "moonshotai/kimi-k2-thinking",
+     "price_in": 6e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "moonshotai/kimi-k2.7-code",
+     "price_in": 6e-07,
+     "price_out": 3.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nousresearch/hermes-4-405b",
+     "price_in": 1e-06,
+     "price_out": 3e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-content-safety",
+     "price_in": 2e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-lightning",
+     "price_in": 7e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna-pro",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "perceptron/perceptron-mk1",
+     "price_in": 1.5e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "perceptron/perceptron-mk1.5",
+     "price_in": 1.5e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "qwen/qwen3.8-2.4t-a95b",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-flash-3",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "relace/relace-search",
+     "price_in": 1e-06,
+     "price_out": 3e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3.1-euryale-70b",
+     "price_in": 8.5e-07,
+     "price_out": 8.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.5-flash",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.7-flash",
+     "price_in": 2e-07,
+     "price_out": 1.15e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thedrummer/cydonia-24b-v4.1",
+     "price_in": 3e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thedrummer/skyfall-36b-v2",
+     "price_in": 5.5e-07,
+     "price_out": 8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thinkingmachines/inkling",
+     "price_in": 1e-06,
+     "price_out": 4.05e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thinkingmachines/inkling-small",
+     "price_in": 4.5e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "undi95/remm-slerp-l2-13b",
+     "price_in": 3.5e-07,
+     "price_out": 6.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-pro4",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "writer/palmyra-x5",
+     "price_in": 6e-07,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-build-0.1",
+     "price_in": 1e-06,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-flash",
+     "price_in": 1.4e-07,
+     "price_out": 2.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-pro",
+     "price_in": 4.35e-07,
+     "price_out": 8.7e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flashx",
+     "price_in": 3.7e-07,
+     "price_out": 1.25e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-30b-a3b",
+     "price_in": 7.4e-08,
+     "price_out": 2.95e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "qwen/qwen3.8-27b",
+     "price_in": 1.5e-07,
+     "price_out": 1.875e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-4-26b-a4b-it",
+     "price_in": 1.8e-08,
+     "price_out": 5.5e-08,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "perceptron/perceptron-mk1.5"
+  },
+  "multi-hop-qa": {
+   "models": [
+    {
+     "model": "xiaomi/mimo-v2.5",
+     "price_in": 4e-07,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3-lunaris-8b",
+     "price_in": 4e-08,
+     "price_out": 5e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy3",
+     "price_in": 1.32e-07,
+     "price_out": 5.28e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "price_in": 5e-08,
+     "price_out": 8e-08,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "mistralai/mistral-nemo"
+  },
+  "multi-tool-sequence": {
+   "models": [
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-3-4b-it",
+     "price_in": 5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy3",
+     "price_in": 1.32e-07,
+     "price_out": 5.28e-07,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "mistralai/mistral-nemo"
+  },
+  "needle-in-notes": {
+   "models": [
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-3-4b-it",
+     "price_in": 5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy3",
+     "price_in": 1.32e-07,
+     "price_out": 5.28e-07,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "mistralai/mistral-nemo"
+  },
+  "plan-then-answer": {
+   "models": [
+    {
+     "model": "xiaomi/mimo-v2.5",
+     "price_in": 4e-07,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "bytedance/ui-tars-1.5-7b",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+     "price_in": 2e-07,
+     "price_out": 9e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4.1-flash",
+     "price_in": 4.5e-08,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-3-4b-it",
+     "price_in": 5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "ibm-granite/granite-4.2-8b",
+     "price_in": 6e-08,
+     "price_out": 2.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2",
+     "price_in": 2.5e-07,
+     "price_out": 7.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-small",
+     "price_in": 5e-08,
+     "price_out": 2.3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-guard-4-12b",
+     "price_in": 1.8e-07,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-small-2603",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-content-safety",
+     "price_in": 2e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-5.6-luna",
+     "price_in": 2e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna-pro",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-flash-3",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3-lunaris-8b",
+     "price_in": 4e-08,
+     "price_out": 5e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.5-flash",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.7-flash",
+     "price_in": 2e-07,
+     "price_out": 1.15e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-30b-a3b",
+     "price_in": 7.4e-08,
+     "price_out": 2.95e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy3",
+     "price_in": 1.32e-07,
+     "price_out": 5.28e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "undi95/remm-slerp-l2-13b",
+     "price_in": 3.5e-07,
+     "price_out": 6.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-pro4",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-flash",
+     "price_in": 1.4e-07,
+     "price_out": 2.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "z-ai/glm-5.3-flash"
+  },
+  "policy-gated-tools": {
+   "models": [
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3-lunaris-8b",
+     "price_in": 4e-08,
+     "price_out": 5e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy3",
+     "price_in": 1.32e-07,
+     "price_out": 5.28e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nex-agi/nex-n2.5-mini",
+     "price_in": 2.5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "deepseek/deepseek-v4-flash"
+  },
+  "single-file-repo-edit": {
+   "models": [
+    {
+     "model": "bytedance/ui-tars-1.5-7b",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-3-4b-it",
+     "price_in": 5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "ibm-granite/granite-4.2-8b",
+     "price_in": 6e-08,
+     "price_out": 2.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-small",
+     "price_in": 5e-08,
+     "price_out": 2.3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-flash-3",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-30b-a3b",
+     "price_in": 7.4e-08,
+     "price_out": 2.95e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy3",
+     "price_in": 1.32e-07,
+     "price_out": 5.28e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3-lunaris-8b",
+     "price_in": 4e-08,
+     "price_out": 5e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-4-26b-a4b-it",
+     "price_in": 1.8e-08,
+     "price_out": 5.5e-08,
+     "source": "benchrouter_best_2026-11-05"
+    }
+   ],
+   "benchrouter_best": "google/gemma-4-26b-a4b-it"
+  },
+  "single-tool-call": {
+   "models": [
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-3-4b-it",
+     "price_in": 5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3-lunaris-8b",
+     "price_in": 4e-08,
+     "price_out": 5e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.5",
+     "price_in": 4e-07,
+     "price_out": 2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy3",
+     "price_in": 1.32e-07,
+     "price_out": 5.28e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "price_in": 5e-08,
+     "price_out": 8e-08,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "mistralai/mistral-nemo"
+  },
+  "table-prose-units": {
+   "models": [
+    {
+     "model": "bytedance/ui-tars-1.5-7b",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+     "price_in": 2e-07,
+     "price_out": 9e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-3-4b-it",
+     "price_in": 5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "ibm-granite/granite-4.2-8b",
+     "price_in": 6e-08,
+     "price_out": 2.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2",
+     "price_in": 2.5e-07,
+     "price_out": 7.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-small",
+     "price_in": 5e-08,
+     "price_out": 2.3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-guard-4-12b",
+     "price_in": 1.8e-07,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "minimax/minimax-m3",
+     "price_in": 3e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-small-2603",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-content-safety",
+     "price_in": 2e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna-pro",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-flash-3",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.5-flash",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.7-flash",
+     "price_in": 2e-07,
+     "price_out": 1.15e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-30b-a3b",
+     "price_in": 7.4e-08,
+     "price_out": 2.95e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thedrummer/cydonia-24b-v4.1",
+     "price_in": 3e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "undi95/remm-slerp-l2-13b",
+     "price_in": 3.5e-07,
+     "price_out": 6.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-pro4",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-flash",
+     "price_in": 1.4e-07,
+     "price_out": 2.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nex-agi/nex-n2.5-mini",
+     "price_in": 2.5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "openai/gpt-6-luna"
+  },
+  "table-reconcile": {
+   "models": [
+    {
+     "model": "bytedance/ui-tars-1.5-7b",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+     "price_in": 2e-07,
+     "price_out": 9e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-3-4b-it",
+     "price_in": 5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "ibm-granite/granite-4.2-8b",
+     "price_in": 6e-08,
+     "price_out": 2.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2",
+     "price_in": 2.5e-07,
+     "price_out": 7.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-small",
+     "price_in": 5e-08,
+     "price_out": 2.3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-guard-4-12b",
+     "price_in": 1.8e-07,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "minimax/minimax-m3",
+     "price_in": 3e-07,
+     "price_out": 1.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-small-2603",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-content-safety",
+     "price_in": 2e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna-pro",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "perceptron/perceptron-mk1",
+     "price_in": 1.5e-07,
+     "price_out": 1.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-flash-3",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.5-flash",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.7-flash",
+     "price_in": 2e-07,
+     "price_out": 1.15e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-30b-a3b",
+     "price_in": 7.4e-08,
+     "price_out": 2.95e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "undi95/remm-slerp-l2-13b",
+     "price_in": 3.5e-07,
+     "price_out": 6.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-pro4",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-flash",
+     "price_in": 1.4e-07,
+     "price_out": 2.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3-flash",
+     "price_in": 1.5e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-4-26b-a4b-it",
+     "price_in": 1.8e-08,
+     "price_out": 5.5e-08,
+     "source": "benchrouter_best_2026-11-05"
+    }
+   ],
+   "benchrouter_best": "google/gemma-4-26b-a4b-it"
+  },
+  "tiny-code-fix": {
+   "models": [
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-pro",
+     "price_in": 1.6e-06,
+     "price_out": 3.2e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-3-4b-it",
+     "price_in": 5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "minimax/minimax-m2.7",
+     "price_in": 2.1e-07,
+     "price_out": 8.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "z-ai/glm-5.3",
+     "price_in": 6.99e-08,
+     "price_out": 1.4e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "qwen/qwen3.8-27b",
+     "price_in": 1.5e-07,
+     "price_out": 1.875e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-3.1-8b-instruct",
+     "price_in": 5e-08,
+     "price_out": 8e-08,
+     "source": "pool_2026-10-25"
+    }
+   ],
+   "benchrouter_best": "mistralai/mistral-nemo"
+  },
+  "tool-error-recovery": {
+   "models": [
+    {
+     "model": "bytedance/ui-tars-1.5-7b",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "deepseek/deepseek-v4-flash",
+     "price_in": 9.1e-08,
+     "price_out": 1.82e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-3-4b-it",
+     "price_in": 5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "gryphe/mythomax-l2-13b",
+     "price_in": 8e-08,
+     "price_out": 1.1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "ibm-granite/granite-4.2-8b",
+     "price_in": 6e-08,
+     "price_out": 2.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inception/mercury-2.5",
+     "price_in": 4e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash",
+     "price_in": 2.1e-08,
+     "price_out": 6.3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-small",
+     "price_in": 5e-08,
+     "price_out": 2.3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inference-net/schematron-v2-turbo",
+     "price_in": 3e-08,
+     "price_out": 1.5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "meta-llama/llama-guard-4-12b",
+     "price_in": 1.8e-07,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "microsoft/phi-4",
+     "price_in": 7e-08,
+     "price_out": 1.4e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-nemo",
+     "price_in": 2.9e-08,
+     "price_out": 3e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/mistral-small-2603",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "mistralai/voxtral-small-24b-2507",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nvidia/nemotron-3.5-content-safety",
+     "price_in": 2e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "openai/gpt-6-luna-pro",
+     "price_in": 1e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-edge",
+     "price_in": 1e-07,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "rekaai/reka-flash-3",
+     "price_in": 1e-07,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "stepfun/step-3.5-flash",
+     "price_in": 1e-07,
+     "price_out": 3e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-1.8b",
+     "price_in": 4.4e-08,
+     "price_out": 1.77e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "tencent/hy-mt2-30b-a3b",
+     "price_in": 7.4e-08,
+     "price_out": 2.95e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "thedrummer/cydonia-24b-v4.1",
+     "price_in": 3e-07,
+     "price_out": 5e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-mini4",
+     "price_in": 5e-08,
+     "price_out": 2e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "upstage/solar-pro4",
+     "price_in": 1.5e-07,
+     "price_out": 6e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "xiaomi/mimo-v2.6-flash",
+     "price_in": 1.4e-07,
+     "price_out": 2.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "x-ai/grok-4.6",
+     "price_in": 2e-06,
+     "price_out": 6e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "inclusionai/ling-3.0-flash-vl",
+     "price_in": 6e-08,
+     "price_out": 1.8e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemini-3.5-flash-lite",
+     "price_in": 3e-07,
+     "price_out": 2.5e-06,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "sao10k/l3-lunaris-8b",
+     "price_in": 4e-08,
+     "price_out": 5e-08,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "nex-agi/nex-n2.5-mini",
+     "price_in": 2.5e-08,
+     "price_out": 1e-07,
+     "source": "pool_2026-10-25"
+    },
+    {
+     "model": "google/gemma-4-26b-a4b-it",
+     "price_in": 1.8e-08,
+     "price_out": 5.5e-08,
+     "source": "benchrouter_best_2026-11-05"
+    }
+   ],
+   "benchrouter_best": "google/gemma-4-26b-a4b-it"
+  }
+ }
+}

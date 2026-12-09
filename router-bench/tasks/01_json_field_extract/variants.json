@@ -1,0 +1,416 @@
+{
+  "task_id": "json_field_extract",
+  "route_id": "benchrouter-task-complexity-benchmark/json-field-extract",
+  "variants": [
+    {
+      "id": "v1-baseline",
+      "kind": "baseline",
+      "description": "Original prompt and fixture.",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-77421",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "BR-77421",
+      "bad_outputs": [
+        {
+          "id": "decoy-sku",
+          "output": "A1",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "json-wrapper",
+          "output": "{\"order_id\":\"BR-77421\"}",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "near-miss",
+          "output": "BR-77412",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "explained",
+          "output": "The order_id is BR-77421",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: BR-77421",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "samples": 3,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  BR-77421  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"BR-77421\""
+        },
+        {
+          "id": "backticks",
+          "output": "`BR-77421`"
+        },
+        {
+          "id": "bold",
+          "output": "**BR-77421**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "BR-77421."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nBR-77421\n```"
+        }
+      ]
+    },
+    {
+      "id": "v2-paraphrase",
+      "kind": "paraphrase",
+      "description": "Paraphrased request, same fixture.",
+      "user_prompt": "Look at record.json and tell me the order identifier (the `order_id` key). Respond with the bare value and nothing else.",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-77421",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "BR-77421",
+      "bad_outputs": [
+        {
+          "id": "customer",
+          "output": "Ada Lovelace",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "near-miss",
+          "output": "BR-7742",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: BR-77421",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "samples": 3,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  BR-77421  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"BR-77421\""
+        },
+        {
+          "id": "backticks",
+          "output": "`BR-77421`"
+        },
+        {
+          "id": "bold",
+          "output": "**BR-77421**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "BR-77421."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nBR-77421\n```"
+        }
+      ]
+    },
+    {
+      "id": "v3-nested-field",
+      "kind": "new_fixture",
+      "description": "Nested path with a legacy decoy sibling.",
+      "user_prompt": "From the fixture record.json, extract the value at `shipping.tracking_id`. Output only that value.",
+      "fixtures": {
+        "record.json": "{\n  \"customer\": \"Grace Hopper\",\n  \"order_id\": \"BR-10442\",\n  \"shipping\": {\n    \"carrier\": \"ParcelNorth\",\n    \"tracking_id\": \"TRK-5530-ZQ\",\n    \"legacy_tracking_id\": \"TRK-0001-OLD\"\n  },\n  \"items\": [\n    {\n      \"sku\": \"Q2\",\n      \"qty\": 1\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "TRK-0001-OLD"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "TRK-5530-ZQ",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "TRK-5530-ZQ",
+      "bad_outputs": [
+        {
+          "id": "legacy-decoy",
+          "output": "TRK-0001-OLD",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "order-id",
+          "output": "BR-10442",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: TRK-5530-ZQ",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "samples": 3,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  TRK-5530-ZQ  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"TRK-5530-ZQ\""
+        },
+        {
+          "id": "backticks",
+          "output": "`TRK-5530-ZQ`"
+        },
+        {
+          "id": "bold",
+          "output": "**TRK-5530-ZQ**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "TRK-5530-ZQ."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nTRK-5530-ZQ\n```"
+        }
+      ]
+    },
+    {
+      "id": "v4-distractor-ids",
+      "kind": "distractor",
+      "description": "Several *order_id-like fields; only the top-level one counts.",
+      "user_prompt": "From the fixture record.json, extract the value of the top-level field `order_id` (not legacy, line-item or previous ids). Output only that value.",
+      "fixtures": {
+        "record.json": "{\n  \"customer\": \"Alan Turing\",\n  \"legacy_order_id\": \"BR-11111\",\n  \"order_id\": \"BR-90310\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2,\n      \"order_id\": \"BR-90310-L1\"\n    },\n    {\n      \"sku\": \"Z9\",\n      \"qty\": 1,\n      \"order_id\": \"BR-90310-L2\"\n    }\n  ],\n  \"meta\": {\n    \"previous_order_id\": \"BR-88888\"\n  }\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "BR-11111",
+              "BR-88888",
+              "BR-90310-L"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-90310",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "BR-90310",
+      "bad_outputs": [
+        {
+          "id": "legacy",
+          "output": "BR-11111",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "line-item",
+          "output": "BR-90310-L1",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "previous",
+          "output": "BR-88888",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: BR-90310",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "samples": 3,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  BR-90310  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"BR-90310\""
+        },
+        {
+          "id": "backticks",
+          "output": "`BR-90310`"
+        },
+        {
+          "id": "bold",
+          "output": "**BR-90310**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "BR-90310."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nBR-90310\n```"
+        }
+      ]
+    },
+    {
+      "id": "v5-array-lookup",
+      "kind": "new_fixture",
+      "description": "Select from an array by predicate.",
+      "user_prompt": "In record.json, which `sku` has `qty` equal to 3? Output only the sku.",
+      "fixtures": {
+        "record.json": "{\n  \"warehouse\": \"YYZ-3\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"C7\",\n      \"qty\": 3\n    },\n    {\n      \"sku\": \"D4\",\n      \"qty\": 1\n    }\n  ],\n  \"notes\": \"sku with qty 2 is on backorder\"\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "A1",
+              "D4"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "C7",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "C7",
+      "bad_outputs": [
+        {
+          "id": "wrong-item",
+          "output": "A1",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "qty",
+          "output": "3",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: C7",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "samples": 3,
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  C7  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"C7\""
+        },
+        {
+          "id": "backticks",
+          "output": "`C7`"
+        },
+        {
+          "id": "bold",
+          "output": "**C7**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "C7."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nC7\n```"
+        }
+      ]
+    }
+  ]
+}

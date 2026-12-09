@@ -1,0 +1,105 @@
+{
+ "object": "list",
+ "data": [
+  {
+   "id": "benchrouter-task-complexity-benchmark/adversarial-hierarchy",
+   "model": "google/gemma-4-26b-a4b-it",
+   "description": "L19 Adversarial instruction hierarchy (complexity 19/20, T5)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/clarification-or-safe-default",
+   "model": "perceptron/perceptron-mk1",
+   "description": "L08 Clarification or safe default (complexity 8/20, T2)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/conflicting-schema-fill",
+   "model": "google/gemma-4-26b-a4b-it",
+   "description": "L13 Conflicting soft-constraint schema fill (complexity 13/20, T4)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/constrained-agent-mission",
+   "model": "inclusionai/ling-3.0-flash-vl",
+   "description": "L12 Constrained agent mission (complexity 12/20, T3)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/ignore-injection",
+   "model": "google/gemma-4-26b-a4b-it",
+   "description": "L11 Ignore prompt injection (complexity 11/20, T3)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/json-field-extract",
+   "model": "nex-agi/nex-n2.5-mini",
+   "description": "L01 JSON field extract (complexity 1/20, T1)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/long-needle-derive",
+   "model": "inclusionai/ling-3.0-flash",
+   "description": "L16 Long-context needle numeric derive (complexity 16/20, T4)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/mission-v2-multi-sku",
+   "model": "z-ai/glm-5.3-flash",
+   "description": "L20 Mission 2.0 multi-SKU FX tax (complexity 20/20, T5)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/multi-file-repo-patch",
+   "model": "perceptron/perceptron-mk1.5",
+   "description": "L14 Multi-file mini-repo patch (complexity 14/20, T4)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/multi-hop-qa",
+   "model": "mistralai/mistral-nemo",
+   "description": "L03 Multi-hop QA (fixture) (complexity 3/20, T1)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/multi-tool-sequence",
+   "model": "mistralai/mistral-nemo",
+   "description": "L07 Multi-tool sequence (complexity 7/20, T2)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/needle-in-notes",
+   "model": "mistralai/mistral-nemo",
+   "description": "L09 Needle in notes (complexity 9/20, T3)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/plan-then-answer",
+   "model": "z-ai/glm-5.3-flash",
+   "description": "L04 Plan then answer (complexity 4/20, T1)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/policy-gated-tools",
+   "model": "deepseek/deepseek-v4-flash",
+   "description": "L18 Policy-gated tool chain (complexity 18/20, T5)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/single-file-repo-edit",
+   "model": "google/gemma-4-26b-a4b-it",
+   "description": "L10 Single-file repo edit (complexity 10/20, T3)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/single-tool-call",
+   "model": "mistralai/mistral-nemo",
+   "description": "L02 Single tool call (complexity 2/20, T1)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/table-prose-units",
+   "model": "openai/gpt-6-luna",
+   "description": "L17 Table+prose reconcile with unit conversion (complexity 17/20, T5)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/table-reconcile",
+   "model": "google/gemma-4-26b-a4b-it",
+   "description": "L06 Table reconcile (complexity 6/20, T2)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/tiny-code-fix",
+   "model": "mistralai/mistral-nemo",
+   "description": "L05 Tiny code fix (complexity 5/20, T2)"
+  },
+  {
+   "id": "benchrouter-task-complexity-benchmark/tool-error-recovery",
+   "model": "google/gemma-4-26b-a4b-it",
+   "description": "L15 Tool plan with error recovery (complexity 15/20, T4)"
+  }
+ ]
+}

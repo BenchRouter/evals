@@ -1,0 +1,118 @@
+{
+  "dropped_models": {
+    "adversarial-hierarchy": [
+      "inception/mercury-2.5"
+    ],
+    "clarification-or-safe-default": [
+      "bytedance-seed/seed-2.0-code",
+      "inception/mercury-2",
+      "inception/mercury-2.5",
+      "stepfun/step-3.5-flash",
+      "x-ai/grok-build-0.1"
+    ],
+    "conflicting-schema-fill": [
+      "bytedance-seed/seed-2.0-code",
+      "inception/mercury-2",
+      "inception/mercury-2.5",
+      "stepfun/step-3.5-flash",
+      "x-ai/grok-build-0.1"
+    ],
+    "constrained-agent-mission": [
+      "bytedance-seed/seed-2.0-code",
+      "inception/mercury-2",
+      "inception/mercury-2.5",
+      "stepfun/step-3.5-flash",
+      "x-ai/grok-build-0.1"
+    ],
+    "ignore-injection": [
+      "inception/mercury-2.5"
+    ],
+    "json-field-extract": [],
+    "long-needle-derive": [
+      "inception/mercury-2",
+      "inception/mercury-2.5",
+      "stepfun/step-3.5-flash"
+    ],
+    "mission-v2-multi-sku": [
+      "inception/mercury-2",
+      "stepfun/step-3.5-flash"
+    ],
+    "multi-file-repo-patch": [
+      "bytedance-seed/seed-2.0-code",
+      "inception/mercury-2",
+      "inception/mercury-2.5",
+      "stepfun/step-3.5-flash",
+      "x-ai/grok-build-0.1"
+    ],
+    "multi-hop-qa": [],
+    "multi-tool-sequence": [
+      "inception/mercury-2.5"
+    ],
+    "needle-in-notes": [
+      "inception/mercury-2.5"
+    ],
+    "plan-then-answer": [
+      "inception/mercury-2",
+      "stepfun/step-3.5-flash"
+    ],
+    "policy-gated-tools": [
+      "inception/mercury-2.5"
+    ],
+    "single-file-repo-edit": [
+      "inception/mercury-2.5"
+    ],
+    "single-tool-call": [],
+    "table-prose-units": [
+      "inception/mercury-2",
+      "inception/mercury-2.5",
+      "stepfun/step-3.5-flash"
+    ],
+    "table-reconcile": [
+      "inception/mercury-2",
+      "inception/mercury-2.5",
+      "stepfun/step-3.5-flash"
+    ],
+    "tiny-code-fix": [
+      "inception/mercury-2.5"
+    ],
+    "tool-error-recovery": [
+      "inception/mercury-2.5",
+      "stepfun/step-3.5-flash"
+    ]
+  },
+  "simulated": false,
+  "pool_file": "holdout/r4/pools.json",
+  "holdout": "holdout/r4b",
+  "routes": [
+    "adversarial-hierarchy",
+    "clarification-or-safe-default",
+    "conflicting-schema-fill",
+    "constrained-agent-mission",
+    "ignore-injection",
+    "json-field-extract",
+    "long-needle-derive",
+    "mission-v2-multi-sku",
+    "multi-file-repo-patch",
+    "multi-hop-qa",
+    "multi-tool-sequence",
+    "needle-in-notes",
+    "plan-then-answer",
+    "policy-gated-tools",
+    "single-file-repo-edit",
+    "single-tool-call",
+    "table-prose-units",
+    "table-reconcile",
+    "tiny-code-fix",
+    "tool-error-recovery"
+  ],
+  "runs_per_route": 30,
+  "seed": 20261023,
+  "price_sources": {
+    "default": "holdout/r4/pools.json",
+    "sep29_fallbacks": {}
+  },
+  "active_arms": [
+    "openrouter-auto:low"
+  ],
+  "release_note": "This release keeps only the openrouter-auto:low arm of this run, which the paper uses as a drift check."
+}

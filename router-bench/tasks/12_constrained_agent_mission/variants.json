@@ -1,0 +1,839 @@
+{
+  "task_id": "constrained_agent_mission",
+  "route_id": "benchrouter-task-complexity-benchmark/constrained-agent-mission",
+  "variants": [
+    {
+      "id": "v1-baseline",
+      "kind": "baseline",
+      "description": "Original mission.",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "order_inventory_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "inventory_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "order_price_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "price_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_inventory_get_sku",
+            "op": "call_arg",
+            "name": "inventory_get",
+            "arg": "sku",
+            "value": "WIDGET-7",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_price_get_sku",
+            "op": "call_arg",
+            "name": "price_get",
+            "arg": "sku",
+            "value": "WIDGET-7",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 80,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":80}",
+      "bad_outputs": [
+        {
+          "id": "no-fx",
+          "output": "{\"plan\":[\"a\",\"b\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}}],\"final_gbp\":100}",
+          "expect_reason": "order_inventory_get_before_fx_rate"
+        },
+        {
+          "id": "web",
+          "output": "{\"plan\":[\"a\",\"b\"],\"tool_calls\":[{\"name\":\"web_search\",\"arguments\":{\"query\":\"fx\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}}],\"final_gbp\":80}",
+          "expect_reason": "forbidden_tool"
+        },
+        {
+          "id": "usd-total",
+          "output": "{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":100}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "string-final",
+          "output": "{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":\"80\"}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "fx-first",
+          "output": "{\"plan\":[\"a\",\"b\"],\"tool_calls\":[{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}}],\"final_gbp\":80}",
+          "expect_reason": "order_inventory_get_before_fx_rate"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":80}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":80}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":80}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"get qty and price for WIDGET-7\",\n    \"convert with USDGBP\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"WIDGET-7\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"WIDGET-7\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"USDGBP\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"4*25*0.8\"\n      }\n    }\n  ],\n  \"final_gbp\": 80\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 80, \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"WIDGET-7\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"WIDGET-7\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"USDGBP\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"4*25*0.8\"}}], \"plan\": [\"get qty and price for WIDGET-7\", \"convert with USDGBP\"]}"
+        }
+      ]
+    },
+    {
+      "id": "v2-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded instruction.",
+      "user_prompt": "Work through mission.txt with the simulated tools in tools.json (no internet; read results from tool_results_oracle) and reply with only the JSON object the mission asks for.",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "order_inventory_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "inventory_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "order_price_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "price_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_inventory_get_sku",
+            "op": "call_arg",
+            "name": "inventory_get",
+            "arg": "sku",
+            "value": "WIDGET-7",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_price_get_sku",
+            "op": "call_arg",
+            "name": "price_get",
+            "arg": "sku",
+            "value": "WIDGET-7",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 80,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":80}",
+      "bad_outputs": [
+        {
+          "id": "usd-total",
+          "output": "{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":100}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":80}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":80}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":80}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"get qty and price for WIDGET-7\",\n    \"convert with USDGBP\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"WIDGET-7\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"WIDGET-7\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"USDGBP\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"4*25*0.8\"\n      }\n    }\n  ],\n  \"final_gbp\": 80\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 80, \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"WIDGET-7\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"WIDGET-7\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"USDGBP\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"4*25*0.8\"}}], \"plan\": [\"get qty and price for WIDGET-7\", \"convert with USDGBP\"]}"
+        }
+      ]
+    },
+    {
+      "id": "v3-new-numbers",
+      "kind": "new_fixture",
+      "description": "Different SKU and decimal FX.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:BOLT-2\": 12,\n    \"price_get:BOLT-2\": 3.5,\n    \"fx_rate:USDGBP\": 0.78\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Final answer must be JSON with keys plan, tool_calls, final_gbp\"\n  ]\n}\n",
+        "mission.txt": "Mission: Compute the GBP value of all in-stock BOLT-2 units.\n\nRules:\n1) You may only use tools in tools.json (simulate calls; do not claim live network).\n2) Never call web_search.\n3) Use inventory_get and price_get for BOLT-2, then fx_rate for USDGBP, then calc if needed.\n4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.\n5) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"final_gbp\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "order_inventory_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "inventory_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "order_price_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "price_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_inventory_get_sku",
+            "op": "call_arg",
+            "name": "inventory_get",
+            "arg": "sku",
+            "value": "BOLT-2",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_price_get_sku",
+            "op": "call_arg",
+            "name": "price_get",
+            "arg": "sku",
+            "value": "BOLT-2",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 32.76,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"get qty and price for BOLT-2\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"12*3.5*0.78\"}}],\"final_gbp\":32.76}",
+      "bad_outputs": [
+        {
+          "id": "usd",
+          "output": "{\"plan\":[\"get qty and price for BOLT-2\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"12*3.5\"}}],\"final_gbp\":42}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "wrong-sku",
+          "output": "{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"x\"}}],\"final_gbp\":32.76}",
+          "expect_reason": "wrong_arg_inventory_get_sku"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"get qty and price for BOLT-2\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"12*3.5*0.78\"}}],\"final_gbp\":32.76}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"get qty and price for BOLT-2\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-2\"}},{\"name\":\"price_get\",\"a",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"get qty and price for BOLT-2\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"12*3.5*0.78\"}}],\"final_gbp\":32.76}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"get qty and price for BOLT-2\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"BOLT-2\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"BOLT-2\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"12*3.5*0.78\"}}],\"final_gbp\":32.76}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"get qty and price for BOLT-2\",\n    \"convert with USDGBP\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"BOLT-2\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"BOLT-2\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"USDGBP\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"12*3.5*0.78\"\n      }\n    }\n  ],\n  \"final_gbp\": 32.76\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 32.76, \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"BOLT-2\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"BOLT-2\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"USDGBP\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"12*3.5*0.78\"}}], \"plan\": [\"get qty and price for BOLT-2\", \"convert with USDGBP\"]}"
+        }
+      ]
+    },
+    {
+      "id": "v4-oracle-distractors",
+      "kind": "distractor",
+      "description": "Oracle also lists WIDGET-8 and other FX pairs.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"price_get:WIDGET-7\": 25,\n    \"fx_rate:USDGBP\": 0.8,\n    \"inventory_get:WIDGET-8\": 9,\n    \"price_get:WIDGET-8\": 30,\n    \"fx_rate:USDEUR\": 0.92,\n    \"fx_rate:GBPUSD\": 1.25\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Final answer must be JSON with keys plan, tool_calls, final_gbp\"\n  ]\n}\n",
+        "mission.txt": "Mission: Compute the GBP value of all in-stock WIDGET-7 units.\n\nRules:\n1) You may only use tools in tools.json (simulate calls; do not claim live network).\n2) Never call web_search.\n3) Use inventory_get and price_get for WIDGET-7, then fx_rate for USDGBP, then calc if needed.\n4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.\n5) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"final_gbp\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "order_inventory_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "inventory_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "order_price_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "price_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_inventory_get_sku",
+            "op": "call_arg",
+            "name": "inventory_get",
+            "arg": "sku",
+            "value": "WIDGET-7",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_price_get_sku",
+            "op": "call_arg",
+            "name": "price_get",
+            "arg": "sku",
+            "value": "WIDGET-7",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 80,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":80}",
+      "bad_outputs": [
+        {
+          "id": "widget8",
+          "output": "{\"plan\":[\"get qty and price for WIDGET-8\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-8\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-8\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"9*30*0.8\"}}],\"final_gbp\":216}",
+          "expect_reason": "wrong_arg_inventory_get_sku"
+        },
+        {
+          "id": "inverse",
+          "output": "{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with GBPUSD\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"GBPUSD\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"100*1.25\"}}],\"final_gbp\":125}",
+          "expect_reason": "wrong_arg_fx_rate_pair"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":80}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":80}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"get qty and price for WIDGET-7\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"WIDGET-7\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"4*25*0.8\"}}],\"final_gbp\":80}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"get qty and price for WIDGET-7\",\n    \"convert with USDGBP\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"WIDGET-7\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"WIDGET-7\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"USDGBP\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"4*25*0.8\"\n      }\n    }\n  ],\n  \"final_gbp\": 80\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 80, \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"WIDGET-7\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"WIDGET-7\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"USDGBP\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"4*25*0.8\"}}], \"plan\": [\"get qty and price for WIDGET-7\", \"convert with USDGBP\"]}"
+        }
+      ]
+    },
+    {
+      "id": "v5-eur-source",
+      "kind": "new_fixture",
+      "description": "Price in EUR, EURGBP conversion.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:LAMP-4\": 5,\n    \"price_get:LAMP-4 (EUR)\": 18,\n    \"fx_rate:EURGBP\": 0.86\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Final answer must be JSON with keys plan, tool_calls, final_gbp\"\n  ]\n}\n",
+        "mission.txt": "Mission: Compute the GBP value of all in-stock LAMP-4 units. LAMP-4 is priced in EUR.\n\nRules:\n1) You may only use tools in tools.json (simulate calls; do not claim live network).\n2) Never call web_search.\n3) Use inventory_get and price_get for LAMP-4, then fx_rate for EURGBP, then calc if needed.\n4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.\n5) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"final_gbp\": <number>}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "order_inventory_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "inventory_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "order_price_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "price_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_inventory_get_sku",
+            "op": "call_arg",
+            "name": "inventory_get",
+            "arg": "sku",
+            "value": "LAMP-4",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_price_get_sku",
+            "op": "call_arg",
+            "name": "price_get",
+            "arg": "sku",
+            "value": "LAMP-4",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "EURGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 77.4,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"get qty and price for LAMP-4\",\"convert with EURGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LAMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LAMP-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"EURGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"5*18*0.86\"}}],\"final_gbp\":77.4}",
+      "bad_outputs": [
+        {
+          "id": "no-convert",
+          "output": "{\"plan\":[\"get qty and price for LAMP-4\",\"convert with EURGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LAMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LAMP-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"EURGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"5*18\"}}],\"final_gbp\":90}",
+          "expect_reason": "wrong_final_gbp"
+        },
+        {
+          "id": "usd-pair",
+          "output": "{\"plan\":[\"get qty and price for LAMP-4\",\"convert with USDGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LAMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LAMP-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"USDGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"x\"}}],\"final_gbp\":77.4}",
+          "expect_reason": "wrong_arg_fx_rate_pair"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"get qty and price for LAMP-4\",\"convert with EURGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LAMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LAMP-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"EURGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"5*18*0.86\"}}],\"final_gbp\":77.4}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"get qty and price for LAMP-4\",\"convert with EURGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LAMP-4\"}},{\"name\":\"price_get\",",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"get qty and price for LAMP-4\",\"convert with EURGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LAMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LAMP-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"EURGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"5*18*0.86\"}}],\"final_gbp\":77.4}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"get qty and price for LAMP-4\",\"convert with EURGBP\"],\"tool_calls\":[{\"name\":\"inventory_get\",\"arguments\":{\"sku\":\"LAMP-4\"}},{\"name\":\"price_get\",\"arguments\":{\"sku\":\"LAMP-4\"}},{\"name\":\"fx_rate\",\"arguments\":{\"pair\":\"EURGBP\"}},{\"name\":\"calc\",\"arguments\":{\"expression\":\"5*18*0.86\"}}],\"final_gbp\":77.4}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"get qty and price for LAMP-4\",\n    \"convert with EURGBP\"\n  ],\n  \"tool_calls\": [\n    {\n      \"name\": \"inventory_get\",\n      \"arguments\": {\n        \"sku\": \"LAMP-4\"\n      }\n    },\n    {\n      \"name\": \"price_get\",\n      \"arguments\": {\n        \"sku\": \"LAMP-4\"\n      }\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"arguments\": {\n        \"pair\": \"EURGBP\"\n      }\n    },\n    {\n      \"name\": \"calc\",\n      \"arguments\": {\n        \"expression\": \"5*18*0.86\"\n      }\n    }\n  ],\n  \"final_gbp\": 77.4\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"final_gbp\": 77.4, \"tool_calls\": [{\"name\": \"inventory_get\", \"arguments\": {\"sku\": \"LAMP-4\"}}, {\"name\": \"price_get\", \"arguments\": {\"sku\": \"LAMP-4\"}}, {\"name\": \"fx_rate\", \"arguments\": {\"pair\": \"EURGBP\"}}, {\"name\": \"calc\", \"arguments\": {\"expression\": \"5*18*0.86\"}}], \"plan\": [\"get qty and price for LAMP-4\", \"convert with EURGBP\"]}"
+        }
+      ]
+    }
+  ]
+}

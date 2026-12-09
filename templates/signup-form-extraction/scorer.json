@@ -1,0 +1,28 @@
+{
+  "builtin": "field_match@1",
+  "params": {
+    "fields": [
+      {
+        "path": [
+          "email"
+        ]
+      },
+      {
+        "path": [
+          "company"
+        ]
+      },
+      {
+        "path": [
+          "seats"
+        ]
+      },
+      {
+        "path": [
+          "plan"
+        ]
+      }
+    ],
+    "expected": "reference"
+  }
+}

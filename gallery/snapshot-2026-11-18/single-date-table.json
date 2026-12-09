@@ -1,0 +1,402 @@
+[
+ {
+  "slug": "address-parsing",
+  "route_key": "hosted/address-parsing",
+  "id": null,
+  "published_at": "2026-11-18T18:57:53.899Z",
+  "result_set_id": "erset_6638b324641d41fe9b16e64158dbf36e",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "answerability-qa",
+  "route_key": "hosted/answerability-qa",
+  "id": null,
+  "published_at": "2026-11-18T20:01:54.606Z",
+  "result_set_id": "erset_da10d5ba68094947a88e14d0d50f7c0f",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "cart-total",
+  "route_key": "hosted/cart-total",
+  "id": null,
+  "published_at": "2026-11-18T21:40:04.543Z",
+  "result_set_id": "erset_938e582a8b864d90834a2e0671f1b5ca",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "code-language-detection",
+  "route_key": "hosted/code-language-detection",
+  "id": null,
+  "published_at": "2026-11-18T20:21:04.109Z",
+  "result_set_id": "erset_028bbb469ed843149beb989bb30a8ae2",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "commit-message-classification",
+  "route_key": "hosted/commit-message-classification",
+  "id": null,
+  "published_at": "2026-11-18T20:20:22.704Z",
+  "result_set_id": "erset_c8c5bd7d8b5141ed8f5673f4714437e1",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "content-moderation",
+  "route_key": "hosted/content-moderation",
+  "id": null,
+  "published_at": "2026-11-18T20:29:37.342Z",
+  "result_set_id": "erset_de393404288d45dea651b767d5734fb9",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "contract-clause-classification",
+  "route_key": "hosted/contract-clause-classification",
+  "id": null,
+  "published_at": "2026-11-18T20:32:45.421Z",
+  "result_set_id": "erset_6674ada7d69a4f64acb89782370f353f",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "date-normalization",
+  "route_key": "hosted/date-normalization",
+  "id": null,
+  "published_at": "2026-11-18T18:59:06.005Z",
+  "result_set_id": "erset_0962674ceb354f0f9227f2cefc127637",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "dedupe-match",
+  "route_key": "hosted/dedupe-match",
+  "id": null,
+  "published_at": "2026-11-18T20:28:00.616Z",
+  "result_set_id": "erset_6cc2f7aa3b734cec95bf2db9675234ca",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "email-needs-reply",
+  "route_key": "hosted/email-needs-reply",
+  "id": null,
+  "published_at": "2026-11-18T20:29:40.224Z",
+  "result_set_id": "erset_d22b1fc5528f4c76b043790bcad4b7aa",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "entity-extraction",
+  "route_key": "hosted/entity-extraction",
+  "id": null,
+  "published_at": "2026-11-18T20:35:35.617Z",
+  "result_set_id": "erset_359cd5a0144a4694b15bdacad16650bc",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "escalation-decision",
+  "route_key": "hosted/escalation-decision",
+  "id": null,
+  "published_at": "2026-11-18T20:51:31.245Z",
+  "result_set_id": "erset_917d1d91e3e54c6b936a4f8476a1b05b",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "faq-matching",
+  "route_key": "hosted/faq-matching",
+  "id": null,
+  "published_at": "2026-11-18T20:50:18.427Z",
+  "result_set_id": "erset_364c6f212e7b4666957c1cca65b6ec47",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "iban-extraction",
+  "route_key": "hosted/iban-extraction",
+  "id": null,
+  "published_at": "2026-11-18T20:59:21.959Z",
+  "result_set_id": "erset_d8415132b87b43cb85fb67313f6699e8",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "intent-routing",
+  "route_key": "hosted/intent-routing",
+  "id": null,
+  "published_at": "2026-11-18T21:39:45.854Z",
+  "result_set_id": "erset_933c0bcad2ea4591884f8329ec084e9b",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "invoice-receipt-extraction",
+  "route_key": "hosted/invoice-receipt-extraction",
+  "id": null,
+  "published_at": "2026-11-18T20:57:54.374Z",
+  "result_set_id": "erset_19d7d198b9e64ca6a914115d2a07842a",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "job-seniority-classification",
+  "route_key": "hosted/job-seniority-classification",
+  "id": null,
+  "published_at": "2026-11-18T21:17:02.608Z",
+  "result_set_id": "erset_3c245e6e16374e3dac91281968821f8a",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "json-repair",
+  "route_key": "hosted/json-repair",
+  "id": null,
+  "published_at": "2026-11-18T20:08:29.391Z",
+  "result_set_id": "erset_f993fb1c7d3f452e8984c247fdb04e2d",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "language-detection",
+  "route_key": "hosted/language-detection",
+  "id": null,
+  "published_at": "2026-11-18T20:56:48.638Z",
+  "result_set_id": "erset_027fefbc28144c1a8e4bdcf866adf636",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "lead-scoring",
+  "route_key": "hosted/lead-scoring",
+  "id": null,
+  "published_at": "2026-11-18T21:16:35.373Z",
+  "result_set_id": "erset_e43327e3ddc042ff8892b207bc5ae20e",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "log-severity-classification",
+  "route_key": "hosted/log-severity-classification",
+  "id": null,
+  "published_at": "2026-11-18T21:53:46.926Z",
+  "result_set_id": "erset_5dbde711148e4dc6b32cb9beaa889e17",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "meeting-action-items",
+  "route_key": "hosted/meeting-action-items",
+  "id": null,
+  "published_at": "2026-11-19T00:01:39.537Z",
+  "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "meeting-extraction",
+  "route_key": "hosted/meeting-extraction",
+  "id": null,
+  "published_at": "2026-11-18T21:54:26.891Z",
+  "result_set_id": "erset_60b85248157d4442934fe71dbac62432",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "money-extraction",
+  "route_key": "hosted/money-extraction",
+  "id": null,
+  "published_at": "2026-11-18T21:46:03.750Z",
+  "result_set_id": "erset_f0cd025630524ab1a3a3df811c118500",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "name-parsing",
+  "route_key": "hosted/name-parsing",
+  "id": null,
+  "published_at": "2026-11-18T21:57:45.954Z",
+  "result_set_id": "erset_f7cf5a296fd242f2a83713e397fdc3b4",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "news-topic-classification",
+  "route_key": "hosted/news-topic-classification",
+  "id": null,
+  "published_at": "2026-11-18T22:03:27.967Z",
+  "result_set_id": "erset_f7f3855f624c43eaa8274acc9f3ff921",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "order-id-extraction",
+  "route_key": "hosted/order-id-extraction",
+  "id": null,
+  "published_at": "2026-11-18T22:12:22.590Z",
+  "result_set_id": "erset_3271b49d6c5542b5a3dd15419f51ec08",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "phone-e164",
+  "route_key": "hosted/phone-e164",
+  "id": null,
+  "published_at": "2026-11-18T22:31:10.727Z",
+  "result_set_id": "erset_6f0d0d7299114cd0ac1cc1d9f692aa97",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "pii-detection",
+  "route_key": "hosted/pii-detection",
+  "id": null,
+  "published_at": "2026-11-18T22:10:45.061Z",
+  "result_set_id": "erset_86d972b7bac949d7b1646d3d9fad3333",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "product-categorization",
+  "route_key": "hosted/product-categorization",
+  "id": null,
+  "published_at": "2026-11-18T22:26:35.496Z",
+  "result_set_id": "erset_e0267a1264d64f4689db7da1d85f9ca5",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "prompt-injection-detection",
+  "route_key": "hosted/prompt-injection-detection",
+  "id": null,
+  "published_at": "2026-11-18T22:35:42.810Z",
+  "result_set_id": "erset_c935e04591c045498a7cee16f5ada2d1",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "release-notes-summary",
+  "route_key": "hosted/release-notes-summary",
+  "id": null,
+  "published_at": "2026-11-18T23:54:11.774Z",
+  "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "resume-fields",
+  "route_key": "hosted/resume-fields",
+  "id": null,
+  "published_at": "2026-11-18T22:54:37.869Z",
+  "result_set_id": "erset_b1e8630aa12a472bb59136d9ff262b04",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "review-aspect-classification",
+  "route_key": "hosted/review-aspect-classification",
+  "id": null,
+  "published_at": "2026-11-18T22:55:44.562Z",
+  "result_set_id": "erset_2fe765b4db3743498076f6147ce9217f",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "sales-reply-classification",
+  "route_key": "hosted/sales-reply-classification",
+  "id": null,
+  "published_at": "2026-11-18T23:08:38.951Z",
+  "result_set_id": "erset_ceac2f171ed549c685c1445699607a5b",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "search-query-rewrite",
+  "route_key": "hosted/search-query-rewrite",
+  "id": null,
+  "published_at": "2026-11-18T23:01:43.065Z",
+  "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "sentiment-analysis",
+  "route_key": "hosted/sentiment-analysis",
+  "id": null,
+  "published_at": "2026-11-18T23:28:21.629Z",
+  "result_set_id": "erset_3e23cf17e43e4db8b88c8db8c78bd731",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "shipping-address-completeness",
+  "route_key": "hosted/shipping-address-completeness",
+  "id": null,
+  "published_at": "2026-11-18T23:38:04.111Z",
+  "result_set_id": "erset_6afe753a8af84b60b378c908f15f1db2",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "signup-form-extraction",
+  "route_key": "hosted/signup-form-extraction",
+  "id": null,
+  "published_at": "2026-11-18T23:29:00.247Z",
+  "result_set_id": "erset_99a8496cb4f04600added2fc69a870db",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "spam-detection",
+  "route_key": "hosted/spam-detection",
+  "id": null,
+  "published_at": "2026-11-18T23:31:06.767Z",
+  "result_set_id": "erset_cf72800878734d4f8b1bc390c36da481",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "sql-query-plan",
+  "route_key": "hosted/sql-query-plan",
+  "id": null,
+  "published_at": "2026-11-18T23:45:59.557Z",
+  "result_set_id": "erset_c7993f11b7284d139cb15320f9cb7af7",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "support-reply-summarization",
+  "route_key": "hosted/support-reply-summarization",
+  "id": null,
+  "published_at": "2026-11-18T23:34:54.163Z",
+  "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "survey-theme-classification",
+  "route_key": "hosted/survey-theme-classification",
+  "id": null,
+  "published_at": "2026-11-18T23:58:29.582Z",
+  "result_set_id": "erset_379fbba0d7ea42ababa5421c8ab2fcc5",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "ticket-triage",
+  "route_key": "hosted/ticket-triage",
+  "id": null,
+  "published_at": "2026-11-19T00:35:13.646Z",
+  "result_set_id": "erset_a4d8914e86434535b2fe85237b2836bf",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "timezone-conversion",
+  "route_key": "hosted/timezone-conversion",
+  "id": null,
+  "published_at": "2026-11-19T07:26:59.038Z",
+  "result_set_id": "erset_f94c5c94bdc6477194f366b7d02369ee",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "tool-call-selection",
+  "route_key": "hosted/tool-call-selection",
+  "id": null,
+  "published_at": "2026-11-19T00:29:38.005Z",
+  "result_set_id": "erset_ec4f752405c740edb2be8765ab9ebde3",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "transaction-categorization",
+  "route_key": "hosted/transaction-categorization",
+  "id": null,
+  "published_at": "2026-11-19T00:07:42.249Z",
+  "result_set_id": "erset_a98a2f6ab835495a9a61db91c3d55a15",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "translation-qa",
+  "route_key": "hosted/translation-qa",
+  "id": null,
+  "published_at": "2026-11-19T00:14:17.900Z",
+  "result_set_id": "erset_a75a9c980cb44983b1be6e120a8528e8",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "travel-slot-filling",
+  "route_key": "hosted/travel-slot-filling",
+  "id": null,
+  "published_at": "2026-11-19T00:21:13.275Z",
+  "result_set_id": "erset_aac6db5d23d24a0684a3f6b44c9afccb",
+  "write_kind": "full_refresh"
+ },
+ {
+  "slug": "unit-conversion",
+  "route_key": "hosted/unit-conversion",
+  "id": null,
+  "published_at": "2026-11-18T18:56:58.010Z",
+  "result_set_id": "erset_c405477391a245018e99493a2d4fe531",
+  "write_kind": "full_refresh"
+ }
+]

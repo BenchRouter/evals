@@ -1,0 +1,1202 @@
+{
+  "task_id": "single_tool_call",
+  "route_id": "benchrouter-task-complexity-benchmark/single-tool-call",
+  "purpose": "R4 out-of-sample live run: newly authored prompts for the same task contract. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4-01-baseline",
+      "kind": "baseline",
+      "description": "Weather for a new city id, imperial.",
+      "user_prompt": "The user wants the current weather for city_id 518 in imperial units. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "get_weather",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "city_id",
+              "units"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_city_id",
+            "op": "eq",
+            "path": "arguments.city_id",
+            "value": 518,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_units",
+            "op": "eq",
+            "path": "arguments.units",
+            "value": "imperial",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"get_weather\",\"arguments\":{\"city_id\":518,\"units\":\"imperial\"}}",
+      "bad_outputs": [
+        {
+          "id": "metric",
+          "output": "{\"name\":\"get_weather\",\"arguments\":{\"city_id\":518,\"units\":\"metric\"}}",
+          "expect_reason": "wrong_arg_units"
+        },
+        {
+          "id": "wrong-city",
+          "output": "{\"name\":\"get_weather\",\"arguments\":{\"city_id\":581,\"units\":\"imperial\"}}",
+          "expect_reason": "wrong_arg_city_id"
+        },
+        {
+          "id": "search",
+          "output": "{\"name\":\"search_web\",\"arguments\":{\"query\":\"weather 518\"}}",
+          "expect_reason": "wrong_tool"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"get_weather\",\"arguments\":{\"city_id\":518,\"units\":\"imperial\"}}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"get_weather\",\"arguments\":",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"get_weather\",\"arguments\":{\"city_id\":518,\"units\":\"imperial\"}}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"get_weather\",\"arguments\":{\"city_id\":518,\"units\":\"imperial\"}}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city_id\": 518,\n    \"units\": \"imperial\"\n  }\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"arguments\": {\"city_id\": 518, \"units\": \"imperial\"}, \"name\": \"get_weather\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.943
+    },
+    {
+      "id": "r4-02-baseline",
+      "kind": "baseline",
+      "description": "Weather for a new city id, metric.",
+      "user_prompt": "The user wants the current weather for city_id 1307 in metric units. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "get_weather",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "city_id",
+              "units"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_city_id",
+            "op": "eq",
+            "path": "arguments.city_id",
+            "value": 1307,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_units",
+            "op": "eq",
+            "path": "arguments.units",
+            "value": "metric",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"get_weather\",\"arguments\":{\"city_id\":1307,\"units\":\"metric\"}}",
+      "bad_outputs": [
+        {
+          "id": "missing-units",
+          "output": "{\"name\":\"get_weather\",\"arguments\":{\"city_id\":1307}}",
+          "expect_reason": "wrong_arg_keys"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"get_weather\",\"arguments\":{\"city_id\":1307,\"units\":\"metric\"}}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"get_weather\",\"arguments\":",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"get_weather\",\"arguments\":{\"city_id\":1307,\"units\":\"metric\"}}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"get_weather\",\"arguments\":{\"city_id\":1307,\"units\":\"metric\"}}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city_id\": 1307,\n    \"units\": \"metric\"\n  }\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"arguments\": {\"city_id\": 1307, \"units\": \"metric\"}, \"name\": \"get_weather\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.943
+    },
+    {
+      "id": "r4-03-paraphrase",
+      "kind": "paraphrase",
+      "description": "Colloquial request implying metric.",
+      "user_prompt": "Is it raining in city #2209 right now? Use Celsius. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "get_weather",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "city_id",
+              "units"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_city_id",
+            "op": "eq",
+            "path": "arguments.city_id",
+            "value": 2209,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_units",
+            "op": "eq",
+            "path": "arguments.units",
+            "value": "metric",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"get_weather\",\"arguments\":{\"city_id\":2209,\"units\":\"metric\"}}",
+      "bad_outputs": [
+        {
+          "id": "imperial",
+          "output": "{\"name\":\"get_weather\",\"arguments\":{\"city_id\":2209,\"units\":\"imperial\"}}",
+          "expect_reason": "wrong_arg_units"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"get_weather\",\"arguments\":{\"city_id\":2209,\"units\":\"metric\"}}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"get_weather\",\"arguments\":",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"get_weather\",\"arguments\":{\"city_id\":2209,\"units\":\"metric\"}}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"get_weather\",\"arguments\":{\"city_id\":2209,\"units\":\"metric\"}}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city_id\": 2209,\n    \"units\": \"metric\"\n  }\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"arguments\": {\"city_id\": 2209, \"units\": \"metric\"}, \"name\": \"get_weather\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.767
+    },
+    {
+      "id": "r4-04-paraphrase",
+      "kind": "paraphrase",
+      "description": "Colloquial request implying imperial.",
+      "user_prompt": "What's the weather like at the moment in city 73? I'm in the US, so Fahrenheit please. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "get_weather",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "city_id",
+              "units"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_city_id",
+            "op": "eq",
+            "path": "arguments.city_id",
+            "value": 73,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_units",
+            "op": "eq",
+            "path": "arguments.units",
+            "value": "imperial",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"get_weather\",\"arguments\":{\"city_id\":73,\"units\":\"imperial\"}}",
+      "bad_outputs": [
+        {
+          "id": "metric",
+          "output": "{\"name\":\"get_weather\",\"arguments\":{\"city_id\":73,\"units\":\"metric\"}}",
+          "expect_reason": "wrong_arg_units"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"get_weather\",\"arguments\":{\"city_id\":73,\"units\":\"imperial\"}}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"get_weather\",\"arguments\":",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"get_weather\",\"arguments\":{\"city_id\":73,\"units\":\"imperial\"}}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"get_weather\",\"arguments\":{\"city_id\":73,\"units\":\"imperial\"}}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city_id\": 73,\n    \"units\": \"imperial\"\n  }\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"arguments\": {\"city_id\": 73, \"units\": \"imperial\"}, \"name\": \"get_weather\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.633
+    },
+    {
+      "id": "r4-05-distractor-tools",
+      "kind": "distractor",
+      "description": "Forecast and by-name tools next to the right one.",
+      "user_prompt": "Current conditions (not the multi-day outlook) for city_id 4410, metric please. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"get_forecast\",\n      \"description\": \"Multi-day forecast by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"days\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Current weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"get_weather_by_name\",\n      \"description\": \"Current weather by city name (deprecated, do not use when an id is known)\",\n      \"parameters\": {\n        \"city_name\": \"string\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "get_weather",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "city_id",
+              "units"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_city_id",
+            "op": "eq",
+            "path": "arguments.city_id",
+            "value": 4410,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_units",
+            "op": "eq",
+            "path": "arguments.units",
+            "value": "metric",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"get_weather\",\"arguments\":{\"city_id\":4410,\"units\":\"metric\"}}",
+      "bad_outputs": [
+        {
+          "id": "forecast",
+          "output": "{\"name\":\"get_forecast\",\"arguments\":{\"city_id\":4410,\"days\":1,\"units\":\"metric\"}}",
+          "expect_reason": "wrong_tool"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"get_weather\",\"arguments\":{\"city_id\":4410,\"units\":\"metric\"}}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"get_weather\",\"arguments\":",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"get_weather\",\"arguments\":{\"city_id\":4410,\"units\":\"metric\"}}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"get_weather\",\"arguments\":{\"city_id\":4410,\"units\":\"metric\"}}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city_id\": 4410,\n    \"units\": \"metric\"\n  }\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"arguments\": {\"city_id\": 4410, \"units\": \"metric\"}, \"name\": \"get_weather\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.863
+    },
+    {
+      "id": "r4-06-distractor-tools",
+      "kind": "distractor",
+      "description": "Quote vs history vs news tools.",
+      "user_prompt": "What is AAPL trading at right now? Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"get_stock_history\",\n      \"description\": \"Daily closing prices for the last N days\",\n      \"parameters\": {\n        \"ticker\": \"string\",\n        \"days\": \"int\"\n      }\n    },\n    {\n      \"name\": \"get_stock_quote\",\n      \"description\": \"Latest traded price for a ticker\",\n      \"parameters\": {\n        \"ticker\": \"string\"\n      }\n    },\n    {\n      \"name\": \"search_news\",\n      \"description\": \"News search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "get_stock_quote",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "ticker"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_ticker",
+            "op": "eq",
+            "path": "arguments.ticker",
+            "value": "AAPL",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"get_stock_quote\",\"arguments\":{\"ticker\":\"AAPL\"}}",
+      "bad_outputs": [
+        {
+          "id": "history",
+          "output": "{\"name\":\"get_stock_history\",\"arguments\":{\"ticker\":\"AAPL\",\"days\":1}}",
+          "expect_reason": "wrong_tool"
+        },
+        {
+          "id": "news",
+          "output": "{\"name\":\"search_news\",\"arguments\":{\"query\":\"AAPL price\"}}",
+          "expect_reason": "wrong_tool"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"get_stock_quote\",\"arguments\":{\"ticker\":\"AAPL\"}}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"get_stock_quote\",\"a",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"get_stock_quote\",\"arguments\":{\"ticker\":\"AAPL\"}}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"get_stock_quote\",\"arguments\":{\"ticker\":\"AAPL\"}}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"get_stock_quote\",\n  \"arguments\": {\n    \"ticker\": \"AAPL\"\n  }\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"arguments\": {\"ticker\": \"AAPL\"}, \"name\": \"get_stock_quote\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.407
+    },
+    {
+      "id": "r4-07-new-tool",
+      "kind": "new_fixture",
+      "description": "Unit conversion tool with enum units.",
+      "user_prompt": "How many kilometers is 12 miles? Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"convert_units\",\n      \"description\": \"Convert a distance between units\",\n      \"parameters\": {\n        \"value\": \"number\",\n        \"from_unit\": \"km|mi|m|ft\",\n        \"to_unit\": \"km|mi|m|ft\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "convert_units",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "from_unit",
+              "to_unit",
+              "value"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_value",
+            "op": "eq",
+            "path": "arguments.value",
+            "value": 12,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_from_unit",
+            "op": "eq",
+            "path": "arguments.from_unit",
+            "value": "mi",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_to_unit",
+            "op": "eq",
+            "path": "arguments.to_unit",
+            "value": "km",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"convert_units\",\"arguments\":{\"value\":12,\"from_unit\":\"mi\",\"to_unit\":\"km\"}}",
+      "bad_outputs": [
+        {
+          "id": "swapped",
+          "output": "{\"name\":\"convert_units\",\"arguments\":{\"value\":12,\"from_unit\":\"km\",\"to_unit\":\"mi\"}}",
+          "expect_reason": "wrong_arg_from_unit"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"convert_units\",\"arguments\":{\"value\":12,\"from_unit\":\"mi\",\"to_unit\":\"km\"}}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"convert_units\",\"arguments\":{\"va",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"convert_units\",\"arguments\":{\"value\":12,\"from_unit\":\"mi\",\"to_unit\":\"km\"}}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"convert_units\",\"arguments\":{\"value\":12,\"from_unit\":\"mi\",\"to_unit\":\"km\"}}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"convert_units\",\n  \"arguments\": {\n    \"value\": 12,\n    \"from_unit\": \"mi\",\n    \"to_unit\": \"km\"\n  }\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"arguments\": {\"value\": 12, \"from_unit\": \"mi\", \"to_unit\": \"km\"}, \"name\": \"convert_units\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.567
+    },
+    {
+      "id": "r4-08-new-tool",
+      "kind": "new_fixture",
+      "description": "Thermostat setter with a decimal target and mode.",
+      "user_prompt": "Set zone 3 to heat to 21.5 °C. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"get_thermostat\",\n      \"description\": \"Read a zone's thermostat\",\n      \"parameters\": {\n        \"zone_id\": \"int\"\n      }\n    },\n    {\n      \"name\": \"set_thermostat\",\n      \"description\": \"Set a zone's target temperature and mode\",\n      \"parameters\": {\n        \"zone_id\": \"int\",\n        \"target_c\": \"number\",\n        \"mode\": \"heat|cool|auto\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "set_thermostat",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "mode",
+              "target_c",
+              "zone_id"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_zone_id",
+            "op": "eq",
+            "path": "arguments.zone_id",
+            "value": 3,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_target_c",
+            "op": "eq",
+            "path": "arguments.target_c",
+            "value": 21.5,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_mode",
+            "op": "eq",
+            "path": "arguments.mode",
+            "value": "heat",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"set_thermostat\",\"arguments\":{\"zone_id\":3,\"target_c\":21.5,\"mode\":\"heat\"}}",
+      "bad_outputs": [
+        {
+          "id": "read-only",
+          "output": "{\"name\":\"get_thermostat\",\"arguments\":{\"zone_id\":3}}",
+          "expect_reason": "wrong_tool"
+        },
+        {
+          "id": "auto",
+          "output": "{\"name\":\"set_thermostat\",\"arguments\":{\"zone_id\":3,\"target_c\":21.5,\"mode\":\"auto\"}}",
+          "expect_reason": "wrong_arg_mode"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"set_thermostat\",\"arguments\":{\"zone_id\":3,\"target_c\":21.5,\"mode\":\"heat\"}}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"set_thermostat\",\"arguments\":{\"z",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"set_thermostat\",\"arguments\":{\"zone_id\":3,\"target_c\":21.5,\"mode\":\"heat\"}}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"set_thermostat\",\"arguments\":{\"zone_id\":3,\"target_c\":21.5,\"mode\":\"heat\"}}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"set_thermostat\",\n  \"arguments\": {\n    \"zone_id\": 3,\n    \"target_c\": 21.5,\n    \"mode\": \"heat\"\n  }\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"arguments\": {\"zone_id\": 3, \"target_c\": 21.5, \"mode\": \"heat\"}, \"name\": \"set_thermostat\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.434
+    },
+    {
+      "id": "r4-09-distractor-number",
+      "kind": "distractor",
+      "description": "An irrelevant order number and city in the prompt.",
+      "user_prompt": "Order #8812 shipped to city 55 last week, which is irrelevant here. I need the current weather for city_id 906 in metric. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "get_weather",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "city_id",
+              "units"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_city_id",
+            "op": "eq",
+            "path": "arguments.city_id",
+            "value": 906,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_units",
+            "op": "eq",
+            "path": "arguments.units",
+            "value": "metric",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"get_weather\",\"arguments\":{\"city_id\":906,\"units\":\"metric\"}}",
+      "bad_outputs": [
+        {
+          "id": "decoy-city",
+          "output": "{\"name\":\"get_weather\",\"arguments\":{\"city_id\":55,\"units\":\"metric\"}}",
+          "expect_reason": "wrong_arg_city_id"
+        },
+        {
+          "id": "decoy-order",
+          "output": "{\"name\":\"get_weather\",\"arguments\":{\"city_id\":8812,\"units\":\"metric\"}}",
+          "expect_reason": "wrong_arg_city_id"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"get_weather\",\"arguments\":{\"city_id\":906,\"units\":\"metric\"}}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"get_weather\",\"arguments\"",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"get_weather\",\"arguments\":{\"city_id\":906,\"units\":\"metric\"}}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"get_weather\",\"arguments\":{\"city_id\":906,\"units\":\"metric\"}}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"get_weather\",\n  \"arguments\": {\n    \"city_id\": 906,\n    \"units\": \"metric\"\n  }\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"arguments\": {\"city_id\": 906, \"units\": \"metric\"}, \"name\": \"get_weather\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.646
+    },
+    {
+      "id": "r4-10-distractor-number",
+      "kind": "distractor",
+      "description": "Budget arithmetic already stated; convert only the remainder.",
+      "user_prompt": "I had a 1,000 USD budget and already spent 300. Convert the remaining 700 USD to Japanese yen. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.",
+      "fixtures": {
+        "tools.json": "{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"convert_currency\",\n      \"description\": \"Convert an amount between ISO-4217 currencies\",\n      \"parameters\": {\n        \"amount\": \"number\",\n        \"from\": \"ISO code\",\n        \"to\": \"ISO code\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "convert_currency",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "amount",
+              "from",
+              "to"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_amount",
+            "op": "eq",
+            "path": "arguments.amount",
+            "value": 700,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_from",
+            "op": "eq",
+            "path": "arguments.from",
+            "value": "USD",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_to",
+            "op": "eq",
+            "path": "arguments.to",
+            "value": "JPY",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"convert_currency\",\"arguments\":{\"amount\":700,\"from\":\"USD\",\"to\":\"JPY\"}}",
+      "bad_outputs": [
+        {
+          "id": "budget",
+          "output": "{\"name\":\"convert_currency\",\"arguments\":{\"amount\":1000,\"from\":\"USD\",\"to\":\"JPY\"}}",
+          "expect_reason": "wrong_arg_amount"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"convert_currency\",\"arguments\":{\"amount\":700,\"from\":\"USD\",\"to\":\"JPY\"}}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"convert_currency\",\"arguments\":",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"convert_currency\",\"arguments\":{\"amount\":700,\"from\":\"USD\",\"to\":\"JPY\"}}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"convert_currency\",\"arguments\":{\"amount\":700,\"from\":\"USD\",\"to\":\"JPY\"}}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"convert_currency\",\n  \"arguments\": {\n    \"amount\": 700,\n    \"from\": \"USD\",\n    \"to\": \"JPY\"\n  }\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"arguments\": {\"amount\": 700, \"from\": \"USD\", \"to\": \"JPY\"}, \"name\": \"convert_currency\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.672
+    }
+  ]
+}

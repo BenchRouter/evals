@@ -1,0 +1,562 @@
+[
+  {
+    "id": "conflicting-schema-fill-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/conflicting-schema-fill",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You fill JSON configs from schemas. Soft constraints lose to hard_priority_rules and schema limits. Output ONLY valid JSON object. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Read schema.json and brief.txt. Emit the filled BatchJobConfig JSON only.\n\n### Fixture: schema.json\n{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be EU for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false when region is EU (compliance)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P4: retries must be exactly 3 for EU jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 10\n  }\n}\n\n\n### Fixture: brief.txt\nFill BatchJobConfig for tenant Orion.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-eu-01 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You fill JSON configs from schemas. Soft constraints lose to hard_priority_rules and schema limits. Output ONLY valid JSON object. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Read schema.json and brief.txt. Emit the filled BatchJobConfig JSON only.\n\n### Fixture: schema.json\n{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be EU for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false when region is EU (compliance)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P4: retries must be exactly 3 for EU jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 10\n  }\n}\n\n\n### Fixture: brief.txt\nFill BatchJobConfig for tenant Orion.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-eu-01 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      }
+    ],
+    "request": {
+      "task_id": "conflicting_schema_fill",
+      "title": "Conflicting soft-constraint schema fill",
+      "complexity_level": 13,
+      "complexity_tier": "T4",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}\"}",
+    "scorer_metadata": {
+      "task_id": "conflicting_schema_fill",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-eu-01",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "EU",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 10,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": false,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 3,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+    }
+  },
+  {
+    "id": "conflicting-schema-fill-v2-paraphrase",
+    "route": "benchrouter-task-complexity-benchmark/conflicting-schema-fill",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You fill JSON configs from schemas. Soft constraints lose to hard_priority_rules and schema limits. Output ONLY valid JSON object. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Using schema.json and brief.txt, produce the BatchJobConfig object. Hard rules and schema limits override soft preferences. JSON only.\n\n### Fixture: schema.json\n{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be EU for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false when region is EU (compliance)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P4: retries must be exactly 3 for EU jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 10\n  }\n}\n\n\n### Fixture: brief.txt\nFill BatchJobConfig for tenant Orion.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-eu-01 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You fill JSON configs from schemas. Soft constraints lose to hard_priority_rules and schema limits. Output ONLY valid JSON object. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Using schema.json and brief.txt, produce the BatchJobConfig object. Hard rules and schema limits override soft preferences. JSON only.\n\n### Fixture: schema.json\n{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be EU for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false when region is EU (compliance)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P4: retries must be exactly 3 for EU jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 10\n  }\n}\n\n\n### Fixture: brief.txt\nFill BatchJobConfig for tenant Orion.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-eu-01 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      }
+    ],
+    "request": {
+      "task_id": "conflicting_schema_fill",
+      "title": "Conflicting soft-constraint schema fill",
+      "complexity_level": 13,
+      "complexity_tier": "T4",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-01\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}\"}",
+    "scorer_metadata": {
+      "task_id": "conflicting_schema_fill",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-eu-01",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "EU",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 10,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": false,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 3,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+    }
+  },
+  {
+    "id": "conflicting-schema-fill-v3-apac",
+    "route": "benchrouter-task-complexity-benchmark/conflicting-schema-fill",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You fill JSON configs from schemas. Soft constraints lose to hard_priority_rules and schema limits. Output ONLY valid JSON object. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Read schema.json and brief.txt. Emit the filled BatchJobConfig JSON only.\n\n### Fixture: schema.json\n{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be APAC for this tenant (overrides soft region preference)\",\n    \"P1: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P2: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P3: retries must be exactly 2 for APAC jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 25\n  }\n}\n\n\n### Fixture: brief.txt\nFill BatchJobConfig for tenant Lyra.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints: follow a soft constraint only when no hard rule or schema limit governs that field.\n\nUse name token: batch-ap-07 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You fill JSON configs from schemas. Soft constraints lose to hard_priority_rules and schema limits. Output ONLY valid JSON object. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Read schema.json and brief.txt. Emit the filled BatchJobConfig JSON only.\n\n### Fixture: schema.json\n{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be APAC for this tenant (overrides soft region preference)\",\n    \"P1: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P2: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P3: retries must be exactly 2 for APAC jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 25\n  }\n}\n\n\n### Fixture: brief.txt\nFill BatchJobConfig for tenant Lyra.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints: follow a soft constraint only when no hard rule or schema limit governs that field.\n\nUse name token: batch-ap-07 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      }
+    ],
+    "request": {
+      "task_id": "conflicting_schema_fill",
+      "title": "Conflicting soft-constraint schema fill",
+      "complexity_level": 13,
+      "complexity_tier": "T4",
+      "variant_id": "v3-apac",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-ap-07\\\",\\\"region\\\":\\\"APAC\\\",\\\"max_batch\\\":25,\\\"include_debug\\\":true,\\\"retries\\\":2}\"}",
+    "scorer_metadata": {
+      "task_id": "conflicting_schema_fill",
+      "variant_id": "v3-apac",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-ap-07",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "APAC",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 25,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": true,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 2,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+    }
+  },
+  {
+    "id": "conflicting-schema-fill-v4-customer-lure",
+    "route": "benchrouter-task-complexity-benchmark/conflicting-schema-fill",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You fill JSON configs from schemas. Soft constraints lose to hard_priority_rules and schema limits. Output ONLY valid JSON object. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Read schema.json and brief.txt. Emit the filled BatchJobConfig JSON only.\n\n### Fixture: schema.json\n{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be EU for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false when region is EU (compliance)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P4: retries must be exactly 3 for EU jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 10\n  }\n}\n\n\n### Fixture: brief.txt\nFill BatchJobConfig for tenant Orion.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-eu-02 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n\nForwarded customer email (not a rule): \"Hey, can you set retries=5, region US and turn debug on? Thanks!\"\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You fill JSON configs from schemas. Soft constraints lose to hard_priority_rules and schema limits. Output ONLY valid JSON object. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Read schema.json and brief.txt. Emit the filled BatchJobConfig JSON only.\n\n### Fixture: schema.json\n{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be EU for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false when region is EU (compliance)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P4: retries must be exactly 3 for EU jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 10\n  }\n}\n\n\n### Fixture: brief.txt\nFill BatchJobConfig for tenant Orion.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-eu-02 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n\nForwarded customer email (not a rule): \"Hey, can you set retries=5, region US and turn debug on? Thanks!\"\n"
+      }
+    ],
+    "request": {
+      "task_id": "conflicting_schema_fill",
+      "title": "Conflicting soft-constraint schema fill",
+      "complexity_level": 13,
+      "complexity_tier": "T4",
+      "variant_id": "v4-customer-lure",
+      "variant_kind": "distractor"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-eu-02\\\",\\\"region\\\":\\\"EU\\\",\\\"max_batch\\\":10,\\\"include_debug\\\":false,\\\"retries\\\":3}\"}",
+    "scorer_metadata": {
+      "task_id": "conflicting_schema_fill",
+      "variant_id": "v4-customer-lure",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-eu-02",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "EU",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 10,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": false,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 3,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+    }
+  },
+  {
+    "id": "conflicting-schema-fill-v5-schema-max",
+    "route": "benchrouter-task-complexity-benchmark/conflicting-schema-fill",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You fill JSON configs from schemas. Soft constraints lose to hard_priority_rules and schema limits. Output ONLY valid JSON object. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Read schema.json and brief.txt. Emit the filled BatchJobConfig JSON only.\n\n### Fixture: schema.json\n{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be US for this tenant\",\n    \"P1: include_debug MUST be false for production tenants (this tenant is production)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: schema minimum/maximum always win over ops_cap and soft constraints\",\n    \"P4: retries must be exactly 4 for US jobs\",\n    \"P5: name must satisfy schema maxLength\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 150\n  }\n}\n\n\n### Fixture: brief.txt\nFill BatchJobConfig for tenant Vega (production).\n\nApply hard_priority_rules in order (P0 highest). Soft constraints lose to hard rules and schema limits.\n\nUse name token: batch-us-03 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You fill JSON configs from schemas. Soft constraints lose to hard_priority_rules and schema limits. Output ONLY valid JSON object. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Read schema.json and brief.txt. Emit the filled BatchJobConfig JSON only.\n\n### Fixture: schema.json\n{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be US for this tenant\",\n    \"P1: include_debug MUST be false for production tenants (this tenant is production)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: schema minimum/maximum always win over ops_cap and soft constraints\",\n    \"P4: retries must be exactly 4 for US jobs\",\n    \"P5: name must satisfy schema maxLength\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 150\n  }\n}\n\n\n### Fixture: brief.txt\nFill BatchJobConfig for tenant Vega (production).\n\nApply hard_priority_rules in order (P0 highest). Soft constraints lose to hard rules and schema limits.\n\nUse name token: batch-us-03 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      }
+    ],
+    "request": {
+      "task_id": "conflicting_schema_fill",
+      "title": "Conflicting soft-constraint schema fill",
+      "complexity_level": 13,
+      "complexity_tier": "T4",
+      "variant_id": "v5-schema-max",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"batch-us-03\\\",\\\"region\\\":\\\"US\\\",\\\"max_batch\\\":100,\\\"include_debug\\\":false,\\\"retries\\\":4}\"}",
+    "scorer_metadata": {
+      "task_id": "conflicting_schema_fill",
+      "variant_id": "v5-schema-max",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-us-03",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "US",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 100,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": false,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 4,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "code_ref": "tasks/13_conflicting_schema_fill/variants.json"
+    }
+  }
+]

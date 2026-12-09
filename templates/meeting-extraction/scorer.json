@@ -1,0 +1,23 @@
+{
+  "builtin": "field_match@1",
+  "params": {
+    "fields": [
+      {
+        "path": [
+          "date"
+        ]
+      },
+      {
+        "path": [
+          "start_time"
+        ]
+      },
+      {
+        "path": [
+          "duration_minutes"
+        ]
+      }
+    ],
+    "expected": "reference"
+  }
+}

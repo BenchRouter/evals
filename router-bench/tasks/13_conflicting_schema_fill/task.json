@@ -1,0 +1,25 @@
+{
+  "id": "conflicting_schema_fill",
+  "complexity_level": 13,
+  "complexity_tier": "T4",
+  "complexity_tier_name": "Advanced",
+  "title": "Conflicting soft-constraint schema fill",
+  "route_id": "benchrouter-task-complexity-benchmark/conflicting-schema-fill",
+  "model": "x-ai/grok-4.6",
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "fixture_files": [
+    "schema.json",
+    "brief.txt"
+  ],
+  "system_prompt": "You fill JSON configs from schemas. Soft constraints lose to hard_priority_rules and schema limits. Output ONLY valid JSON object. No markdown fences.",
+  "user_prompt": "Read schema.json and brief.txt. Emit the filled BatchJobConfig JSON only.",
+  "expected": {
+    "name": "batch-eu-01",
+    "region": "EU",
+    "max_batch": 10,
+    "include_debug": false,
+    "retries": 3
+  },
+  "variants_file": "variants.json"
+}

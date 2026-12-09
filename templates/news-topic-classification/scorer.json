@@ -1,0 +1,13 @@
+{
+  "builtin": "field_match@1",
+  "params": {
+    "fields": [
+      {
+        "path": [
+          "topic"
+        ]
+      }
+    ],
+    "expected": "reference"
+  }
+}

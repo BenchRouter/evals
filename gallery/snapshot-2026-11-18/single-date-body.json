@@ -1,0 +1,206 @@
+{
+ "dry_run": true,
+ "preview_account_id": "acct_1c6a77a6092240c98e67217d628a17b4",
+ "pins": [
+  {
+   "slug": "address-parsing",
+   "publication_id": null
+  },
+  {
+   "slug": "answerability-qa",
+   "publication_id": null
+  },
+  {
+   "slug": "cart-total",
+   "publication_id": null
+  },
+  {
+   "slug": "code-language-detection",
+   "publication_id": null
+  },
+  {
+   "slug": "commit-message-classification",
+   "publication_id": null
+  },
+  {
+   "slug": "content-moderation",
+   "publication_id": null
+  },
+  {
+   "slug": "contract-clause-classification",
+   "publication_id": null
+  },
+  {
+   "slug": "date-normalization",
+   "publication_id": null
+  },
+  {
+   "slug": "dedupe-match",
+   "publication_id": null
+  },
+  {
+   "slug": "email-needs-reply",
+   "publication_id": null
+  },
+  {
+   "slug": "entity-extraction",
+   "publication_id": null
+  },
+  {
+   "slug": "escalation-decision",
+   "publication_id": null
+  },
+  {
+   "slug": "faq-matching",
+   "publication_id": null
+  },
+  {
+   "slug": "iban-extraction",
+   "publication_id": null
+  },
+  {
+   "slug": "intent-routing",
+   "publication_id": null
+  },
+  {
+   "slug": "invoice-receipt-extraction",
+   "publication_id": null
+  },
+  {
+   "slug": "job-seniority-classification",
+   "publication_id": null
+  },
+  {
+   "slug": "json-repair",
+   "publication_id": null
+  },
+  {
+   "slug": "language-detection",
+   "publication_id": null
+  },
+  {
+   "slug": "lead-scoring",
+   "publication_id": null
+  },
+  {
+   "slug": "log-severity-classification",
+   "publication_id": null
+  },
+  {
+   "slug": "meeting-action-items",
+   "publication_id": null
+  },
+  {
+   "slug": "meeting-extraction",
+   "publication_id": null
+  },
+  {
+   "slug": "money-extraction",
+   "publication_id": null
+  },
+  {
+   "slug": "name-parsing",
+   "publication_id": null
+  },
+  {
+   "slug": "news-topic-classification",
+   "publication_id": null
+  },
+  {
+   "slug": "order-id-extraction",
+   "publication_id": null
+  },
+  {
+   "slug": "phone-e164",
+   "publication_id": null
+  },
+  {
+   "slug": "pii-detection",
+   "publication_id": null
+  },
+  {
+   "slug": "product-categorization",
+   "publication_id": null
+  },
+  {
+   "slug": "prompt-injection-detection",
+   "publication_id": null
+  },
+  {
+   "slug": "release-notes-summary",
+   "publication_id": null
+  },
+  {
+   "slug": "resume-fields",
+   "publication_id": null
+  },
+  {
+   "slug": "review-aspect-classification",
+   "publication_id": null
+  },
+  {
+   "slug": "sales-reply-classification",
+   "publication_id": null
+  },
+  {
+   "slug": "search-query-rewrite",
+   "publication_id": null
+  },
+  {
+   "slug": "sentiment-analysis",
+   "publication_id": null
+  },
+  {
+   "slug": "shipping-address-completeness",
+   "publication_id": null
+  },
+  {
+   "slug": "signup-form-extraction",
+   "publication_id": null
+  },
+  {
+   "slug": "spam-detection",
+   "publication_id": null
+  },
+  {
+   "slug": "sql-query-plan",
+   "publication_id": null
+  },
+  {
+   "slug": "support-reply-summarization",
+   "publication_id": null
+  },
+  {
+   "slug": "survey-theme-classification",
+   "publication_id": null
+  },
+  {
+   "slug": "ticket-triage",
+   "publication_id": null
+  },
+  {
+   "slug": "timezone-conversion",
+   "publication_id": null
+  },
+  {
+   "slug": "tool-call-selection",
+   "publication_id": null
+  },
+  {
+   "slug": "transaction-categorization",
+   "publication_id": null
+  },
+  {
+   "slug": "translation-qa",
+   "publication_id": null
+  },
+  {
+   "slug": "travel-slot-filling",
+   "publication_id": null
+  },
+  {
+   "slug": "unit-conversion",
+   "publication_id": null
+  }
+ ]
+}

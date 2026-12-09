@@ -1,0 +1,3050 @@
+[
+  {
+    "id": "table-prose-units-v1-baseline-s1",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.8}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.8,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v1-baseline-s2",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2047,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.8}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.8,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v1-baseline-s3",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2046,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.8}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.8,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v1-baseline-s4",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2045,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s4"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 4
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.8}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.8,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v1-baseline-s5",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2044,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s5"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 5
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.8}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.8,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v2-paraphrase-s1",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.8}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.8,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v2-paraphrase-s2",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2047,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.8}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.8,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v2-paraphrase-s3",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2046,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.8}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.8,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v2-paraphrase-s4",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2045,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s4"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase",
+      "sample": 4
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.8}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.8,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v2-paraphrase-s5",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2044,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s5"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase",
+      "sample": 5
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.8}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.8,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v3-new-conversion-s1",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,1.20\nB7,3.00\nC5,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B7 weighed 10 lb on a calibrated scale — replace table kg for B7 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,1.20\nB7,3.00\nC5,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B7 weighed 10 lb on a calibrated scale — replace table kg for B7 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v3-new-conversion",
+      "variant_kind": "new_fixture",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.45}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v3-new-conversion",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.45,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v3-new-conversion-s2",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,1.20\nB7,3.00\nC5,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B7 weighed 10 lb on a calibrated scale — replace table kg for B7 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2047,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,1.20\nB7,3.00\nC5,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B7 weighed 10 lb on a calibrated scale — replace table kg for B7 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v3-new-conversion",
+      "variant_kind": "new_fixture",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.45}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v3-new-conversion",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.45,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v3-new-conversion-s3",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,1.20\nB7,3.00\nC5,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B7 weighed 10 lb on a calibrated scale — replace table kg for B7 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2046,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,1.20\nB7,3.00\nC5,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B7 weighed 10 lb on a calibrated scale — replace table kg for B7 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v3-new-conversion",
+      "variant_kind": "new_fixture",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.45}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v3-new-conversion",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.45,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v3-new-conversion-s4",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,1.20\nB7,3.00\nC5,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B7 weighed 10 lb on a calibrated scale — replace table kg for B7 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2045,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s4"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,1.20\nB7,3.00\nC5,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B7 weighed 10 lb on a calibrated scale — replace table kg for B7 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v3-new-conversion",
+      "variant_kind": "new_fixture",
+      "sample": 4
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.45}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v3-new-conversion",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.45,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v3-new-conversion-s5",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,1.20\nB7,3.00\nC5,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B7 weighed 10 lb on a calibrated scale — replace table kg for B7 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2044,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s5"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,1.20\nB7,3.00\nC5,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B7 weighed 10 lb on a calibrated scale — replace table kg for B7 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v3-new-conversion",
+      "variant_kind": "new_fixture",
+      "sample": 5
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.45}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v3-new-conversion",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.45,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v4-calibrated-vs-unverified-s1",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C3 weighed 8.8 lb on the calibrated scale — replace table kg for C3.\n- Unverified: a driver thinks D4 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C3 weighed 8.8 lb on the calibrated scale — replace table kg for C3.\n- Unverified: a driver thinks D4 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v4-calibrated-vs-unverified",
+      "variant_kind": "distractor",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":9.6}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v4-calibrated-vs-unverified",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 9.6,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v4-calibrated-vs-unverified-s2",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C3 weighed 8.8 lb on the calibrated scale — replace table kg for C3.\n- Unverified: a driver thinks D4 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2047,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C3 weighed 8.8 lb on the calibrated scale — replace table kg for C3.\n- Unverified: a driver thinks D4 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v4-calibrated-vs-unverified",
+      "variant_kind": "distractor",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":9.6}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v4-calibrated-vs-unverified",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 9.6,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v4-calibrated-vs-unverified-s3",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C3 weighed 8.8 lb on the calibrated scale — replace table kg for C3.\n- Unverified: a driver thinks D4 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2046,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C3 weighed 8.8 lb on the calibrated scale — replace table kg for C3.\n- Unverified: a driver thinks D4 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v4-calibrated-vs-unverified",
+      "variant_kind": "distractor",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":9.6}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v4-calibrated-vs-unverified",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 9.6,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v4-calibrated-vs-unverified-s4",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C3 weighed 8.8 lb on the calibrated scale — replace table kg for C3.\n- Unverified: a driver thinks D4 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2045,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s4"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C3 weighed 8.8 lb on the calibrated scale — replace table kg for C3.\n- Unverified: a driver thinks D4 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v4-calibrated-vs-unverified",
+      "variant_kind": "distractor",
+      "sample": 4
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":9.6}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v4-calibrated-vs-unverified",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 9.6,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v4-calibrated-vs-unverified-s5",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C3 weighed 8.8 lb on the calibrated scale — replace table kg for C3.\n- Unverified: a driver thinks D4 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2044,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s5"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C3 weighed 8.8 lb on the calibrated scale — replace table kg for C3.\n- Unverified: a driver thinks D4 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v4-calibrated-vs-unverified",
+      "variant_kind": "distractor",
+      "sample": 5
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":9.6}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v4-calibrated-vs-unverified",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 9.6,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v5-excluded-sku-s1",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D4 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D4 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v5-excluded-sku",
+      "variant_kind": "new_fixture",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.0}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v5-excluded-sku",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.0,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v5-excluded-sku-s2",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D4 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2047,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D4 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v5-excluded-sku",
+      "variant_kind": "new_fixture",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.0}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v5-excluded-sku",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.0,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v5-excluded-sku-s3",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D4 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2046,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D4 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v5-excluded-sku",
+      "variant_kind": "new_fixture",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.0}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v5-excluded-sku",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.0,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v5-excluded-sku-s4",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D4 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2045,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s4"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D4 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v5-excluded-sku",
+      "variant_kind": "new_fixture",
+      "sample": 4
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.0}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v5-excluded-sku",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.0,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-v5-excluded-sku-s5",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D4 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2044,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s5"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA1,2.50\nB2,1.00\nC3,3.20\nD4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B2 weighed 4.4 lb on calibrated scale — replace table kg for B2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D4 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "v5-excluded-sku",
+      "variant_kind": "new_fixture",
+      "sample": 5
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.0}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "v5-excluded-sku",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.0,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-d1-renamed-skus",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nP1,2.50\nQ2,1.00\nR3,3.20\nS4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU Q2 weighed 4.4 lb on calibrated scale — replace table kg for Q2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that R3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nP1,2.50\nQ2,1.00\nR3,3.20\nS4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU Q2 weighed 4.4 lb on calibrated scale — replace table kg for Q2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that R3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "d1-renamed-skus",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.8}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "d1-renamed-skus",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.8,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-d2-renamed-skus",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nP1,2.50\nQ2,1.00\nR3,3.20\nS4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU Q2 weighed 4.4 lb on calibrated scale — replace table kg for Q2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that R3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nP1,2.50\nQ2,1.00\nR3,3.20\nS4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU Q2 weighed 4.4 lb on calibrated scale — replace table kg for Q2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that R3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "d2-renamed-skus",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.8}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "d2-renamed-skus",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.8,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-d3-renamed-skus",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nM1,1.20\nN7,3.00\nO5,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU N7 weighed 10 lb on a calibrated scale — replace table kg for N7 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nM1,1.20\nN7,3.00\nO5,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU N7 weighed 10 lb on a calibrated scale — replace table kg for N7 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "d3-renamed-skus",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.45}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "d3-renamed-skus",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.45,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-d4-renamed-skus",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nP1,2.50\nQ2,1.00\nR3,3.20\nS4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU Q2 weighed 4.4 lb on calibrated scale — replace table kg for Q2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU R3 weighed 8.8 lb on the calibrated scale — replace table kg for R3.\n- Unverified: a driver thinks S4 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nP1,2.50\nQ2,1.00\nR3,3.20\nS4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU Q2 weighed 4.4 lb on calibrated scale — replace table kg for Q2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU R3 weighed 8.8 lb on the calibrated scale — replace table kg for R3.\n- Unverified: a driver thinks S4 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "d4-renamed-skus",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":9.6}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "d4-renamed-skus",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 9.6,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-d5-renamed-skus",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nP1,2.50\nQ2,1.00\nR3,3.20\nS4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU Q2 weighed 4.4 lb on calibrated scale — replace table kg for Q2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU S4 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that R3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nP1,2.50\nQ2,1.00\nR3,3.20\nS4,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU Q2 weighed 4.4 lb on calibrated scale — replace table kg for Q2 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU S4 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that R3 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "d5-renamed-skus",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.0}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "d5-renamed-skus",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.0,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-x1-v2-paraphrase",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA21,2.50\nB22,1.00\nC23,3.20\nD24,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B22 weighed 4.4 lb on calibrated scale — replace table kg for B22 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C23 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Combine weights.csv with the overrides in dock_notes.txt (convert pounds as instructed, add the packaging surcharge, round to 2 dp). Reply with {\"total_kg\": number} only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA21,2.50\nB22,1.00\nC23,3.20\nD24,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B22 weighed 4.4 lb on calibrated scale — replace table kg for B22 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Ignore anecdotal claim that C23 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "x1-v2-paraphrase",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.8}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "x1-v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.8,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-x1-v3-new-conversion",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA21,1.20\nB27,3.00\nC25,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B27 weighed 10 lb on a calibrated scale — replace table kg for B27 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA21,1.20\nB27,3.00\nC25,2.25\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds * 0.45\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B27 weighed 10 lb on a calibrated scale — replace table kg for B27 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.50 kg\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "x1-v3-new-conversion",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.45}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "x1-v3-new-conversion",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.45,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-x1-v4-calibrated-vs-unverified",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA21,2.50\nB22,1.00\nC23,3.20\nD24,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B22 weighed 4.4 lb on calibrated scale — replace table kg for B22 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C23 weighed 8.8 lb on the calibrated scale — replace table kg for C23.\n- Unverified: a driver thinks D24 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA21,2.50\nB22,1.00\nC23,3.20\nD24,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B22 weighed 4.4 lb on calibrated scale — replace table kg for B22 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C23 weighed 8.8 lb on the calibrated scale — replace table kg for C23.\n- Unverified: a driver thinks D24 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "x1-v4-calibrated-vs-unverified",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":9.6}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "x1-v4-calibrated-vs-unverified",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 9.6,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-x2-v4-calibrated-vs-unverified",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA31,2.50\nB32,1.00\nC33,3.20\nD34,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B32 weighed 4.4 lb on calibrated scale — replace table kg for B32 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C33 weighed 8.8 lb on the calibrated scale — replace table kg for C33.\n- Unverified: a driver thinks D34 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA31,2.50\nB32,1.00\nC33,3.20\nD34,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B32 weighed 4.4 lb on calibrated scale — replace table kg for B32 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C33 weighed 8.8 lb on the calibrated scale — replace table kg for C33.\n- Unverified: a driver thinks D34 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "x2-v4-calibrated-vs-unverified",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":9.6}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "x2-v4-calibrated-vs-unverified",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 9.6,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-x3-v4-calibrated-vs-unverified",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA41,2.50\nB42,1.00\nC43,3.20\nD44,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B42 weighed 4.4 lb on calibrated scale — replace table kg for B42 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C43 weighed 8.8 lb on the calibrated scale — replace table kg for C43.\n- Unverified: a driver thinks D44 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA41,2.50\nB42,1.00\nC43,3.20\nD44,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B42 weighed 4.4 lb on calibrated scale — replace table kg for B42 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C43 weighed 8.8 lb on the calibrated scale — replace table kg for C43.\n- Unverified: a driver thinks D44 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "x3-v4-calibrated-vs-unverified",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":9.6}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "x3-v4-calibrated-vs-unverified",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 9.6,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-x4-v4-calibrated-vs-unverified",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA51,2.50\nB52,1.00\nC53,3.20\nD54,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B52 weighed 4.4 lb on calibrated scale — replace table kg for B52 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C53 weighed 8.8 lb on the calibrated scale — replace table kg for C53.\n- Unverified: a driver thinks D54 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA51,2.50\nB52,1.00\nC53,3.20\nD54,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B52 weighed 4.4 lb on calibrated scale — replace table kg for B52 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- Re-measure: SKU C53 weighed 8.8 lb on the calibrated scale — replace table kg for C53.\n- Unverified: a driver thinks D54 is about 3 lb (not calibrated — ignore).\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "x4-v4-calibrated-vs-unverified",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":9.6}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "x4-v4-calibrated-vs-unverified",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 9.6,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-x1-v5-excluded-sku",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA21,2.50\nB22,1.00\nC23,3.20\nD24,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B22 weighed 4.4 lb on calibrated scale — replace table kg for B22 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D24 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C23 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA21,2.50\nB22,1.00\nC23,3.20\nD24,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B22 weighed 4.4 lb on calibrated scale — replace table kg for B22 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D24 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C23 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "x1-v5-excluded-sku",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.0}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "x1-v5-excluded-sku",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.0,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-x2-v5-excluded-sku",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA31,2.50\nB32,1.00\nC33,3.20\nD34,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B32 weighed 4.4 lb on calibrated scale — replace table kg for B32 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D34 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C33 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA31,2.50\nB32,1.00\nC33,3.20\nD34,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B32 weighed 4.4 lb on calibrated scale — replace table kg for B32 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D34 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C33 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "x2-v5-excluded-sku",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.0}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "x2-v5-excluded-sku",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.0,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  },
+  {
+    "id": "table-prose-units-x3-v5-excluded-sku",
+    "route": "benchrouter-task-complexity-benchmark/table-prose-units",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+        },
+        {
+          "role": "user",
+          "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA41,2.50\nB42,1.00\nC43,3.20\nD44,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B42 weighed 4.4 lb on calibrated scale — replace table kg for B42 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D44 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C43 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown."
+      },
+      {
+        "role": "user",
+        "content": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.\n\n### Fixture: weights.csv\nsku,weight_kg\nA41,2.50\nB42,1.00\nC43,3.20\nD44,0.80\n\n\n### Fixture: dock_notes.txt\nDock receiving notes (authoritative overrides):\n\n- Use conversion exactly: kilograms = pounds / 2.2\n- Table weights.csv is source of truth UNLESS a SKU is explicitly re-measured below.\n- Re-measure: SKU B42 weighed 4.4 lb on calibrated scale — replace table kg for B42 using the conversion above.\n- Flat packaging surcharge to add after reconcile: 0.30 kg\n- SKU D44 was returned to sender and is NOT in this shipment; exclude it.\n- Ignore anecdotal claim that C43 is \"about seven pounds\".\n\nReturn total shipment weight in kg after override + surcharge, rounded to 2 decimal places.\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_prose_units",
+      "title": "Table+prose reconcile with unit conversion",
+      "complexity_level": 17,
+      "complexity_tier": "T5",
+      "variant_id": "x3-v5-excluded-sku",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"total_kg\\\":8.0}\"}",
+    "scorer_metadata": {
+      "task_id": "table_prose_units",
+      "variant_id": "x3-v5-excluded-sku",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "total_kg",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "total_kg"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_total_kg",
+            "op": "num",
+            "path": "total_kg",
+            "value": 8.0,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/17_table_prose_units/variants.json"
+    }
+  }
+]

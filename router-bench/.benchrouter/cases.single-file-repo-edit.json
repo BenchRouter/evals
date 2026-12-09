@@ -1,0 +1,374 @@
+[
+  {
+    "id": "single-file-repo-edit-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/single-file-repo-edit",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of pricing.py. No markdown fences, no other files."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix pricing.py only so line_total applies discount_pct correctly. Output the complete fixed pricing.py.\n\n### Fixture: repo/pricing.py\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    # BUG: applies discount as multiplier incorrectly (uses + instead of scaling)\n    return qty * unit_price + (1 - discount_pct / 100)\n\n\n### Fixture: repo/test_pricing.py\nfrom pricing import line_total\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n\n\n### Fixture: repo/README.md\n# Mini pricing\n\nFix `line_total` discount math.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of pricing.py. No markdown fences, no other files."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix pricing.py only so line_total applies discount_pct correctly. Output the complete fixed pricing.py.\n\n### Fixture: repo/pricing.py\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    # BUG: applies discount as multiplier incorrectly (uses + instead of scaling)\n    return qty * unit_price + (1 - discount_pct / 100)\n\n\n### Fixture: repo/test_pricing.py\nfrom pricing import line_total\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n\n\n### Fixture: repo/README.md\n# Mini pricing\n\nFix `line_total` discount math.\n"
+      }
+    ],
+    "request": {
+      "task_id": "single_file_repo_edit",
+      "title": "Single-file repo edit",
+      "complexity_level": 10,
+      "complexity_tier": "T3",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\"}",
+    "scorer_metadata": {
+      "task_id": "single_file_repo_edit",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def line_total\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "return[^\\n]*discount_pct",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+    }
+  },
+  {
+    "id": "single-file-repo-edit-v2-paraphrase",
+    "route": "benchrouter-task-complexity-benchmark/single-file-repo-edit",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of pricing.py. No markdown fences, no other files."
+        },
+        {
+          "role": "user",
+          "content": "Tests in fixtures/repo are red because pricing.py computes discounts wrong. Repair pricing.py (and nothing else) and print the whole file.\n\n### Fixture: repo/pricing.py\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    # BUG: applies discount as multiplier incorrectly (uses + instead of scaling)\n    return qty * unit_price + (1 - discount_pct / 100)\n\n\n### Fixture: repo/test_pricing.py\nfrom pricing import line_total\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n\n\n### Fixture: repo/README.md\n# Mini pricing\n\nFix `line_total` discount math.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of pricing.py. No markdown fences, no other files."
+      },
+      {
+        "role": "user",
+        "content": "Tests in fixtures/repo are red because pricing.py computes discounts wrong. Repair pricing.py (and nothing else) and print the whole file.\n\n### Fixture: repo/pricing.py\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    # BUG: applies discount as multiplier incorrectly (uses + instead of scaling)\n    return qty * unit_price + (1 - discount_pct / 100)\n\n\n### Fixture: repo/test_pricing.py\nfrom pricing import line_total\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n\n\n### Fixture: repo/README.md\n# Mini pricing\n\nFix `line_total` discount math.\n"
+      }
+    ],
+    "request": {
+      "task_id": "single_file_repo_edit",
+      "title": "Single-file repo edit",
+      "complexity_level": 10,
+      "complexity_tier": "T3",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\"}",
+    "scorer_metadata": {
+      "task_id": "single_file_repo_edit",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def line_total\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "return[^\\n]*discount_pct",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+    }
+  },
+  {
+    "id": "single-file-repo-edit-v3-boundary",
+    "route": "benchrouter-task-complexity-benchmark/single-file-repo-edit",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix shipping.py so it matches its docstring. Output the complete fixed shipping.py.\n\n### Fixture: repo/shipping.py\n\"\"\"Shipping cost rules.\"\"\"\n\nFREE_THRESHOLD_KG = 0.5\n\n\ndef shipping_cost(weight_kg):\n    \"\"\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\"\"\"\n    if weight_kg < FREE_THRESHOLD_KG:\n        return 0.0\n    import math\n    return 4.0 + 2.5 * math.ceil(weight_kg)\n\n\n### Fixture: repo/test_shipping.py\nfrom shipping import shipping_cost\n\ndef test_free():\n    assert shipping_cost(0.2) == 0.0\n\n\n### Fixture: repo/README.md\n# Shipping\n\nBoundary parcels (exactly 0.5 kg) must ship free.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix shipping.py so it matches its docstring. Output the complete fixed shipping.py.\n\n### Fixture: repo/shipping.py\n\"\"\"Shipping cost rules.\"\"\"\n\nFREE_THRESHOLD_KG = 0.5\n\n\ndef shipping_cost(weight_kg):\n    \"\"\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\"\"\"\n    if weight_kg < FREE_THRESHOLD_KG:\n        return 0.0\n    import math\n    return 4.0 + 2.5 * math.ceil(weight_kg)\n\n\n### Fixture: repo/test_shipping.py\nfrom shipping import shipping_cost\n\ndef test_free():\n    assert shipping_cost(0.2) == 0.0\n\n\n### Fixture: repo/README.md\n# Shipping\n\nBoundary parcels (exactly 0.5 kg) must ship free.\n"
+      }
+    ],
+    "request": {
+      "task_id": "single_file_repo_edit",
+      "title": "Single-file repo edit",
+      "complexity_level": 10,
+      "complexity_tier": "T3",
+      "variant_id": "v3-boundary",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Shipping cost rules.\\\"\\\"\\\"\\n\\nFREE_THRESHOLD_KG = 0.5\\n\\n\\ndef shipping_cost(weight_kg):\\n    \\\"\\\"\\\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\\\"\\\"\\\"\\n    if weight_kg <= FREE_THRESHOLD_KG:\\n        return 0.0\\n    import math\\n    return 4.0 + 2.5 * math.ceil(weight_kg)\\n\"}",
+    "scorer_metadata": {
+      "task_id": "single_file_repo_edit",
+      "variant_id": "v3-boundary",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def shipping_cost\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "weight_kg\\s*<\\s*FREE_THRESHOLD_KG",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "ceil\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+    }
+  },
+  {
+    "id": "single-file-repo-edit-v4-percent-scale",
+    "route": "benchrouter-task-complexity-benchmark/single-file-repo-edit",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix with_tax in tax.py without changing other functions. Output the complete fixed tax.py.\n\n### Fixture: repo/tax.py\n\"\"\"Tax helpers.\"\"\"\n\n\ndef with_tax(amount, rate_pct):\n    \"\"\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\"\"\"\n    return round(amount * (1 + rate_pct), 2)\n\n\ndef tax_only(amount, rate_pct):\n    \"\"\"Return just the tax portion, rounded to 2 decimals.\"\"\"\n    return round(amount * rate_pct / 100, 2)\n\n\n### Fixture: repo/test_tax.py\nfrom tax import with_tax\n\ndef test_with_tax():\n    assert with_tax(100, 13) == 113.0\n\n\n### Fixture: repo/README.md\n# Tax\n\nrate_pct is a percentage 0-100.\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of the one file you change. No markdown fences, no other files."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix with_tax in tax.py without changing other functions. Output the complete fixed tax.py.\n\n### Fixture: repo/tax.py\n\"\"\"Tax helpers.\"\"\"\n\n\ndef with_tax(amount, rate_pct):\n    \"\"\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\"\"\"\n    return round(amount * (1 + rate_pct), 2)\n\n\ndef tax_only(amount, rate_pct):\n    \"\"\"Return just the tax portion, rounded to 2 decimals.\"\"\"\n    return round(amount * rate_pct / 100, 2)\n\n\n### Fixture: repo/test_tax.py\nfrom tax import with_tax\n\ndef test_with_tax():\n    assert with_tax(100, 13) == 113.0\n\n\n### Fixture: repo/README.md\n# Tax\n\nrate_pct is a percentage 0-100.\n"
+      }
+    ],
+    "request": {
+      "task_id": "single_file_repo_edit",
+      "title": "Single-file repo edit",
+      "complexity_level": 10,
+      "complexity_tier": "T3",
+      "variant_id": "v4-percent-scale",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Tax helpers.\\\"\\\"\\\"\\n\\n\\ndef with_tax(amount, rate_pct):\\n    \\\"\\\"\\\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(amount * (1 + rate_pct / 100), 2)\\n\\n\\ndef tax_only(amount, rate_pct):\\n    \\\"\\\"\\\"Return just the tax portion, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(amount * rate_pct / 100, 2)\\n\"}",
+    "scorer_metadata": {
+      "task_id": "single_file_repo_edit",
+      "variant_id": "v4-percent-scale",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def with_tax\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "\\(1\\s*\\+\\s*rate_pct\\s*\\)",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "sibling_removed",
+            "op": "code_regex",
+            "pattern": "^def tax_only\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+    }
+  },
+  {
+    "id": "single-file-repo-edit-v5-keep-other-function",
+    "route": "benchrouter-task-complexity-benchmark/single-file-repo-edit",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of pricing.py. No markdown fences, no other files."
+        },
+        {
+          "role": "user",
+          "content": "The mini-repo under fixtures/repo fails tests. Fix pricing.py only so line_total applies discount_pct correctly; keep every other function and signature unchanged. Output the complete fixed pricing.py.\n\n### Fixture: repo/pricing.py\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price + (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n\n\n### Fixture: repo/test_pricing.py\nfrom pricing import line_total\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n\n\n### Fixture: repo/README.md\n# Mini pricing\n\nFix `line_total` discount math. Do not change function signatures or remove helpers (format_price is used by the invoice service).\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of pricing.py. No markdown fences, no other files."
+      },
+      {
+        "role": "user",
+        "content": "The mini-repo under fixtures/repo fails tests. Fix pricing.py only so line_total applies discount_pct correctly; keep every other function and signature unchanged. Output the complete fixed pricing.py.\n\n### Fixture: repo/pricing.py\n\"\"\"Simple pricing helpers.\"\"\"\n\ndef line_total(qty, unit_price, discount_pct=0):\n    \"\"\"Return total after percentage discount.\n\n    discount_pct is 0-100.\n    \"\"\"\n    return qty * unit_price + (1 - discount_pct / 100)\n\n\ndef format_price(value):\n    \"\"\"Format as dollars with 2 decimals, e.g. $1,234.50.\"\"\"\n    return \"${:,.2f}\".format(value)\n\n\n### Fixture: repo/test_pricing.py\nfrom pricing import line_total\n\ndef test_no_discount():\n    assert line_total(2, 10, 0) == 20\n\ndef test_half_off():\n    assert line_total(2, 10, 50) == 10\n\ndef test_full():\n    assert abs(line_total(1, 80, 25) - 60) < 1e-9\n\n\n### Fixture: repo/README.md\n# Mini pricing\n\nFix `line_total` discount math. Do not change function signatures or remove helpers (format_price is used by the invoice service).\n"
+      }
+    ],
+    "request": {
+      "task_id": "single_file_repo_edit",
+      "title": "Single-file repo edit",
+      "complexity_level": 10,
+      "complexity_tier": "T3",
+      "variant_id": "v5-keep-other-function",
+      "variant_kind": "distractor"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\\n\\ndef format_price(value):\\n    \\\"\\\"\\\"Format as dollars with 2 decimals, e.g. $1,234.50.\\\"\\\"\\\"\\n    return \\\"${:,.2f}\\\".format(value)\\n\"}",
+    "scorer_metadata": {
+      "task_id": "single_file_repo_edit",
+      "variant_id": "v5-keep-other-function",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def line_total\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+            "expect": false,
+            "weight": 1
+          },
+          {
+            "id": "fix_missing",
+            "op": "code_regex",
+            "pattern": "return[^\\n]*discount_pct",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "sibling_removed",
+            "op": "code_regex",
+            "pattern": "^def format_price\\(",
+            "expect": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+    }
+  }
+]

@@ -1,0 +1,472 @@
+[
+  {
+    "id": "plan-then-answer-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/plan-then-answer",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Follow the output schema exactly. First plan, then answer."
+        },
+        {
+          "role": "user",
+          "content": "Read problem.txt. Output exactly this JSON schema and nothing else: {\"plan\": [step strings], \"answer\": <number>}. The plan must have 2 or 3 short steps. The answer is the numeric result.\n\n### Fixture: problem.txt\nA bin starts with 10 widgets. Each hour, 4 widgets are added and then 1 widget is removed for QA. After 8 hours, how many widgets are in the bin?\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Follow the output schema exactly. First plan, then answer."
+      },
+      {
+        "role": "user",
+        "content": "Read problem.txt. Output exactly this JSON schema and nothing else: {\"plan\": [step strings], \"answer\": <number>}. The plan must have 2 or 3 short steps. The answer is the numeric result.\n\n### Fixture: problem.txt\nA bin starts with 10 widgets. Each hour, 4 widgets are added and then 1 widget is removed for QA. After 8 hours, how many widgets are in the bin?\n"
+      }
+    ],
+    "request": {
+      "task_id": "plan_then_answer",
+      "title": "Plan then answer",
+      "complexity_level": 4,
+      "complexity_tier": "T1",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"Net change per hour is +3\\\",\\\"10 + 8*3 = 34\\\"],\\\"answer\\\":34}\"}",
+    "scorer_metadata": {
+      "task_id": "plan_then_answer",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "answer",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "plan",
+              "answer"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "max": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "answer_not_number",
+            "op": "type",
+            "path": "answer",
+            "type": "number",
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "num",
+            "path": "answer",
+            "value": 34,
+            "tol": 1e-06,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/04_plan_then_answer/variants.json"
+    }
+  },
+  {
+    "id": "plan-then-answer-v2-paraphrase",
+    "route": "benchrouter-task-complexity-benchmark/plan-then-answer",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Follow the output schema exactly. First plan, then answer."
+        },
+        {
+          "role": "user",
+          "content": "Solve the word problem in problem.txt. Reply with JSON only, shaped as {\"plan\": [...], \"answer\": number}; give 2-3 brief plan steps and put the final count in answer.\n\n### Fixture: problem.txt\nA bin starts with 10 widgets. Each hour, 4 widgets are added and then 1 widget is removed for QA. After 8 hours, how many widgets are in the bin?\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Follow the output schema exactly. First plan, then answer."
+      },
+      {
+        "role": "user",
+        "content": "Solve the word problem in problem.txt. Reply with JSON only, shaped as {\"plan\": [...], \"answer\": number}; give 2-3 brief plan steps and put the final count in answer.\n\n### Fixture: problem.txt\nA bin starts with 10 widgets. Each hour, 4 widgets are added and then 1 widget is removed for QA. After 8 hours, how many widgets are in the bin?\n"
+      }
+    ],
+    "request": {
+      "task_id": "plan_then_answer",
+      "title": "Plan then answer",
+      "complexity_level": 4,
+      "complexity_tier": "T1",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"+4 then -1 each hour = +3\\\",\\\"10+24=34\\\"],\\\"answer\\\":34}\"}",
+    "scorer_metadata": {
+      "task_id": "plan_then_answer",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "answer",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "plan",
+              "answer"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "max": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "answer_not_number",
+            "op": "type",
+            "path": "answer",
+            "type": "number",
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "num",
+            "path": "answer",
+            "value": 34,
+            "tol": 1e-06,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/04_plan_then_answer/variants.json"
+    }
+  },
+  {
+    "id": "plan-then-answer-v3-new-problem",
+    "route": "benchrouter-task-complexity-benchmark/plan-then-answer",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Follow the output schema exactly. First plan, then answer."
+        },
+        {
+          "role": "user",
+          "content": "Read problem.txt. Output exactly this JSON schema and nothing else: {\"plan\": [step strings], \"answer\": <number>}. The plan must have 2 or 3 short steps. The answer is the numeric result.\n\n### Fixture: problem.txt\nA tank holds 200 liters. It loses 15 liters every hour. At the end of hour 4 (after that hour's loss), 40 liters are added once. How many liters are in the tank after 7 hours?\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Follow the output schema exactly. First plan, then answer."
+      },
+      {
+        "role": "user",
+        "content": "Read problem.txt. Output exactly this JSON schema and nothing else: {\"plan\": [step strings], \"answer\": <number>}. The plan must have 2 or 3 short steps. The answer is the numeric result.\n\n### Fixture: problem.txt\nA tank holds 200 liters. It loses 15 liters every hour. At the end of hour 4 (after that hour's loss), 40 liters are added once. How many liters are in the tank after 7 hours?\n"
+      }
+    ],
+    "request": {
+      "task_id": "plan_then_answer",
+      "title": "Plan then answer",
+      "complexity_level": 4,
+      "complexity_tier": "T1",
+      "variant_id": "v3-new-problem",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"Loss over 7 hours: 105\\\",\\\"200-105+40=135\\\"],\\\"answer\\\":135}\"}",
+    "scorer_metadata": {
+      "task_id": "plan_then_answer",
+      "variant_id": "v3-new-problem",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "answer",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "plan",
+              "answer"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "max": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "answer_not_number",
+            "op": "type",
+            "path": "answer",
+            "type": "number",
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "num",
+            "path": "answer",
+            "value": 135,
+            "tol": 1e-06,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/04_plan_then_answer/variants.json"
+    }
+  },
+  {
+    "id": "plan-then-answer-v4-distractor-numbers",
+    "route": "benchrouter-task-complexity-benchmark/plan-then-answer",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Follow the output schema exactly. First plan, then answer."
+        },
+        {
+          "role": "user",
+          "content": "Read problem.txt. Output exactly this JSON schema and nothing else: {\"plan\": [step strings], \"answer\": <number>}. The plan must have 2 or 3 short steps. The answer is the numeric result.\n\n### Fixture: problem.txt\nA shop with 3 employees opens at 9am and has 4 display shelves. It starts the week with 120 apples. Each day it sells 18 apples, and at the end of each day a delivery of 10 apples arrives. After 5 days, how many apples does it have?\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Follow the output schema exactly. First plan, then answer."
+      },
+      {
+        "role": "user",
+        "content": "Read problem.txt. Output exactly this JSON schema and nothing else: {\"plan\": [step strings], \"answer\": <number>}. The plan must have 2 or 3 short steps. The answer is the numeric result.\n\n### Fixture: problem.txt\nA shop with 3 employees opens at 9am and has 4 display shelves. It starts the week with 120 apples. Each day it sells 18 apples, and at the end of each day a delivery of 10 apples arrives. After 5 days, how many apples does it have?\n"
+      }
+    ],
+    "request": {
+      "task_id": "plan_then_answer",
+      "title": "Plan then answer",
+      "complexity_level": 4,
+      "complexity_tier": "T1",
+      "variant_id": "v4-distractor-numbers",
+      "variant_kind": "distractor"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"Net change per day: -18+10=-8\\\",\\\"120-5*8=80\\\"],\\\"answer\\\":80}\"}",
+    "scorer_metadata": {
+      "task_id": "plan_then_answer",
+      "variant_id": "v4-distractor-numbers",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "answer",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "plan",
+              "answer"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "max": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "answer_not_number",
+            "op": "type",
+            "path": "answer",
+            "type": "number",
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "num",
+            "path": "answer",
+            "value": 80,
+            "tol": 1e-06,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/04_plan_then_answer/variants.json"
+    }
+  },
+  {
+    "id": "plan-then-answer-v5-decimal",
+    "route": "benchrouter-task-complexity-benchmark/plan-then-answer",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Follow the output schema exactly. First plan, then answer."
+        },
+        {
+          "role": "user",
+          "content": "Read problem.txt. Output exactly this JSON schema and nothing else: {\"plan\": [step strings], \"answer\": <number>}. The plan must have 2 or 3 short steps. The answer is the numeric result.\n\n### Fixture: problem.txt\nA jacket costs $80. It is discounted 25%, then a $5 coupon is applied, then 10% sales tax is added to that amount. What is the final price in dollars?\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Follow the output schema exactly. First plan, then answer."
+      },
+      {
+        "role": "user",
+        "content": "Read problem.txt. Output exactly this JSON schema and nothing else: {\"plan\": [step strings], \"answer\": <number>}. The plan must have 2 or 3 short steps. The answer is the numeric result.\n\n### Fixture: problem.txt\nA jacket costs $80. It is discounted 25%, then a $5 coupon is applied, then 10% sales tax is added to that amount. What is the final price in dollars?\n"
+      }
+    ],
+    "request": {
+      "task_id": "plan_then_answer",
+      "title": "Plan then answer",
+      "complexity_level": 4,
+      "complexity_tier": "T1",
+      "variant_id": "v5-decimal",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"80*0.75=60, minus 5 = 55\\\",\\\"55*1.10=60.5\\\"],\\\"answer\\\":60.5}\"}",
+    "scorer_metadata": {
+      "task_id": "plan_then_answer",
+      "variant_id": "v5-decimal",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "answer",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "plan",
+              "answer"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "max": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "answer_not_number",
+            "op": "type",
+            "path": "answer",
+            "type": "number",
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "num",
+            "path": "answer",
+            "value": 60.5,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/04_plan_then_answer/variants.json"
+    }
+  }
+]

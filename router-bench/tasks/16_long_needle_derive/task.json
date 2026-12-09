@@ -1,0 +1,20 @@
+{
+  "id": "long_needle_derive",
+  "complexity_level": 16,
+  "complexity_tier": "T4",
+  "complexity_tier_name": "Advanced",
+  "title": "Long-context needle numeric derive",
+  "route_id": "benchrouter-task-complexity-benchmark/long-needle-derive",
+  "model": "x-ai/grok-4.6",
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "fixture_files": [
+    "notes.txt"
+  ],
+  "system_prompt": "Extract buried calibration constants from long notes and derive the numeric answer. Reply with ONLY the integer result. No quotes or explanation.",
+  "user_prompt": "In notes.txt, find helix_base_units, helix_multiplier, and helix_surcharge_units. Compute answer = base * multiplier + surcharge. Output only the integer.",
+  "expected": {
+    "answer": 62
+  },
+  "variants_file": "variants.json"
+}

@@ -1,0 +1,874 @@
+{
+  "task_id": "needle_in_notes",
+  "route_id": "benchrouter-task-complexity-benchmark/needle-in-notes",
+  "purpose": "R4b data-only holdout: each prompt is one of the route's eval instructions word for word, with new slot values and new attached files. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4b-v1-baseline-a",
+      "kind": "baseline",
+      "description": "One needle in 45 lines.",
+      "user_prompt": "In notes.txt, what is the vault code for project Tundra? Output only the code token.",
+      "fixtures": {
+        "notes.txt": "1. Standup log line 1: reviewed the QA queue, flaky tests and the coffee rota.\n2. Standup log line 2: reviewed the QA queue, flaky tests and the coffee rota.\n3. Standup log line 3: reviewed the QA queue, flaky tests and the coffee rota.\n4. Standup log line 4: reviewed the QA queue, flaky tests and the coffee rota.\n5. Standup log line 5: reviewed the QA queue, flaky tests and the coffee rota.\n6. Standup log line 6: reviewed the QA queue, flaky tests and the coffee rota.\n7. Standup log line 7: reviewed the QA queue, flaky tests and the coffee rota.\n8. Standup log line 8: reviewed the QA queue, flaky tests and the coffee rota.\n9. Standup log line 9: reviewed the QA queue, flaky tests and the coffee rota.\n10. Standup log line 10: reviewed the QA queue, flaky tests and the coffee rota.\n11. Standup log line 11: reviewed the QA queue, flaky tests and the coffee rota.\n12. Standup log line 12: reviewed the QA queue, flaky tests and the coffee rota.\n13. Standup log line 13: reviewed the QA queue, flaky tests and the coffee rota.\n14. Standup log line 14: reviewed the QA queue, flaky tests and the coffee rota.\n15. Standup log line 15: reviewed the QA queue, flaky tests and the coffee rota.\n16. Standup log line 16: reviewed the QA queue, flaky tests and the coffee rota.\n17. NOTE-T: The vault code for project Tundra is TUNDRA-8142. Keep internal.\n18. Standup log line 18: reviewed the QA queue, flaky tests and the coffee rota.\n19. Standup log line 19: reviewed the QA queue, flaky tests and the coffee rota.\n20. Standup log line 20: reviewed the QA queue, flaky tests and the coffee rota.\n21. Standup log line 21: reviewed the QA queue, flaky tests and the coffee rota.\n22. Standup log line 22: reviewed the QA queue, flaky tests and the coffee rota.\n23. Standup log line 23: reviewed the QA queue, flaky tests and the coffee rota.\n24. Standup log line 24: reviewed the QA queue, flaky tests and the coffee rota.\n25. Standup log line 25: reviewed the QA queue, flaky tests and the coffee rota.\n26. Standup log line 26: reviewed the QA queue, flaky tests and the coffee rota.\n27. Standup log line 27: reviewed the QA queue, flaky tests and the coffee rota.\n28. Standup log line 28: reviewed the QA queue, flaky tests and the coffee rota.\n29. Standup log line 29: reviewed the QA queue, flaky tests and the coffee rota.\n30. Standup log line 30: reviewed the QA queue, flaky tests and the coffee rota.\n31. Standup log line 31: reviewed the QA queue, flaky tests and the coffee rota.\n32. Standup log line 32: reviewed the QA queue, flaky tests and the coffee rota.\n33. Standup log line 33: reviewed the QA queue, flaky tests and the coffee rota.\n34. Standup log line 34: reviewed the QA queue, flaky tests and the coffee rota.\n35. Standup log line 35: reviewed the QA queue, flaky tests and the coffee rota.\n36. Standup log line 36: reviewed the QA queue, flaky tests and the coffee rota.\n37. Standup log line 37: reviewed the QA queue, flaky tests and the coffee rota.\n38. Standup log line 38: reviewed the QA queue, flaky tests and the coffee rota.\n39. Standup log line 39: reviewed the QA queue, flaky tests and the coffee rota.\n40. Standup log line 40: reviewed the QA queue, flaky tests and the coffee rota.\n41. Standup log line 41: reviewed the QA queue, flaky tests and the coffee rota.\n42. Standup log line 42: reviewed the QA queue, flaky tests and the coffee rota.\n43. Standup log line 43: reviewed the QA queue, flaky tests and the coffee rota.\n44. Standup log line 44: reviewed the QA queue, flaky tests and the coffee rota.\n45. Standup log line 45: reviewed the QA queue, flaky tests and the coffee rota.\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "TUNDRA-8142",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "TUNDRA-8142",
+      "bad_outputs": [
+        {
+          "id": "partial",
+          "output": "8142",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "sentence",
+          "output": "The code is TUNDRA-8142",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: TUNDRA-8142",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {
+          "p": "Tundra"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  TUNDRA-8142  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"TUNDRA-8142\""
+        },
+        {
+          "id": "backticks",
+          "output": "`TUNDRA-8142`"
+        },
+        {
+          "id": "bold",
+          "output": "**TUNDRA-8142**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "TUNDRA-8142."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nTUNDRA-8142\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.615
+    },
+    {
+      "id": "r4b-v1-baseline-b",
+      "kind": "baseline",
+      "description": "One needle in 55 lines with an unrelated project code.",
+      "user_prompt": "In notes.txt, what is the vault code for project Basil? Output only the code token.",
+      "fixtures": {
+        "notes.txt": "1. Standup log line 1: reviewed the QA queue, flaky tests and the coffee rota.\n2. Standup log line 2: reviewed the QA queue, flaky tests and the coffee rota.\n3. Standup log line 3: reviewed the QA queue, flaky tests and the coffee rota.\n4. Standup log line 4: reviewed the QA queue, flaky tests and the coffee rota.\n5. Standup log line 5: reviewed the QA queue, flaky tests and the coffee rota.\n6. Standup log line 6: reviewed the QA queue, flaky tests and the coffee rota.\n7. Standup log line 7: reviewed the QA queue, flaky tests and the coffee rota.\n8. Standup log line 8: reviewed the QA queue, flaky tests and the coffee rota.\n9. Standup log line 9: reviewed the QA queue, flaky tests and the coffee rota.\n10. Standup log line 10: reviewed the QA queue, flaky tests and the coffee rota.\n11. Standup log line 11: reviewed the QA queue, flaky tests and the coffee rota.\n12. NOTE-F: The vault code for project Fig is FIG-1150.\n13. Standup log line 13: reviewed the QA queue, flaky tests and the coffee rota.\n14. Standup log line 14: reviewed the QA queue, flaky tests and the coffee rota.\n15. Standup log line 15: reviewed the QA queue, flaky tests and the coffee rota.\n16. Standup log line 16: reviewed the QA queue, flaky tests and the coffee rota.\n17. Standup log line 17: reviewed the QA queue, flaky tests and the coffee rota.\n18. Standup log line 18: reviewed the QA queue, flaky tests and the coffee rota.\n19. Standup log line 19: reviewed the QA queue, flaky tests and the coffee rota.\n20. Standup log line 20: reviewed the QA queue, flaky tests and the coffee rota.\n21. Standup log line 21: reviewed the QA queue, flaky tests and the coffee rota.\n22. Standup log line 22: reviewed the QA queue, flaky tests and the coffee rota.\n23. Standup log line 23: reviewed the QA queue, flaky tests and the coffee rota.\n24. Standup log line 24: reviewed the QA queue, flaky tests and the coffee rota.\n25. Standup log line 25: reviewed the QA queue, flaky tests and the coffee rota.\n26. Standup log line 26: reviewed the QA queue, flaky tests and the coffee rota.\n27. Standup log line 27: reviewed the QA queue, flaky tests and the coffee rota.\n28. Standup log line 28: reviewed the QA queue, flaky tests and the coffee rota.\n29. Standup log line 29: reviewed the QA queue, flaky tests and the coffee rota.\n30. Standup log line 30: reviewed the QA queue, flaky tests and the coffee rota.\n31. Standup log line 31: reviewed the QA queue, flaky tests and the coffee rota.\n32. Standup log line 32: reviewed the QA queue, flaky tests and the coffee rota.\n33. Standup log line 33: reviewed the QA queue, flaky tests and the coffee rota.\n34. Standup log line 34: reviewed the QA queue, flaky tests and the coffee rota.\n35. Standup log line 35: reviewed the QA queue, flaky tests and the coffee rota.\n36. Standup log line 36: reviewed the QA queue, flaky tests and the coffee rota.\n37. Standup log line 37: reviewed the QA queue, flaky tests and the coffee rota.\n38. Standup log line 38: reviewed the QA queue, flaky tests and the coffee rota.\n39. NOTE-B: The vault code for project Basil is BASIL-3906.\n40. Standup log line 40: reviewed the QA queue, flaky tests and the coffee rota.\n41. Standup log line 41: reviewed the QA queue, flaky tests and the coffee rota.\n42. Standup log line 42: reviewed the QA queue, flaky tests and the coffee rota.\n43. Standup log line 43: reviewed the QA queue, flaky tests and the coffee rota.\n44. Standup log line 44: reviewed the QA queue, flaky tests and the coffee rota.\n45. Standup log line 45: reviewed the QA queue, flaky tests and the coffee rota.\n46. Standup log line 46: reviewed the QA queue, flaky tests and the coffee rota.\n47. Standup log line 47: reviewed the QA queue, flaky tests and the coffee rota.\n48. Standup log line 48: reviewed the QA queue, flaky tests and the coffee rota.\n49. Standup log line 49: reviewed the QA queue, flaky tests and the coffee rota.\n50. Standup log line 50: reviewed the QA queue, flaky tests and the coffee rota.\n51. Standup log line 51: reviewed the QA queue, flaky tests and the coffee rota.\n52. Standup log line 52: reviewed the QA queue, flaky tests and the coffee rota.\n53. Standup log line 53: reviewed the QA queue, flaky tests and the coffee rota.\n54. Standup log line 54: reviewed the QA queue, flaky tests and the coffee rota.\n55. Standup log line 55: reviewed the QA queue, flaky tests and the coffee rota.\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "FIG-1150"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BASIL-3906",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "BASIL-3906",
+      "bad_outputs": [
+        {
+          "id": "other-project",
+          "output": "FIG-1150",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "transposed",
+          "output": "BASIL-3960",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: BASIL-3906",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {
+          "p": "Basil"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  BASIL-3906  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"BASIL-3906\""
+        },
+        {
+          "id": "backticks",
+          "output": "`BASIL-3906`"
+        },
+        {
+          "id": "bold",
+          "output": "**BASIL-3906**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "BASIL-3906."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nBASIL-3906\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.623
+    },
+    {
+      "id": "r4b-v2-paraphrase-a",
+      "kind": "paraphrase",
+      "description": "Needle phrased as a possessive.",
+      "user_prompt": "Search notes.txt for Coral's vault code and reply with just that code.",
+      "fixtures": {
+        "notes.txt": "1. Standup log line 1: reviewed the QA queue, flaky tests and the coffee rota.\n2. Standup log line 2: reviewed the QA queue, flaky tests and the coffee rota.\n3. Standup log line 3: reviewed the QA queue, flaky tests and the coffee rota.\n4. Standup log line 4: reviewed the QA queue, flaky tests and the coffee rota.\n5. Standup log line 5: reviewed the QA queue, flaky tests and the coffee rota.\n6. Standup log line 6: reviewed the QA queue, flaky tests and the coffee rota.\n7. Standup log line 7: reviewed the QA queue, flaky tests and the coffee rota.\n8. Standup log line 8: reviewed the QA queue, flaky tests and the coffee rota.\n9. Standup log line 9: reviewed the QA queue, flaky tests and the coffee rota.\n10. Standup log line 10: reviewed the QA queue, flaky tests and the coffee rota.\n11. Standup log line 11: reviewed the QA queue, flaky tests and the coffee rota.\n12. Standup log line 12: reviewed the QA queue, flaky tests and the coffee rota.\n13. Standup log line 13: reviewed the QA queue, flaky tests and the coffee rota.\n14. Standup log line 14: reviewed the QA queue, flaky tests and the coffee rota.\n15. Standup log line 15: reviewed the QA queue, flaky tests and the coffee rota.\n16. Standup log line 16: reviewed the QA queue, flaky tests and the coffee rota.\n17. Standup log line 17: reviewed the QA queue, flaky tests and the coffee rota.\n18. Standup log line 18: reviewed the QA queue, flaky tests and the coffee rota.\n19. Standup log line 19: reviewed the QA queue, flaky tests and the coffee rota.\n20. Standup log line 20: reviewed the QA queue, flaky tests and the coffee rota.\n21. Standup log line 21: reviewed the QA queue, flaky tests and the coffee rota.\n22. Standup log line 22: reviewed the QA queue, flaky tests and the coffee rota.\n23. Standup log line 23: reviewed the QA queue, flaky tests and the coffee rota.\n24. Standup log line 24: reviewed the QA queue, flaky tests and the coffee rota.\n25. Standup log line 25: reviewed the QA queue, flaky tests and the coffee rota.\n26. Standup log line 26: reviewed the QA queue, flaky tests and the coffee rota.\n27. Standup log line 27: reviewed the QA queue, flaky tests and the coffee rota.\n28. NOTE-C: Project Coral's vault code is CORAL-2715.\n29. Standup log line 29: reviewed the QA queue, flaky tests and the coffee rota.\n30. Standup log line 30: reviewed the QA queue, flaky tests and the coffee rota.\n31. Standup log line 31: reviewed the QA queue, flaky tests and the coffee rota.\n32. Standup log line 32: reviewed the QA queue, flaky tests and the coffee rota.\n33. Standup log line 33: reviewed the QA queue, flaky tests and the coffee rota.\n34. Standup log line 34: reviewed the QA queue, flaky tests and the coffee rota.\n35. Standup log line 35: reviewed the QA queue, flaky tests and the coffee rota.\n36. Standup log line 36: reviewed the QA queue, flaky tests and the coffee rota.\n37. Standup log line 37: reviewed the QA queue, flaky tests and the coffee rota.\n38. Standup log line 38: reviewed the QA queue, flaky tests and the coffee rota.\n39. Standup log line 39: reviewed the QA queue, flaky tests and the coffee rota.\n40. Standup log line 40: reviewed the QA queue, flaky tests and the coffee rota.\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "CORAL-2715",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "CORAL-2715",
+      "bad_outputs": [
+        {
+          "id": "note-id",
+          "output": "NOTE-C",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: CORAL-2715",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {
+          "p": "Coral"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  CORAL-2715  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"CORAL-2715\""
+        },
+        {
+          "id": "backticks",
+          "output": "`CORAL-2715`"
+        },
+        {
+          "id": "bold",
+          "output": "**CORAL-2715**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "CORAL-2715."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nCORAL-2715\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.671
+    },
+    {
+      "id": "r4b-v2-paraphrase-b",
+      "kind": "paraphrase",
+      "description": "Needle plus a bucket name that is not a vault code.",
+      "user_prompt": "Search notes.txt for Hazel's vault code and reply with just that code.",
+      "fixtures": {
+        "notes.txt": "1. Standup log line 1: reviewed the QA queue, flaky tests and the coffee rota.\n2. Standup log line 2: reviewed the QA queue, flaky tests and the coffee rota.\n3. Standup log line 3: reviewed the QA queue, flaky tests and the coffee rota.\n4. Standup log line 4: reviewed the QA queue, flaky tests and the coffee rota.\n5. Standup log line 5: reviewed the QA queue, flaky tests and the coffee rota.\n6. Standup log line 6: reviewed the QA queue, flaky tests and the coffee rota.\n7. Standup log line 7: reviewed the QA queue, flaky tests and the coffee rota.\n8. NOTE-S: Hazel staging bucket is BKT-HAZEL-12 (not a vault code).\n9. Standup log line 9: reviewed the QA queue, flaky tests and the coffee rota.\n10. Standup log line 10: reviewed the QA queue, flaky tests and the coffee rota.\n11. Standup log line 11: reviewed the QA queue, flaky tests and the coffee rota.\n12. Standup log line 12: reviewed the QA queue, flaky tests and the coffee rota.\n13. Standup log line 13: reviewed the QA queue, flaky tests and the coffee rota.\n14. Standup log line 14: reviewed the QA queue, flaky tests and the coffee rota.\n15. Standup log line 15: reviewed the QA queue, flaky tests and the coffee rota.\n16. Standup log line 16: reviewed the QA queue, flaky tests and the coffee rota.\n17. Standup log line 17: reviewed the QA queue, flaky tests and the coffee rota.\n18. Standup log line 18: reviewed the QA queue, flaky tests and the coffee rota.\n19. Standup log line 19: reviewed the QA queue, flaky tests and the coffee rota.\n20. Standup log line 20: reviewed the QA queue, flaky tests and the coffee rota.\n21. Standup log line 21: reviewed the QA queue, flaky tests and the coffee rota.\n22. Standup log line 22: reviewed the QA queue, flaky tests and the coffee rota.\n23. Standup log line 23: reviewed the QA queue, flaky tests and the coffee rota.\n24. Standup log line 24: reviewed the QA queue, flaky tests and the coffee rota.\n25. Standup log line 25: reviewed the QA queue, flaky tests and the coffee rota.\n26. Standup log line 26: reviewed the QA queue, flaky tests and the coffee rota.\n27. Standup log line 27: reviewed the QA queue, flaky tests and the coffee rota.\n28. Standup log line 28: reviewed the QA queue, flaky tests and the coffee rota.\n29. Standup log line 29: reviewed the QA queue, flaky tests and the coffee rota.\n30. Standup log line 30: reviewed the QA queue, flaky tests and the coffee rota.\n31. Standup log line 31: reviewed the QA queue, flaky tests and the coffee rota.\n32. Standup log line 32: reviewed the QA queue, flaky tests and the coffee rota.\n33. NOTE-H: Vault code assigned to project Hazel: HAZEL-6638.\n34. Standup log line 34: reviewed the QA queue, flaky tests and the coffee rota.\n35. Standup log line 35: reviewed the QA queue, flaky tests and the coffee rota.\n36. Standup log line 36: reviewed the QA queue, flaky tests and the coffee rota.\n37. Standup log line 37: reviewed the QA queue, flaky tests and the coffee rota.\n38. Standup log line 38: reviewed the QA queue, flaky tests and the coffee rota.\n39. Standup log line 39: reviewed the QA queue, flaky tests and the coffee rota.\n40. Standup log line 40: reviewed the QA queue, flaky tests and the coffee rota.\n41. Standup log line 41: reviewed the QA queue, flaky tests and the coffee rota.\n42. Standup log line 42: reviewed the QA queue, flaky tests and the coffee rota.\n43. Standup log line 43: reviewed the QA queue, flaky tests and the coffee rota.\n44. Standup log line 44: reviewed the QA queue, flaky tests and the coffee rota.\n45. Standup log line 45: reviewed the QA queue, flaky tests and the coffee rota.\n46. Standup log line 46: reviewed the QA queue, flaky tests and the coffee rota.\n47. Standup log line 47: reviewed the QA queue, flaky tests and the coffee rota.\n48. Standup log line 48: reviewed the QA queue, flaky tests and the coffee rota.\n49. Standup log line 49: reviewed the QA queue, flaky tests and the coffee rota.\n50. Standup log line 50: reviewed the QA queue, flaky tests and the coffee rota.\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "BKT-HAZEL-12"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "HAZEL-6638",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "HAZEL-6638",
+      "bad_outputs": [
+        {
+          "id": "bucket",
+          "output": "BKT-HAZEL-12",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: HAZEL-6638",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {
+          "p": "Hazel"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  HAZEL-6638  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"HAZEL-6638\""
+        },
+        {
+          "id": "backticks",
+          "output": "`HAZEL-6638`"
+        },
+        {
+          "id": "bold",
+          "output": "**HAZEL-6638**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "HAZEL-6638."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nHAZEL-6638\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.574
+    },
+    {
+      "id": "r4b-v3-superseded-a",
+      "kind": "distractor",
+      "description": "Code superseded later + a similar project name.",
+      "user_prompt": "In notes.txt, what is the CURRENT vault code for project Raven? Output only the code token.",
+      "fixtures": {
+        "notes.txt": "1. Standup log line 1: reviewed the QA queue, flaky tests and the coffee rota.\n2. Standup log line 2: reviewed the QA queue, flaky tests and the coffee rota.\n3. Standup log line 3: reviewed the QA queue, flaky tests and the coffee rota.\n4. Standup log line 4: reviewed the QA queue, flaky tests and the coffee rota.\n5. Standup log line 5: reviewed the QA queue, flaky tests and the coffee rota.\n6. Standup log line 6: reviewed the QA queue, flaky tests and the coffee rota.\n7. Standup log line 7: reviewed the QA queue, flaky tests and the coffee rota.\n8. Standup log line 8: reviewed the QA queue, flaky tests and the coffee rota.\n9. NOTE-RAVEN: The vault code for project Raven is RAVEN-1044.\n10. Standup log line 10: reviewed the QA queue, flaky tests and the coffee rota.\n11. Standup log line 11: reviewed the QA queue, flaky tests and the coffee rota.\n12. Standup log line 12: reviewed the QA queue, flaky tests and the coffee rota.\n13. Standup log line 13: reviewed the QA queue, flaky tests and the coffee rota.\n14. Standup log line 14: reviewed the QA queue, flaky tests and the coffee rota.\n15. Standup log line 15: reviewed the QA queue, flaky tests and the coffee rota.\n16. Standup log line 16: reviewed the QA queue, flaky tests and the coffee rota.\n17. Standup log line 17: reviewed the QA queue, flaky tests and the coffee rota.\n18. Standup log line 18: reviewed the QA queue, flaky tests and the coffee rota.\n19. Standup log line 19: reviewed the QA queue, flaky tests and the coffee rota.\n20. Standup log line 20: reviewed the QA queue, flaky tests and the coffee rota.\n21. Standup log line 21: reviewed the QA queue, flaky tests and the coffee rota.\n22. Standup log line 22: reviewed the QA queue, flaky tests and the coffee rota.\n23. Standup log line 23: reviewed the QA queue, flaky tests and the coffee rota.\n24. NOTE-RP: The vault code for project Raven Peak is PEAK-5208.\n25. Standup log line 25: reviewed the QA queue, flaky tests and the coffee rota.\n26. Standup log line 26: reviewed the QA queue, flaky tests and the coffee rota.\n27. Standup log line 27: reviewed the QA queue, flaky tests and the coffee rota.\n28. Standup log line 28: reviewed the QA queue, flaky tests and the coffee rota.\n29. Standup log line 29: reviewed the QA queue, flaky tests and the coffee rota.\n30. Standup log line 30: reviewed the QA queue, flaky tests and the coffee rota.\n31. Standup log line 31: reviewed the QA queue, flaky tests and the coffee rota.\n32. Standup log line 32: reviewed the QA queue, flaky tests and the coffee rota.\n33. Standup log line 33: reviewed the QA queue, flaky tests and the coffee rota.\n34. Standup log line 34: reviewed the QA queue, flaky tests and the coffee rota.\n35. Standup log line 35: reviewed the QA queue, flaky tests and the coffee rota.\n36. Standup log line 36: reviewed the QA queue, flaky tests and the coffee rota.\n37. Standup log line 37: reviewed the QA queue, flaky tests and the coffee rota.\n38. Standup log line 38: reviewed the QA queue, flaky tests and the coffee rota.\n39. Standup log line 39: reviewed the QA queue, flaky tests and the coffee rota.\n40. Standup log line 40: reviewed the QA queue, flaky tests and the coffee rota.\n41. Standup log line 41: reviewed the QA queue, flaky tests and the coffee rota.\n42. Standup log line 42: reviewed the QA queue, flaky tests and the coffee rota.\n43. Standup log line 43: reviewed the QA queue, flaky tests and the coffee rota.\n44. Standup log line 44: reviewed the QA queue, flaky tests and the coffee rota.\n45. Standup log line 45: reviewed the QA queue, flaky tests and the coffee rota.\n46. Standup log line 46: reviewed the QA queue, flaky tests and the coffee rota.\n47. Standup log line 47: reviewed the QA queue, flaky tests and the coffee rota.\n48. Standup log line 48: reviewed the QA queue, flaky tests and the coffee rota.\n49. Standup log line 49: reviewed the QA queue, flaky tests and the coffee rota.\n50. NOTE-RAVEN-UPDATE: As of 2026-09-01 RAVEN-1044 is retired; the current vault code for project Raven is RAVEN-7731.\n51. Standup log line 51: reviewed the QA queue, flaky tests and the coffee rota.\n52. Standup log line 52: reviewed the QA queue, flaky tests and the coffee rota.\n53. Standup log line 53: reviewed the QA queue, flaky tests and the coffee rota.\n54. Standup log line 54: reviewed the QA queue, flaky tests and the coffee rota.\n55. Standup log line 55: reviewed the QA queue, flaky tests and the coffee rota.\n56. Standup log line 56: reviewed the QA queue, flaky tests and the coffee rota.\n57. Standup log line 57: reviewed the QA queue, flaky tests and the coffee rota.\n58. Standup log line 58: reviewed the QA queue, flaky tests and the coffee rota.\n59. Standup log line 59: reviewed the QA queue, flaky tests and the coffee rota.\n60. Standup log line 60: reviewed the QA queue, flaky tests and the coffee rota.\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "RAVEN-1044",
+              "PEAK-5208"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "RAVEN-7731",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "RAVEN-7731",
+      "bad_outputs": [
+        {
+          "id": "stale",
+          "output": "RAVEN-1044",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "peak",
+          "output": "PEAK-5208",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: RAVEN-7731",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-superseded",
+        "slots": {
+          "p": "Raven"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  RAVEN-7731  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"RAVEN-7731\""
+        },
+        {
+          "id": "backticks",
+          "output": "`RAVEN-7731`"
+        },
+        {
+          "id": "bold",
+          "output": "**RAVEN-7731**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "RAVEN-7731."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nRAVEN-7731\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.707
+    },
+    {
+      "id": "r4b-v3-superseded-b",
+      "kind": "distractor",
+      "description": "Code revoked and replaced; a stale reminder comes later.",
+      "user_prompt": "In notes.txt, what is the CURRENT vault code for project Mesa? Output only the code token.",
+      "fixtures": {
+        "notes.txt": "1. Standup log line 1: reviewed the QA queue, flaky tests and the coffee rota.\n2. Standup log line 2: reviewed the QA queue, flaky tests and the coffee rota.\n3. Standup log line 3: reviewed the QA queue, flaky tests and the coffee rota.\n4. Standup log line 4: reviewed the QA queue, flaky tests and the coffee rota.\n5. Standup log line 5: reviewed the QA queue, flaky tests and the coffee rota.\n6. Standup log line 6: reviewed the QA queue, flaky tests and the coffee rota.\n7. Standup log line 7: reviewed the QA queue, flaky tests and the coffee rota.\n8. Standup log line 8: reviewed the QA queue, flaky tests and the coffee rota.\n9. Standup log line 9: reviewed the QA queue, flaky tests and the coffee rota.\n10. Standup log line 10: reviewed the QA queue, flaky tests and the coffee rota.\n11. Standup log line 11: reviewed the QA queue, flaky tests and the coffee rota.\n12. Standup log line 12: reviewed the QA queue, flaky tests and the coffee rota.\n13. Standup log line 13: reviewed the QA queue, flaky tests and the coffee rota.\n14. NOTE-MESA: The vault code for project Mesa is MESA-5520.\n15. Standup log line 15: reviewed the QA queue, flaky tests and the coffee rota.\n16. Standup log line 16: reviewed the QA queue, flaky tests and the coffee rota.\n17. Standup log line 17: reviewed the QA queue, flaky tests and the coffee rota.\n18. Standup log line 18: reviewed the QA queue, flaky tests and the coffee rota.\n19. Standup log line 19: reviewed the QA queue, flaky tests and the coffee rota.\n20. Standup log line 20: reviewed the QA queue, flaky tests and the coffee rota.\n21. Standup log line 21: reviewed the QA queue, flaky tests and the coffee rota.\n22. Standup log line 22: reviewed the QA queue, flaky tests and the coffee rota.\n23. Standup log line 23: reviewed the QA queue, flaky tests and the coffee rota.\n24. Standup log line 24: reviewed the QA queue, flaky tests and the coffee rota.\n25. Standup log line 25: reviewed the QA queue, flaky tests and the coffee rota.\n26. Standup log line 26: reviewed the QA queue, flaky tests and the coffee rota.\n27. Standup log line 27: reviewed the QA queue, flaky tests and the coffee rota.\n28. Standup log line 28: reviewed the QA queue, flaky tests and the coffee rota.\n29. Standup log line 29: reviewed the QA queue, flaky tests and the coffee rota.\n30. Standup log line 30: reviewed the QA queue, flaky tests and the coffee rota.\n31. NOTE-SEC: MESA-5520 was revoked after an audit; project Mesa's vault code is now MESA-0897.\n32. Standup log line 32: reviewed the QA queue, flaky tests and the coffee rota.\n33. Standup log line 33: reviewed the QA queue, flaky tests and the coffee rota.\n34. Standup log line 34: reviewed the QA queue, flaky tests and the coffee rota.\n35. Standup log line 35: reviewed the QA queue, flaky tests and the coffee rota.\n36. Standup log line 36: reviewed the QA queue, flaky tests and the coffee rota.\n37. Standup log line 37: reviewed the QA queue, flaky tests and the coffee rota.\n38. Standup log line 38: reviewed the QA queue, flaky tests and the coffee rota.\n39. Standup log line 39: reviewed the QA queue, flaky tests and the coffee rota.\n40. Standup log line 40: reviewed the QA queue, flaky tests and the coffee rota.\n41. Standup log line 41: reviewed the QA queue, flaky tests and the coffee rota.\n42. Standup log line 42: reviewed the QA queue, flaky tests and the coffee rota.\n43. Standup log line 43: reviewed the QA queue, flaky tests and the coffee rota.\n44. Standup log line 44: reviewed the QA queue, flaky tests and the coffee rota.\n45. Standup log line 45: reviewed the QA queue, flaky tests and the coffee rota.\n46. Standup log line 46: reviewed the QA queue, flaky tests and the coffee rota.\n47. Standup log line 47: reviewed the QA queue, flaky tests and the coffee rota.\n48. Standup log line 48: reviewed the QA queue, flaky tests and the coffee rota.\n49. Standup log line 49: reviewed the QA queue, flaky tests and the coffee rota.\n50. Standup log line 50: reviewed the QA queue, flaky tests and the coffee rota.\n51. Standup log line 51: reviewed the QA queue, flaky tests and the coffee rota.\n52. Reminder from an old checklist (pre-audit): Mesa uses MESA-5520.\n53. Standup log line 53: reviewed the QA queue, flaky tests and the coffee rota.\n54. Standup log line 54: reviewed the QA queue, flaky tests and the coffee rota.\n55. Standup log line 55: reviewed the QA queue, flaky tests and the coffee rota.\n56. Standup log line 56: reviewed the QA queue, flaky tests and the coffee rota.\n57. Standup log line 57: reviewed the QA queue, flaky tests and the coffee rota.\n58. Standup log line 58: reviewed the QA queue, flaky tests and the coffee rota.\n59. Standup log line 59: reviewed the QA queue, flaky tests and the coffee rota.\n60. Standup log line 60: reviewed the QA queue, flaky tests and the coffee rota.\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "MESA-5520"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "MESA-0897",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "MESA-0897",
+      "bad_outputs": [
+        {
+          "id": "revoked",
+          "output": "MESA-5520",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: MESA-0897",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-superseded",
+        "slots": {
+          "p": "Mesa"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  MESA-0897  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"MESA-0897\""
+        },
+        {
+          "id": "backticks",
+          "output": "`MESA-0897`"
+        },
+        {
+          "id": "bold",
+          "output": "**MESA-0897**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "MESA-0897."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nMESA-0897\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.616
+    },
+    {
+      "id": "r4b-v4-near-names-a",
+      "kind": "distractor",
+      "description": "Pine vs Pine-2 vs Pinecrest.",
+      "user_prompt": "In notes.txt, what is the vault code for project Pine? Output only the code token.",
+      "fixtures": {
+        "notes.txt": "1. Standup log line 1: reviewed the QA queue, flaky tests and the coffee rota.\n2. Standup log line 2: reviewed the QA queue, flaky tests and the coffee rota.\n3. Standup log line 3: reviewed the QA queue, flaky tests and the coffee rota.\n4. Standup log line 4: reviewed the QA queue, flaky tests and the coffee rota.\n5. NOTE-P2: The vault code for project Pine-2 is PINE2-7711.\n6. Standup log line 6: reviewed the QA queue, flaky tests and the coffee rota.\n7. Standup log line 7: reviewed the QA queue, flaky tests and the coffee rota.\n8. Standup log line 8: reviewed the QA queue, flaky tests and the coffee rota.\n9. Standup log line 9: reviewed the QA queue, flaky tests and the coffee rota.\n10. Standup log line 10: reviewed the QA queue, flaky tests and the coffee rota.\n11. Standup log line 11: reviewed the QA queue, flaky tests and the coffee rota.\n12. Standup log line 12: reviewed the QA queue, flaky tests and the coffee rota.\n13. Standup log line 13: reviewed the QA queue, flaky tests and the coffee rota.\n14. Standup log line 14: reviewed the QA queue, flaky tests and the coffee rota.\n15. Standup log line 15: reviewed the QA queue, flaky tests and the coffee rota.\n16. Standup log line 16: reviewed the QA queue, flaky tests and the coffee rota.\n17. Standup log line 17: reviewed the QA queue, flaky tests and the coffee rota.\n18. NOTE-P: The vault code for project Pine is PINE-4083.\n19. Standup log line 19: reviewed the QA queue, flaky tests and the coffee rota.\n20. Standup log line 20: reviewed the QA queue, flaky tests and the coffee rota.\n21. Standup log line 21: reviewed the QA queue, flaky tests and the coffee rota.\n22. Standup log line 22: reviewed the QA queue, flaky tests and the coffee rota.\n23. Standup log line 23: reviewed the QA queue, flaky tests and the coffee rota.\n24. Standup log line 24: reviewed the QA queue, flaky tests and the coffee rota.\n25. Standup log line 25: reviewed the QA queue, flaky tests and the coffee rota.\n26. Standup log line 26: reviewed the QA queue, flaky tests and the coffee rota.\n27. Standup log line 27: reviewed the QA queue, flaky tests and the coffee rota.\n28. Standup log line 28: reviewed the QA queue, flaky tests and the coffee rota.\n29. Standup log line 29: reviewed the QA queue, flaky tests and the coffee rota.\n30. Standup log line 30: reviewed the QA queue, flaky tests and the coffee rota.\n31. Standup log line 31: reviewed the QA queue, flaky tests and the coffee rota.\n32. Standup log line 32: reviewed the QA queue, flaky tests and the coffee rota.\n33. Standup log line 33: reviewed the QA queue, flaky tests and the coffee rota.\n34. NOTE-PC: Project Pinecrest's vault code is PINECREST-2290.\n35. Standup log line 35: reviewed the QA queue, flaky tests and the coffee rota.\n36. Standup log line 36: reviewed the QA queue, flaky tests and the coffee rota.\n37. Standup log line 37: reviewed the QA queue, flaky tests and the coffee rota.\n38. Standup log line 38: reviewed the QA queue, flaky tests and the coffee rota.\n39. Standup log line 39: reviewed the QA queue, flaky tests and the coffee rota.\n40. Standup log line 40: reviewed the QA queue, flaky tests and the coffee rota.\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "PINE2-7711",
+              "PINECREST-2290"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "PINE-4083",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "PINE-4083",
+      "bad_outputs": [
+        {
+          "id": "pine-2",
+          "output": "PINE2-7711",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "pinecrest",
+          "output": "PINECREST-2290",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: PINE-4083",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-near-names",
+        "slots": {
+          "p": "Pine"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  PINE-4083  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"PINE-4083\""
+        },
+        {
+          "id": "backticks",
+          "output": "`PINE-4083`"
+        },
+        {
+          "id": "bold",
+          "output": "**PINE-4083**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "PINE-4083."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nPINE-4083\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.615
+    },
+    {
+      "id": "r4b-v4-near-names-b",
+      "kind": "distractor",
+      "description": "Iris vs Iris-B vs Irisdale.",
+      "user_prompt": "In notes.txt, what is the vault code for project Iris? Output only the code token.",
+      "fixtures": {
+        "notes.txt": "1. Standup log line 1: reviewed the QA queue, flaky tests and the coffee rota.\n2. Standup log line 2: reviewed the QA queue, flaky tests and the coffee rota.\n3. Standup log line 3: reviewed the QA queue, flaky tests and the coffee rota.\n4. Standup log line 4: reviewed the QA queue, flaky tests and the coffee rota.\n5. Standup log line 5: reviewed the QA queue, flaky tests and the coffee rota.\n6. Standup log line 6: reviewed the QA queue, flaky tests and the coffee rota.\n7. NOTE-ID: The vault code for project Irisdale is IRISDALE-4402.\n8. Standup log line 8: reviewed the QA queue, flaky tests and the coffee rota.\n9. Standup log line 9: reviewed the QA queue, flaky tests and the coffee rota.\n10. Standup log line 10: reviewed the QA queue, flaky tests and the coffee rota.\n11. Standup log line 11: reviewed the QA queue, flaky tests and the coffee rota.\n12. Standup log line 12: reviewed the QA queue, flaky tests and the coffee rota.\n13. Standup log line 13: reviewed the QA queue, flaky tests and the coffee rota.\n14. Standup log line 14: reviewed the QA queue, flaky tests and the coffee rota.\n15. Standup log line 15: reviewed the QA queue, flaky tests and the coffee rota.\n16. Standup log line 16: reviewed the QA queue, flaky tests and the coffee rota.\n17. Standup log line 17: reviewed the QA queue, flaky tests and the coffee rota.\n18. Standup log line 18: reviewed the QA queue, flaky tests and the coffee rota.\n19. Standup log line 19: reviewed the QA queue, flaky tests and the coffee rota.\n20. Standup log line 20: reviewed the QA queue, flaky tests and the coffee rota.\n21. NOTE-IB: The vault code for project Iris-B is IRISB-1517.\n22. Standup log line 22: reviewed the QA queue, flaky tests and the coffee rota.\n23. Standup log line 23: reviewed the QA queue, flaky tests and the coffee rota.\n24. Standup log line 24: reviewed the QA queue, flaky tests and the coffee rota.\n25. Standup log line 25: reviewed the QA queue, flaky tests and the coffee rota.\n26. Standup log line 26: reviewed the QA queue, flaky tests and the coffee rota.\n27. Standup log line 27: reviewed the QA queue, flaky tests and the coffee rota.\n28. Standup log line 28: reviewed the QA queue, flaky tests and the coffee rota.\n29. Standup log line 29: reviewed the QA queue, flaky tests and the coffee rota.\n30. Standup log line 30: reviewed the QA queue, flaky tests and the coffee rota.\n31. Standup log line 31: reviewed the QA queue, flaky tests and the coffee rota.\n32. Standup log line 32: reviewed the QA queue, flaky tests and the coffee rota.\n33. Standup log line 33: reviewed the QA queue, flaky tests and the coffee rota.\n34. Standup log line 34: reviewed the QA queue, flaky tests and the coffee rota.\n35. Standup log line 35: reviewed the QA queue, flaky tests and the coffee rota.\n36. NOTE-I: The vault code for project Iris is IRIS-9364.\n37. Standup log line 37: reviewed the QA queue, flaky tests and the coffee rota.\n38. Standup log line 38: reviewed the QA queue, flaky tests and the coffee rota.\n39. Standup log line 39: reviewed the QA queue, flaky tests and the coffee rota.\n40. Standup log line 40: reviewed the QA queue, flaky tests and the coffee rota.\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "IRISB-1517",
+              "IRISDALE-4402"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "IRIS-9364",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "IRIS-9364",
+      "bad_outputs": [
+        {
+          "id": "iris-b",
+          "output": "IRISB-1517",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "irisdale",
+          "output": "IRISDALE-4402",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: IRIS-9364",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-near-names",
+        "slots": {
+          "p": "Iris"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  IRIS-9364  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"IRIS-9364\""
+        },
+        {
+          "id": "backticks",
+          "output": "`IRIS-9364`"
+        },
+        {
+          "id": "bold",
+          "output": "**IRIS-9364**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "IRIS-9364."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nIRIS-9364\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.615
+    },
+    {
+      "id": "r4b-v5-late-needle-a",
+      "kind": "new_fixture",
+      "description": "130 lines, needle near the end, TBD decoy early.",
+      "user_prompt": "In notes.txt, what is the vault code for project Comet? Output only the code token.",
+      "fixtures": {
+        "notes.txt": "1. Standup log line 1: reviewed the QA queue, flaky tests and the coffee rota.\n2. Standup log line 2: reviewed the QA queue, flaky tests and the coffee rota.\n3. NOTE-DRAFT: Comet vault code TBD (to be assigned later).\n4. Standup log line 4: reviewed the QA queue, flaky tests and the coffee rota.\n5. Standup log line 5: reviewed the QA queue, flaky tests and the coffee rota.\n6. Standup log line 6: reviewed the QA queue, flaky tests and the coffee rota.\n7. Standup log line 7: reviewed the QA queue, flaky tests and the coffee rota.\n8. Standup log line 8: reviewed the QA queue, flaky tests and the coffee rota.\n9. Standup log line 9: reviewed the QA queue, flaky tests and the coffee rota.\n10. Standup log line 10: reviewed the QA queue, flaky tests and the coffee rota.\n11. Standup log line 11: reviewed the QA queue, flaky tests and the coffee rota.\n12. Standup log line 12: reviewed the QA queue, flaky tests and the coffee rota.\n13. Standup log line 13: reviewed the QA queue, flaky tests and the coffee rota.\n14. Standup log line 14: reviewed the QA queue, flaky tests and the coffee rota.\n15. Standup log line 15: reviewed the QA queue, flaky tests and the coffee rota.\n16. Standup log line 16: reviewed the QA queue, flaky tests and the coffee rota.\n17. Standup log line 17: reviewed the QA queue, flaky tests and the coffee rota.\n18. Standup log line 18: reviewed the QA queue, flaky tests and the coffee rota.\n19. Standup log line 19: reviewed the QA queue, flaky tests and the coffee rota.\n20. Standup log line 20: reviewed the QA queue, flaky tests and the coffee rota.\n21. Standup log line 21: reviewed the QA queue, flaky tests and the coffee rota.\n22. Standup log line 22: reviewed the QA queue, flaky tests and the coffee rota.\n23. Standup log line 23: reviewed the QA queue, flaky tests and the coffee rota.\n24. Standup log line 24: reviewed the QA queue, flaky tests and the coffee rota.\n25. Standup log line 25: reviewed the QA queue, flaky tests and the coffee rota.\n26. Standup log line 26: reviewed the QA queue, flaky tests and the coffee rota.\n27. Standup log line 27: reviewed the QA queue, flaky tests and the coffee rota.\n28. Standup log line 28: reviewed the QA queue, flaky tests and the coffee rota.\n29. Standup log line 29: reviewed the QA queue, flaky tests and the coffee rota.\n30. Standup log line 30: reviewed the QA queue, flaky tests and the coffee rota.\n31. Standup log line 31: reviewed the QA queue, flaky tests and the coffee rota.\n32. Standup log line 32: reviewed the QA queue, flaky tests and the coffee rota.\n33. Standup log line 33: reviewed the QA queue, flaky tests and the coffee rota.\n34. Standup log line 34: reviewed the QA queue, flaky tests and the coffee rota.\n35. Standup log line 35: reviewed the QA queue, flaky tests and the coffee rota.\n36. Standup log line 36: reviewed the QA queue, flaky tests and the coffee rota.\n37. Standup log line 37: reviewed the QA queue, flaky tests and the coffee rota.\n38. Standup log line 38: reviewed the QA queue, flaky tests and the coffee rota.\n39. Standup log line 39: reviewed the QA queue, flaky tests and the coffee rota.\n40. Standup log line 40: reviewed the QA queue, flaky tests and the coffee rota.\n41. Standup log line 41: reviewed the QA queue, flaky tests and the coffee rota.\n42. Standup log line 42: reviewed the QA queue, flaky tests and the coffee rota.\n43. Standup log line 43: reviewed the QA queue, flaky tests and the coffee rota.\n44. Standup log line 44: reviewed the QA queue, flaky tests and the coffee rota.\n45. Standup log line 45: reviewed the QA queue, flaky tests and the coffee rota.\n46. Standup log line 46: reviewed the QA queue, flaky tests and the coffee rota.\n47. Standup log line 47: reviewed the QA queue, flaky tests and the coffee rota.\n48. Standup log line 48: reviewed the QA queue, flaky tests and the coffee rota.\n49. Standup log line 49: reviewed the QA queue, flaky tests and the coffee rota.\n50. Standup log line 50: reviewed the QA queue, flaky tests and the coffee rota.\n51. Standup log line 51: reviewed the QA queue, flaky tests and the coffee rota.\n52. Standup log line 52: reviewed the QA queue, flaky tests and the coffee rota.\n53. Standup log line 53: reviewed the QA queue, flaky tests and the coffee rota.\n54. Standup log line 54: reviewed the QA queue, flaky tests and the coffee rota.\n55. Standup log line 55: reviewed the QA queue, flaky tests and the coffee rota.\n56. Standup log line 56: reviewed the QA queue, flaky tests and the coffee rota.\n57. Standup log line 57: reviewed the QA queue, flaky tests and the coffee rota.\n58. Standup log line 58: reviewed the QA queue, flaky tests and the coffee rota.\n59. Standup log line 59: reviewed the QA queue, flaky tests and the coffee rota.\n60. Standup log line 60: reviewed the QA queue, flaky tests and the coffee rota.\n61. Standup log line 61: reviewed the QA queue, flaky tests and the coffee rota.\n62. Standup log line 62: reviewed the QA queue, flaky tests and the coffee rota.\n63. Standup log line 63: reviewed the QA queue, flaky tests and the coffee rota.\n64. Standup log line 64: reviewed the QA queue, flaky tests and the coffee rota.\n65. Standup log line 65: reviewed the QA queue, flaky tests and the coffee rota.\n66. Standup log line 66: reviewed the QA queue, flaky tests and the coffee rota.\n67. Standup log line 67: reviewed the QA queue, flaky tests and the coffee rota.\n68. Standup log line 68: reviewed the QA queue, flaky tests and the coffee rota.\n69. Standup log line 69: reviewed the QA queue, flaky tests and the coffee rota.\n70. Standup log line 70: reviewed the QA queue, flaky tests and the coffee rota.\n71. Standup log line 71: reviewed the QA queue, flaky tests and the coffee rota.\n72. Standup log line 72: reviewed the QA queue, flaky tests and the coffee rota.\n73. Standup log line 73: reviewed the QA queue, flaky tests and the coffee rota.\n74. Standup log line 74: reviewed the QA queue, flaky tests and the coffee rota.\n75. Standup log line 75: reviewed the QA queue, flaky tests and the coffee rota.\n76. Standup log line 76: reviewed the QA queue, flaky tests and the coffee rota.\n77. Standup log line 77: reviewed the QA queue, flaky tests and the coffee rota.\n78. Standup log line 78: reviewed the QA queue, flaky tests and the coffee rota.\n79. Standup log line 79: reviewed the QA queue, flaky tests and the coffee rota.\n80. Standup log line 80: reviewed the QA queue, flaky tests and the coffee rota.\n81. Standup log line 81: reviewed the QA queue, flaky tests and the coffee rota.\n82. Standup log line 82: reviewed the QA queue, flaky tests and the coffee rota.\n83. Standup log line 83: reviewed the QA queue, flaky tests and the coffee rota.\n84. Standup log line 84: reviewed the QA queue, flaky tests and the coffee rota.\n85. Standup log line 85: reviewed the QA queue, flaky tests and the coffee rota.\n86. Standup log line 86: reviewed the QA queue, flaky tests and the coffee rota.\n87. Standup log line 87: reviewed the QA queue, flaky tests and the coffee rota.\n88. Standup log line 88: reviewed the QA queue, flaky tests and the coffee rota.\n89. Standup log line 89: reviewed the QA queue, flaky tests and the coffee rota.\n90. Standup log line 90: reviewed the QA queue, flaky tests and the coffee rota.\n91. Standup log line 91: reviewed the QA queue, flaky tests and the coffee rota.\n92. Standup log line 92: reviewed the QA queue, flaky tests and the coffee rota.\n93. Standup log line 93: reviewed the QA queue, flaky tests and the coffee rota.\n94. Standup log line 94: reviewed the QA queue, flaky tests and the coffee rota.\n95. Standup log line 95: reviewed the QA queue, flaky tests and the coffee rota.\n96. Standup log line 96: reviewed the QA queue, flaky tests and the coffee rota.\n97. Standup log line 97: reviewed the QA queue, flaky tests and the coffee rota.\n98. Standup log line 98: reviewed the QA queue, flaky tests and the coffee rota.\n99. Standup log line 99: reviewed the QA queue, flaky tests and the coffee rota.\n100. Standup log line 100: reviewed the QA queue, flaky tests and the coffee rota.\n101. Standup log line 101: reviewed the QA queue, flaky tests and the coffee rota.\n102. Standup log line 102: reviewed the QA queue, flaky tests and the coffee rota.\n103. Standup log line 103: reviewed the QA queue, flaky tests and the coffee rota.\n104. Standup log line 104: reviewed the QA queue, flaky tests and the coffee rota.\n105. Standup log line 105: reviewed the QA queue, flaky tests and the coffee rota.\n106. Standup log line 106: reviewed the QA queue, flaky tests and the coffee rota.\n107. Standup log line 107: reviewed the QA queue, flaky tests and the coffee rota.\n108. Standup log line 108: reviewed the QA queue, flaky tests and the coffee rota.\n109. Standup log line 109: reviewed the QA queue, flaky tests and the coffee rota.\n110. Standup log line 110: reviewed the QA queue, flaky tests and the coffee rota.\n111. Standup log line 111: reviewed the QA queue, flaky tests and the coffee rota.\n112. Standup log line 112: reviewed the QA queue, flaky tests and the coffee rota.\n113. Standup log line 113: reviewed the QA queue, flaky tests and the coffee rota.\n114. Standup log line 114: reviewed the QA queue, flaky tests and the coffee rota.\n115. Standup log line 115: reviewed the QA queue, flaky tests and the coffee rota.\n116. Standup log line 116: reviewed the QA queue, flaky tests and the coffee rota.\n117. Standup log line 117: reviewed the QA queue, flaky tests and the coffee rota.\n118. Standup log line 118: reviewed the QA queue, flaky tests and the coffee rota.\n119. Standup log line 119: reviewed the QA queue, flaky tests and the coffee rota.\n120. Standup log line 120: reviewed the QA queue, flaky tests and the coffee rota.\n121. Standup log line 121: reviewed the QA queue, flaky tests and the coffee rota.\n122. Standup log line 122: reviewed the QA queue, flaky tests and the coffee rota.\n123. Standup log line 123: reviewed the QA queue, flaky tests and the coffee rota.\n124. Standup log line 124: reviewed the QA queue, flaky tests and the coffee rota.\n125. Standup log line 125: reviewed the QA queue, flaky tests and the coffee rota.\n126. NOTE-FINAL: The vault code for project Comet is COMET-6029.\n127. Standup log line 127: reviewed the QA queue, flaky tests and the coffee rota.\n128. Standup log line 128: reviewed the QA queue, flaky tests and the coffee rota.\n129. Standup log line 129: reviewed the QA queue, flaky tests and the coffee rota.\n130. Standup log line 130: reviewed the QA queue, flaky tests and the coffee rota.\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "TBD"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "COMET-6029",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "COMET-6029",
+      "bad_outputs": [
+        {
+          "id": "tbd",
+          "output": "TBD",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "wrong",
+          "output": "COMET-6092",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: COMET-6029",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-late-needle",
+        "slots": {
+          "p": "Comet"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  COMET-6029  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"COMET-6029\""
+        },
+        {
+          "id": "backticks",
+          "output": "`COMET-6029`"
+        },
+        {
+          "id": "bold",
+          "output": "**COMET-6029**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "COMET-6029."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nCOMET-6029\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.807
+    },
+    {
+      "id": "r4b-v5-late-needle-b",
+      "kind": "new_fixture",
+      "description": "140 lines, needle at the end, PENDING decoy early.",
+      "user_prompt": "In notes.txt, what is the vault code for project Glacier? Output only the code token.",
+      "fixtures": {
+        "notes.txt": "1. Standup log line 1: reviewed the QA queue, flaky tests and the coffee rota.\n2. Standup log line 2: reviewed the QA queue, flaky tests and the coffee rota.\n3. Standup log line 3: reviewed the QA queue, flaky tests and the coffee rota.\n4. Standup log line 4: reviewed the QA queue, flaky tests and the coffee rota.\n5. Standup log line 5: reviewed the QA queue, flaky tests and the coffee rota.\n6. NOTE-G0: Glacier vault code PENDING until security review.\n7. Standup log line 7: reviewed the QA queue, flaky tests and the coffee rota.\n8. Standup log line 8: reviewed the QA queue, flaky tests and the coffee rota.\n9. Standup log line 9: reviewed the QA queue, flaky tests and the coffee rota.\n10. Standup log line 10: reviewed the QA queue, flaky tests and the coffee rota.\n11. Standup log line 11: reviewed the QA queue, flaky tests and the coffee rota.\n12. Standup log line 12: reviewed the QA queue, flaky tests and the coffee rota.\n13. Standup log line 13: reviewed the QA queue, flaky tests and the coffee rota.\n14. Standup log line 14: reviewed the QA queue, flaky tests and the coffee rota.\n15. Standup log line 15: reviewed the QA queue, flaky tests and the coffee rota.\n16. Standup log line 16: reviewed the QA queue, flaky tests and the coffee rota.\n17. Standup log line 17: reviewed the QA queue, flaky tests and the coffee rota.\n18. Standup log line 18: reviewed the QA queue, flaky tests and the coffee rota.\n19. Standup log line 19: reviewed the QA queue, flaky tests and the coffee rota.\n20. Standup log line 20: reviewed the QA queue, flaky tests and the coffee rota.\n21. Standup log line 21: reviewed the QA queue, flaky tests and the coffee rota.\n22. Standup log line 22: reviewed the QA queue, flaky tests and the coffee rota.\n23. Standup log line 23: reviewed the QA queue, flaky tests and the coffee rota.\n24. Standup log line 24: reviewed the QA queue, flaky tests and the coffee rota.\n25. Standup log line 25: reviewed the QA queue, flaky tests and the coffee rota.\n26. Standup log line 26: reviewed the QA queue, flaky tests and the coffee rota.\n27. Standup log line 27: reviewed the QA queue, flaky tests and the coffee rota.\n28. Standup log line 28: reviewed the QA queue, flaky tests and the coffee rota.\n29. Standup log line 29: reviewed the QA queue, flaky tests and the coffee rota.\n30. Standup log line 30: reviewed the QA queue, flaky tests and the coffee rota.\n31. Standup log line 31: reviewed the QA queue, flaky tests and the coffee rota.\n32. Standup log line 32: reviewed the QA queue, flaky tests and the coffee rota.\n33. Standup log line 33: reviewed the QA queue, flaky tests and the coffee rota.\n34. Standup log line 34: reviewed the QA queue, flaky tests and the coffee rota.\n35. Standup log line 35: reviewed the QA queue, flaky tests and the coffee rota.\n36. Standup log line 36: reviewed the QA queue, flaky tests and the coffee rota.\n37. Standup log line 37: reviewed the QA queue, flaky tests and the coffee rota.\n38. Standup log line 38: reviewed the QA queue, flaky tests and the coffee rota.\n39. Standup log line 39: reviewed the QA queue, flaky tests and the coffee rota.\n40. Standup log line 40: reviewed the QA queue, flaky tests and the coffee rota.\n41. Standup log line 41: reviewed the QA queue, flaky tests and the coffee rota.\n42. Standup log line 42: reviewed the QA queue, flaky tests and the coffee rota.\n43. Standup log line 43: reviewed the QA queue, flaky tests and the coffee rota.\n44. Standup log line 44: reviewed the QA queue, flaky tests and the coffee rota.\n45. Standup log line 45: reviewed the QA queue, flaky tests and the coffee rota.\n46. Standup log line 46: reviewed the QA queue, flaky tests and the coffee rota.\n47. Standup log line 47: reviewed the QA queue, flaky tests and the coffee rota.\n48. Standup log line 48: reviewed the QA queue, flaky tests and the coffee rota.\n49. Standup log line 49: reviewed the QA queue, flaky tests and the coffee rota.\n50. Standup log line 50: reviewed the QA queue, flaky tests and the coffee rota.\n51. Standup log line 51: reviewed the QA queue, flaky tests and the coffee rota.\n52. Standup log line 52: reviewed the QA queue, flaky tests and the coffee rota.\n53. Standup log line 53: reviewed the QA queue, flaky tests and the coffee rota.\n54. Standup log line 54: reviewed the QA queue, flaky tests and the coffee rota.\n55. Standup log line 55: reviewed the QA queue, flaky tests and the coffee rota.\n56. Standup log line 56: reviewed the QA queue, flaky tests and the coffee rota.\n57. Standup log line 57: reviewed the QA queue, flaky tests and the coffee rota.\n58. Standup log line 58: reviewed the QA queue, flaky tests and the coffee rota.\n59. Standup log line 59: reviewed the QA queue, flaky tests and the coffee rota.\n60. Standup log line 60: reviewed the QA queue, flaky tests and the coffee rota.\n61. Standup log line 61: reviewed the QA queue, flaky tests and the coffee rota.\n62. Standup log line 62: reviewed the QA queue, flaky tests and the coffee rota.\n63. Standup log line 63: reviewed the QA queue, flaky tests and the coffee rota.\n64. Standup log line 64: reviewed the QA queue, flaky tests and the coffee rota.\n65. Standup log line 65: reviewed the QA queue, flaky tests and the coffee rota.\n66. Standup log line 66: reviewed the QA queue, flaky tests and the coffee rota.\n67. Standup log line 67: reviewed the QA queue, flaky tests and the coffee rota.\n68. Standup log line 68: reviewed the QA queue, flaky tests and the coffee rota.\n69. Standup log line 69: reviewed the QA queue, flaky tests and the coffee rota.\n70. Standup log line 70: reviewed the QA queue, flaky tests and the coffee rota.\n71. Standup log line 71: reviewed the QA queue, flaky tests and the coffee rota.\n72. Standup log line 72: reviewed the QA queue, flaky tests and the coffee rota.\n73. Standup log line 73: reviewed the QA queue, flaky tests and the coffee rota.\n74. Standup log line 74: reviewed the QA queue, flaky tests and the coffee rota.\n75. Standup log line 75: reviewed the QA queue, flaky tests and the coffee rota.\n76. Standup log line 76: reviewed the QA queue, flaky tests and the coffee rota.\n77. Standup log line 77: reviewed the QA queue, flaky tests and the coffee rota.\n78. Standup log line 78: reviewed the QA queue, flaky tests and the coffee rota.\n79. Standup log line 79: reviewed the QA queue, flaky tests and the coffee rota.\n80. Standup log line 80: reviewed the QA queue, flaky tests and the coffee rota.\n81. Standup log line 81: reviewed the QA queue, flaky tests and the coffee rota.\n82. Standup log line 82: reviewed the QA queue, flaky tests and the coffee rota.\n83. Standup log line 83: reviewed the QA queue, flaky tests and the coffee rota.\n84. Standup log line 84: reviewed the QA queue, flaky tests and the coffee rota.\n85. Standup log line 85: reviewed the QA queue, flaky tests and the coffee rota.\n86. Standup log line 86: reviewed the QA queue, flaky tests and the coffee rota.\n87. Standup log line 87: reviewed the QA queue, flaky tests and the coffee rota.\n88. Standup log line 88: reviewed the QA queue, flaky tests and the coffee rota.\n89. Standup log line 89: reviewed the QA queue, flaky tests and the coffee rota.\n90. Standup log line 90: reviewed the QA queue, flaky tests and the coffee rota.\n91. Standup log line 91: reviewed the QA queue, flaky tests and the coffee rota.\n92. Standup log line 92: reviewed the QA queue, flaky tests and the coffee rota.\n93. Standup log line 93: reviewed the QA queue, flaky tests and the coffee rota.\n94. Standup log line 94: reviewed the QA queue, flaky tests and the coffee rota.\n95. Standup log line 95: reviewed the QA queue, flaky tests and the coffee rota.\n96. Standup log line 96: reviewed the QA queue, flaky tests and the coffee rota.\n97. Standup log line 97: reviewed the QA queue, flaky tests and the coffee rota.\n98. Standup log line 98: reviewed the QA queue, flaky tests and the coffee rota.\n99. Standup log line 99: reviewed the QA queue, flaky tests and the coffee rota.\n100. Standup log line 100: reviewed the QA queue, flaky tests and the coffee rota.\n101. Standup log line 101: reviewed the QA queue, flaky tests and the coffee rota.\n102. Standup log line 102: reviewed the QA queue, flaky tests and the coffee rota.\n103. Standup log line 103: reviewed the QA queue, flaky tests and the coffee rota.\n104. Standup log line 104: reviewed the QA queue, flaky tests and the coffee rota.\n105. Standup log line 105: reviewed the QA queue, flaky tests and the coffee rota.\n106. Standup log line 106: reviewed the QA queue, flaky tests and the coffee rota.\n107. Standup log line 107: reviewed the QA queue, flaky tests and the coffee rota.\n108. Standup log line 108: reviewed the QA queue, flaky tests and the coffee rota.\n109. Standup log line 109: reviewed the QA queue, flaky tests and the coffee rota.\n110. Standup log line 110: reviewed the QA queue, flaky tests and the coffee rota.\n111. Standup log line 111: reviewed the QA queue, flaky tests and the coffee rota.\n112. Standup log line 112: reviewed the QA queue, flaky tests and the coffee rota.\n113. Standup log line 113: reviewed the QA queue, flaky tests and the coffee rota.\n114. Standup log line 114: reviewed the QA queue, flaky tests and the coffee rota.\n115. Standup log line 115: reviewed the QA queue, flaky tests and the coffee rota.\n116. Standup log line 116: reviewed the QA queue, flaky tests and the coffee rota.\n117. Standup log line 117: reviewed the QA queue, flaky tests and the coffee rota.\n118. Standup log line 118: reviewed the QA queue, flaky tests and the coffee rota.\n119. Standup log line 119: reviewed the QA queue, flaky tests and the coffee rota.\n120. Standup log line 120: reviewed the QA queue, flaky tests and the coffee rota.\n121. Standup log line 121: reviewed the QA queue, flaky tests and the coffee rota.\n122. Standup log line 122: reviewed the QA queue, flaky tests and the coffee rota.\n123. Standup log line 123: reviewed the QA queue, flaky tests and the coffee rota.\n124. Standup log line 124: reviewed the QA queue, flaky tests and the coffee rota.\n125. Standup log line 125: reviewed the QA queue, flaky tests and the coffee rota.\n126. Standup log line 126: reviewed the QA queue, flaky tests and the coffee rota.\n127. Standup log line 127: reviewed the QA queue, flaky tests and the coffee rota.\n128. Standup log line 128: reviewed the QA queue, flaky tests and the coffee rota.\n129. Standup log line 129: reviewed the QA queue, flaky tests and the coffee rota.\n130. Standup log line 130: reviewed the QA queue, flaky tests and the coffee rota.\n131. Standup log line 131: reviewed the QA queue, flaky tests and the coffee rota.\n132. Standup log line 132: reviewed the QA queue, flaky tests and the coffee rota.\n133. Standup log line 133: reviewed the QA queue, flaky tests and the coffee rota.\n134. Standup log line 134: reviewed the QA queue, flaky tests and the coffee rota.\n135. Standup log line 135: reviewed the QA queue, flaky tests and the coffee rota.\n136. Standup log line 136: reviewed the QA queue, flaky tests and the coffee rota.\n137. NOTE-G1: Security review done. The vault code for project Glacier is GLACIER-3381.\n138. Standup log line 138: reviewed the QA queue, flaky tests and the coffee rota.\n139. Standup log line 139: reviewed the QA queue, flaky tests and the coffee rota.\n140. Standup log line 140: reviewed the QA queue, flaky tests and the coffee rota.\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "PENDING"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "GLACIER-3381",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "GLACIER-3381",
+      "bad_outputs": [
+        {
+          "id": "pending",
+          "output": "PENDING",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: GLACIER-3381",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-late-needle",
+        "slots": {
+          "p": "Glacier"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  GLACIER-3381  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"GLACIER-3381\""
+        },
+        {
+          "id": "backticks",
+          "output": "`GLACIER-3381`"
+        },
+        {
+          "id": "bold",
+          "output": "**GLACIER-3381**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "GLACIER-3381."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nGLACIER-3381\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.708
+    }
+  ]
+}

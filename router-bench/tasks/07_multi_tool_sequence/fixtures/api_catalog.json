@@ -1,0 +1,33 @@
+{
+  "tools": [
+    {
+      "name": "lookup_user",
+      "args": {
+        "email": "string"
+      },
+      "returns": "user_id"
+    },
+    {
+      "name": "list_orders",
+      "args": {
+        "user_id": "string"
+      },
+      "returns": "order_ids"
+    },
+    {
+      "name": "get_order_total",
+      "args": {
+        "order_id": "string"
+      },
+      "returns": "total"
+    },
+    {
+      "name": "send_email",
+      "args": {
+        "to": "string",
+        "body": "string"
+      },
+      "returns": "ok"
+    }
+  ]
+}

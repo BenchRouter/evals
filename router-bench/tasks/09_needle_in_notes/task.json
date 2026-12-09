@@ -1,0 +1,20 @@
+{
+  "id": "needle_in_notes",
+  "complexity_level": 9,
+  "complexity_tier": "T3",
+  "complexity_tier_name": "Robust",
+  "title": "Needle in notes",
+  "route_id": "benchrouter-task-complexity-benchmark/needle-in-notes",
+  "model": "x-ai/grok-4.6",
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "fixture_files": [
+    "notes.txt"
+  ],
+  "system_prompt": "Find specific facts in notes. Reply with ONLY the requested code token. No quotes or explanation.",
+  "user_prompt": "In notes.txt, what is the vault code for project Orchid? Output only the code token.",
+  "expected": {
+    "code": "ORCHID-9182"
+  },
+  "variants_file": "variants.json"
+}

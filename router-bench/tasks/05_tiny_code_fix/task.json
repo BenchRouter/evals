@@ -1,0 +1,21 @@
+{
+  "id": "tiny_code_fix",
+  "complexity_level": 5,
+  "complexity_tier": "T2",
+  "complexity_tier_name": "Structured",
+  "title": "Tiny code fix",
+  "route_id": "benchrouter-task-complexity-benchmark/tiny-code-fix",
+  "model": "x-ai/grok-4.6",
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "fixture_files": [
+    "clamp_mod.py",
+    "test_clamp.py"
+  ],
+  "system_prompt": "You fix small Python bugs. Output ONLY the full corrected Python file contents. No markdown fences, no explanation.",
+  "user_prompt": "Fix the bug in fixtures/clamp_mod.py so tests in test_clamp.py would pass. Output the complete corrected clamp_mod.py source only.",
+  "expected": {
+    "high_branch_returns": "hi"
+  },
+  "variants_file": "variants.json"
+}

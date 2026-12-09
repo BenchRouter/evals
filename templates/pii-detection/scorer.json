@@ -1,0 +1,33 @@
+{
+  "builtin": "field_match@1",
+  "params": {
+    "fields": [
+      {
+        "path": [
+          "email"
+        ]
+      },
+      {
+        "path": [
+          "phone"
+        ]
+      },
+      {
+        "path": [
+          "card"
+        ]
+      },
+      {
+        "path": [
+          "gov_id"
+        ]
+      },
+      {
+        "path": [
+          "address"
+        ]
+      }
+    ],
+    "expected": "reference"
+  }
+}

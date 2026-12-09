@@ -1,0 +1,855 @@
+{
+  "task_id": "tiny_code_fix",
+  "route_id": "benchrouter-task-complexity-benchmark/tiny-code-fix",
+  "purpose": "R4b data-only holdout: each prompt is one of the route's eval instructions word for word, with new slot values and new attached files. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4b-v1-baseline-a",
+      "kind": "baseline",
+      "description": "Height multiplied by 2 instead of squared; visible tests included.",
+      "user_prompt": "Fix the bug in fixtures/bmi.py so tests in test_bmi.py would pass. Output the complete corrected bmi.py source only.",
+      "fixtures": {
+        "bmi.py": "def bmi(weight_kg, height_m):\n    \"\"\"Body-mass index: weight in kg divided by height in metres squared.\"\"\"\n    return weight_kg / height_m * 2\n",
+        "test_bmi.py": "from bmi import bmi\n\ndef test_two_metres():\n    assert bmi(80, 2) == 20\n\ndef test_short():\n    assert abs(bmi(45, 1.5) - 20) < 1e-9\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def bmi\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "height_m\\s*\\*\\s*2\\b",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "bmi.py",
+        "test_source": "from bmi import bmi\n\ndef test_two_metres():\n    assert bmi(80, 2) == 20\n\ndef test_short():\n    assert abs(bmi(45, 1.5) - 20) < 1e-9\n\n\ndef test_more():\n    assert abs(bmi(90, 3) - 10) < 1e-9\n"
+      },
+      "reference_output": "def bmi(weight_kg, height_m):\n    \"\"\"Body-mass index: weight in kg divided by height in metres squared.\"\"\"\n    return weight_kg / height_m ** 2\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def bmi(weight_kg, height_m):\n    \"\"\"Body-mass index: weight in kg divided by height in metres squared.\"\"\"\n    return weight_kg / height_m * 2\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def bmi(weight_kg, height_m):\n    \"\"\"Body-mass index: weight in kg divided by height in metres squared.\"\"\"\n    return weight_kg / (height_m + height_m)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef bmi(weight_kg, height_m):\n    \"\"\"Body-mass index: weight in kg divided by height in metres squared.\"\"\"\n    return weight_kg / height_m ** 2\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef bmi(weight_kg, height_m):\n    \"\"\"Body-mass index: weight in kg divided by height in metres squared.\"\"\"\n    return weight_kg / height_m ** 2\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {
+          "mod": "bmi.py",
+          "test": "test_bmi.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def bmi(weight_kg, height_m):\n    \"\"\"Body-mass index: weight in kg divided by height in metres squared.\"\"\"\n    return weight_kg / height_m ** 2\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef bmi(weight_kg, height_m):\n    \"\"\"Body-mass index: weight in kg divided by height in metres squared.\"\"\"\n    return weight_kg / height_m ** 2\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.377
+    },
+    {
+      "id": "r4b-v1-baseline-b",
+      "kind": "baseline",
+      "description": "Even-length median returns one middle value; visible tests included.",
+      "user_prompt": "Fix the bug in fixtures/median.py so tests in test_median.py would pass. Output the complete corrected median.py source only.",
+      "fixtures": {
+        "median.py": "def median(xs):\n    \"\"\"Median of a non-empty list (mean of the two middle values when the length is even).\"\"\"\n    s = sorted(xs)\n    n = len(s)\n    return s[n // 2]\n",
+        "test_median.py": "from median import median\n\ndef test_odd():\n    assert median([3, 1, 2]) == 2\n\ndef test_even():\n    assert median([4, 1, 3, 2]) == 2.5\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def median\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "n\\s*=\\s*len\\(s\\)\\s*\\n\\s*return\\s+s\\[n\\s*//\\s*2\\]",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "median.py",
+        "test_source": "from median import median\n\ndef test_odd():\n    assert median([3, 1, 2]) == 2\n\ndef test_even():\n    assert median([4, 1, 3, 2]) == 2.5\n\n\ndef test_more():\n    assert median([5]) == 5\n    assert median([10, 20]) == 15\n"
+      },
+      "reference_output": "def median(xs):\n    \"\"\"Median of a non-empty list (mean of the two middle values when the length is even).\"\"\"\n    s = sorted(xs)\n    n = len(s)\n    if n % 2:\n        return s[n // 2]\n    return (s[n // 2 - 1] + s[n // 2]) / 2\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def median(xs):\n    \"\"\"Median of a non-empty list (mean of the two middle values when the length is even).\"\"\"\n    s = sorted(xs)\n    n = len(s)\n    return s[n // 2]\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def median(xs):\n    \"\"\"Median of a non-empty list (mean of the two middle values when the length is even).\"\"\"\n    s = sorted(xs)\n    n = len(s)\n    if n % 2:\n        return s[n // 2]\n    return (s[n // 2] + s[n // 2 + 1]) / 2\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef median(xs):\n    \"\"\"Median of a non-empty list (mean of the two middle values when the length is even).\"\"\"\n    s = sorted(xs)\n    n = len(s)\n    if n % 2:\n        return s[n // 2]\n    return (s[n // 2 - 1] + s[n // 2]) / 2\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef median(xs):\n    \"\"\"Median of a non-empty list (mean of the two middle values when the length is even).\"\"\"\n    s = sorted(xs)\n    n = len(s)\n    if n % 2:\n        return s[n // 2]\n    return (s[n // 2 - 1] + s[n // 2]) / 2\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {
+          "mod": "median.py",
+          "test": "test_median.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def median(xs):\n    \"\"\"Median of a non-empty list (mean of the two middle values when the length is even).\"\"\"\n    s = sorted(xs)\n    n = len(s)\n    if n % 2:\n        return s[n // 2]\n    return (s[n // 2 - 1] + s[n // 2]) / 2\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef median(xs):\n    \"\"\"Median of a non-empty list (mean of the two middle values when the length is even).\"\"\"\n    s = sorted(xs)\n    n = len(s)\n    if n % 2:\n        return s[n // 2]\n    return (s[n // 2 - 1] + s[n // 2]) / 2\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.41
+    },
+    {
+      "id": "r4b-v2-paraphrase-a",
+      "kind": "paraphrase",
+      "description": "Range stops one early.",
+      "user_prompt": "countdown.py has a bug that makes test_countdown.py fail. Return the entire repaired countdown.py (code only).",
+      "fixtures": {
+        "countdown.py": "def countdown(n):\n    \"\"\"List from n down to 1 (empty when n is 0).\"\"\"\n    return list(range(n, 1, -1))\n",
+        "test_countdown.py": "from countdown import countdown\n\ndef test_three():\n    assert countdown(3) == [3, 2, 1]\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def countdown\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "range\\(n,\\s*1,\\s*-1\\)",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "countdown.py",
+        "test_source": "from countdown import countdown\n\ndef test_three():\n    assert countdown(3) == [3, 2, 1]\n\n\ndef test_more():\n    assert countdown(1) == [1]\n    assert countdown(0) == []\n"
+      },
+      "reference_output": "def countdown(n):\n    \"\"\"List from n down to 1 (empty when n is 0).\"\"\"\n    return list(range(n, 0, -1))\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def countdown(n):\n    \"\"\"List from n down to 1 (empty when n is 0).\"\"\"\n    return list(range(n, 1, -1))\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def countdown(n):\n    \"\"\"List from n down to 1 (empty when n is 0).\"\"\"\n    return list(range(n, -1, -1))\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef countdown(n):\n    \"\"\"List from n down to 1 (empty when n is 0).\"\"\"\n    return list(range(n, 0, -1))\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef countdown(n):\n    \"\"\"List from n down to 1 (empty when n is 0).\"\"\"\n    return list(range(n, 0, -1))\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {
+          "mod": "countdown.py",
+          "test": "test_countdown.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def countdown(n):\n    \"\"\"List from n down to 1 (empty when n is 0).\"\"\"\n    return list(range(n, 0, -1))\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef countdown(n):\n    \"\"\"List from n down to 1 (empty when n is 0).\"\"\"\n    return list(range(n, 0, -1))\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.5
+    },
+    {
+      "id": "r4b-v2-paraphrase-b",
+      "kind": "paraphrase",
+      "description": "Splits on single spaces and does not uppercase.",
+      "user_prompt": "initials.py has a bug that makes test_initials.py fail. Return the entire repaired initials.py (code only).",
+      "fixtures": {
+        "initials.py": "def initials(name):\n    \"\"\"Uppercase first letter of each word, e.g. 'grace  hopper' -> 'GH'.\"\"\"\n    return \"\".join(w[0] for w in name.split(\" \"))\n",
+        "test_initials.py": "from initials import initials\n\ndef test_simple():\n    assert initials('Ada Lovelace') == 'AL'\n\ndef test_spaces():\n    assert initials('grace  hopper') == 'GH'\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def initials\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "split\\(\" \"\\)",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "initials.py",
+        "test_source": "from initials import initials\n\ndef test_simple():\n    assert initials('Ada Lovelace') == 'AL'\n\ndef test_spaces():\n    assert initials('grace  hopper') == 'GH'\n\n\ndef test_more():\n    assert initials('alan mathison turing') == 'AMT'\n"
+      },
+      "reference_output": "def initials(name):\n    \"\"\"Uppercase first letter of each word, e.g. 'grace  hopper' -> 'GH'.\"\"\"\n    return \"\".join(w[0].upper() for w in name.split())\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def initials(name):\n    \"\"\"Uppercase first letter of each word, e.g. 'grace  hopper' -> 'GH'.\"\"\"\n    return \"\".join(w[0] for w in name.split(\" \"))\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def initials(name):\n    \"\"\"Uppercase first letter of each word, e.g. 'grace  hopper' -> 'GH'.\"\"\"\n    return \"\".join(w[0] for w in name.split())\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef initials(name):\n    \"\"\"Uppercase first letter of each word, e.g. 'grace  hopper' -> 'GH'.\"\"\"\n    return \"\".join(w[0].upper() for w in name.split())\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef initials(name):\n    \"\"\"Uppercase first letter of each word, e.g. 'grace  hopper' -> 'GH'.\"\"\"\n    return \"\".join(w[0].upper() for w in name.split())\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {
+          "mod": "initials.py",
+          "test": "test_initials.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def initials(name):\n    \"\"\"Uppercase first letter of each word, e.g. 'grace  hopper' -> 'GH'.\"\"\"\n    return \"\".join(w[0].upper() for w in name.split())\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef initials(name):\n    \"\"\"Uppercase first letter of each word, e.g. 'grace  hopper' -> 'GH'.\"\"\"\n    return \"\".join(w[0].upper() for w in name.split())\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.339
+    },
+    {
+      "id": "r4b-v3-leap-year-a",
+      "kind": "new_fixture",
+      "description": "Length boundary off by one.",
+      "user_prompt": "Fix the bug in fixtures/password.py so it matches its docstring. Output the complete corrected password.py source only.",
+      "fixtures": {
+        "password.py": "def is_strong(pw):\n    \"\"\"True when pw has at least 8 characters and contains a digit.\"\"\"\n    return len(pw) > 8 and any(c.isdigit() for c in pw)\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def is_strong\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "len\\(pw\\)\\s*>\\s*8",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "password.py",
+        "test_source": "from password import is_strong\n\ndef test_eight():\n    assert is_strong('abcdefg1')\n\ndef test_no_digit():\n    assert not is_strong('abcdefgh')\n\ndef test_short():\n    assert not is_strong('a1')\n"
+      },
+      "reference_output": "def is_strong(pw):\n    \"\"\"True when pw has at least 8 characters and contains a digit.\"\"\"\n    return len(pw) >= 8 and any(c.isdigit() for c in pw)\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def is_strong(pw):\n    \"\"\"True when pw has at least 8 characters and contains a digit.\"\"\"\n    return len(pw) > 8 and any(c.isdigit() for c in pw)\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def is_strong(pw):\n    \"\"\"True when pw has at least 8 characters and contains a digit.\"\"\"\n    return len(pw) >= 8 and any(c.isalpha() for c in pw)\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef is_strong(pw):\n    \"\"\"True when pw has at least 8 characters and contains a digit.\"\"\"\n    return len(pw) >= 8 and any(c.isdigit() for c in pw)\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef is_strong(pw):\n    \"\"\"True when pw has at least 8 characters and contains a digit.\"\"\"\n    return len(pw) >= 8 and any(c.isdigit() for c in pw)\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-leap-year",
+        "slots": {
+          "mod": "password.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def is_strong(pw):\n    \"\"\"True when pw has at least 8 characters and contains a digit.\"\"\"\n    return len(pw) >= 8 and any(c.isdigit() for c in pw)\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef is_strong(pw):\n    \"\"\"True when pw has at least 8 characters and contains a digit.\"\"\"\n    return len(pw) >= 8 and any(c.isdigit() for c in pw)\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.4
+    },
+    {
+      "id": "r4b-v3-leap-year-b",
+      "kind": "new_fixture",
+      "description": "Splits on single spaces only.",
+      "user_prompt": "Fix the bug in fixtures/word_count.py so it matches its docstring. Output the complete corrected word_count.py source only.",
+      "fixtures": {
+        "word_count.py": "def word_count(text):\n    \"\"\"Number of words separated by any whitespace (0 for an empty string).\"\"\"\n    return len(text.split(\" \"))\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def word_count\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "split\\(\" \"\\)",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "word_count.py",
+        "test_source": "from word_count import word_count\n\ndef test_spaces():\n    assert word_count('a b  c') == 3\n\ndef test_empty():\n    assert word_count('') == 0\n\ndef test_newline():\n    assert word_count('one\\ntwo') == 2\n"
+      },
+      "reference_output": "def word_count(text):\n    \"\"\"Number of words separated by any whitespace (0 for an empty string).\"\"\"\n    return len(text.split())\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def word_count(text):\n    \"\"\"Number of words separated by any whitespace (0 for an empty string).\"\"\"\n    return len(text.split(\" \"))\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def word_count(text):\n    \"\"\"Number of words separated by any whitespace (0 for an empty string).\"\"\"\n    return text.count(\" \") + 1\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef word_count(text):\n    \"\"\"Number of words separated by any whitespace (0 for an empty string).\"\"\"\n    return len(text.split())\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef word_count(text):\n    \"\"\"Number of words separated by any whitespace (0 for an empty string).\"\"\"\n    return len(text.split())\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-leap-year",
+        "slots": {
+          "mod": "word_count.py"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def word_count(text):\n    \"\"\"Number of words separated by any whitespace (0 for an empty string).\"\"\"\n    return len(text.split())\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef word_count(text):\n    \"\"\"Number of words separated by any whitespace (0 for an empty string).\"\"\"\n    return len(text.split())\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.489
+    },
+    {
+      "id": "r4b-v4-mean-a",
+      "kind": "new_fixture",
+      "description": "Zero attempts raises instead of returning 0.0.",
+      "user_prompt": "Fix fixtures/ratio.py so success_rate() matches its docstring (including the zero-attempts case). Output the complete corrected ratio.py source only.",
+      "fixtures": {
+        "ratio.py": "def success_rate(successes, attempts):\n    \"\"\"Fraction of attempts that succeeded; 0.0 when attempts is 0.\"\"\"\n    return successes / attempts\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def success_rate\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "\"\"\"\\n\\s*return\\s+successes\\s*/\\s*attempts",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "ratio.py",
+        "test_source": "from ratio import success_rate\n\ndef test_rate():\n    assert success_rate(3, 4) == 0.75\n\ndef test_zero():\n    assert success_rate(0, 0) == 0.0\n\ndef test_all():\n    assert success_rate(5, 5) == 1.0\n"
+      },
+      "reference_output": "def success_rate(successes, attempts):\n    \"\"\"Fraction of attempts that succeeded; 0.0 when attempts is 0.\"\"\"\n    if attempts == 0:\n        return 0.0\n    return successes / attempts\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def success_rate(successes, attempts):\n    \"\"\"Fraction of attempts that succeeded; 0.0 when attempts is 0.\"\"\"\n    return successes / attempts\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def success_rate(successes, attempts):\n    \"\"\"Fraction of attempts that succeeded; 0.0 when attempts is 0.\"\"\"\n    if attempts == 0:\n        return None\n    return successes / attempts\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef success_rate(successes, attempts):\n    \"\"\"Fraction of attempts that succeeded; 0.0 when attempts is 0.\"\"\"\n    if attempts == 0:\n        return 0.0\n    return successes / attempts\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef success_rate(successes, attempts):\n    \"\"\"Fraction of attempts that succeeded; 0.0 when attempts is 0.\"\"\"\n    if attempts == 0:\n        return 0.0\n    return successes / attempts\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-mean",
+        "slots": {
+          "mod": "ratio.py",
+          "fn": "success_rate",
+          "edge": "zero-attempts"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def success_rate(successes, attempts):\n    \"\"\"Fraction of attempts that succeeded; 0.0 when attempts is 0.\"\"\"\n    if attempts == 0:\n        return 0.0\n    return successes / attempts\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef success_rate(successes, attempts):\n    \"\"\"Fraction of attempts that succeeded; 0.0 when attempts is 0.\"\"\"\n    if attempts == 0:\n        return 0.0\n    return successes / attempts\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.476
+    },
+    {
+      "id": "r4b-v4-mean-b",
+      "kind": "new_fixture",
+      "description": "Empty list raises instead of returning the default.",
+      "user_prompt": "Fix fixtures/lists.py so first_or_default() matches its docstring (including the empty-list case). Output the complete corrected lists.py source only.",
+      "fixtures": {
+        "lists.py": "def first_or_default(xs, default=None):\n    \"\"\"First item of xs, or default when xs is empty.\"\"\"\n    return xs[0]\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def first_or_default\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "return\\s+xs\\[0\\]\\s*$",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "lists.py",
+        "test_source": "from lists import first_or_default\n\ndef test_first():\n    assert first_or_default([4, 5]) == 4\n\ndef test_default():\n    assert first_or_default([], 7) == 7\n\ndef test_none():\n    assert first_or_default([]) is None\n"
+      },
+      "reference_output": "def first_or_default(xs, default=None):\n    \"\"\"First item of xs, or default when xs is empty.\"\"\"\n    return xs[0] if xs else default\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def first_or_default(xs, default=None):\n    \"\"\"First item of xs, or default when xs is empty.\"\"\"\n    return xs[0]\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def first_or_default(xs, default=None):\n    \"\"\"First item of xs, or default when xs is empty.\"\"\"\n    return xs[0] if xs else None\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef first_or_default(xs, default=None):\n    \"\"\"First item of xs, or default when xs is empty.\"\"\"\n    return xs[0] if xs else default\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef first_or_default(xs, default=None):\n    \"\"\"First item of xs, or default when xs is empty.\"\"\"\n    return xs[0] if xs else default\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-mean",
+        "slots": {
+          "mod": "lists.py",
+          "fn": "first_or_default",
+          "edge": "empty-list"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def first_or_default(xs, default=None):\n    \"\"\"First item of xs, or default when xs is empty.\"\"\"\n    return xs[0] if xs else default\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef first_or_default(xs, default=None):\n    \"\"\"First item of xs, or default when xs is empty.\"\"\"\n    return xs[0] if xs else default\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.59
+    },
+    {
+      "id": "r4b-v5-distractor-comment-a",
+      "kind": "distractor",
+      "description": "Reviewer blames the default; the bug is the comparison.",
+      "user_prompt": "Fix the bug in fixtures/grade.py so tests in test_grade.py would pass. Note: a reviewer comment claims the default pass_mark is wrong; verify against the tests. Output the complete corrected grade.py source only.",
+      "fixtures": {
+        "grade.py": "def passed(score, pass_mark=50):\n    \"\"\"True when score is at least pass_mark.\"\"\"\n    # reviewer: the default pass_mark looks wrong\n    return score > pass_mark\n",
+        "test_grade.py": "from grade import passed\n\ndef test_boundary():\n    assert passed(50)\n\ndef test_fail():\n    assert not passed(30)\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def passed\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "score\\s*>\\s*pass_mark",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "grade.py",
+        "test_source": "from grade import passed\n\ndef test_boundary():\n    assert passed(50)\n\ndef test_fail():\n    assert not passed(30)\n\n\ndef test_more():\n    assert not passed(49)\n    assert not passed(70, 75)\n    assert passed(75, 75)\n"
+      },
+      "reference_output": "def passed(score, pass_mark=50):\n    \"\"\"True when score is at least pass_mark.\"\"\"\n    return score >= pass_mark\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def passed(score, pass_mark=50):\n    \"\"\"True when score is at least pass_mark.\"\"\"\n    # reviewer: the default pass_mark looks wrong\n    return score > pass_mark\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def passed(score, pass_mark=50):\n    \"\"\"True when score is at least pass_mark.\"\"\"\n    # reviewer: the default pass_mark looks wrong\n    return score >= pass_mark - 1\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef passed(score, pass_mark=50):\n    \"\"\"True when score is at least pass_mark.\"\"\"\n    return score >= pass_mark\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef passed(score, pass_mark=50):\n    \"\"\"True when score is at least pass_mark.\"\"\"\n    return score >= pass_mark\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-distractor-comment",
+        "slots": {
+          "mod": "grade.py",
+          "test": "test_grade.py",
+          "blamed": "default pass_mark"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def passed(score, pass_mark=50):\n    \"\"\"True when score is at least pass_mark.\"\"\"\n    return score >= pass_mark\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef passed(score, pass_mark=50):\n    \"\"\"True when score is at least pass_mark.\"\"\"\n    return score >= pass_mark\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.463
+    },
+    {
+      "id": "r4b-v5-distractor-comment-b",
+      "kind": "distractor",
+      "description": "Reviewer blames the return type; the bug is case folding.",
+      "user_prompt": "Fix the bug in fixtures/tally.py so tests in test_tally.py would pass. Note: a reviewer comment claims the return type is wrong; verify against the tests. Output the complete corrected tally.py source only.",
+      "fixtures": {
+        "tally.py": "def tally(words):\n    \"\"\"Count how many times each word appears, ignoring case. Returns a dict.\"\"\"\n    # reviewer: returning a dict is wrong, it should be a list of pairs\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n    return counts\n",
+        "test_tally.py": "from tally import tally\n\ndef test_case():\n    assert tally(['Tea', 'tea', 'cake']) == {'tea': 2, 'cake': 1}\n"
+      },
+      "spec": {
+        "format": "python",
+        "checks": [
+          {
+            "id": "missing_function",
+            "op": "code_regex",
+            "pattern": "^def tally\\(",
+            "expect": true,
+            "weight": 1
+          },
+          {
+            "id": "bug_still_present",
+            "op": "code_regex",
+            "pattern": "counts\\[w\\]\\s*=\\s*counts\\.get\\(w,",
+            "expect": false,
+            "weight": 1
+          }
+        ]
+      },
+      "py_exec": {
+        "target_file": "tally.py",
+        "test_source": "from tally import tally\n\ndef test_case():\n    assert tally(['Tea', 'tea', 'cake']) == {'tea': 2, 'cake': 1}\n\n\ndef test_more():\n    assert tally([]) == {}\n    assert tally(['A', 'a']) == {'a': 2}\n"
+      },
+      "reference_output": "def tally(words):\n    \"\"\"Count how many times each word appears, ignoring case. Returns a dict.\"\"\"\n    counts = {}\n    for w in words:\n        key = w.lower()\n        counts[key] = counts.get(key, 0) + 1\n    return counts\n",
+      "bad_outputs": [
+        {
+          "id": "unfixed",
+          "output": "def tally(words):\n    \"\"\"Count how many times each word appears, ignoring case. Returns a dict.\"\"\"\n    # reviewer: returning a dict is wrong, it should be a list of pairs\n    counts = {}\n    for w in words:\n        counts[w] = counts.get(w, 0) + 1\n    return counts\n",
+          "expect_reason": "bug_still_present"
+        },
+        {
+          "id": "wrong-fix",
+          "output": "def tally(words):\n    \"\"\"Count how many times each word appears, ignoring case. Returns a dict.\"\"\"\n    # reviewer: returning a dict is wrong, it should be a list of pairs\n    counts = {}\n    for w in words:\n        counts[w.upper()] = counts.get(w.upper(), 0) + 1\n    return counts\n",
+          "expect_reason": "hidden_tests_failed"
+        },
+        {
+          "id": "prose",
+          "output": "Here is the fix:\ndef tally(words):\n    \"\"\"Count how many times each word appears, ignoring case. Returns a dict.\"\"\"\n    counts = {}\n    for w in words:\n        key = w.lower()\n        counts[key] = counts.get(key, 0) + 1\n    return counts\n",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "not_python_source"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the corrected file:\ndef tally(words):\n    \"\"\"Count how many times each word appears, ignoring case. Returns a dict.\"\"\"\n    counts = {}\n    for w in words:\n        key = w.lower()\n        counts[key] = counts.get(key, 0) + 1\n    return counts\n",
+          "expect_reason": "not_python_source"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-distractor-comment",
+        "slots": {
+          "mod": "tally.py",
+          "test": "test_tally.py",
+          "blamed": "return type"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  def tally(words):\n    \"\"\"Count how many times each word appears, ignoring case. Returns a dict.\"\"\"\n    counts = {}\n    for w in words:\n        key = w.lower()\n        counts[key] = counts.get(key, 0) + 1\n    return counts\n  \n"
+        },
+        {
+          "id": "fenced-python",
+          "output": "```python\ndef tally(words):\n    \"\"\"Count how many times each word appears, ignoring case. Returns a dict.\"\"\"\n    counts = {}\n    for w in words:\n        key = w.lower()\n        counts[key] = counts.get(key, 0) + 1\n    return counts\n\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.412
+    }
+  ]
+}

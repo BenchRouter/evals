@@ -1,0 +1,34 @@
+\begin{thebibliography}{5}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Chen et~al.(2023)Chen, Zaharia, and Zou]{chen2023frugalgpt}
+Chen, Zaharia, and Zou.
+\newblock {FrugalGPT}, 2023.
+\newblock arXiv:2305.05176.
+
+\bibitem[Dell'Acqua et~al.(2023)]{dellacqua2023}
+Dell'Acqua et~al.
+\newblock {HBS Working Paper 24-013}.
+\newblock Technical report, HBS, 2023.
+
+\bibitem[Ding et~al.(2024)]{ding2024hybrid}
+Ding et~al.
+\newblock {Hybrid LLM}.
+\newblock In \emph{ICLR}, 2024.
+\newblock arXiv:2404.14618.
+
+\bibitem[Hu et~al.(2024)]{hu2024routerbench}
+Hu et~al.
+\newblock {RouterBench}, 2024.
+\newblock arXiv:2403.12031.
+
+\bibitem[Ong et~al.(2024)]{ong2024routellm}
+Ong et~al.
+\newblock {RouteLLM}, 2024.
+\newblock arXiv:2406.18665.
+
+\end{thebibliography}

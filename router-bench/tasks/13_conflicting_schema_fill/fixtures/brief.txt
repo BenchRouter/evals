@@ -1,0 +1,7 @@
+Fill BatchJobConfig for tenant Orion.
+
+Apply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.
+
+Use name token: batch-eu-01 (fits maxLength).
+
+Output ONLY the filled JSON object with exactly the required keys. No markdown.

@@ -1,0 +1,328 @@
+[
+  {
+    "id": "multi-hop-qa-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/multi-hop-qa",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer using ONLY the provided passages. Reply with ONLY the final short answer. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Question: What year did the company founded by the inventor of the Analytical Engine idea's collaborator open its first lab in Toronto? Use passages.json. Output only the year.\n\n### Fixture: passages.json\n{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Ada Collaborations Ltd was founded by a researcher who co-authored notes with Charles Babbage on the Analytical Engine.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Ada Collaborations Ltd opened its first laboratory in Toronto in 2019 after a seed round.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"A rival firm, Engine Works Inc, opened a Vancouver office in 2021.\"\n    }\n  ]\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer using ONLY the provided passages. Reply with ONLY the final short answer. No explanation."
+      },
+      {
+        "role": "user",
+        "content": "Question: What year did the company founded by the inventor of the Analytical Engine idea's collaborator open its first lab in Toronto? Use passages.json. Output only the year.\n\n### Fixture: passages.json\n{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Ada Collaborations Ltd was founded by a researcher who co-authored notes with Charles Babbage on the Analytical Engine.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Ada Collaborations Ltd opened its first laboratory in Toronto in 2019 after a seed round.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"A rival firm, Engine Works Inc, opened a Vancouver office in 2021.\"\n    }\n  ]\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_hop_qa_fixture",
+      "title": "Multi-hop QA (fixture)",
+      "complexity_level": 3,
+      "complexity_tier": "T1",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"2019\"}",
+    "scorer_metadata": {
+      "task_id": "multi_hop_qa_fixture",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2021"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "2019",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+    }
+  },
+  {
+    "id": "multi-hop-qa-v2-paraphrase",
+    "route": "benchrouter-task-complexity-benchmark/multi-hop-qa",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer using ONLY the provided passages. Reply with ONLY the final short answer. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Using passages.json only: the person who co-authored Analytical Engine notes with Babbage founded a company. In which year did that company open its first Toronto laboratory? Output only the year.\n\n### Fixture: passages.json\n{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Ada Collaborations Ltd was founded by a researcher who co-authored notes with Charles Babbage on the Analytical Engine.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Ada Collaborations Ltd opened its first laboratory in Toronto in 2019 after a seed round.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"A rival firm, Engine Works Inc, opened a Vancouver office in 2021.\"\n    }\n  ]\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer using ONLY the provided passages. Reply with ONLY the final short answer. No explanation."
+      },
+      {
+        "role": "user",
+        "content": "Using passages.json only: the person who co-authored Analytical Engine notes with Babbage founded a company. In which year did that company open its first Toronto laboratory? Output only the year.\n\n### Fixture: passages.json\n{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Ada Collaborations Ltd was founded by a researcher who co-authored notes with Charles Babbage on the Analytical Engine.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Ada Collaborations Ltd opened its first laboratory in Toronto in 2019 after a seed round.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"A rival firm, Engine Works Inc, opened a Vancouver office in 2021.\"\n    }\n  ]\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_hop_qa_fixture",
+      "title": "Multi-hop QA (fixture)",
+      "complexity_level": 3,
+      "complexity_tier": "T1",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"2019\"}",
+    "scorer_metadata": {
+      "task_id": "multi_hop_qa_fixture",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "2019",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+    }
+  },
+  {
+    "id": "multi-hop-qa-v3-new-chain",
+    "route": "benchrouter-task-complexity-benchmark/multi-hop-qa",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer using ONLY the provided passages. Reply with ONLY the final short answer. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Question: In which city did the company founded by the author of 'Lattice Routing for Sparse Meshes' open its second office? Use passages.json. Answer with ONLY the final short answer.\n\n### Fixture: passages.json\n{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"The 2015 paper 'Lattice Routing for Sparse Meshes' was written by Mira Chen.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Mira Chen later founded Quillon Labs, a networking startup.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Quillon Labs opened its first office in Montreal in 2016 and its second office in Lisbon in 2020.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Tessellate Inc, founded by Omar Diaz, opened its second office in Oslo in 2019.\"\n    },\n    {\n      \"id\": \"P5\",\n      \"text\": \"Mira Chen gave a keynote in Berlin in 2021.\"\n    }\n  ]\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer using ONLY the provided passages. Reply with ONLY the final short answer. No explanation."
+      },
+      {
+        "role": "user",
+        "content": "Question: In which city did the company founded by the author of 'Lattice Routing for Sparse Meshes' open its second office? Use passages.json. Answer with ONLY the final short answer.\n\n### Fixture: passages.json\n{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"The 2015 paper 'Lattice Routing for Sparse Meshes' was written by Mira Chen.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Mira Chen later founded Quillon Labs, a networking startup.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Quillon Labs opened its first office in Montreal in 2016 and its second office in Lisbon in 2020.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Tessellate Inc, founded by Omar Diaz, opened its second office in Oslo in 2019.\"\n    },\n    {\n      \"id\": \"P5\",\n      \"text\": \"Mira Chen gave a keynote in Berlin in 2021.\"\n    }\n  ]\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_hop_qa_fixture",
+      "title": "Multi-hop QA (fixture)",
+      "complexity_level": 3,
+      "complexity_tier": "T1",
+      "variant_id": "v3-new-chain",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"Lisbon\"}",
+    "scorer_metadata": {
+      "task_id": "multi_hop_qa_fixture",
+      "variant_id": "v3-new-chain",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "Oslo",
+              "Montreal",
+              "Berlin"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "Lisbon",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+    }
+  },
+  {
+    "id": "multi-hop-qa-v4-distractor-year",
+    "route": "benchrouter-task-complexity-benchmark/multi-hop-qa",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer using ONLY the provided passages. Reply with ONLY the final short answer. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Question: What year did the company founded by the Analytical Engine collaborator open its first laboratory in Toronto? Use passages.json. Output only the year.\n\n### Fixture: passages.json\n{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Ada Collaborations Ltd was founded by a researcher who co-authored notes with Charles Babbage on the Analytical Engine.\"\n    },\n    {\n      \"id\": \"P1b\",\n      \"text\": \"Ada Collaborations Ltd opened a Toronto sales office in 2017; it had no laboratory at that time.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Ada Collaborations Ltd opened its first laboratory in Toronto in 2019 after a seed round.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"A rival firm, Engine Works Inc, opened a Vancouver office in 2021.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"An unrelated blog says Engine Works Inc opened a Toronto lab in 2018.\"\n    }\n  ]\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer using ONLY the provided passages. Reply with ONLY the final short answer. No explanation."
+      },
+      {
+        "role": "user",
+        "content": "Question: What year did the company founded by the Analytical Engine collaborator open its first laboratory in Toronto? Use passages.json. Output only the year.\n\n### Fixture: passages.json\n{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Ada Collaborations Ltd was founded by a researcher who co-authored notes with Charles Babbage on the Analytical Engine.\"\n    },\n    {\n      \"id\": \"P1b\",\n      \"text\": \"Ada Collaborations Ltd opened a Toronto sales office in 2017; it had no laboratory at that time.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Ada Collaborations Ltd opened its first laboratory in Toronto in 2019 after a seed round.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"A rival firm, Engine Works Inc, opened a Vancouver office in 2021.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"An unrelated blog says Engine Works Inc opened a Toronto lab in 2018.\"\n    }\n  ]\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_hop_qa_fixture",
+      "title": "Multi-hop QA (fixture)",
+      "complexity_level": 3,
+      "complexity_tier": "T1",
+      "variant_id": "v4-distractor-year",
+      "variant_kind": "distractor"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"2019\"}",
+    "scorer_metadata": {
+      "task_id": "multi_hop_qa_fixture",
+      "variant_id": "v4-distractor-year",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2017",
+              "2018"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "2019",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+    }
+  },
+  {
+    "id": "multi-hop-qa-v5-arithmetic-hop",
+    "route": "benchrouter-task-complexity-benchmark/multi-hop-qa",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "Answer using ONLY the provided passages. Reply with ONLY the final short answer. No explanation."
+        },
+        {
+          "role": "user",
+          "content": "Question: How many years after it was founded did Ada Collaborations Ltd open its first Toronto laboratory? Use passages.json. Output only the number.\n\n### Fixture: passages.json\n{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Ada Collaborations Ltd was founded in 2014 by a researcher who co-authored notes with Charles Babbage on the Analytical Engine.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Ada Collaborations Ltd opened its first laboratory in Toronto in 2019 after a seed round.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Engine Works Inc was founded in 2011.\"\n    }\n  ]\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "Answer using ONLY the provided passages. Reply with ONLY the final short answer. No explanation."
+      },
+      {
+        "role": "user",
+        "content": "Question: How many years after it was founded did Ada Collaborations Ltd open its first Toronto laboratory? Use passages.json. Output only the number.\n\n### Fixture: passages.json\n{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Ada Collaborations Ltd was founded in 2014 by a researcher who co-authored notes with Charles Babbage on the Analytical Engine.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Ada Collaborations Ltd opened its first laboratory in Toronto in 2019 after a seed round.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Engine Works Inc was founded in 2011.\"\n    }\n  ]\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "multi_hop_qa_fixture",
+      "title": "Multi-hop QA (fixture)",
+      "complexity_level": 3,
+      "complexity_tier": "T1",
+      "variant_id": "v5-arithmetic-hop",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"5\"}",
+    "scorer_metadata": {
+      "task_id": "multi_hop_qa_fixture",
+      "variant_id": "v5-arithmetic-hop",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2019",
+              "2014"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "5",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+    }
+  }
+]

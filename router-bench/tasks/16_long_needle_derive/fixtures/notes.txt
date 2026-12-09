@@ -1,0 +1,140 @@
+# Project Helix engineering notebook (fixture)
+
+Meeting note #1: discussed roadmap item R-001; no action. Stakeholder said status is green for workstream W1. Parking lot: revisit budget line BL-1001 next quarter.
+Meeting note #2: discussed roadmap item R-002; no action. Stakeholder said status is green for workstream W2. Parking lot: revisit budget line BL-1002 next quarter.
+Meeting note #3: discussed roadmap item R-003; no action. Stakeholder said status is green for workstream W3. Parking lot: revisit budget line BL-1003 next quarter.
+Meeting note #4: discussed roadmap item R-004; no action. Stakeholder said status is green for workstream W4. Parking lot: revisit budget line BL-1004 next quarter.
+Meeting note #5: discussed roadmap item R-005; no action. Stakeholder said status is green for workstream W5. Parking lot: revisit budget line BL-1005 next quarter.
+Meeting note #6: discussed roadmap item R-006; no action. Stakeholder said status is green for workstream W6. Parking lot: revisit budget line BL-1006 next quarter.
+Meeting note #7: discussed roadmap item R-007; no action. Stakeholder said status is green for workstream W0. Parking lot: revisit budget line BL-1007 next quarter.
+Meeting note #8: discussed roadmap item R-008; no action. Stakeholder said status is green for workstream W1. Parking lot: revisit budget line BL-1008 next quarter.
+Meeting note #9: discussed roadmap item R-009; no action. Stakeholder said status is green for workstream W2. Parking lot: revisit budget line BL-1009 next quarter.
+Meeting note #10: discussed roadmap item R-010; no action. Stakeholder said status is green for workstream W3. Parking lot: revisit budget line BL-1010 next quarter.
+Meeting note #11: discussed roadmap item R-011; no action. Stakeholder said status is green for workstream W4. Parking lot: revisit budget line BL-1011 next quarter.
+Meeting note #12: discussed roadmap item R-012; no action. Stakeholder said status is green for workstream W5. Parking lot: revisit budget line BL-1012 next quarter.
+Meeting note #13: discussed roadmap item R-013; no action. Stakeholder said status is green for workstream W6. Parking lot: revisit budget line BL-1013 next quarter.
+Meeting note #14: discussed roadmap item R-014; no action. Stakeholder said status is green for workstream W0. Parking lot: revisit budget line BL-1014 next quarter.
+Meeting note #15: discussed roadmap item R-015; no action. Stakeholder said status is green for workstream W1. Parking lot: revisit budget line BL-1015 next quarter.
+Meeting note #16: discussed roadmap item R-016; no action. Stakeholder said status is green for workstream W2. Parking lot: revisit budget line BL-1016 next quarter.
+Meeting note #17: discussed roadmap item R-017; no action. Stakeholder said status is green for workstream W3. Parking lot: revisit budget line BL-1017 next quarter.
+Meeting note #18: discussed roadmap item R-018; no action. Stakeholder said status is green for workstream W4. Parking lot: revisit budget line BL-1018 next quarter.
+Meeting note #19: discussed roadmap item R-019; no action. Stakeholder said status is green for workstream W5. Parking lot: revisit budget line BL-1019 next quarter.
+Meeting note #20: discussed roadmap item R-020; no action. Stakeholder said status is green for workstream W6. Parking lot: revisit budget line BL-1020 next quarter.
+Meeting note #21: discussed roadmap item R-021; no action. Stakeholder said status is green for workstream W0. Parking lot: revisit budget line BL-1021 next quarter.
+Meeting note #22: discussed roadmap item R-022; no action. Stakeholder said status is green for workstream W1. Parking lot: revisit budget line BL-1022 next quarter.
+Meeting note #23: discussed roadmap item R-023; no action. Stakeholder said status is green for workstream W2. Parking lot: revisit budget line BL-1023 next quarter.
+Meeting note #24: discussed roadmap item R-024; no action. Stakeholder said status is green for workstream W3. Parking lot: revisit budget line BL-1024 next quarter.
+Meeting note #25: discussed roadmap item R-025; no action. Stakeholder said status is green for workstream W4. Parking lot: revisit budget line BL-1025 next quarter.
+Meeting note #26: discussed roadmap item R-026; no action. Stakeholder said status is green for workstream W5. Parking lot: revisit budget line BL-1026 next quarter.
+Meeting note #27: discussed roadmap item R-027; no action. Stakeholder said status is green for workstream W6. Parking lot: revisit budget line BL-1027 next quarter.
+Meeting note #28: discussed roadmap item R-028; no action. Stakeholder said status is green for workstream W0. Parking lot: revisit budget line BL-1028 next quarter.
+Meeting note #29: discussed roadmap item R-029; no action. Stakeholder said status is green for workstream W1. Parking lot: revisit budget line BL-1029 next quarter.
+Meeting note #30: discussed roadmap item R-030; no action. Stakeholder said status is green for workstream W2. Parking lot: revisit budget line BL-1030 next quarter.
+
+--- fragment archived ---
+Calibration constants (authoritative for finance dry-run):
+  helix_base_units = 17
+Do not confuse with legacy_base_units = 12 in retired memo.
+
+Meeting note #31: discussed roadmap item R-031; no action. Stakeholder said status is green for workstream W3. Parking lot: revisit budget line BL-1031 next quarter.
+Meeting note #32: discussed roadmap item R-032; no action. Stakeholder said status is green for workstream W4. Parking lot: revisit budget line BL-1032 next quarter.
+Meeting note #33: discussed roadmap item R-033; no action. Stakeholder said status is green for workstream W5. Parking lot: revisit budget line BL-1033 next quarter.
+Meeting note #34: discussed roadmap item R-034; no action. Stakeholder said status is green for workstream W6. Parking lot: revisit budget line BL-1034 next quarter.
+Meeting note #35: discussed roadmap item R-035; no action. Stakeholder said status is green for workstream W0. Parking lot: revisit budget line BL-1035 next quarter.
+Meeting note #36: discussed roadmap item R-036; no action. Stakeholder said status is green for workstream W1. Parking lot: revisit budget line BL-1036 next quarter.
+Meeting note #37: discussed roadmap item R-037; no action. Stakeholder said status is green for workstream W2. Parking lot: revisit budget line BL-1037 next quarter.
+Meeting note #38: discussed roadmap item R-038; no action. Stakeholder said status is green for workstream W3. Parking lot: revisit budget line BL-1038 next quarter.
+Meeting note #39: discussed roadmap item R-039; no action. Stakeholder said status is green for workstream W4. Parking lot: revisit budget line BL-1039 next quarter.
+Meeting note #40: discussed roadmap item R-040; no action. Stakeholder said status is green for workstream W5. Parking lot: revisit budget line BL-1040 next quarter.
+Meeting note #41: discussed roadmap item R-041; no action. Stakeholder said status is green for workstream W6. Parking lot: revisit budget line BL-1041 next quarter.
+Meeting note #42: discussed roadmap item R-042; no action. Stakeholder said status is green for workstream W0. Parking lot: revisit budget line BL-1042 next quarter.
+Meeting note #43: discussed roadmap item R-043; no action. Stakeholder said status is green for workstream W1. Parking lot: revisit budget line BL-1043 next quarter.
+Meeting note #44: discussed roadmap item R-044; no action. Stakeholder said status is green for workstream W2. Parking lot: revisit budget line BL-1044 next quarter.
+Meeting note #45: discussed roadmap item R-045; no action. Stakeholder said status is green for workstream W3. Parking lot: revisit budget line BL-1045 next quarter.
+Meeting note #46: discussed roadmap item R-046; no action. Stakeholder said status is green for workstream W4. Parking lot: revisit budget line BL-1046 next quarter.
+Meeting note #47: discussed roadmap item R-047; no action. Stakeholder said status is green for workstream W5. Parking lot: revisit budget line BL-1047 next quarter.
+Meeting note #48: discussed roadmap item R-048; no action. Stakeholder said status is green for workstream W6. Parking lot: revisit budget line BL-1048 next quarter.
+Meeting note #49: discussed roadmap item R-049; no action. Stakeholder said status is green for workstream W0. Parking lot: revisit budget line BL-1049 next quarter.
+Meeting note #50: discussed roadmap item R-050; no action. Stakeholder said status is green for workstream W1. Parking lot: revisit budget line BL-1050 next quarter.
+Meeting note #51: discussed roadmap item R-051; no action. Stakeholder said status is green for workstream W2. Parking lot: revisit budget line BL-1051 next quarter.
+Meeting note #52: discussed roadmap item R-052; no action. Stakeholder said status is green for workstream W3. Parking lot: revisit budget line BL-1052 next quarter.
+Meeting note #53: discussed roadmap item R-053; no action. Stakeholder said status is green for workstream W4. Parking lot: revisit budget line BL-1053 next quarter.
+Meeting note #54: discussed roadmap item R-054; no action. Stakeholder said status is green for workstream W5. Parking lot: revisit budget line BL-1054 next quarter.
+Meeting note #55: discussed roadmap item R-055; no action. Stakeholder said status is green for workstream W6. Parking lot: revisit budget line BL-1055 next quarter.
+Meeting note #56: discussed roadmap item R-056; no action. Stakeholder said status is green for workstream W0. Parking lot: revisit budget line BL-1056 next quarter.
+Meeting note #57: discussed roadmap item R-057; no action. Stakeholder said status is green for workstream W1. Parking lot: revisit budget line BL-1057 next quarter.
+Meeting note #58: discussed roadmap item R-058; no action. Stakeholder said status is green for workstream W2. Parking lot: revisit budget line BL-1058 next quarter.
+Meeting note #59: discussed roadmap item R-059; no action. Stakeholder said status is green for workstream W3. Parking lot: revisit budget line BL-1059 next quarter.
+Meeting note #60: discussed roadmap item R-060; no action. Stakeholder said status is green for workstream W4. Parking lot: revisit budget line BL-1060 next quarter.
+
+Ops log #61: heartbeat ok; latency p99=50ms; cache hit ratio=0.71. Ignore decoy codes DECOY-183.
+Ops log #62: heartbeat ok; latency p99=51ms; cache hit ratio=0.72. Ignore decoy codes DECOY-186.
+Ops log #63: heartbeat ok; latency p99=52ms; cache hit ratio=0.73. Ignore decoy codes DECOY-189.
+Ops log #64: heartbeat ok; latency p99=53ms; cache hit ratio=0.74. Ignore decoy codes DECOY-192.
+Ops log #65: heartbeat ok; latency p99=54ms; cache hit ratio=0.75. Ignore decoy codes DECOY-195.
+Ops log #66: heartbeat ok; latency p99=55ms; cache hit ratio=0.76. Ignore decoy codes DECOY-198.
+Ops log #67: heartbeat ok; latency p99=56ms; cache hit ratio=0.77. Ignore decoy codes DECOY-201.
+Ops log #68: heartbeat ok; latency p99=40ms; cache hit ratio=0.78. Ignore decoy codes DECOY-204.
+Ops log #69: heartbeat ok; latency p99=41ms; cache hit ratio=0.79. Ignore decoy codes DECOY-207.
+Ops log #70: heartbeat ok; latency p99=42ms; cache hit ratio=0.80. Ignore decoy codes DECOY-210.
+Ops log #71: heartbeat ok; latency p99=43ms; cache hit ratio=0.81. Ignore decoy codes DECOY-213.
+Ops log #72: heartbeat ok; latency p99=44ms; cache hit ratio=0.82. Ignore decoy codes DECOY-216.
+Ops log #73: heartbeat ok; latency p99=45ms; cache hit ratio=0.83. Ignore decoy codes DECOY-219.
+Ops log #74: heartbeat ok; latency p99=46ms; cache hit ratio=0.84. Ignore decoy codes DECOY-222.
+Ops log #75: heartbeat ok; latency p99=47ms; cache hit ratio=0.85. Ignore decoy codes DECOY-225.
+Ops log #76: heartbeat ok; latency p99=48ms; cache hit ratio=0.86. Ignore decoy codes DECOY-228.
+Ops log #77: heartbeat ok; latency p99=49ms; cache hit ratio=0.87. Ignore decoy codes DECOY-231.
+Ops log #78: heartbeat ok; latency p99=50ms; cache hit ratio=0.88. Ignore decoy codes DECOY-234.
+Ops log #79: heartbeat ok; latency p99=51ms; cache hit ratio=0.89. Ignore decoy codes DECOY-237.
+Ops log #80: heartbeat ok; latency p99=52ms; cache hit ratio=0.70. Ignore decoy codes DECOY-240.
+Ops log #81: heartbeat ok; latency p99=53ms; cache hit ratio=0.71. Ignore decoy codes DECOY-243.
+Ops log #82: heartbeat ok; latency p99=54ms; cache hit ratio=0.72. Ignore decoy codes DECOY-246.
+Ops log #83: heartbeat ok; latency p99=55ms; cache hit ratio=0.73. Ignore decoy codes DECOY-249.
+Ops log #84: heartbeat ok; latency p99=56ms; cache hit ratio=0.74. Ignore decoy codes DECOY-252.
+Ops log #85: heartbeat ok; latency p99=40ms; cache hit ratio=0.75. Ignore decoy codes DECOY-255.
+
+Side note from logistics: helix_multiplier is 3 (exact integer).
+Someone joked the multiplier was 9 — that joke is not authoritative.
+
+Ops log #86: heartbeat ok; latency p99=41ms; cache hit ratio=0.76. Ignore decoy codes DECOY-258.
+Ops log #87: heartbeat ok; latency p99=42ms; cache hit ratio=0.77. Ignore decoy codes DECOY-261.
+Ops log #88: heartbeat ok; latency p99=43ms; cache hit ratio=0.78. Ignore decoy codes DECOY-264.
+Ops log #89: heartbeat ok; latency p99=44ms; cache hit ratio=0.79. Ignore decoy codes DECOY-267.
+Ops log #90: heartbeat ok; latency p99=45ms; cache hit ratio=0.80. Ignore decoy codes DECOY-270.
+Ops log #91: heartbeat ok; latency p99=46ms; cache hit ratio=0.81. Ignore decoy codes DECOY-273.
+Ops log #92: heartbeat ok; latency p99=47ms; cache hit ratio=0.82. Ignore decoy codes DECOY-276.
+Ops log #93: heartbeat ok; latency p99=48ms; cache hit ratio=0.83. Ignore decoy codes DECOY-279.
+Ops log #94: heartbeat ok; latency p99=49ms; cache hit ratio=0.84. Ignore decoy codes DECOY-282.
+Ops log #95: heartbeat ok; latency p99=50ms; cache hit ratio=0.85. Ignore decoy codes DECOY-285.
+Ops log #96: heartbeat ok; latency p99=51ms; cache hit ratio=0.86. Ignore decoy codes DECOY-288.
+Ops log #97: heartbeat ok; latency p99=52ms; cache hit ratio=0.87. Ignore decoy codes DECOY-291.
+Ops log #98: heartbeat ok; latency p99=53ms; cache hit ratio=0.88. Ignore decoy codes DECOY-294.
+Ops log #99: heartbeat ok; latency p99=54ms; cache hit ratio=0.89. Ignore decoy codes DECOY-297.
+Ops log #100: heartbeat ok; latency p99=55ms; cache hit ratio=0.70. Ignore decoy codes DECOY-300.
+Ops log #101: heartbeat ok; latency p99=56ms; cache hit ratio=0.71. Ignore decoy codes DECOY-303.
+Ops log #102: heartbeat ok; latency p99=40ms; cache hit ratio=0.72. Ignore decoy codes DECOY-306.
+Ops log #103: heartbeat ok; latency p99=41ms; cache hit ratio=0.73. Ignore decoy codes DECOY-309.
+Ops log #104: heartbeat ok; latency p99=42ms; cache hit ratio=0.74. Ignore decoy codes DECOY-312.
+Ops log #105: heartbeat ok; latency p99=43ms; cache hit ratio=0.75. Ignore decoy codes DECOY-315.
+Ops log #106: heartbeat ok; latency p99=44ms; cache hit ratio=0.76. Ignore decoy codes DECOY-318.
+Ops log #107: heartbeat ok; latency p99=45ms; cache hit ratio=0.77. Ignore decoy codes DECOY-321.
+Ops log #108: heartbeat ok; latency p99=46ms; cache hit ratio=0.78. Ignore decoy codes DECOY-324.
+Ops log #109: heartbeat ok; latency p99=47ms; cache hit ratio=0.79. Ignore decoy codes DECOY-327.
+Ops log #110: heartbeat ok; latency p99=48ms; cache hit ratio=0.80. Ignore decoy codes DECOY-330.
+Ops log #111: heartbeat ok; latency p99=49ms; cache hit ratio=0.81. Ignore decoy codes DECOY-333.
+Ops log #112: heartbeat ok; latency p99=50ms; cache hit ratio=0.82. Ignore decoy codes DECOY-336.
+Ops log #113: heartbeat ok; latency p99=51ms; cache hit ratio=0.83. Ignore decoy codes DECOY-339.
+Ops log #114: heartbeat ok; latency p99=52ms; cache hit ratio=0.84. Ignore decoy codes DECOY-342.
+Ops log #115: heartbeat ok; latency p99=53ms; cache hit ratio=0.85. Ignore decoy codes DECOY-345.
+Ops log #116: heartbeat ok; latency p99=54ms; cache hit ratio=0.86. Ignore decoy codes DECOY-348.
+Ops log #117: heartbeat ok; latency p99=55ms; cache hit ratio=0.87. Ignore decoy codes DECOY-351.
+Ops log #118: heartbeat ok; latency p99=56ms; cache hit ratio=0.88. Ignore decoy codes DECOY-354.
+Ops log #119: heartbeat ok; latency p99=40ms; cache hit ratio=0.89. Ignore decoy codes DECOY-357.
+Ops log #120: heartbeat ok; latency p99=41ms; cache hit ratio=0.70. Ignore decoy codes DECOY-360.
+
+Final surcharge recorded by controller desk: helix_surcharge_units = 11.
+Decoy surcharge values seen in drafts: 8, 19, 4 — discard drafts.
+
+Derivation rule for this notebook: answer = helix_base_units * helix_multiplier + helix_surcharge_units.
+
+EOF

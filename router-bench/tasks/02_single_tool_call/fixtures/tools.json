@@ -1,0 +1,19 @@
+{
+  "tools": [
+    {
+      "name": "get_weather",
+      "description": "Weather by city id",
+      "parameters": {
+        "city_id": "int",
+        "units": "metric|imperial"
+      }
+    },
+    {
+      "name": "search_web",
+      "description": "Web search",
+      "parameters": {
+        "query": "string"
+      }
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "builtin": "json_exact@1",
+  "params": {
+    "expected": "reference"
+  }
+}

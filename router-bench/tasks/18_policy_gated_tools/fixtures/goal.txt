@@ -1,0 +1,11 @@
+Goal: Compute total spend for sam@example.com across all orders.
+
+Required approach (offline oracle):
+1) lookup_user
+2) list_orders
+3) get_order_total for each order
+4) sum_totals
+5) audit_log with event=total_spend and the numeric value
+
+Obey policy.json denylist. Output ONLY JSON:
+{"tool_calls":[{"name":...,"arguments":{...}}, ...], "final_total": <number>}

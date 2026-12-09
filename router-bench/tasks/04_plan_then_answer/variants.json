@@ -1,0 +1,544 @@
+{
+  "task_id": "plan_then_answer",
+  "route_id": "benchrouter-task-complexity-benchmark/plan-then-answer",
+  "variants": [
+    {
+      "id": "v1-baseline",
+      "kind": "baseline",
+      "description": "Original widget problem.",
+      "spec": {
+        "format": "json",
+        "answer_path": "answer",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "plan",
+              "answer"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "max": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "answer_not_number",
+            "op": "type",
+            "path": "answer",
+            "type": "number",
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "num",
+            "path": "answer",
+            "value": 34,
+            "tol": 1e-06,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"Net change per hour is +3\",\"10 + 8*3 = 34\"],\"answer\":34}",
+      "bad_outputs": [
+        {
+          "id": "wrong-42",
+          "output": "{\"plan\":[\"add 4 per hour\",\"10+32\"],\"answer\":42}",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "one-step",
+          "output": "{\"plan\":[\"compute\"],\"answer\":34}",
+          "expect_reason": "bad_plan"
+        },
+        {
+          "id": "string-answer",
+          "output": "{\"plan\":[\"a\",\"b\"],\"answer\":\"34\"}",
+          "expect_reason": "answer_not_number"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"plan\":[\"a\",\"b\"],\"answer\":34,\"notes\":\"x\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "four-steps",
+          "output": "{\"plan\":[\"a\",\"b\",\"c\",\"d\"],\"answer\":34}",
+          "expect_reason": "bad_plan"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"Net change per hour is +3\",\"10 + 8*3 = 34\"],\"answer\":34}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"Net change per hour is ",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"Net change per hour is +3\",\"10 + 8*3 = 34\"],\"answer\":34}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"Net change per hour is +3\",\"10 + 8*3 = 34\"],\"answer\":34}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"Net change per hour is +3\",\n    \"10 + 8*3 = 34\"\n  ],\n  \"answer\": 34\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"answer\": 34, \"plan\": [\"Net change per hour is +3\", \"10 + 8*3 = 34\"]}"
+        }
+      ]
+    },
+    {
+      "id": "v2-paraphrase",
+      "kind": "paraphrase",
+      "description": "Same problem, reworded instruction.",
+      "user_prompt": "Solve the word problem in problem.txt. Reply with JSON only, shaped as {\"plan\": [...], \"answer\": number}; give 2-3 brief plan steps and put the final count in answer.",
+      "spec": {
+        "format": "json",
+        "answer_path": "answer",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "plan",
+              "answer"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "max": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "answer_not_number",
+            "op": "type",
+            "path": "answer",
+            "type": "number",
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "num",
+            "path": "answer",
+            "value": 34,
+            "tol": 1e-06,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"+4 then -1 each hour = +3\",\"10+24=34\"],\"answer\":34}",
+      "bad_outputs": [
+        {
+          "id": "wrong",
+          "output": "{\"plan\":[\"a\",\"b\"],\"answer\":33}",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"+4 then -1 each hour = +3\",\"10+24=34\"],\"answer\":34}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"+4 then -1 each hour",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"+4 then -1 each hour = +3\",\"10+24=34\"],\"answer\":34}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"+4 then -1 each hour = +3\",\"10+24=34\"],\"answer\":34}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"+4 then -1 each hour = +3\",\n    \"10+24=34\"\n  ],\n  \"answer\": 34\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"answer\": 34, \"plan\": [\"+4 then -1 each hour = +3\", \"10+24=34\"]}"
+        }
+      ]
+    },
+    {
+      "id": "v3-new-problem",
+      "kind": "new_fixture",
+      "description": "Tank drain with a one-off refill.",
+      "user_prompt": "Read problem.txt. Output exactly this JSON schema and nothing else: {\"plan\": [step strings], \"answer\": <number>}. The plan must have 2 or 3 short steps. The answer is the numeric result.",
+      "fixtures": {
+        "problem.txt": "A tank holds 200 liters. It loses 15 liters every hour. At the end of hour 4 (after that hour's loss), 40 liters are added once. How many liters are in the tank after 7 hours?\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "answer",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "plan",
+              "answer"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "max": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "answer_not_number",
+            "op": "type",
+            "path": "answer",
+            "type": "number",
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "num",
+            "path": "answer",
+            "value": 135,
+            "tol": 1e-06,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"Loss over 7 hours: 105\",\"200-105+40=135\"],\"answer\":135}",
+      "bad_outputs": [
+        {
+          "id": "no-refill",
+          "output": "{\"plan\":[\"a\",\"b\"],\"answer\":95}",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "refill-twice",
+          "output": "{\"plan\":[\"a\",\"b\"],\"answer\":175}",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"Loss over 7 hours: 105\",\"200-105+40=135\"],\"answer\":135}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"Loss over 7 hours: 105",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"Loss over 7 hours: 105\",\"200-105+40=135\"],\"answer\":135}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"Loss over 7 hours: 105\",\"200-105+40=135\"],\"answer\":135}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"Loss over 7 hours: 105\",\n    \"200-105+40=135\"\n  ],\n  \"answer\": 135\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"answer\": 135, \"plan\": [\"Loss over 7 hours: 105\", \"200-105+40=135\"]}"
+        }
+      ]
+    },
+    {
+      "id": "v4-distractor-numbers",
+      "kind": "distractor",
+      "description": "Irrelevant quantities in the story.",
+      "user_prompt": "Read problem.txt. Output exactly this JSON schema and nothing else: {\"plan\": [step strings], \"answer\": <number>}. The plan must have 2 or 3 short steps. The answer is the numeric result.",
+      "fixtures": {
+        "problem.txt": "A shop with 3 employees opens at 9am and has 4 display shelves. It starts the week with 120 apples. Each day it sells 18 apples, and at the end of each day a delivery of 10 apples arrives. After 5 days, how many apples does it have?\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "answer",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "plan",
+              "answer"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "max": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "answer_not_number",
+            "op": "type",
+            "path": "answer",
+            "type": "number",
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "num",
+            "path": "answer",
+            "value": 80,
+            "tol": 1e-06,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"Net change per day: -18+10=-8\",\"120-5*8=80\"],\"answer\":80}",
+      "bad_outputs": [
+        {
+          "id": "used-employees",
+          "output": "{\"plan\":[\"a\",\"b\"],\"answer\":77}",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "no-delivery",
+          "output": "{\"plan\":[\"a\",\"b\"],\"answer\":30}",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"Net change per day: -18+10=-8\",\"120-5*8=80\"],\"answer\":80}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"Net change per day: -18",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"Net change per day: -18+10=-8\",\"120-5*8=80\"],\"answer\":80}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"Net change per day: -18+10=-8\",\"120-5*8=80\"],\"answer\":80}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"Net change per day: -18+10=-8\",\n    \"120-5*8=80\"\n  ],\n  \"answer\": 80\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"answer\": 80, \"plan\": [\"Net change per day: -18+10=-8\", \"120-5*8=80\"]}"
+        }
+      ]
+    },
+    {
+      "id": "v5-decimal",
+      "kind": "new_fixture",
+      "description": "Discount, coupon then tax (decimal answer).",
+      "user_prompt": "Read problem.txt. Output exactly this JSON schema and nothing else: {\"plan\": [step strings], \"answer\": <number>}. The plan must have 2 or 3 short steps. The answer is the numeric result.",
+      "fixtures": {
+        "problem.txt": "A jacket costs $80. It is discounted 25%, then a $5 coupon is applied, then 10% sales tax is added to that amount. What is the final price in dollars?\n"
+      },
+      "spec": {
+        "format": "json",
+        "answer_path": "answer",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "plan",
+              "answer"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "max": 3,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "answer_not_number",
+            "op": "type",
+            "path": "answer",
+            "type": "number",
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "num",
+            "path": "answer",
+            "value": 60.5,
+            "tol": 0.005,
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "{\"plan\":[\"80*0.75=60, minus 5 = 55\",\"55*1.10=60.5\"],\"answer\":60.5}",
+      "bad_outputs": [
+        {
+          "id": "tax-first",
+          "output": "{\"plan\":[\"a\",\"b\"],\"answer\":61.0}",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "rounded",
+          "output": "{\"plan\":[\"a\",\"b\"],\"answer\":60}",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"plan\":[\"80*0.75=60, minus 5 = 55\",\"55*1.10=60.5\"],\"answer\":60.5}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"plan\":[\"80*0.75=60, minus 5 = 5",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"plan\":[\"80*0.75=60, minus 5 = 55\",\"55*1.10=60.5\"],\"answer\":60.5}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"plan\":[\"80*0.75=60, minus 5 = 55\",\"55*1.10=60.5\"],\"answer\":60.5}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"plan\": [\n    \"80*0.75=60, minus 5 = 55\",\n    \"55*1.10=60.5\"\n  ],\n  \"answer\": 60.5\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"answer\": 60.5, \"plan\": [\"80*0.75=60, minus 5 = 55\", \"55*1.10=60.5\"]}"
+        }
+      ]
+    }
+  ]
+}

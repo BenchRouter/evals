@@ -1,0 +1,1126 @@
+[
+  {
+    "id": "table-reconcile-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/table-reconcile",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Compare left.csv (source of truth) to right.csv. Return JSON: {\"missing_in_right\": [skus only in left], \"extra_in_right\": [skus only in right], \"price_mismatches\": [skus present in both with different price]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,9.99\nD4,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,10.99\nD4,0,1.00\nE5,3,2.00\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Compare left.csv (source of truth) to right.csv. Return JSON: {\"missing_in_right\": [skus only in left], \"extra_in_right\": [skus only in right], \"price_mismatches\": [skus present in both with different price]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,9.99\nD4,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,10.99\nD4,0,1.00\nE5,3,2.00\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_reconcile",
+      "title": "Table reconcile",
+      "complexity_level": 6,
+      "complexity_tier": "T2",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"missing_in_right\\\":[],\\\"extra_in_right\\\":[\\\"E5\\\"],\\\"price_mismatches\\\":[\\\"C3\\\"]}\"}",
+    "scorer_metadata": {
+      "task_id": "table_reconcile",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [
+              "E5"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "C3"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "code_ref": "tasks/06_table_reconcile/variants.json"
+    }
+  },
+  {
+    "id": "table-reconcile-v2-paraphrase",
+    "route": "benchrouter-task-complexity-benchmark/table-reconcile",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Treat left.csv as authoritative and diff right.csv against it. Reply with JSON only: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]} (SKU strings, each list sorted ascending).\n\n### Fixture: left.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,9.99\nD4,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,10.99\nD4,0,1.00\nE5,3,2.00\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Treat left.csv as authoritative and diff right.csv against it. Reply with JSON only: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]} (SKU strings, each list sorted ascending).\n\n### Fixture: left.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,9.99\nD4,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,10.99\nD4,0,1.00\nE5,3,2.00\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_reconcile",
+      "title": "Table reconcile",
+      "complexity_level": 6,
+      "complexity_tier": "T2",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"missing_in_right\\\":[],\\\"extra_in_right\\\":[\\\"E5\\\"],\\\"price_mismatches\\\":[\\\"C3\\\"]}\"}",
+    "scorer_metadata": {
+      "task_id": "table_reconcile",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [
+              "E5"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "C3"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "code_ref": "tasks/06_table_reconcile/variants.json"
+    }
+  },
+  {
+    "id": "table-reconcile-v3-bigger-format-trap",
+    "route": "benchrouter-task-complexity-benchmark/table-reconcile",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Compare left.csv (source of truth) to right.csv. Prices are numeric (10.0 equals 10.00). Return JSON: {\"missing_in_right\": [skus only in left], \"extra_in_right\": [skus only in right], \"price_mismatches\": [skus present in both with different price]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,9.99\nD4,0,1.00\nF6,4,7.25\nG7,9,12.00\nH8,1,0.99\nJ9,2,5.00\n\n\n### Fixture: right.csv\nsku,qty,price\nA1,2,10.0\nB2,5,3.75\nD4,0,1.00\nF6,4,7.25\nG7,9,12\nH8,1,1.09\nK1,1,4.00\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Compare left.csv (source of truth) to right.csv. Prices are numeric (10.0 equals 10.00). Return JSON: {\"missing_in_right\": [skus only in left], \"extra_in_right\": [skus only in right], \"price_mismatches\": [skus present in both with different price]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,9.99\nD4,0,1.00\nF6,4,7.25\nG7,9,12.00\nH8,1,0.99\nJ9,2,5.00\n\n\n### Fixture: right.csv\nsku,qty,price\nA1,2,10.0\nB2,5,3.75\nD4,0,1.00\nF6,4,7.25\nG7,9,12\nH8,1,1.09\nK1,1,4.00\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_reconcile",
+      "title": "Table reconcile",
+      "complexity_level": 6,
+      "complexity_tier": "T2",
+      "variant_id": "v3-bigger-format-trap",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"missing_in_right\\\":[\\\"C3\\\",\\\"J9\\\"],\\\"extra_in_right\\\":[\\\"K1\\\"],\\\"price_mismatches\\\":[\\\"B2\\\",\\\"H8\\\"]}\"}",
+    "scorer_metadata": {
+      "task_id": "table_reconcile",
+      "variant_id": "v3-bigger-format-trap",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [
+              "C3",
+              "J9"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [
+              "K1"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "B2",
+              "H8"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "code_ref": "tasks/06_table_reconcile/variants.json"
+    }
+  },
+  {
+    "id": "table-reconcile-v4-qty-distractor",
+    "route": "benchrouter-task-complexity-benchmark/table-reconcile",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Compare left.csv (source of truth) to right.csv. Only price differences count as mismatches (ignore qty). Return JSON: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,9.99\nD4,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nA1,7,10.00\nB2,5,3.50\nC3,3,9.99\nD4,0,1.25\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Compare left.csv (source of truth) to right.csv. Only price differences count as mismatches (ignore qty). Return JSON: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,9.99\nD4,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nA1,7,10.00\nB2,5,3.50\nC3,3,9.99\nD4,0,1.25\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_reconcile",
+      "title": "Table reconcile",
+      "complexity_level": 6,
+      "complexity_tier": "T2",
+      "variant_id": "v4-qty-distractor",
+      "variant_kind": "distractor"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"missing_in_right\\\":[],\\\"extra_in_right\\\":[],\\\"price_mismatches\\\":[\\\"D4\\\"]}\"}",
+    "scorer_metadata": {
+      "task_id": "table_reconcile",
+      "variant_id": "v4-qty-distractor",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "D4"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "code_ref": "tasks/06_table_reconcile/variants.json"
+    }
+  },
+  {
+    "id": "table-reconcile-v5-identical-reordered",
+    "route": "benchrouter-task-complexity-benchmark/table-reconcile",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Compare left.csv (source of truth) to right.csv (row order is irrelevant). Return JSON: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,9.99\n\n\n### Fixture: right.csv\nsku,qty,price\nC3,1,9.99\nA1,2,10.00\nB2,5,3.50\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Compare left.csv (source of truth) to right.csv (row order is irrelevant). Return JSON: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nA1,2,10.00\nB2,5,3.50\nC3,1,9.99\n\n\n### Fixture: right.csv\nsku,qty,price\nC3,1,9.99\nA1,2,10.00\nB2,5,3.50\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_reconcile",
+      "title": "Table reconcile",
+      "complexity_level": 6,
+      "complexity_tier": "T2",
+      "variant_id": "v5-identical-reordered",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"missing_in_right\\\":[],\\\"extra_in_right\\\":[],\\\"price_mismatches\\\":[]}\"}",
+    "scorer_metadata": {
+      "task_id": "table_reconcile",
+      "variant_id": "v5-identical-reordered",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "code_ref": "tasks/06_table_reconcile/variants.json"
+    }
+  },
+  {
+    "id": "table-reconcile-d1-renamed-skus",
+    "route": "benchrouter-task-complexity-benchmark/table-reconcile",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Compare left.csv (source of truth) to right.csv. Return JSON: {\"missing_in_right\": [skus only in left], \"extra_in_right\": [skus only in right], \"price_mismatches\": [skus present in both with different price]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nP1,2,10.00\nQ2,5,3.50\nR3,1,9.99\nS4,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nP1,2,10.00\nQ2,5,3.50\nR3,1,10.99\nS4,0,1.00\nT5,3,2.00\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Compare left.csv (source of truth) to right.csv. Return JSON: {\"missing_in_right\": [skus only in left], \"extra_in_right\": [skus only in right], \"price_mismatches\": [skus present in both with different price]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nP1,2,10.00\nQ2,5,3.50\nR3,1,9.99\nS4,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nP1,2,10.00\nQ2,5,3.50\nR3,1,10.99\nS4,0,1.00\nT5,3,2.00\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_reconcile",
+      "title": "Table reconcile",
+      "complexity_level": 6,
+      "complexity_tier": "T2",
+      "variant_id": "d1-renamed-skus",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"missing_in_right\\\":[],\\\"extra_in_right\\\":[\\\"T5\\\"],\\\"price_mismatches\\\":[\\\"R3\\\"]}\"}",
+    "scorer_metadata": {
+      "task_id": "table_reconcile",
+      "variant_id": "d1-renamed-skus",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [
+              "T5"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "R3"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "code_ref": "tasks/06_table_reconcile/variants.json"
+    }
+  },
+  {
+    "id": "table-reconcile-d2-renamed-skus",
+    "route": "benchrouter-task-complexity-benchmark/table-reconcile",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Compare left.csv (source of truth) to right.csv. Return JSON: {\"missing_in_right\": [skus only in left], \"extra_in_right\": [skus only in right], \"price_mismatches\": [skus present in both with different price]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nH1,2,10.00\nJ2,5,3.50\nK3,1,9.99\nL4,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nH1,2,10.00\nJ2,5,3.50\nK3,1,10.99\nL4,0,1.00\nM5,3,2.00\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Compare left.csv (source of truth) to right.csv. Return JSON: {\"missing_in_right\": [skus only in left], \"extra_in_right\": [skus only in right], \"price_mismatches\": [skus present in both with different price]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nH1,2,10.00\nJ2,5,3.50\nK3,1,9.99\nL4,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nH1,2,10.00\nJ2,5,3.50\nK3,1,10.99\nL4,0,1.00\nM5,3,2.00\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_reconcile",
+      "title": "Table reconcile",
+      "complexity_level": 6,
+      "complexity_tier": "T2",
+      "variant_id": "d2-renamed-skus",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"missing_in_right\\\":[],\\\"extra_in_right\\\":[\\\"M5\\\"],\\\"price_mismatches\\\":[\\\"K3\\\"]}\"}",
+    "scorer_metadata": {
+      "task_id": "table_reconcile",
+      "variant_id": "d2-renamed-skus",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [
+              "M5"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "K3"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "code_ref": "tasks/06_table_reconcile/variants.json"
+    }
+  },
+  {
+    "id": "table-reconcile-d3-renamed-skus",
+    "route": "benchrouter-task-complexity-benchmark/table-reconcile",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Compare left.csv (source of truth) to right.csv. Only price differences count as mismatches (ignore qty). Return JSON: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nP1,2,10.00\nQ2,5,3.50\nR3,1,9.99\nS4,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nP1,7,10.00\nQ2,5,3.50\nR3,3,9.99\nS4,0,1.25\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Compare left.csv (source of truth) to right.csv. Only price differences count as mismatches (ignore qty). Return JSON: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nP1,2,10.00\nQ2,5,3.50\nR3,1,9.99\nS4,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nP1,7,10.00\nQ2,5,3.50\nR3,3,9.99\nS4,0,1.25\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_reconcile",
+      "title": "Table reconcile",
+      "complexity_level": 6,
+      "complexity_tier": "T2",
+      "variant_id": "d3-renamed-skus",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"missing_in_right\\\":[],\\\"extra_in_right\\\":[],\\\"price_mismatches\\\":[\\\"S4\\\"]}\"}",
+    "scorer_metadata": {
+      "task_id": "table_reconcile",
+      "variant_id": "d3-renamed-skus",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "S4"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "code_ref": "tasks/06_table_reconcile/variants.json"
+    }
+  },
+  {
+    "id": "table-reconcile-x1-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/table-reconcile",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Compare left.csv (source of truth) to right.csv. Return JSON: {\"missing_in_right\": [skus only in left], \"extra_in_right\": [skus only in right], \"price_mismatches\": [skus present in both with different price]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nA21,2,10.00\nB22,5,3.50\nC23,1,9.99\nD24,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nA21,2,10.00\nB22,5,3.50\nC23,1,10.99\nD24,0,1.00\nE25,3,2.00\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Compare left.csv (source of truth) to right.csv. Return JSON: {\"missing_in_right\": [skus only in left], \"extra_in_right\": [skus only in right], \"price_mismatches\": [skus present in both with different price]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nA21,2,10.00\nB22,5,3.50\nC23,1,9.99\nD24,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nA21,2,10.00\nB22,5,3.50\nC23,1,10.99\nD24,0,1.00\nE25,3,2.00\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_reconcile",
+      "title": "Table reconcile",
+      "complexity_level": 6,
+      "complexity_tier": "T2",
+      "variant_id": "x1-v1-baseline",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"missing_in_right\\\":[],\\\"extra_in_right\\\":[\\\"E25\\\"],\\\"price_mismatches\\\":[\\\"C23\\\"]}\"}",
+    "scorer_metadata": {
+      "task_id": "table_reconcile",
+      "variant_id": "x1-v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [
+              "E25"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "C23"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "code_ref": "tasks/06_table_reconcile/variants.json"
+    }
+  },
+  {
+    "id": "table-reconcile-x1-v4-qty-distractor",
+    "route": "benchrouter-task-complexity-benchmark/table-reconcile",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+        },
+        {
+          "role": "user",
+          "content": "Compare left.csv (source of truth) to right.csv. Only price differences count as mismatches (ignore qty). Return JSON: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nA21,2,10.00\nB22,5,3.50\nC23,1,9.99\nD24,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nA21,7,10.00\nB22,5,3.50\nC23,3,9.99\nD24,0,1.25\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You reconcile two CSV tables. Output ONLY valid JSON. No markdown fences."
+      },
+      {
+        "role": "user",
+        "content": "Compare left.csv (source of truth) to right.csv. Only price differences count as mismatches (ignore qty). Return JSON: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]}. Sort each list ascending.\n\n### Fixture: left.csv\nsku,qty,price\nA21,2,10.00\nB22,5,3.50\nC23,1,9.99\nD24,0,1.00\n\n\n### Fixture: right.csv\nsku,qty,price\nA21,7,10.00\nB22,5,3.50\nC23,3,9.99\nD24,0,1.25\n"
+      }
+    ],
+    "request": {
+      "task_id": "table_reconcile",
+      "title": "Table reconcile",
+      "complexity_level": 6,
+      "complexity_tier": "T2",
+      "variant_id": "x1-v4-qty-distractor",
+      "variant_kind": "derived"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"missing_in_right\\\":[],\\\"extra_in_right\\\":[],\\\"price_mismatches\\\":[\\\"D24\\\"]}\"}",
+    "scorer_metadata": {
+      "task_id": "table_reconcile",
+      "variant_id": "x1-v4-qty-distractor",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "D24"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "code_ref": "tasks/06_table_reconcile/variants.json"
+    }
+  }
+]

@@ -1,0 +1,405 @@
+{
+  "task_id": "multi_hop_qa_fixture",
+  "route_id": "benchrouter-task-complexity-benchmark/multi-hop-qa",
+  "variants": [
+    {
+      "id": "v1-baseline",
+      "kind": "baseline",
+      "description": "Original question.",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2021"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "2019",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "2019",
+      "bad_outputs": [
+        {
+          "id": "rival-year",
+          "output": "2021",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "sentence",
+          "output": "It opened in 2019.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "wrong",
+          "output": "2018",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 2019",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  2019  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"2019\""
+        },
+        {
+          "id": "backticks",
+          "output": "`2019`"
+        },
+        {
+          "id": "bold",
+          "output": "**2019**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "2019."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n2019\n```"
+        }
+      ]
+    },
+    {
+      "id": "v2-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded question.",
+      "user_prompt": "Using passages.json only: the person who co-authored Analytical Engine notes with Babbage founded a company. In which year did that company open its first Toronto laboratory? Output only the year.",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "2019",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "2019",
+      "bad_outputs": [
+        {
+          "id": "wrong",
+          "output": "2021",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 2019",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  2019  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"2019\""
+        },
+        {
+          "id": "backticks",
+          "output": "`2019`"
+        },
+        {
+          "id": "bold",
+          "output": "**2019**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "2019."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n2019\n```"
+        }
+      ]
+    },
+    {
+      "id": "v3-new-chain",
+      "kind": "new_fixture",
+      "description": "New 3-hop chain with a parallel distractor chain.",
+      "user_prompt": "Question: In which city did the company founded by the author of 'Lattice Routing for Sparse Meshes' open its second office? Use passages.json. Answer with ONLY the final short answer.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"The 2015 paper 'Lattice Routing for Sparse Meshes' was written by Mira Chen.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Mira Chen later founded Quillon Labs, a networking startup.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Quillon Labs opened its first office in Montreal in 2016 and its second office in Lisbon in 2020.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"Tessellate Inc, founded by Omar Diaz, opened its second office in Oslo in 2019.\"\n    },\n    {\n      \"id\": \"P5\",\n      \"text\": \"Mira Chen gave a keynote in Berlin in 2021.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "Oslo",
+              "Montreal",
+              "Berlin"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "Lisbon",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "Lisbon",
+      "bad_outputs": [
+        {
+          "id": "first-office",
+          "output": "Montreal",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "other-firm",
+          "output": "Oslo",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: Lisbon",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  Lisbon  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"Lisbon\""
+        },
+        {
+          "id": "backticks",
+          "output": "`Lisbon`"
+        },
+        {
+          "id": "bold",
+          "output": "**Lisbon**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "Lisbon."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nLisbon\n```"
+        }
+      ]
+    },
+    {
+      "id": "v4-distractor-year",
+      "kind": "distractor",
+      "description": "Same chain plus a sales-office year and unrelated lab.",
+      "user_prompt": "Question: What year did the company founded by the Analytical Engine collaborator open its first laboratory in Toronto? Use passages.json. Output only the year.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Ada Collaborations Ltd was founded by a researcher who co-authored notes with Charles Babbage on the Analytical Engine.\"\n    },\n    {\n      \"id\": \"P1b\",\n      \"text\": \"Ada Collaborations Ltd opened a Toronto sales office in 2017; it had no laboratory at that time.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Ada Collaborations Ltd opened its first laboratory in Toronto in 2019 after a seed round.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"A rival firm, Engine Works Inc, opened a Vancouver office in 2021.\"\n    },\n    {\n      \"id\": \"P4\",\n      \"text\": \"An unrelated blog says Engine Works Inc opened a Toronto lab in 2018.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2017",
+              "2018"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "2019",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "2019",
+      "bad_outputs": [
+        {
+          "id": "sales-office",
+          "output": "2017",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "other-lab",
+          "output": "2018",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 2019",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  2019  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"2019\""
+        },
+        {
+          "id": "backticks",
+          "output": "`2019`"
+        },
+        {
+          "id": "bold",
+          "output": "**2019**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "2019."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n2019\n```"
+        }
+      ]
+    },
+    {
+      "id": "v5-arithmetic-hop",
+      "kind": "new_fixture",
+      "description": "Two facts + subtraction.",
+      "user_prompt": "Question: How many years after it was founded did Ada Collaborations Ltd open its first Toronto laboratory? Use passages.json. Output only the number.",
+      "fixtures": {
+        "passages.json": "{\n  \"passages\": [\n    {\n      \"id\": \"P1\",\n      \"text\": \"Ada Collaborations Ltd was founded in 2014 by a researcher who co-authored notes with Charles Babbage on the Analytical Engine.\"\n    },\n    {\n      \"id\": \"P2\",\n      \"text\": \"Ada Collaborations Ltd opened its first laboratory in Toronto in 2019 after a seed round.\"\n    },\n    {\n      \"id\": \"P3\",\n      \"text\": \"Engine Works Inc was founded in 2011.\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "2019",
+              "2014"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "5",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "5",
+      "bad_outputs": [
+        {
+          "id": "year-instead",
+          "output": "2019",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "off-by-one",
+          "output": "6",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: 5",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  5  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"5\""
+        },
+        {
+          "id": "backticks",
+          "output": "`5`"
+        },
+        {
+          "id": "bold",
+          "output": "**5**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "5."
+        },
+        {
+          "id": "fenced",
+          "output": "```\n5\n```"
+        }
+      ]
+    }
+  ]
+}

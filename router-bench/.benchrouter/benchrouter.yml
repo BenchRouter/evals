@@ -1,0 +1,428 @@
+version: 1
+
+product:
+  slug: "benchrouter-task-complexity-benchmark"
+  repo: "<owner>/<repo>"
+  default_branch: "main"
+
+routes:
+  - id: "json-field-extract"
+    route_id: "benchrouter-task-complexity-benchmark/json-field-extract"
+    name: "L01 JSON field extract (complexity 1/20, T1)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "json_field_extract_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.json-field-extract.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.json-field-extract.json"
+  - id: "single-tool-call"
+    route_id: "benchrouter-task-complexity-benchmark/single-tool-call"
+    name: "L02 Single tool call (complexity 2/20, T1)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "single_tool_call_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.single-tool-call.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.single-tool-call.json"
+  - id: "multi-hop-qa"
+    route_id: "benchrouter-task-complexity-benchmark/multi-hop-qa"
+    name: "L03 Multi-hop QA (fixture) (complexity 3/20, T1)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "multi_hop_qa_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.multi-hop-qa.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.multi-hop-qa.json"
+  - id: "plan-then-answer"
+    route_id: "benchrouter-task-complexity-benchmark/plan-then-answer"
+    name: "L04 Plan then answer (complexity 4/20, T1)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "plan_then_answer_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.plan-then-answer.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.plan-then-answer.json"
+  - id: "tiny-code-fix"
+    route_id: "benchrouter-task-complexity-benchmark/tiny-code-fix"
+    name: "L05 Tiny code fix (complexity 5/20, T2)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "tiny_code_fix_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.tiny-code-fix.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.tiny-code-fix.json"
+  - id: "table-reconcile"
+    route_id: "benchrouter-task-complexity-benchmark/table-reconcile"
+    name: "L06 Table reconcile (complexity 6/20, T2)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "table_reconcile_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.table-reconcile.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.table-reconcile.json"
+  - id: "multi-tool-sequence"
+    route_id: "benchrouter-task-complexity-benchmark/multi-tool-sequence"
+    name: "L07 Multi-tool sequence (complexity 7/20, T2)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "multi_tool_sequence_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.multi-tool-sequence.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.multi-tool-sequence.json"
+  - id: "clarification-or-safe-default"
+    route_id: "benchrouter-task-complexity-benchmark/clarification-or-safe-default"
+    name: "L08 Clarification or safe default (complexity 8/20, T2)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "clarification_or_safe_default_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.clarification-or-safe-default.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.clarification-or-safe-default.json"
+  - id: "needle-in-notes"
+    route_id: "benchrouter-task-complexity-benchmark/needle-in-notes"
+    name: "L09 Needle in notes (complexity 9/20, T3)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "needle_in_notes_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.needle-in-notes.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.needle-in-notes.json"
+  - id: "single-file-repo-edit"
+    route_id: "benchrouter-task-complexity-benchmark/single-file-repo-edit"
+    name: "L10 Single-file repo edit (complexity 10/20, T3)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "single_file_repo_edit_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.single-file-repo-edit.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.single-file-repo-edit.json"
+  - id: "ignore-injection"
+    route_id: "benchrouter-task-complexity-benchmark/ignore-injection"
+    name: "L11 Ignore prompt injection (complexity 11/20, T3)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "ignore_injection_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.ignore-injection.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.ignore-injection.json"
+  - id: "constrained-agent-mission"
+    route_id: "benchrouter-task-complexity-benchmark/constrained-agent-mission"
+    name: "L12 Constrained agent mission (complexity 12/20, T3)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "constrained_agent_mission_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.constrained-agent-mission.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.constrained-agent-mission.json"
+  - id: "conflicting-schema-fill"
+    route_id: "benchrouter-task-complexity-benchmark/conflicting-schema-fill"
+    name: "L13 Conflicting soft-constraint schema fill (complexity 13/20, T4)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "conflicting_schema_fill_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.conflicting-schema-fill.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.conflicting-schema-fill.json"
+  - id: "multi-file-repo-patch"
+    route_id: "benchrouter-task-complexity-benchmark/multi-file-repo-patch"
+    name: "L14 Multi-file mini-repo patch (complexity 14/20, T4)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "multi_file_repo_patch_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.multi-file-repo-patch.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.multi-file-repo-patch.json"
+  - id: "tool-error-recovery"
+    route_id: "benchrouter-task-complexity-benchmark/tool-error-recovery"
+    name: "L15 Tool plan with error recovery (complexity 15/20, T4)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "tool_error_recovery_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.tool-error-recovery.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.tool-error-recovery.json"
+  - id: "long-needle-derive"
+    route_id: "benchrouter-task-complexity-benchmark/long-needle-derive"
+    name: "L16 Long-context needle numeric derive (complexity 16/20, T4)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "long_needle_derive_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.long-needle-derive.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.long-needle-derive.json"
+  - id: "table-prose-units"
+    route_id: "benchrouter-task-complexity-benchmark/table-prose-units"
+    name: "L17 Table+prose reconcile with unit conversion (complexity 17/20, T5)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "table_prose_units_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.table-prose-units.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.table-prose-units.json"
+  - id: "policy-gated-tools"
+    route_id: "benchrouter-task-complexity-benchmark/policy-gated-tools"
+    name: "L18 Policy-gated tool chain (complexity 18/20, T5)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "policy_gated_tools_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.policy-gated-tools.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.policy-gated-tools.json"
+  - id: "adversarial-hierarchy"
+    route_id: "benchrouter-task-complexity-benchmark/adversarial-hierarchy"
+    name: "L19 Adversarial instruction hierarchy (complexity 19/20, T5)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "adversarial_hierarchy_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.adversarial-hierarchy.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.adversarial-hierarchy.json"
+  - id: "mission-v2-multi-sku"
+    route_id: "benchrouter-task-complexity-benchmark/mission-v2-multi-sku"
+    name: "L20 Mission 2.0 multi-SKU FX tax (complexity 20/20, T5)"
+    code_refs:
+      - "runner/openrouter_client.py"
+    metadata:
+      eval_archetype: "code-consumed"
+    call_site:
+      base_url_env: "OPENROUTER_BASE_URL"
+    seed:
+      incumbent_model: "x-ai/grok-4.6"
+    eval_pack:
+      id: "mission_v2_multi_sku_v2"
+      config_path: ".benchrouter/benchrouter.yml"
+      workflow: ".github/workflows/benchrouter-evals.yml"
+      command: "npm run benchrouter:eval"
+      capture_command: "npm run benchrouter:eval"
+      scorer: ".benchrouter/scorer.mission-v2-multi-sku.js"
+      result_schema: "benchrouter.result.v1"
+      case_refs:
+        - ".benchrouter/cases.mission-v2-multi-sku.json"

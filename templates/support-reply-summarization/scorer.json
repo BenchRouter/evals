@@ -1,0 +1,7 @@
+{
+  "builtin": "judge_compare@1",
+  "params": {
+    "judge_model": "openai/gpt-5.4-mini",
+    "criteria": "Output is valid JSON with summary and status. status must equal the reference status exactly (the reference follows the status rules in the system prompt). summary must be one or two sentences and must state the same problem and the same agent action as the reference, with no invented facts; wording and extra true detail are fine."
+  }
+}

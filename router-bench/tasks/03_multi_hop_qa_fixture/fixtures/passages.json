@@ -1,0 +1,16 @@
+{
+  "passages": [
+    {
+      "id": "P1",
+      "text": "Ada Collaborations Ltd was founded by a researcher who co-authored notes with Charles Babbage on the Analytical Engine."
+    },
+    {
+      "id": "P2",
+      "text": "Ada Collaborations Ltd opened its first laboratory in Toronto in 2019 after a seed round."
+    },
+    {
+      "id": "P3",
+      "text": "A rival firm, Engine Works Inc, opened a Vancouver office in 2021."
+    }
+  ]
+}

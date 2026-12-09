@@ -1,0 +1,22 @@
+{
+  "id": "table_prose_units",
+  "complexity_level": 17,
+  "complexity_tier": "T5",
+  "complexity_tier_name": "Frontier",
+  "title": "Table+prose reconcile with unit conversion",
+  "route_id": "benchrouter-task-complexity-benchmark/table-prose-units",
+  "model": "x-ai/grok-4.6",
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "fixture_files": [
+    "weights.csv",
+    "dock_notes.txt"
+  ],
+  "system_prompt": "Reconcile tabular weights with prose overrides and unit conversion. Output ONLY a JSON object {\"total_kg\": <number>}. No markdown.",
+  "user_prompt": "Read weights.csv and dock_notes.txt. Apply prose overrides with the stated lb→kg conversion, add surcharge, round to 2 decimals. Output JSON only.",
+  "expected": {
+    "total_kg": 8.8,
+    "note": "A1 2.5 + B2 4.4/2.2=2.0 + C3 3.2 + D4 0.8 + surcharge 0.3 = 8.8"
+  },
+  "variants_file": "variants.json"
+}

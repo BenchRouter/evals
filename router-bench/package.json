@@ -1,0 +1,12 @@
+{
+  "name": "benchrouter-task-complexity-benchmark",
+  "private": true,
+  "version": "0.3.0",
+  "description": "Task-complexity benchmark: 20 tasks, one BenchRouter isolated-replay route per task",
+  "scripts": {
+    "benchrouter:calibrate": "node .benchrouter/bootstrap.mjs calibrate",
+    "benchrouter:eval": "node .benchrouter/benchrouter-eval.mjs",
+    "benchrouter:capture": "node .benchrouter/bootstrap.mjs capture"
+  },
+  "devDependencies": {}
+}

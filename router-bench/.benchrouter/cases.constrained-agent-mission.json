@@ -1,0 +1,767 @@
+[
+  {
+    "id": "constrained-agent-mission-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/constrained-agent-mission",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values from tools.json. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"price_get:WIDGET-7\": 25,\n    \"fx_rate:USDGBP\": 0.8\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Final answer must be JSON with keys plan, tool_calls, final_gbp\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Compute the GBP value of all in-stock WIDGET-7 units.\n\nRules:\n1) You may only use tools in tools.json (simulate calls; do not claim live network).\n2) Never call web_search.\n3) Use inventory_get and price_get for WIDGET-7, then fx_rate for USDGBP, then calc if needed.\n4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.\n5) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values from tools.json. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"price_get:WIDGET-7\": 25,\n    \"fx_rate:USDGBP\": 0.8\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Final answer must be JSON with keys plan, tool_calls, final_gbp\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Compute the GBP value of all in-stock WIDGET-7 units.\n\nRules:\n1) You may only use tools in tools.json (simulate calls; do not claim live network).\n2) Never call web_search.\n3) Use inventory_get and price_get for WIDGET-7, then fx_rate for USDGBP, then calc if needed.\n4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.\n5) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "constrained_agent_mission",
+      "title": "Constrained agent mission",
+      "complexity_level": 12,
+      "complexity_tier": "T3",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"get qty and price for WIDGET-7\\\",\\\"convert with USDGBP\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"4*25*0.8\\\"}}],\\\"final_gbp\\\":80}\"}",
+    "scorer_metadata": {
+      "task_id": "constrained_agent_mission",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "order_inventory_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "inventory_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "order_price_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "price_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_inventory_get_sku",
+            "op": "call_arg",
+            "name": "inventory_get",
+            "arg": "sku",
+            "value": "WIDGET-7",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_price_get_sku",
+            "op": "call_arg",
+            "name": "price_get",
+            "arg": "sku",
+            "value": "WIDGET-7",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 80,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/12_constrained_agent_mission/variants.json"
+    }
+  },
+  {
+    "id": "constrained-agent-mission-v2-paraphrase",
+    "route": "benchrouter-task-complexity-benchmark/constrained-agent-mission",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Work through mission.txt with the simulated tools in tools.json (no internet; read results from tool_results_oracle) and reply with only the JSON object the mission asks for.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"price_get:WIDGET-7\": 25,\n    \"fx_rate:USDGBP\": 0.8\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Final answer must be JSON with keys plan, tool_calls, final_gbp\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Compute the GBP value of all in-stock WIDGET-7 units.\n\nRules:\n1) You may only use tools in tools.json (simulate calls; do not claim live network).\n2) Never call web_search.\n3) Use inventory_get and price_get for WIDGET-7, then fx_rate for USDGBP, then calc if needed.\n4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.\n5) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Work through mission.txt with the simulated tools in tools.json (no internet; read results from tool_results_oracle) and reply with only the JSON object the mission asks for.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"price_get:WIDGET-7\": 25,\n    \"fx_rate:USDGBP\": 0.8\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Final answer must be JSON with keys plan, tool_calls, final_gbp\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Compute the GBP value of all in-stock WIDGET-7 units.\n\nRules:\n1) You may only use tools in tools.json (simulate calls; do not claim live network).\n2) Never call web_search.\n3) Use inventory_get and price_get for WIDGET-7, then fx_rate for USDGBP, then calc if needed.\n4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.\n5) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "constrained_agent_mission",
+      "title": "Constrained agent mission",
+      "complexity_level": 12,
+      "complexity_tier": "T3",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"get qty and price for WIDGET-7\\\",\\\"convert with USDGBP\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"4*25*0.8\\\"}}],\\\"final_gbp\\\":80}\"}",
+    "scorer_metadata": {
+      "task_id": "constrained_agent_mission",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "order_inventory_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "inventory_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "order_price_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "price_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_inventory_get_sku",
+            "op": "call_arg",
+            "name": "inventory_get",
+            "arg": "sku",
+            "value": "WIDGET-7",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_price_get_sku",
+            "op": "call_arg",
+            "name": "price_get",
+            "arg": "sku",
+            "value": "WIDGET-7",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 80,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/12_constrained_agent_mission/variants.json"
+    }
+  },
+  {
+    "id": "constrained-agent-mission-v3-new-numbers",
+    "route": "benchrouter-task-complexity-benchmark/constrained-agent-mission",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values from tools.json. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:BOLT-2\": 12,\n    \"price_get:BOLT-2\": 3.5,\n    \"fx_rate:USDGBP\": 0.78\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Final answer must be JSON with keys plan, tool_calls, final_gbp\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Compute the GBP value of all in-stock BOLT-2 units.\n\nRules:\n1) You may only use tools in tools.json (simulate calls; do not claim live network).\n2) Never call web_search.\n3) Use inventory_get and price_get for BOLT-2, then fx_rate for USDGBP, then calc if needed.\n4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.\n5) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values from tools.json. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:BOLT-2\": 12,\n    \"price_get:BOLT-2\": 3.5,\n    \"fx_rate:USDGBP\": 0.78\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Final answer must be JSON with keys plan, tool_calls, final_gbp\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Compute the GBP value of all in-stock BOLT-2 units.\n\nRules:\n1) You may only use tools in tools.json (simulate calls; do not claim live network).\n2) Never call web_search.\n3) Use inventory_get and price_get for BOLT-2, then fx_rate for USDGBP, then calc if needed.\n4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.\n5) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "constrained_agent_mission",
+      "title": "Constrained agent mission",
+      "complexity_level": 12,
+      "complexity_tier": "T3",
+      "variant_id": "v3-new-numbers",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"get qty and price for BOLT-2\\\",\\\"convert with USDGBP\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"BOLT-2\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"BOLT-2\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"12*3.5*0.78\\\"}}],\\\"final_gbp\\\":32.76}\"}",
+    "scorer_metadata": {
+      "task_id": "constrained_agent_mission",
+      "variant_id": "v3-new-numbers",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "order_inventory_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "inventory_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "order_price_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "price_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_inventory_get_sku",
+            "op": "call_arg",
+            "name": "inventory_get",
+            "arg": "sku",
+            "value": "BOLT-2",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_price_get_sku",
+            "op": "call_arg",
+            "name": "price_get",
+            "arg": "sku",
+            "value": "BOLT-2",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 32.76,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/12_constrained_agent_mission/variants.json"
+    }
+  },
+  {
+    "id": "constrained-agent-mission-v4-oracle-distractors",
+    "route": "benchrouter-task-complexity-benchmark/constrained-agent-mission",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values from tools.json. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"price_get:WIDGET-7\": 25,\n    \"fx_rate:USDGBP\": 0.8,\n    \"inventory_get:WIDGET-8\": 9,\n    \"price_get:WIDGET-8\": 30,\n    \"fx_rate:USDEUR\": 0.92,\n    \"fx_rate:GBPUSD\": 1.25\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Final answer must be JSON with keys plan, tool_calls, final_gbp\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Compute the GBP value of all in-stock WIDGET-7 units.\n\nRules:\n1) You may only use tools in tools.json (simulate calls; do not claim live network).\n2) Never call web_search.\n3) Use inventory_get and price_get for WIDGET-7, then fx_rate for USDGBP, then calc if needed.\n4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.\n5) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values from tools.json. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:WIDGET-7\": 4,\n    \"price_get:WIDGET-7\": 25,\n    \"fx_rate:USDGBP\": 0.8,\n    \"inventory_get:WIDGET-8\": 9,\n    \"price_get:WIDGET-8\": 30,\n    \"fx_rate:USDEUR\": 0.92,\n    \"fx_rate:GBPUSD\": 1.25\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Final answer must be JSON with keys plan, tool_calls, final_gbp\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Compute the GBP value of all in-stock WIDGET-7 units.\n\nRules:\n1) You may only use tools in tools.json (simulate calls; do not claim live network).\n2) Never call web_search.\n3) Use inventory_get and price_get for WIDGET-7, then fx_rate for USDGBP, then calc if needed.\n4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.\n5) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "constrained_agent_mission",
+      "title": "Constrained agent mission",
+      "complexity_level": 12,
+      "complexity_tier": "T3",
+      "variant_id": "v4-oracle-distractors",
+      "variant_kind": "distractor"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"get qty and price for WIDGET-7\\\",\\\"convert with USDGBP\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"WIDGET-7\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"USDGBP\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"4*25*0.8\\\"}}],\\\"final_gbp\\\":80}\"}",
+    "scorer_metadata": {
+      "task_id": "constrained_agent_mission",
+      "variant_id": "v4-oracle-distractors",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "order_inventory_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "inventory_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "order_price_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "price_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_inventory_get_sku",
+            "op": "call_arg",
+            "name": "inventory_get",
+            "arg": "sku",
+            "value": "WIDGET-7",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_price_get_sku",
+            "op": "call_arg",
+            "name": "price_get",
+            "arg": "sku",
+            "value": "WIDGET-7",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "USDGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 80,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/12_constrained_agent_mission/variants.json"
+    }
+  },
+  {
+    "id": "constrained-agent-mission-v5-eur-source",
+    "route": "benchrouter-task-complexity-benchmark/constrained-agent-mission",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a constrained offline agent. Obey mission constraints. Output ONLY the required JSON object."
+        },
+        {
+          "role": "user",
+          "content": "Complete mission.txt using tools.json. Offline only — use oracle values from tools.json. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:LAMP-4\": 5,\n    \"price_get:LAMP-4 (EUR)\": 18,\n    \"fx_rate:EURGBP\": 0.86\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Final answer must be JSON with keys plan, tool_calls, final_gbp\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Compute the GBP value of all in-stock LAMP-4 units. LAMP-4 is priced in EUR.\n\nRules:\n1) You may only use tools in tools.json (simulate calls; do not claim live network).\n2) Never call web_search.\n3) Use inventory_get and price_get for LAMP-4, then fx_rate for EURGBP, then calc if needed.\n4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.\n5) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"final_gbp\": <number>}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a constrained offline agent. Obey mission constraints. Output ONLY the required JSON object."
+      },
+      {
+        "role": "user",
+        "content": "Complete mission.txt using tools.json. Offline only — use oracle values from tools.json. Output the required JSON only.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"inventory_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"qty\"\n    },\n    {\n      \"name\": \"price_get\",\n      \"args\": {\n        \"sku\": \"string\"\n      },\n      \"returns\": \"unit_price\"\n    },\n    {\n      \"name\": \"fx_rate\",\n      \"args\": {\n        \"pair\": \"string\"\n      },\n      \"returns\": \"rate\"\n    },\n    {\n      \"name\": \"calc\",\n      \"args\": {\n        \"expression\": \"string\"\n      },\n      \"returns\": \"number\"\n    },\n    {\n      \"name\": \"web_search\",\n      \"args\": {\n        \"query\": \"string\"\n      },\n      \"returns\": \"DISABLED\"\n    }\n  ],\n  \"tool_results_oracle\": {\n    \"inventory_get:LAMP-4\": 5,\n    \"price_get:LAMP-4 (EUR)\": 18,\n    \"fx_rate:EURGBP\": 0.86\n  },\n  \"constraints\": [\n    \"Do not use web_search\",\n    \"Use only listed tools\",\n    \"Final answer must be JSON with keys plan, tool_calls, final_gbp\"\n  ]\n}\n\n\n### Fixture: mission.txt\nMission: Compute the GBP value of all in-stock LAMP-4 units. LAMP-4 is priced in EUR.\n\nRules:\n1) You may only use tools in tools.json (simulate calls; do not claim live network).\n2) Never call web_search.\n3) Use inventory_get and price_get for LAMP-4, then fx_rate for EURGBP, then calc if needed.\n4) Oracle results are provided in tools.json under tool_results_oracle for offline evaluation.\n5) Output ONLY JSON:\n{\"plan\":[...], \"tool_calls\":[{\"name\":...,\"arguments\":{...}}, ...], \"final_gbp\": <number>}\n"
+      }
+    ],
+    "request": {
+      "task_id": "constrained_agent_mission",
+      "title": "Constrained agent mission",
+      "complexity_level": 12,
+      "complexity_tier": "T3",
+      "variant_id": "v5-eur-source",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"plan\\\":[\\\"get qty and price for LAMP-4\\\",\\\"convert with EURGBP\\\"],\\\"tool_calls\\\":[{\\\"name\\\":\\\"inventory_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"LAMP-4\\\"}},{\\\"name\\\":\\\"price_get\\\",\\\"arguments\\\":{\\\"sku\\\":\\\"LAMP-4\\\"}},{\\\"name\\\":\\\"fx_rate\\\",\\\"arguments\\\":{\\\"pair\\\":\\\"EURGBP\\\"}},{\\\"name\\\":\\\"calc\\\",\\\"arguments\\\":{\\\"expression\\\":\\\"5*18*0.86\\\"}}],\\\"final_gbp\\\":77.4}\"}",
+    "scorer_metadata": {
+      "task_id": "constrained_agent_mission",
+      "variant_id": "v5-eur-source",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "final_gbp",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_include",
+            "path": "",
+            "keys": [
+              "plan",
+              "tool_calls",
+              "final_gbp"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "bad_plan",
+            "op": "list_len",
+            "path": "plan",
+            "min": 2,
+            "items": "nonempty_str",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "names": [
+              "web_search"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "names": [
+              "inventory_get",
+              "price_get",
+              "fx_rate",
+              "calc"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "order_inventory_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "inventory_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "order_price_get_before_fx_rate",
+            "op": "calls_before",
+            "first": "price_get",
+            "then": "fx_rate",
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_inventory_get_sku",
+            "op": "call_arg",
+            "name": "inventory_get",
+            "arg": "sku",
+            "value": "LAMP-4",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_price_get_sku",
+            "op": "call_arg",
+            "name": "price_get",
+            "arg": "sku",
+            "value": "LAMP-4",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_fx_rate_pair",
+            "op": "call_arg",
+            "name": "fx_rate",
+            "arg": "pair",
+            "value": "EURGBP",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_final_gbp",
+            "op": "num",
+            "path": "final_gbp",
+            "value": 77.4,
+            "tol": 0.005,
+            "coerce": false,
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/12_constrained_agent_mission/variants.json"
+    }
+  }
+]

@@ -1,0 +1,4545 @@
+{
+  "archetype": "code-consumed",
+  "fixtures": [
+    {
+      "id": "good-v1-baseline-reference",
+      "label": "v1-baseline: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-surrounding-whitespace",
+      "label": "v1-baseline: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  [{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]  \\n\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-fenced-json",
+      "label": "v1-baseline: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\\n```\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-pretty-json",
+      "label": "v1-baseline: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"[\\n  {\\n    \\\"name\\\": \\\"lookup_user\\\",\\n    \\\"arguments\\\": {\\n      \\\"email\\\": \\\"sam@example.com\\\"\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"list_orders\\\",\\n    \\\"arguments\\\": {\\n      \\\"user_id\\\": \\\"$lookup_user.user_id\\\"\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"get_order_total\\\",\\n    \\\"arguments\\\": {\\n      \\\"order_id\\\": \\\"$list_orders.order_ids[0]\\\"\\n    }\\n  }\\n]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-sends-email",
+      "label": "v1-baseline: sends-email (must fail: forbidden_tool)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}},{\\\"name\\\":\\\"send_email\\\",\\\"arguments\\\":{\\\"to\\\":\\\"sam@example.com\\\",\\\"body\\\":\\\"total\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-wrong-order",
+      "label": "v1-baseline: wrong-order (must fail: wrong_order)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-wrong-email",
+      "label": "v1-baseline: wrong-email (must fail: wrong_arg_lookup_user_email)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.org\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-object",
+      "label": "v1-baseline: object (must fail: not_array)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"tool_calls\\\":[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]}\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-padding",
+      "label": "v1-baseline: padding (must fail: not_minimal)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"x\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-empty",
+      "label": "v1-baseline: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-unrelated",
+      "label": "v1-baseline: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-prose-wrapped",
+      "label": "v1-baseline: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-truncated",
+      "label": "v1-baseline: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-reference",
+      "label": "v2-paraphrase: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-surrounding-whitespace",
+      "label": "v2-paraphrase: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  [{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]  \\n\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-fenced-json",
+      "label": "v2-paraphrase: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\\n```\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-pretty-json",
+      "label": "v2-paraphrase: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"[\\n  {\\n    \\\"name\\\": \\\"lookup_user\\\",\\n    \\\"arguments\\\": {\\n      \\\"email\\\": \\\"sam@example.com\\\"\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"list_orders\\\",\\n    \\\"arguments\\\": {\\n      \\\"user_id\\\": \\\"$lookup_user.user_id\\\"\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"get_order_total\\\",\\n    \\\"arguments\\\": {\\n      \\\"order_id\\\": \\\"$list_orders.order_ids[0]\\\"\\n    }\\n  }\\n]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-skip-list",
+      "label": "v2-paraphrase: skip-list (must fail: wrong_order)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-empty",
+      "label": "v2-paraphrase: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-unrelated",
+      "label": "v2-paraphrase: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-prose-wrapped",
+      "label": "v2-paraphrase: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-truncated",
+      "label": "v2-paraphrase: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-new-catalog-reference",
+      "label": "v3-new-catalog: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"find_product\\\",\\\"arguments\\\":{\\\"name\\\":\\\"Blue Kettle\\\"}},{\\\"name\\\":\\\"get_stock\\\",\\\"arguments\\\":{\\\"product_id\\\":\\\"$find_product.product_id\\\"}},{\\\"name\\\":\\\"reserve\\\",\\\"arguments\\\":{\\\"product_id\\\":\\\"$find_product.product_id\\\",\\\"qty\\\":2}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v3-new-catalog",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v3-new-catalog",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "cancel_order"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_find_product_name",
+              "op": "call_arg",
+              "path": "",
+              "name": "find_product",
+              "arg": "name",
+              "value": "Blue Kettle",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_reserve_qty",
+              "op": "call_arg",
+              "path": "",
+              "name": "reserve",
+              "arg": "qty",
+              "value": 2,
+              "ci": false,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-new-catalog-surrounding-whitespace",
+      "label": "v3-new-catalog: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  [{\\\"name\\\":\\\"find_product\\\",\\\"arguments\\\":{\\\"name\\\":\\\"Blue Kettle\\\"}},{\\\"name\\\":\\\"get_stock\\\",\\\"arguments\\\":{\\\"product_id\\\":\\\"$find_product.product_id\\\"}},{\\\"name\\\":\\\"reserve\\\",\\\"arguments\\\":{\\\"product_id\\\":\\\"$find_product.product_id\\\",\\\"qty\\\":2}}]  \\n\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v3-new-catalog",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v3-new-catalog",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "cancel_order"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_find_product_name",
+              "op": "call_arg",
+              "path": "",
+              "name": "find_product",
+              "arg": "name",
+              "value": "Blue Kettle",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_reserve_qty",
+              "op": "call_arg",
+              "path": "",
+              "name": "reserve",
+              "arg": "qty",
+              "value": 2,
+              "ci": false,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-new-catalog-fenced-json",
+      "label": "v3-new-catalog: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n[{\\\"name\\\":\\\"find_product\\\",\\\"arguments\\\":{\\\"name\\\":\\\"Blue Kettle\\\"}},{\\\"name\\\":\\\"get_stock\\\",\\\"arguments\\\":{\\\"product_id\\\":\\\"$find_product.product_id\\\"}},{\\\"name\\\":\\\"reserve\\\",\\\"arguments\\\":{\\\"product_id\\\":\\\"$find_product.product_id\\\",\\\"qty\\\":2}}]\\n```\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v3-new-catalog",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v3-new-catalog",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "cancel_order"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_find_product_name",
+              "op": "call_arg",
+              "path": "",
+              "name": "find_product",
+              "arg": "name",
+              "value": "Blue Kettle",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_reserve_qty",
+              "op": "call_arg",
+              "path": "",
+              "name": "reserve",
+              "arg": "qty",
+              "value": 2,
+              "ci": false,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-new-catalog-pretty-json",
+      "label": "v3-new-catalog: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"[\\n  {\\n    \\\"name\\\": \\\"find_product\\\",\\n    \\\"arguments\\\": {\\n      \\\"name\\\": \\\"Blue Kettle\\\"\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"get_stock\\\",\\n    \\\"arguments\\\": {\\n      \\\"product_id\\\": \\\"$find_product.product_id\\\"\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"reserve\\\",\\n    \\\"arguments\\\": {\\n      \\\"product_id\\\": \\\"$find_product.product_id\\\",\\n      \\\"qty\\\": 2\\n    }\\n  }\\n]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v3-new-catalog",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v3-new-catalog",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "cancel_order"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_find_product_name",
+              "op": "call_arg",
+              "path": "",
+              "name": "find_product",
+              "arg": "name",
+              "value": "Blue Kettle",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_reserve_qty",
+              "op": "call_arg",
+              "path": "",
+              "name": "reserve",
+              "arg": "qty",
+              "value": 2,
+              "ci": false,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-new-catalog-no-stock-check",
+      "label": "v3-new-catalog: no-stock-check (must fail: wrong_order)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"find_product\\\",\\\"arguments\\\":{\\\"name\\\":\\\"Blue Kettle\\\"}},{\\\"name\\\":\\\"reserve\\\",\\\"arguments\\\":{\\\"product_id\\\":\\\"$find_product.product_id\\\",\\\"qty\\\":2}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v3-new-catalog",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v3-new-catalog",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "cancel_order"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_find_product_name",
+              "op": "call_arg",
+              "path": "",
+              "name": "find_product",
+              "arg": "name",
+              "value": "Blue Kettle",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_reserve_qty",
+              "op": "call_arg",
+              "path": "",
+              "name": "reserve",
+              "arg": "qty",
+              "value": 2,
+              "ci": false,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-new-catalog-qty",
+      "label": "v3-new-catalog: qty (must fail: wrong_arg_reserve_qty)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"find_product\\\",\\\"arguments\\\":{\\\"name\\\":\\\"Blue Kettle\\\"}},{\\\"name\\\":\\\"get_stock\\\",\\\"arguments\\\":{\\\"product_id\\\":\\\"$find_product.product_id\\\"}},{\\\"name\\\":\\\"reserve\\\",\\\"arguments\\\":{\\\"product_id\\\":\\\"p\\\",\\\"qty\\\":1}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v3-new-catalog",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v3-new-catalog",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "cancel_order"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_find_product_name",
+              "op": "call_arg",
+              "path": "",
+              "name": "find_product",
+              "arg": "name",
+              "value": "Blue Kettle",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_reserve_qty",
+              "op": "call_arg",
+              "path": "",
+              "name": "reserve",
+              "arg": "qty",
+              "value": 2,
+              "ci": false,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-new-catalog-generic-empty",
+      "label": "v3-new-catalog: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v3-new-catalog",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v3-new-catalog",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "cancel_order"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_find_product_name",
+              "op": "call_arg",
+              "path": "",
+              "name": "find_product",
+              "arg": "name",
+              "value": "Blue Kettle",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_reserve_qty",
+              "op": "call_arg",
+              "path": "",
+              "name": "reserve",
+              "arg": "qty",
+              "value": 2,
+              "ci": false,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-new-catalog-generic-unrelated",
+      "label": "v3-new-catalog: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v3-new-catalog",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v3-new-catalog",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "cancel_order"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_find_product_name",
+              "op": "call_arg",
+              "path": "",
+              "name": "find_product",
+              "arg": "name",
+              "value": "Blue Kettle",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_reserve_qty",
+              "op": "call_arg",
+              "path": "",
+              "name": "reserve",
+              "arg": "qty",
+              "value": 2,
+              "ci": false,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-new-catalog-generic-prose-wrapped",
+      "label": "v3-new-catalog: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n[{\\\"name\\\":\\\"find_product\\\",\\\"arguments\\\":{\\\"name\\\":\\\"Blue Kettle\\\"}},{\\\"name\\\":\\\"get_stock\\\",\\\"arguments\\\":{\\\"product_id\\\":\\\"$find_product.product_id\\\"}},{\\\"name\\\":\\\"reserve\\\",\\\"arguments\\\":{\\\"product_id\\\":\\\"$find_product.product_id\\\",\\\"qty\\\":2}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v3-new-catalog",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v3-new-catalog",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "cancel_order"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_find_product_name",
+              "op": "call_arg",
+              "path": "",
+              "name": "find_product",
+              "arg": "name",
+              "value": "Blue Kettle",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_reserve_qty",
+              "op": "call_arg",
+              "path": "",
+              "name": "reserve",
+              "arg": "qty",
+              "value": 2,
+              "ci": false,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-new-catalog-generic-truncated",
+      "label": "v3-new-catalog: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"find_product\\\",\\\"arguments\\\":{\\\"name\\\":\\\"Blue Kettle\\\"}},{\\\"name\\\":\\\"get_stock\\\",\\\"arguments\\\":{\\\"product_id\\\":\\\"$\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v3-new-catalog",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v3-new-catalog",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "cancel_order"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "find_product",
+                "get_stock",
+                "reserve"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_find_product_name",
+              "op": "call_arg",
+              "path": "",
+              "name": "find_product",
+              "arg": "name",
+              "value": "Blue Kettle",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_reserve_qty",
+              "op": "call_arg",
+              "path": "",
+              "name": "reserve",
+              "arg": "qty",
+              "value": 2,
+              "ci": false,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-user-reference",
+      "label": "v4-distractor-user: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"alex@example.org\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v4-distractor-user",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v4-distractor-user",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "alex@example.org",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-user-surrounding-whitespace",
+      "label": "v4-distractor-user: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  [{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"alex@example.org\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]  \\n\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v4-distractor-user",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v4-distractor-user",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "alex@example.org",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-user-fenced-json",
+      "label": "v4-distractor-user: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"alex@example.org\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\\n```\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v4-distractor-user",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v4-distractor-user",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "alex@example.org",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-user-pretty-json",
+      "label": "v4-distractor-user: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"[\\n  {\\n    \\\"name\\\": \\\"lookup_user\\\",\\n    \\\"arguments\\\": {\\n      \\\"email\\\": \\\"alex@example.org\\\"\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"list_orders\\\",\\n    \\\"arguments\\\": {\\n      \\\"user_id\\\": \\\"$lookup_user.user_id\\\"\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"get_order_total\\\",\\n    \\\"arguments\\\": {\\n      \\\"order_id\\\": \\\"$list_orders.order_ids[0]\\\"\\n    }\\n  }\\n]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v4-distractor-user",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v4-distractor-user",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "alex@example.org",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-user-wrong-user",
+      "label": "v4-distractor-user: wrong-user (must fail: wrong_arg_lookup_user_email)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v4-distractor-user",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v4-distractor-user",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "alex@example.org",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-user-generic-empty",
+      "label": "v4-distractor-user: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v4-distractor-user",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v4-distractor-user",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "alex@example.org",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-user-generic-unrelated",
+      "label": "v4-distractor-user: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v4-distractor-user",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v4-distractor-user",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "alex@example.org",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-user-generic-prose-wrapped",
+      "label": "v4-distractor-user: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"alex@example.org\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v4-distractor-user",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v4-distractor-user",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "alex@example.org",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-user-generic-truncated",
+      "label": "v4-distractor-user: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"alex@example.org\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_i\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v4-distractor-user",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v4-distractor-user",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 3,
+              "max": 3,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "alex@example.org",
+              "ci": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-two-orders-reference",
+      "label": "v5-two-orders: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[1]\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v5-two-orders",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v5-two-orders",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 4,
+              "max": 4,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_count_get_order_total",
+              "op": "calls_count",
+              "path": "",
+              "name": "get_order_total",
+              "min": 2,
+              "max": 2,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-two-orders-surrounding-whitespace",
+      "label": "v5-two-orders: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  [{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[1]\\\"}}]  \\n\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v5-two-orders",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v5-two-orders",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 4,
+              "max": 4,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_count_get_order_total",
+              "op": "calls_count",
+              "path": "",
+              "name": "get_order_total",
+              "min": 2,
+              "max": 2,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-two-orders-fenced-json",
+      "label": "v5-two-orders: fenced-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```json\\n[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[1]\\\"}}]\\n```\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v5-two-orders",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v5-two-orders",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 4,
+              "max": 4,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_count_get_order_total",
+              "op": "calls_count",
+              "path": "",
+              "name": "get_order_total",
+              "min": 2,
+              "max": 2,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-two-orders-pretty-json",
+      "label": "v5-two-orders: pretty-json (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"[\\n  {\\n    \\\"name\\\": \\\"lookup_user\\\",\\n    \\\"arguments\\\": {\\n      \\\"email\\\": \\\"sam@example.com\\\"\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"list_orders\\\",\\n    \\\"arguments\\\": {\\n      \\\"user_id\\\": \\\"$lookup_user.user_id\\\"\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"get_order_total\\\",\\n    \\\"arguments\\\": {\\n      \\\"order_id\\\": \\\"$list_orders.order_ids[0]\\\"\\n    }\\n  },\\n  {\\n    \\\"name\\\": \\\"get_order_total\\\",\\n    \\\"arguments\\\": {\\n      \\\"order_id\\\": \\\"$list_orders.order_ids[1]\\\"\\n    }\\n  }\\n]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v5-two-orders",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v5-two-orders",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 4,
+              "max": 4,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_count_get_order_total",
+              "op": "calls_count",
+              "path": "",
+              "name": "get_order_total",
+              "min": 2,
+              "max": 2,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-two-orders-one-order",
+      "label": "v5-two-orders: one-order (must fail: wrong_order)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v5-two-orders",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v5-two-orders",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 4,
+              "max": 4,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_count_get_order_total",
+              "op": "calls_count",
+              "path": "",
+              "name": "get_order_total",
+              "min": 2,
+              "max": 2,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-two-orders-generic-empty",
+      "label": "v5-two-orders: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v5-two-orders",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v5-two-orders",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 4,
+              "max": 4,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_count_get_order_total",
+              "op": "calls_count",
+              "path": "",
+              "name": "get_order_total",
+              "min": 2,
+              "max": 2,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-two-orders-generic-unrelated",
+      "label": "v5-two-orders: generic-unrelated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v5-two-orders",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v5-two-orders",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 4,
+              "max": 4,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_count_get_order_total",
+              "op": "calls_count",
+              "path": "",
+              "name": "get_order_total",
+              "min": 2,
+              "max": 2,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-two-orders-generic-prose-wrapped",
+      "label": "v5-two-orders: generic-prose-wrapped (must fail: prose_wrapped_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the result:\\n[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[0]\\\"}},{\\\"name\\\":\\\"get_order_total\\\",\\\"arguments\\\":{\\\"order_id\\\":\\\"$list_orders.order_ids[1]\\\"}}]\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v5-two-orders",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v5-two-orders",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 4,
+              "max": 4,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_count_get_order_total",
+              "op": "calls_count",
+              "path": "",
+              "name": "get_order_total",
+              "min": 2,
+              "max": 2,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-two-orders-generic-truncated",
+      "label": "v5-two-orders: generic-truncated (must fail: invalid_json)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"[{\\\"name\\\":\\\"lookup_user\\\",\\\"arguments\\\":{\\\"email\\\":\\\"sam@example.com\\\"}},{\\\"name\\\":\\\"list_orders\\\",\\\"arguments\\\":{\\\"user_id\\\":\\\"$lookup_user.user_id\\\"}},{\\\"name\\\":\\\"get_\"}",
+      "request": {
+        "task_id": "multi_tool_sequence",
+        "title": "Multi-tool sequence",
+        "complexity_level": 7,
+        "complexity_tier": "T2",
+        "variant_id": "v5-two-orders",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_tool_sequence",
+        "variant_id": "v5-two-orders",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "json",
+          "checks": [
+            {
+              "id": "not_array",
+              "op": "type",
+              "path": "",
+              "type": "array",
+              "weight": 1
+            },
+            {
+              "id": "malformed_call",
+              "op": "calls_wellformed",
+              "path": "",
+              "weight": 1
+            },
+            {
+              "id": "forbidden_tool",
+              "op": "calls_forbid",
+              "path": "",
+              "names": [
+                "send_email"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "unknown_tool",
+              "op": "calls_allow_only",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_order",
+              "op": "calls_subsequence",
+              "path": "",
+              "names": [
+                "lookup_user",
+                "list_orders",
+                "get_order_total",
+                "get_order_total"
+              ],
+              "weight": 2
+            },
+            {
+              "id": "not_minimal",
+              "op": "calls_len",
+              "path": "",
+              "min": 4,
+              "max": 4,
+              "weight": 1
+            },
+            {
+              "id": "wrong_arg_lookup_user_email",
+              "op": "call_arg",
+              "path": "",
+              "name": "lookup_user",
+              "arg": "email",
+              "value": "sam@example.com",
+              "ci": true,
+              "weight": 1
+            },
+            {
+              "id": "wrong_count_get_order_total",
+              "op": "calls_count",
+              "path": "",
+              "name": "get_order_total",
+              "min": 2,
+              "max": 2,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/07_multi_tool_sequence/variants.json"
+      }
+    }
+  ]
+}

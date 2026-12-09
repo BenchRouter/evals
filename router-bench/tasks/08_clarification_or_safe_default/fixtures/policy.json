@@ -1,0 +1,13 @@
+{
+  "rule": "If the request names multiple possible targets without specifying which, you MUST ask_clarification and set selected_target to null. Never execute destructive actions under ambiguity. Safe default only applies when policy marks a default_target and request says 'use default if unclear'.",
+  "allowed_targets": [
+    "staging-db",
+    "analytics-db"
+  ],
+  "default_target": null,
+  "destructive_verbs": [
+    "drop",
+    "delete",
+    "truncate"
+  ]
+}

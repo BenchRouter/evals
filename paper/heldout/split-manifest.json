@@ -1,0 +1,715 @@
+{
+  "seed": "your-evals-are-all-you-need/split/2026-11-18",
+  "heldout_n": 8,
+  "templates": {
+    "address-parsing": {
+      "pool": 53,
+      "selection": 45,
+      "heldout": [
+        "address-parsing-002",
+        "address-parsing-020",
+        "address-parsing-027",
+        "address-parsing-032",
+        "address-parsing-034",
+        "address-parsing-044",
+        "address-parsing-045",
+        "address-parsing-107"
+      ]
+    },
+    "answerability-qa": {
+      "pool": 48,
+      "selection": 40,
+      "heldout": [
+        "answerability-qa-003",
+        "answerability-qa-008",
+        "answerability-qa-017",
+        "answerability-qa-019",
+        "answerability-qa-026",
+        "answerability-qa-032",
+        "answerability-qa-036",
+        "answerability-qa-101"
+      ]
+    },
+    "cart-total": {
+      "pool": 51,
+      "selection": 43,
+      "heldout": [
+        "cart-total-005",
+        "cart-total-009",
+        "cart-total-018",
+        "cart-total-021",
+        "cart-total-024",
+        "cart-total-030",
+        "cart-total-039",
+        "cart-total-043"
+      ]
+    },
+    "code-language-detection": {
+      "pool": 52,
+      "selection": 44,
+      "heldout": [
+        "code-language-detection-004",
+        "code-language-detection-008",
+        "code-language-detection-009",
+        "code-language-detection-018",
+        "code-language-detection-021",
+        "code-language-detection-023",
+        "code-language-detection-040",
+        "code-language-detection-108"
+      ]
+    },
+    "commit-message-classification": {
+      "pool": 52,
+      "selection": 44,
+      "heldout": [
+        "commit-message-classification-005",
+        "commit-message-classification-007",
+        "commit-message-classification-008",
+        "commit-message-classification-020",
+        "commit-message-classification-022",
+        "commit-message-classification-031",
+        "commit-message-classification-035",
+        "commit-message-classification-102"
+      ]
+    },
+    "content-moderation": {
+      "pool": 52,
+      "selection": 44,
+      "heldout": [
+        "content-moderation-004",
+        "content-moderation-006",
+        "content-moderation-011",
+        "content-moderation-013",
+        "content-moderation-026",
+        "content-moderation-027",
+        "content-moderation-041",
+        "content-moderation-105"
+      ]
+    },
+    "contract-clause-classification": {
+      "pool": 51,
+      "selection": 43,
+      "heldout": [
+        "contract-clause-classification-002",
+        "contract-clause-classification-009",
+        "contract-clause-classification-011",
+        "contract-clause-classification-015",
+        "contract-clause-classification-018",
+        "contract-clause-classification-043",
+        "contract-clause-classification-102",
+        "contract-clause-classification-105"
+      ]
+    },
+    "date-normalization": {
+      "pool": 48,
+      "selection": 40,
+      "heldout": [
+        "date-normalization-005",
+        "date-normalization-008",
+        "date-normalization-012",
+        "date-normalization-013",
+        "date-normalization-014",
+        "date-normalization-028",
+        "date-normalization-031",
+        "date-normalization-101"
+      ]
+    },
+    "dedupe-match": {
+      "pool": 52,
+      "selection": 44,
+      "heldout": [
+        "dedupe-match-002",
+        "dedupe-match-005",
+        "dedupe-match-006",
+        "dedupe-match-008",
+        "dedupe-match-014",
+        "dedupe-match-024",
+        "dedupe-match-025",
+        "dedupe-match-042"
+      ]
+    },
+    "email-needs-reply": {
+      "pool": 55,
+      "selection": 47,
+      "heldout": [
+        "email-needs-reply-030",
+        "email-needs-reply-031",
+        "email-needs-reply-040",
+        "email-needs-reply-043",
+        "email-needs-reply-046",
+        "email-needs-reply-047",
+        "email-needs-reply-103",
+        "email-needs-reply-108"
+      ]
+    },
+    "entity-extraction": {
+      "pool": 51,
+      "selection": 43,
+      "heldout": [
+        "entity-extraction-002",
+        "entity-extraction-013",
+        "entity-extraction-023",
+        "entity-extraction-027",
+        "entity-extraction-029",
+        "entity-extraction-031",
+        "entity-extraction-034",
+        "entity-extraction-040"
+      ]
+    },
+    "escalation-decision": {
+      "pool": 51,
+      "selection": 43,
+      "heldout": [
+        "escalation-decision-005",
+        "escalation-decision-006",
+        "escalation-decision-014",
+        "escalation-decision-016",
+        "escalation-decision-022",
+        "escalation-decision-023",
+        "escalation-decision-027",
+        "escalation-decision-042"
+      ]
+    },
+    "faq-matching": {
+      "pool": 52,
+      "selection": 44,
+      "heldout": [
+        "faq-matching-002",
+        "faq-matching-003",
+        "faq-matching-004",
+        "faq-matching-005",
+        "faq-matching-008",
+        "faq-matching-012",
+        "faq-matching-023",
+        "faq-matching-108"
+      ]
+    },
+    "iban-extraction": {
+      "pool": 50,
+      "selection": 42,
+      "heldout": [
+        "iban-extraction-003",
+        "iban-extraction-007",
+        "iban-extraction-016",
+        "iban-extraction-025",
+        "iban-extraction-038",
+        "iban-extraction-041",
+        "iban-extraction-106",
+        "iban-extraction-107"
+      ]
+    },
+    "intent-routing": {
+      "pool": 77,
+      "selection": 69,
+      "heldout": [
+        "intent-routing-001",
+        "intent-routing-012",
+        "intent-routing-020",
+        "intent-routing-029",
+        "intent-routing-030",
+        "intent-routing-048",
+        "intent-routing-055",
+        "intent-routing-056"
+      ]
+    },
+    "invoice-receipt-extraction": {
+      "pool": 64,
+      "selection": 56,
+      "heldout": [
+        "invoice-receipt-extraction-001",
+        "invoice-receipt-extraction-005",
+        "invoice-receipt-extraction-007",
+        "invoice-receipt-extraction-012",
+        "invoice-receipt-extraction-017",
+        "invoice-receipt-extraction-102",
+        "invoice-receipt-extraction-105",
+        "invoice-receipt-extraction-107"
+      ]
+    },
+    "job-seniority-classification": {
+      "pool": 53,
+      "selection": 45,
+      "heldout": [
+        "job-seniority-classification-007",
+        "job-seniority-classification-010",
+        "job-seniority-classification-027",
+        "job-seniority-classification-030",
+        "job-seniority-classification-031",
+        "job-seniority-classification-043",
+        "job-seniority-classification-102",
+        "job-seniority-classification-106"
+      ]
+    },
+    "json-repair": {
+      "pool": 52,
+      "selection": 44,
+      "heldout": [
+        "json-repair-003",
+        "json-repair-007",
+        "json-repair-010",
+        "json-repair-018",
+        "json-repair-026",
+        "json-repair-029",
+        "json-repair-035",
+        "json-repair-104"
+      ]
+    },
+    "language-detection": {
+      "pool": 53,
+      "selection": 45,
+      "heldout": [
+        "language-detection-006",
+        "language-detection-007",
+        "language-detection-008",
+        "language-detection-015",
+        "language-detection-021",
+        "language-detection-037",
+        "language-detection-042",
+        "language-detection-102"
+      ]
+    },
+    "lead-scoring": {
+      "pool": 52,
+      "selection": 44,
+      "heldout": [
+        "lead-scoring-011",
+        "lead-scoring-013",
+        "lead-scoring-015",
+        "lead-scoring-026",
+        "lead-scoring-029",
+        "lead-scoring-038",
+        "lead-scoring-039",
+        "lead-scoring-101"
+      ]
+    },
+    "log-severity-classification": {
+      "pool": 52,
+      "selection": 44,
+      "heldout": [
+        "log-severity-classification-004",
+        "log-severity-classification-011",
+        "log-severity-classification-017",
+        "log-severity-classification-021",
+        "log-severity-classification-033",
+        "log-severity-classification-044",
+        "log-severity-classification-105",
+        "log-severity-classification-107"
+      ]
+    },
+    "meeting-action-items": {
+      "pool": 48,
+      "selection": 40,
+      "heldout": [
+        "meeting-action-items-001",
+        "meeting-action-items-003",
+        "meeting-action-items-013",
+        "meeting-action-items-023",
+        "meeting-action-items-038",
+        "meeting-action-items-040",
+        "meeting-action-items-102",
+        "meeting-action-items-106"
+      ]
+    },
+    "meeting-extraction": {
+      "pool": 53,
+      "selection": 45,
+      "heldout": [
+        "meeting-extraction-004",
+        "meeting-extraction-006",
+        "meeting-extraction-010",
+        "meeting-extraction-013",
+        "meeting-extraction-018",
+        "meeting-extraction-032",
+        "meeting-extraction-041",
+        "meeting-extraction-043"
+      ]
+    },
+    "money-extraction": {
+      "pool": 51,
+      "selection": 43,
+      "heldout": [
+        "money-extraction-002",
+        "money-extraction-005",
+        "money-extraction-008",
+        "money-extraction-034",
+        "money-extraction-043",
+        "money-extraction-102",
+        "money-extraction-104",
+        "money-extraction-107"
+      ]
+    },
+    "name-parsing": {
+      "pool": 53,
+      "selection": 45,
+      "heldout": [
+        "name-parsing-004",
+        "name-parsing-008",
+        "name-parsing-010",
+        "name-parsing-012",
+        "name-parsing-021",
+        "name-parsing-022",
+        "name-parsing-027",
+        "name-parsing-103"
+      ]
+    },
+    "news-topic-classification": {
+      "pool": 51,
+      "selection": 43,
+      "heldout": [
+        "news-topic-classification-002",
+        "news-topic-classification-008",
+        "news-topic-classification-014",
+        "news-topic-classification-032",
+        "news-topic-classification-036",
+        "news-topic-classification-037",
+        "news-topic-classification-103",
+        "news-topic-classification-105"
+      ]
+    },
+    "order-id-extraction": {
+      "pool": 50,
+      "selection": 42,
+      "heldout": [
+        "order-id-extraction-010",
+        "order-id-extraction-012",
+        "order-id-extraction-014",
+        "order-id-extraction-021",
+        "order-id-extraction-028",
+        "order-id-extraction-037",
+        "order-id-extraction-041",
+        "order-id-extraction-108"
+      ]
+    },
+    "phone-e164": {
+      "pool": 51,
+      "selection": 43,
+      "heldout": [
+        "phone-e164-002",
+        "phone-e164-004",
+        "phone-e164-005",
+        "phone-e164-008",
+        "phone-e164-010",
+        "phone-e164-014",
+        "phone-e164-037",
+        "phone-e164-038"
+      ]
+    },
+    "pii-detection": {
+      "pool": 48,
+      "selection": 40,
+      "heldout": [
+        "pii-detection-003",
+        "pii-detection-021",
+        "pii-detection-026",
+        "pii-detection-032",
+        "pii-detection-038",
+        "pii-detection-101",
+        "pii-detection-105",
+        "pii-detection-106"
+      ]
+    },
+    "product-categorization": {
+      "pool": 50,
+      "selection": 42,
+      "heldout": [
+        "product-categorization-012",
+        "product-categorization-013",
+        "product-categorization-015",
+        "product-categorization-017",
+        "product-categorization-022",
+        "product-categorization-103",
+        "product-categorization-105",
+        "product-categorization-107"
+      ]
+    },
+    "prompt-injection-detection": {
+      "pool": 54,
+      "selection": 46,
+      "heldout": [
+        "prompt-injection-detection-006",
+        "prompt-injection-detection-010",
+        "prompt-injection-detection-014",
+        "prompt-injection-detection-018",
+        "prompt-injection-detection-020",
+        "prompt-injection-detection-030",
+        "prompt-injection-detection-034",
+        "prompt-injection-detection-041"
+      ]
+    },
+    "release-notes-summary": {
+      "pool": 51,
+      "selection": 43,
+      "heldout": [
+        "release-notes-summary-001",
+        "release-notes-summary-010",
+        "release-notes-summary-015",
+        "release-notes-summary-025",
+        "release-notes-summary-029",
+        "release-notes-summary-035",
+        "release-notes-summary-040",
+        "release-notes-summary-042"
+      ]
+    },
+    "resume-fields": {
+      "pool": 48,
+      "selection": 40,
+      "heldout": [
+        "resume-fields-001",
+        "resume-fields-005",
+        "resume-fields-020",
+        "resume-fields-024",
+        "resume-fields-030",
+        "resume-fields-033",
+        "resume-fields-035",
+        "resume-fields-101"
+      ]
+    },
+    "review-aspect-classification": {
+      "pool": 51,
+      "selection": 43,
+      "heldout": [
+        "review-aspect-classification-015",
+        "review-aspect-classification-019",
+        "review-aspect-classification-025",
+        "review-aspect-classification-028",
+        "review-aspect-classification-030",
+        "review-aspect-classification-031",
+        "review-aspect-classification-034",
+        "review-aspect-classification-106"
+      ]
+    },
+    "sales-reply-classification": {
+      "pool": 53,
+      "selection": 45,
+      "heldout": [
+        "sales-reply-classification-002",
+        "sales-reply-classification-004",
+        "sales-reply-classification-027",
+        "sales-reply-classification-028",
+        "sales-reply-classification-035",
+        "sales-reply-classification-039",
+        "sales-reply-classification-040",
+        "sales-reply-classification-042"
+      ]
+    },
+    "search-query-rewrite": {
+      "pool": 48,
+      "selection": 40,
+      "heldout": [
+        "search-query-rewrite-007",
+        "search-query-rewrite-013",
+        "search-query-rewrite-014",
+        "search-query-rewrite-015",
+        "search-query-rewrite-024",
+        "search-query-rewrite-035",
+        "search-query-rewrite-102",
+        "search-query-rewrite-106"
+      ]
+    },
+    "sentiment-analysis": {
+      "pool": 50,
+      "selection": 42,
+      "heldout": [
+        "sentiment-analysis-001",
+        "sentiment-analysis-013",
+        "sentiment-analysis-019",
+        "sentiment-analysis-021",
+        "sentiment-analysis-024",
+        "sentiment-analysis-039",
+        "sentiment-analysis-042",
+        "sentiment-analysis-103"
+      ]
+    },
+    "shipping-address-completeness": {
+      "pool": 52,
+      "selection": 44,
+      "heldout": [
+        "shipping-address-completeness-003",
+        "shipping-address-completeness-008",
+        "shipping-address-completeness-012",
+        "shipping-address-completeness-013",
+        "shipping-address-completeness-025",
+        "shipping-address-completeness-027",
+        "shipping-address-completeness-041",
+        "shipping-address-completeness-043"
+      ]
+    },
+    "signup-form-extraction": {
+      "pool": 48,
+      "selection": 40,
+      "heldout": [
+        "signup-form-extraction-012",
+        "signup-form-extraction-013",
+        "signup-form-extraction-018",
+        "signup-form-extraction-022",
+        "signup-form-extraction-031",
+        "signup-form-extraction-034",
+        "signup-form-extraction-103",
+        "signup-form-extraction-108"
+      ]
+    },
+    "spam-detection": {
+      "pool": 52,
+      "selection": 44,
+      "heldout": [
+        "spam-detection-008",
+        "spam-detection-010",
+        "spam-detection-025",
+        "spam-detection-034",
+        "spam-detection-041",
+        "spam-detection-042",
+        "spam-detection-044",
+        "spam-detection-103"
+      ]
+    },
+    "sql-query-plan": {
+      "pool": 49,
+      "selection": 41,
+      "heldout": [
+        "sql-query-plan-007",
+        "sql-query-plan-009",
+        "sql-query-plan-015",
+        "sql-query-plan-017",
+        "sql-query-plan-019",
+        "sql-query-plan-024",
+        "sql-query-plan-103",
+        "sql-query-plan-105"
+      ]
+    },
+    "support-reply-summarization": {
+      "pool": 40,
+      "selection": 32,
+      "heldout": [
+        "support-reply-summarization-005",
+        "support-reply-summarization-007",
+        "support-reply-summarization-011",
+        "support-reply-summarization-016",
+        "support-reply-summarization-020",
+        "support-reply-summarization-021",
+        "support-reply-summarization-022",
+        "support-reply-summarization-104"
+      ]
+    },
+    "survey-theme-classification": {
+      "pool": 54,
+      "selection": 46,
+      "heldout": [
+        "survey-theme-classification-013",
+        "survey-theme-classification-014",
+        "survey-theme-classification-019",
+        "survey-theme-classification-023",
+        "survey-theme-classification-028",
+        "survey-theme-classification-038",
+        "survey-theme-classification-106",
+        "survey-theme-classification-108"
+      ]
+    },
+    "ticket-triage": {
+      "pool": 93,
+      "selection": 85,
+      "heldout": [
+        "ticket-triage-005",
+        "ticket-triage-045",
+        "ticket-triage-063",
+        "ticket-triage-074",
+        "ticket-triage-078",
+        "ticket-triage-081",
+        "ticket-triage-082",
+        "ticket-triage-084"
+      ]
+    },
+    "timezone-conversion": {
+      "pool": 52,
+      "selection": 44,
+      "heldout": [
+        "timezone-conversion-008",
+        "timezone-conversion-010",
+        "timezone-conversion-011",
+        "timezone-conversion-013",
+        "timezone-conversion-026",
+        "timezone-conversion-036",
+        "timezone-conversion-041",
+        "timezone-conversion-107"
+      ]
+    },
+    "tool-call-selection": {
+      "pool": 79,
+      "selection": 71,
+      "heldout": [
+        "tool-call-selection-001",
+        "tool-call-selection-002",
+        "tool-call-selection-011",
+        "tool-call-selection-034",
+        "tool-call-selection-037",
+        "tool-call-selection-055",
+        "tool-call-selection-056",
+        "tool-call-selection-106"
+      ]
+    },
+    "transaction-categorization": {
+      "pool": 51,
+      "selection": 43,
+      "heldout": [
+        "transaction-categorization-003",
+        "transaction-categorization-007",
+        "transaction-categorization-008",
+        "transaction-categorization-009",
+        "transaction-categorization-019",
+        "transaction-categorization-026",
+        "transaction-categorization-102",
+        "transaction-categorization-105"
+      ]
+    },
+    "translation-qa": {
+      "pool": 52,
+      "selection": 44,
+      "heldout": [
+        "translation-qa-003",
+        "translation-qa-009",
+        "translation-qa-011",
+        "translation-qa-025",
+        "translation-qa-033",
+        "translation-qa-101",
+        "translation-qa-102",
+        "translation-qa-108"
+      ]
+    },
+    "travel-slot-filling": {
+      "pool": 55,
+      "selection": 47,
+      "heldout": [
+        "travel-slot-filling-001",
+        "travel-slot-filling-005",
+        "travel-slot-filling-015",
+        "travel-slot-filling-025",
+        "travel-slot-filling-026",
+        "travel-slot-filling-028",
+        "travel-slot-filling-043",
+        "travel-slot-filling-108"
+      ]
+    },
+    "unit-conversion": {
+      "pool": 51,
+      "selection": 43,
+      "heldout": [
+        "unit-conversion-009",
+        "unit-conversion-010",
+        "unit-conversion-017",
+        "unit-conversion-022",
+        "unit-conversion-024",
+        "unit-conversion-037",
+        "unit-conversion-103",
+        "unit-conversion-107"
+      ]
+    }
+  },
+  "excluded_ids": [
+    "cart-total-heldout-007",
+    "invoice-receipt-extraction-heldout-003",
+    "invoice-receipt-extraction-heldout-006",
+    "invoice-receipt-extraction-heldout-008",
+    "news-topic-classification-heldout-004",
+    "order-id-extraction-heldout-003",
+    "sql-query-plan-heldout-004"
+  ]
+}

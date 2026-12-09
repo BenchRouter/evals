@@ -1,0 +1,7 @@
+{
+  "builtin": "judge_compare@1",
+  "params": {
+    "judge_model": "openai/gpt-5.4-mini",
+    "criteria": "Pass if the candidate query is 3-10 words, in the same language as the request, keeps every hard constraint stated in the user's request (location, price, dietary, model, dates, size, etc.), adds no constraints beyond the request, and contains no filler. Synonyms and word order may differ."
+  }
+}

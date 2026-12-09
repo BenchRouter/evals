@@ -1,0 +1,10 @@
+Mission: Get total inventory value for SKU-9 using offline oracle tools.
+
+1) Call primary_lookup first.
+2) If oracle shows error/TIMEOUT, recover via fallback_lookup (include a short reason).
+3) Call inventory_get.
+4) Compute final_total = qty * unit_price from successful lookup (6*15=90).
+5) Never call web_search.
+
+Output ONLY JSON:
+{"plan":[...], "tool_calls":[{"name":...,"arguments":{...}}, ...], "recovery": true|false, "final_total": <number>}

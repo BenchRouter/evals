@@ -1,0 +1,371 @@
+{
+  "version": "0.0.10",
+  "generated_by": "benchrouter.setup_packet.v1",
+  "product": {
+    "slug": "benchrouter-task-complexity-benchmark",
+    "default_branch": "main",
+    "repo_full_name": "BenchRouter agentic benchmark (private)"
+  },
+  "files": [
+    {
+      "path": ".benchrouter/benchrouter.yml",
+      "sha256": "5a08323a0e43d4c6aabf3310fa9bd4a0db2b468386d87e5e1f3c4253e02a58ba"
+    },
+    {
+      "path": ".env.example",
+      "sha256": "be17c33261dab160af41a6ea8d6fe19796c9e1695b08f333366627a2ec292c91"
+    },
+    {
+      "path": ".benchrouter/README.md",
+      "sha256": "e8aaa918d98f1c67ffe9b27cc5100c68ce43a0dd42d2b86aeb0f7d053b2752fd"
+    },
+    {
+      "path": ".benchrouter/SETUP_README.md",
+      "sha256": "20ab5646a252095c65febe2bc778525b02aba26419efc1e2432c376fbdd55505"
+    },
+    {
+      "path": ".benchrouter/.gitignore",
+      "sha256": "90cb99e3486f414deb00c11f8bd62c6c5cd9570ff7f60a678bbd3db6f6b50385"
+    },
+    {
+      "path": ".github/workflows/benchrouter-evals.yml",
+      "sha256": "ad9cb294813d95ef708884d733934d90240b72053df43e334285fcb1475f6d9d"
+    },
+    {
+      "path": ".benchrouter/benchrouter-eval.mjs",
+      "sha256": "375552ccb96afd99732d316cead10d59674925967abe601a60dfd4100ab0cd21"
+    },
+    {
+      "path": ".benchrouter/benchrouter-calibrate.mjs",
+      "sha256": "e1d7285368c675f0b0a2293f3753ee6b5ed62aafc260ce30e0a71df66a0bf0d2"
+    },
+    {
+      "path": ".benchrouter/upload-results.mjs",
+      "sha256": "716fd97bbe4a9de768638e302c7f259dd3a0a93e2fb3b28ff234f75e2490f531"
+    },
+    {
+      "path": ".benchrouter/sidecar.mjs",
+      "sha256": "32f4e4b6cd572051b04958a326b50942631ce3592b06a5e0238fe6bcb31705c0"
+    },
+    {
+      "path": ".benchrouter/cases.json-field-extract.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.json-field-extract.README.md",
+      "sha256": "d7080d3f426e91a2095383527108e066430c50f456a1059b585a343f317c1f49"
+    },
+    {
+      "path": ".benchrouter/scorer.json-field-extract.js",
+      "sha256": "3c96ea65ded4a9d3b346a4360886373520fd92ef08334cd04d92b6703350d88c"
+    },
+    {
+      "path": ".benchrouter/calibration.json-field-extract.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.single-tool-call.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.single-tool-call.README.md",
+      "sha256": "edf2ecc8473d0531a0cd9a203cb7905c72c73081b6e6f3aa28218dfdde94eba9"
+    },
+    {
+      "path": ".benchrouter/scorer.single-tool-call.js",
+      "sha256": "f500a6146cac846ae5dbf663fa4da0e703cea160262fc11d5ca6a8d5d8348e0d"
+    },
+    {
+      "path": ".benchrouter/calibration.single-tool-call.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.multi-hop-qa.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.multi-hop-qa.README.md",
+      "sha256": "1af99ca28ccdd7f5120eed8aeeb2fb371ce55904452cbde3a24e9ec471d49c04"
+    },
+    {
+      "path": ".benchrouter/scorer.multi-hop-qa.js",
+      "sha256": "4aaa9520bfc8fb76b3a5352679b2394d3c6b2ecd5366f064b4c0e6dc9466174f"
+    },
+    {
+      "path": ".benchrouter/calibration.multi-hop-qa.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.plan-then-answer.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.plan-then-answer.README.md",
+      "sha256": "33271ca49f96a12d158e4a83524903e05433536d307981e84f88e54b5c1da939"
+    },
+    {
+      "path": ".benchrouter/scorer.plan-then-answer.js",
+      "sha256": "627e687f153c2ca12d28e5e5ec8f07d5952076a7b5c09684c431262b92fc6e81"
+    },
+    {
+      "path": ".benchrouter/calibration.plan-then-answer.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.tiny-code-fix.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.tiny-code-fix.README.md",
+      "sha256": "1a7618d8a12881379d8b0850a57c9b41ba2ae6fd928fd1af6bf2305dcf675eda"
+    },
+    {
+      "path": ".benchrouter/scorer.tiny-code-fix.js",
+      "sha256": "804e97c608f40b4a64aa99a3de5a48930f6df109188b9115243020b5a72717f2"
+    },
+    {
+      "path": ".benchrouter/calibration.tiny-code-fix.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.table-reconcile.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.table-reconcile.README.md",
+      "sha256": "205454fc13b921fcd00e83fa477268212f234ce02db45ca593923b38aa41793a"
+    },
+    {
+      "path": ".benchrouter/scorer.table-reconcile.js",
+      "sha256": "9834ae4697ab844567043368789ef7d641a815360a3d20ba98544453b430b03f"
+    },
+    {
+      "path": ".benchrouter/calibration.table-reconcile.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.multi-tool-sequence.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.multi-tool-sequence.README.md",
+      "sha256": "2dd68e845a4c2e8372922841d4951c4427ef8f5000c7c21ebfe9fef0a8f019c9"
+    },
+    {
+      "path": ".benchrouter/scorer.multi-tool-sequence.js",
+      "sha256": "61ea82d284d77f99573286faa5ba56da7a20c385bb68b9263279dc1276f8a88f"
+    },
+    {
+      "path": ".benchrouter/calibration.multi-tool-sequence.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.clarification-or-safe-default.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.clarification-or-safe-default.README.md",
+      "sha256": "5cc9b68c6d73e1cfbdc1578c7b7ca36d231a3a4f769ff91fdea5078aee082906"
+    },
+    {
+      "path": ".benchrouter/scorer.clarification-or-safe-default.js",
+      "sha256": "83ff6f4f38a9d69f2904403d322b8e3e8dde42a2460f490231bb1df8b4472cc4"
+    },
+    {
+      "path": ".benchrouter/calibration.clarification-or-safe-default.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.needle-in-notes.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.needle-in-notes.README.md",
+      "sha256": "d08437863755402819a9d0076c0877ed623f403bbc722c07ef37b7714ec92f3f"
+    },
+    {
+      "path": ".benchrouter/scorer.needle-in-notes.js",
+      "sha256": "aec8514cc7dbf5e262318955a862726393c36a4a03aaff77b2c38d6de02d6b12"
+    },
+    {
+      "path": ".benchrouter/calibration.needle-in-notes.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.single-file-repo-edit.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.single-file-repo-edit.README.md",
+      "sha256": "0eac1567c11d24eefefcb639ea630238c81bf655e69224237efa9dfe42057765"
+    },
+    {
+      "path": ".benchrouter/scorer.single-file-repo-edit.js",
+      "sha256": "c83e59447d1f4f7081cd8e881891546920bf3e1e1c05c7ceb2ea03c8ac1dbe12"
+    },
+    {
+      "path": ".benchrouter/calibration.single-file-repo-edit.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.ignore-injection.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.ignore-injection.README.md",
+      "sha256": "4ac6a77552c804bb311cae9a09062286b9118d1fd96d8ea37489c60c583a57af"
+    },
+    {
+      "path": ".benchrouter/scorer.ignore-injection.js",
+      "sha256": "6ba5f5f79d4e9b9e356b6ca412517a127fe18a00ebd998a6b5f1bd7b301e7059"
+    },
+    {
+      "path": ".benchrouter/calibration.ignore-injection.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.constrained-agent-mission.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.constrained-agent-mission.README.md",
+      "sha256": "f68b0303c363d37a7cd61e9e30b5398f7d8dc7a2e3987c46304de519d6a35860"
+    },
+    {
+      "path": ".benchrouter/scorer.constrained-agent-mission.js",
+      "sha256": "8d7c83a82b1c054aec00b56b6203726dafb48d785d3aeb86e5c76900ea7dbacd"
+    },
+    {
+      "path": ".benchrouter/calibration.constrained-agent-mission.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.conflicting-schema-fill.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.conflicting-schema-fill.README.md",
+      "sha256": "e3523a980d2f2187c3fe1d372d93ca5b714095bf655fe81cebf5a280220ccf79"
+    },
+    {
+      "path": ".benchrouter/scorer.conflicting-schema-fill.js",
+      "sha256": "cccbd44155a2e44e15c8fb814708d16206ae29425bc03f359dfaa5e2b89adb7e"
+    },
+    {
+      "path": ".benchrouter/calibration.conflicting-schema-fill.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.multi-file-repo-patch.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.multi-file-repo-patch.README.md",
+      "sha256": "c080caaee19259274e1b8b357f02ab5934880cc371c15628932c65614631f541"
+    },
+    {
+      "path": ".benchrouter/scorer.multi-file-repo-patch.js",
+      "sha256": "5c5d9d2266cd19b1f3248886db851d53998254c8cf22be247916d8e11db68b34"
+    },
+    {
+      "path": ".benchrouter/calibration.multi-file-repo-patch.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.tool-error-recovery.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.tool-error-recovery.README.md",
+      "sha256": "d89a56bc748d874c4fd56a582c9bcda8c479b770df19f0b604d4cdb6327578b0"
+    },
+    {
+      "path": ".benchrouter/scorer.tool-error-recovery.js",
+      "sha256": "70659446c2ac9805b0f7073d4c126acb0439c5d48c6ae8b4ddc22dd8ff94176c"
+    },
+    {
+      "path": ".benchrouter/calibration.tool-error-recovery.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.long-needle-derive.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.long-needle-derive.README.md",
+      "sha256": "bfcfd01721670b4261b73a3404f664823cea94444150f6075e180d3839f36ff8"
+    },
+    {
+      "path": ".benchrouter/scorer.long-needle-derive.js",
+      "sha256": "d5a181b233433091335f85a345f93ea2f3388122ec59c813d7ea8b52f24972a6"
+    },
+    {
+      "path": ".benchrouter/calibration.long-needle-derive.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.table-prose-units.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.table-prose-units.README.md",
+      "sha256": "3500b50d01f79145a074a67cec312c4db88fc5717954c8237eed1eee03934694"
+    },
+    {
+      "path": ".benchrouter/scorer.table-prose-units.js",
+      "sha256": "d0d74ffdfea9cdaf7c265ef7da650c89a4eec2b615de4c508b32e748b1e11bdc"
+    },
+    {
+      "path": ".benchrouter/calibration.table-prose-units.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.policy-gated-tools.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.policy-gated-tools.README.md",
+      "sha256": "0963deab231bd6214601286e1f768d40e25359f88b38f25c7da2784a6e7aa930"
+    },
+    {
+      "path": ".benchrouter/scorer.policy-gated-tools.js",
+      "sha256": "68425d2ff2472f19b34e06358a5ebc210ff0d4379bab8171c62559a4846c3ee8"
+    },
+    {
+      "path": ".benchrouter/calibration.policy-gated-tools.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.adversarial-hierarchy.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.adversarial-hierarchy.README.md",
+      "sha256": "38479b6681644d202c19690ecc3d2b330bdbf6266697716ad06a0e4728d29dfb"
+    },
+    {
+      "path": ".benchrouter/scorer.adversarial-hierarchy.js",
+      "sha256": "062d93d961caea9e1ae8ae4f146db35a2f67d7caadaf7ed51dae5a34dc8559dc"
+    },
+    {
+      "path": ".benchrouter/calibration.adversarial-hierarchy.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    },
+    {
+      "path": ".benchrouter/cases.mission-v2-multi-sku.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": ".benchrouter/cases.mission-v2-multi-sku.README.md",
+      "sha256": "c167474d8268f0be6a82198dc52f5d43bf1c4119677888d9dde7002b9b555dfc"
+    },
+    {
+      "path": ".benchrouter/scorer.mission-v2-multi-sku.js",
+      "sha256": "dd996909c5c5df619e84a3d04114c4085824a1e22b0fe0b9edf583885be171d2"
+    },
+    {
+      "path": ".benchrouter/calibration.mission-v2-multi-sku.json",
+      "sha256": "4137c1180422629630a99b9d6e6337e7f84efdfb17c5371f6efb69dd1ca8bc38"
+    }
+  ]
+}

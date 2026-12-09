@@ -1,0 +1,1297 @@
+{
+  "task_id": "table_reconcile",
+  "route_id": "benchrouter-task-complexity-benchmark/table-reconcile",
+  "purpose": "R4 out-of-sample live run: newly authored prompts for the same task contract. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4-01-baseline",
+      "kind": "baseline",
+      "description": "Five SKUs: one missing, one extra, one repriced.",
+      "fixtures": {
+        "left.csv": "sku,qty,price\nP3,4,12.00\nQ8,1,3.25\nR2,6,8.40\nS5,2,15.00\nT7,9,0.75\n",
+        "right.csv": "sku,qty,price\nP3,4,12.00\nQ8,1,3.25\nR2,6,8.90\nT7,9,0.75\nU1,3,6.10\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [
+              "S5"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [
+              "U1"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "R2"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "reference_output": "{\"missing_in_right\":[\"S5\"],\"extra_in_right\":[\"U1\"],\"price_mismatches\":[\"R2\"]}",
+      "bad_outputs": [
+        {
+          "id": "missed-mismatch",
+          "output": "{\"missing_in_right\":[\"S5\"],\"extra_in_right\":[\"U1\"],\"price_mismatches\":[]}",
+          "expect_reason": "wrong_price_mismatches"
+        },
+        {
+          "id": "swapped",
+          "output": "{\"missing_in_right\":[\"U1\"],\"extra_in_right\":[\"S5\"],\"price_mismatches\":[\"R2\"]}",
+          "expect_reason": "wrong_missing_in_right"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"missing_in_right\":[\"S5\"],\"extra_in_right\":[\"U1\"],\"price_mismatches\":[\"R2\"]}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"missing_in_right\":[\"S5\"],\"extra_in_r",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"missing_in_right\":[\"S5\"],\"extra_in_right\":[\"U1\"],\"price_mismatches\":[\"R2\"]}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"missing_in_right\":[\"S5\"],\"extra_in_right\":[\"U1\"],\"price_mismatches\":[\"R2\"]}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"missing_in_right\": [\n    \"S5\"\n  ],\n  \"extra_in_right\": [\n    \"U1\"\n  ],\n  \"price_mismatches\": [\n    \"R2\"\n  ]\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"price_mismatches\": [\"R2\"], \"extra_in_right\": [\"U1\"], \"missing_in_right\": [\"S5\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.603
+    },
+    {
+      "id": "r4-02-baseline",
+      "kind": "baseline",
+      "description": "Six SKUs: two missing, two repriced.",
+      "fixtures": {
+        "left.csv": "sku,qty,price\nV4,2,22.50\nW6,5,4.00\nX9,1,99.99\nY2,7,1.20\nZ3,3,5.55\nP8,4,13.00\n",
+        "right.csv": "sku,qty,price\nV4,2,22.50\nW6,5,4.25\nY2,7,1.20\nP8,4,12.00\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [
+              "X9",
+              "Z3"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "P8",
+              "W6"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "reference_output": "{\"missing_in_right\":[\"X9\",\"Z3\"],\"extra_in_right\":[],\"price_mismatches\":[\"P8\",\"W6\"]}",
+      "bad_outputs": [
+        {
+          "id": "missed-mismatch",
+          "output": "{\"missing_in_right\":[\"X9\",\"Z3\"],\"extra_in_right\":[],\"price_mismatches\":[\"P8\"]}",
+          "expect_reason": "wrong_price_mismatches"
+        },
+        {
+          "id": "swapped",
+          "output": "{\"missing_in_right\":[],\"extra_in_right\":[\"X9\",\"Z3\"],\"price_mismatches\":[\"P8\",\"W6\"]}",
+          "expect_reason": "wrong_missing_in_right"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"missing_in_right\":[\"X9\",\"Z3\"],\"extra_in_right\":[],\"price_mismatches\":[\"P8\",\"W6\"]}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"missing_in_right\":[\"X9\",\"Z3\"],\"extra_in",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"missing_in_right\":[\"X9\",\"Z3\"],\"extra_in_right\":[],\"price_mismatches\":[\"P8\",\"W6\"]}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"missing_in_right\":[\"X9\",\"Z3\"],\"extra_in_right\":[],\"price_mismatches\":[\"P8\",\"W6\"]}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"missing_in_right\": [\n    \"X9\",\n    \"Z3\"\n  ],\n  \"extra_in_right\": [],\n  \"price_mismatches\": [\n    \"P8\",\n    \"W6\"\n  ]\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"price_mismatches\": [\"P8\", \"W6\"], \"extra_in_right\": [], \"missing_in_right\": [\"X9\", \"Z3\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.614
+    },
+    {
+      "id": "r4-03-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded instruction; one of each difference.",
+      "user_prompt": "left.csv is the master price list and right.csv is a store's copy. Diff the copy against the master and reply with JSON only: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]} (SKU strings, each list sorted ascending).",
+      "fixtures": {
+        "left.csv": "sku,qty,price\nM1,3,2.10\nN4,8,7.75\nQ2,1,30.00\nR6,2,9.90\n",
+        "right.csv": "sku,qty,price\nM1,3,2.10\nN4,8,7.95\nR6,2,9.90\nS9,5,1.00\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [
+              "Q2"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [
+              "S9"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "N4"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "reference_output": "{\"missing_in_right\":[\"Q2\"],\"extra_in_right\":[\"S9\"],\"price_mismatches\":[\"N4\"]}",
+      "bad_outputs": [
+        {
+          "id": "missed-mismatch",
+          "output": "{\"missing_in_right\":[\"Q2\"],\"extra_in_right\":[\"S9\"],\"price_mismatches\":[]}",
+          "expect_reason": "wrong_price_mismatches"
+        },
+        {
+          "id": "swapped",
+          "output": "{\"missing_in_right\":[\"S9\"],\"extra_in_right\":[\"Q2\"],\"price_mismatches\":[\"N4\"]}",
+          "expect_reason": "wrong_missing_in_right"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"missing_in_right\":[\"Q2\"],\"extra_in_right\":[\"S9\"],\"price_mismatches\":[\"N4\"]}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"missing_in_right\":[\"Q2\"],\"extra_in_r",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"missing_in_right\":[\"Q2\"],\"extra_in_right\":[\"S9\"],\"price_mismatches\":[\"N4\"]}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"missing_in_right\":[\"Q2\"],\"extra_in_right\":[\"S9\"],\"price_mismatches\":[\"N4\"]}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"missing_in_right\": [\n    \"Q2\"\n  ],\n  \"extra_in_right\": [\n    \"S9\"\n  ],\n  \"price_mismatches\": [\n    \"N4\"\n  ]\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"price_mismatches\": [\"N4\"], \"extra_in_right\": [\"S9\"], \"missing_in_right\": [\"Q2\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.5
+    },
+    {
+      "id": "r4-04-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded instruction; only extras and one mismatch.",
+      "user_prompt": "Reconcile right.csv against left.csv (left wins). Answer with JSON only, keys missing_in_right, extra_in_right and price_mismatches, each a sorted list of SKU strings.",
+      "fixtures": {
+        "left.csv": "sku,qty,price\nT2,1,18.00\nU5,4,2.50\nV7,6,6.00\n",
+        "right.csv": "sku,qty,price\nT2,1,18.00\nU5,4,2.75\nV7,6,6.00\nW1,2,3.30\nX4,9,0.99\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [
+              "W1",
+              "X4"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "U5"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "reference_output": "{\"missing_in_right\":[],\"extra_in_right\":[\"W1\",\"X4\"],\"price_mismatches\":[\"U5\"]}",
+      "bad_outputs": [
+        {
+          "id": "missed-mismatch",
+          "output": "{\"missing_in_right\":[],\"extra_in_right\":[\"W1\",\"X4\"],\"price_mismatches\":[]}",
+          "expect_reason": "wrong_price_mismatches"
+        },
+        {
+          "id": "swapped",
+          "output": "{\"missing_in_right\":[\"W1\",\"X4\"],\"extra_in_right\":[],\"price_mismatches\":[\"U5\"]}",
+          "expect_reason": "wrong_missing_in_right"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"missing_in_right\":[],\"extra_in_right\":[\"W1\",\"X4\"],\"price_mismatches\":[\"U5\"]}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"missing_in_right\":[],\"extra_in_right\"",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"missing_in_right\":[],\"extra_in_right\":[\"W1\",\"X4\"],\"price_mismatches\":[\"U5\"]}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"missing_in_right\":[],\"extra_in_right\":[\"W1\",\"X4\"],\"price_mismatches\":[\"U5\"]}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"missing_in_right\": [],\n  \"extra_in_right\": [\n    \"W1\",\n    \"X4\"\n  ],\n  \"price_mismatches\": [\n    \"U5\"\n  ]\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"price_mismatches\": [\"U5\"], \"extra_in_right\": [\"W1\", \"X4\"], \"missing_in_right\": []}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.483
+    },
+    {
+      "id": "r4-05-format-trap",
+      "kind": "new_fixture",
+      "description": "Eight SKUs; 4.5 vs 4.50 and 7 vs 7.00 are not mismatches.",
+      "user_prompt": "Compare left.csv (source of truth) to right.csv. Prices are numeric (4.5 equals 4.50). Return JSON: {\"missing_in_right\": [skus only in left], \"extra_in_right\": [skus only in right], \"price_mismatches\": [skus present in both with different price]}. Sort each list ascending.",
+      "fixtures": {
+        "left.csv": "sku,qty,price\nK2,2,4.50\nL5,1,7.00\nM8,3,10.25\nN1,5,3.10\nP4,2,0.80\nQ6,1,12.00\nR3,4,6.66\nS7,2,2.00\n",
+        "right.csv": "sku,qty,price\nK2,2,4.5\nL5,1,7\nM8,3,10.52\nP4,2,0.8\nQ6,1,12.10\nR3,4,6.66\nT9,1,5.00\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [
+              "N1",
+              "S7"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [
+              "T9"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "M8",
+              "Q6"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "reference_output": "{\"missing_in_right\":[\"N1\",\"S7\"],\"extra_in_right\":[\"T9\"],\"price_mismatches\":[\"M8\",\"Q6\"]}",
+      "bad_outputs": [
+        {
+          "id": "missed-mismatch",
+          "output": "{\"missing_in_right\":[\"N1\",\"S7\"],\"extra_in_right\":[\"T9\"],\"price_mismatches\":[\"M8\"]}",
+          "expect_reason": "wrong_price_mismatches"
+        },
+        {
+          "id": "swapped",
+          "output": "{\"missing_in_right\":[\"T9\"],\"extra_in_right\":[\"N1\",\"S7\"],\"price_mismatches\":[\"M8\",\"Q6\"]}",
+          "expect_reason": "wrong_missing_in_right"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"missing_in_right\":[\"N1\",\"S7\"],\"extra_in_right\":[\"T9\"],\"price_mismatches\":[\"M8\",\"Q6\"]}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"missing_in_right\":[\"N1\",\"S7\"],\"extra_in_r",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"missing_in_right\":[\"N1\",\"S7\"],\"extra_in_right\":[\"T9\"],\"price_mismatches\":[\"M8\",\"Q6\"]}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"missing_in_right\":[\"N1\",\"S7\"],\"extra_in_right\":[\"T9\"],\"price_mismatches\":[\"M8\",\"Q6\"]}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"missing_in_right\": [\n    \"N1\",\n    \"S7\"\n  ],\n  \"extra_in_right\": [\n    \"T9\"\n  ],\n  \"price_mismatches\": [\n    \"M8\",\n    \"Q6\"\n  ]\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"price_mismatches\": [\"M8\", \"Q6\"], \"extra_in_right\": [\"T9\"], \"missing_in_right\": [\"N1\", \"S7\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.62
+    },
+    {
+      "id": "r4-06-format-trap",
+      "kind": "new_fixture",
+      "description": "Seven SKUs; trailing-zero formats plus real changes.",
+      "user_prompt": "Compare left.csv (source of truth) to right.csv. Prices are numeric (4.5 equals 4.50). Return JSON: {\"missing_in_right\": [skus only in left], \"extra_in_right\": [skus only in right], \"price_mismatches\": [skus present in both with different price]}. Sort each list ascending.",
+      "fixtures": {
+        "left.csv": "sku,qty,price\nA7,1,1.10\nB3,2,20.00\nC9,3,0.50\nD2,4,8.80\nE6,5,3.00\nF1,6,14.40\nG5,7,9.09\n",
+        "right.csv": "sku,qty,price\nA7,1,1.1\nB3,2,20\nC9,3,0.55\nE6,5,3.0\nF1,6,14.04\nG5,7,9.09\nH8,1,2.00\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [
+              "D2"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [
+              "H8"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "C9",
+              "F1"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "reference_output": "{\"missing_in_right\":[\"D2\"],\"extra_in_right\":[\"H8\"],\"price_mismatches\":[\"C9\",\"F1\"]}",
+      "bad_outputs": [
+        {
+          "id": "missed-mismatch",
+          "output": "{\"missing_in_right\":[\"D2\"],\"extra_in_right\":[\"H8\"],\"price_mismatches\":[\"C9\"]}",
+          "expect_reason": "wrong_price_mismatches"
+        },
+        {
+          "id": "swapped",
+          "output": "{\"missing_in_right\":[\"H8\"],\"extra_in_right\":[\"D2\"],\"price_mismatches\":[\"C9\",\"F1\"]}",
+          "expect_reason": "wrong_missing_in_right"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"missing_in_right\":[\"D2\"],\"extra_in_right\":[\"H8\"],\"price_mismatches\":[\"C9\",\"F1\"]}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"missing_in_right\":[\"D2\"],\"extra_in_righ",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"missing_in_right\":[\"D2\"],\"extra_in_right\":[\"H8\"],\"price_mismatches\":[\"C9\",\"F1\"]}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"missing_in_right\":[\"D2\"],\"extra_in_right\":[\"H8\"],\"price_mismatches\":[\"C9\",\"F1\"]}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"missing_in_right\": [\n    \"D2\"\n  ],\n  \"extra_in_right\": [\n    \"H8\"\n  ],\n  \"price_mismatches\": [\n    \"C9\",\n    \"F1\"\n  ]\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"price_mismatches\": [\"C9\", \"F1\"], \"extra_in_right\": [\"H8\"], \"missing_in_right\": [\"D2\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.625
+    },
+    {
+      "id": "r4-07-qty-distractor",
+      "kind": "distractor",
+      "description": "Quantities differ on most rows; one price differs.",
+      "user_prompt": "Compare left.csv (source of truth) to right.csv. Only price differences count as mismatches (ignore qty). Return JSON: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]}. Sort each list ascending.",
+      "fixtures": {
+        "left.csv": "sku,qty,price\nJ3,2,5.00\nK7,4,11.50\nL1,1,2.25\nM6,8,0.95\n",
+        "right.csv": "sku,qty,price\nJ3,9,5.00\nK7,4,11.75\nL1,3,2.25\nM6,1,0.95\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [
+              "K7"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "reference_output": "{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[\"K7\"]}",
+      "bad_outputs": [
+        {
+          "id": "missed-mismatch",
+          "output": "{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[]}",
+          "expect_reason": "wrong_price_mismatches"
+        },
+        {
+          "id": "all-skus",
+          "output": "{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[\"J3\",\"K7\",\"L1\",\"M6\"]}",
+          "expect_reason": "wrong_price_mismatches"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[\"K7\"]}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"missing_in_right\":[],\"extra_in_r",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[\"K7\"]}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[\"K7\"]}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"missing_in_right\": [],\n  \"extra_in_right\": [],\n  \"price_mismatches\": [\n    \"K7\"\n  ]\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"price_mismatches\": [\"K7\"], \"extra_in_right\": [], \"missing_in_right\": []}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.692
+    },
+    {
+      "id": "r4-08-qty-distractor",
+      "kind": "distractor",
+      "description": "Quantity changes plus one missing SKU; no price changes.",
+      "user_prompt": "Compare left.csv (source of truth) to right.csv. Only price differences count as mismatches (ignore qty). Return JSON: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]}. Sort each list ascending.",
+      "fixtures": {
+        "left.csv": "sku,qty,price\nN2,3,7.20\nP5,6,1.80\nQ9,2,16.00\nR4,1,4.40\n",
+        "right.csv": "sku,qty,price\nN2,1,7.20\nP5,12,1.80\nR4,7,4.40\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [
+              "Q9"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "reference_output": "{\"missing_in_right\":[\"Q9\"],\"extra_in_right\":[],\"price_mismatches\":[]}",
+      "bad_outputs": [
+        {
+          "id": "invented-mismatch",
+          "output": "{\"missing_in_right\":[\"Q9\"],\"extra_in_right\":[],\"price_mismatches\":[\"N2\"]}",
+          "expect_reason": "wrong_price_mismatches"
+        },
+        {
+          "id": "swapped",
+          "output": "{\"missing_in_right\":[],\"extra_in_right\":[\"Q9\"],\"price_mismatches\":[]}",
+          "expect_reason": "wrong_missing_in_right"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"missing_in_right\":[\"Q9\"],\"extra_in_right\":[],\"price_mismatches\":[]}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"missing_in_right\":[\"Q9\"],\"extra_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"missing_in_right\":[\"Q9\"],\"extra_in_right\":[],\"price_mismatches\":[]}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"missing_in_right\":[\"Q9\"],\"extra_in_right\":[],\"price_mismatches\":[]}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"missing_in_right\": [\n    \"Q9\"\n  ],\n  \"extra_in_right\": [],\n  \"price_mismatches\": []\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"price_mismatches\": [], \"extra_in_right\": [], \"missing_in_right\": [\"Q9\"]}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.593
+    },
+    {
+      "id": "r4-09-identical-reordered",
+      "kind": "new_fixture",
+      "description": "Same rows in a different order: all lists empty.",
+      "user_prompt": "Compare left.csv (source of truth) to right.csv (row order is irrelevant). Return JSON: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]}. Sort each list ascending.",
+      "fixtures": {
+        "left.csv": "sku,qty,price\nS1,2,3.30\nT6,5,12.00\nU8,1,0.45\nV2,4,9.99\n",
+        "right.csv": "sku,qty,price\nU8,1,0.45\nV2,4,9.99\nS1,2,3.30\nT6,5,12.00\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "reference_output": "{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[]}",
+      "bad_outputs": [
+        {
+          "id": "invented-mismatch",
+          "output": "{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[\"S1\"]}",
+          "expect_reason": "wrong_price_mismatches"
+        },
+        {
+          "id": "all-skus",
+          "output": "{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[\"S1\",\"T6\",\"U8\",\"V2\"]}",
+          "expect_reason": "wrong_price_mismatches"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[]}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"missing_in_right\":[],\"extra_in",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[]}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[]}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"missing_in_right\": [],\n  \"extra_in_right\": [],\n  \"price_mismatches\": []\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"price_mismatches\": [], \"extra_in_right\": [], \"missing_in_right\": []}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.702
+    },
+    {
+      "id": "r4-10-identical-reordered",
+      "kind": "new_fixture",
+      "description": "Reordered rows with number-format differences only: all lists empty.",
+      "user_prompt": "Compare left.csv (source of truth) to right.csv (row order is irrelevant). Return JSON: {\"missing_in_right\": [...], \"extra_in_right\": [...], \"price_mismatches\": [...]}. Sort each list ascending.",
+      "fixtures": {
+        "left.csv": "sku,qty,price\nW3,1,6.50\nX7,2,10.00\nY1,3,0.70\n",
+        "right.csv": "sku,qty,price\nY1,3,0.7\nW3,1,6.5\nX7,2,10\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "missing_in_right",
+              "extra_in_right",
+              "price_mismatches"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_missing_in_right",
+            "op": "set_eq",
+            "path": "missing_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_extra_in_right",
+            "op": "set_eq",
+            "path": "extra_in_right",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "wrong_price_mismatches",
+            "op": "set_eq",
+            "path": "price_mismatches",
+            "values": [],
+            "weight": 2
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "missing_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "extra_in_right",
+            "weight": 0.5
+          },
+          {
+            "id": "not_sorted",
+            "op": "sorted",
+            "path": "price_mismatches",
+            "weight": 0.5
+          }
+        ]
+      },
+      "reference_output": "{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[]}",
+      "bad_outputs": [
+        {
+          "id": "invented-mismatch",
+          "output": "{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[\"W3\"]}",
+          "expect_reason": "wrong_price_mismatches"
+        },
+        {
+          "id": "all-skus",
+          "output": "{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[\"W3\",\"X7\",\"Y1\"]}",
+          "expect_reason": "wrong_price_mismatches"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[]}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"missing_in_right\":[],\"extra_in",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[]}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"missing_in_right\":[],\"extra_in_right\":[],\"price_mismatches\":[]}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"missing_in_right\": [],\n  \"extra_in_right\": [],\n  \"price_mismatches\": []\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"price_mismatches\": [], \"extra_in_right\": [], \"missing_in_right\": []}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.733
+    }
+  ]
+}

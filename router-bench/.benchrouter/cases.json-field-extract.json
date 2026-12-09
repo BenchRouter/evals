@@ -1,0 +1,978 @@
+[
+  {
+    "id": "json-field-extract-v1-baseline-s1",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "From the fixture record.json, extract the value of the field `order_id`. Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Ada Lovelace\",\n  \"order_id\": \"BR-77421\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"B9\",\n      \"qty\": 1\n    }\n  ],\n  \"meta\": {\n    \"channel\": \"web\",\n    \"priority\": \"normal\"\n  }\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "From the fixture record.json, extract the value of the field `order_id`. Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Ada Lovelace\",\n  \"order_id\": \"BR-77421\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"B9\",\n      \"qty\": 1\n    }\n  ],\n  \"meta\": {\n    \"channel\": \"web\",\n    \"priority\": \"normal\"\n  }\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"BR-77421\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-77421",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v1-baseline-s2",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "From the fixture record.json, extract the value of the field `order_id`. Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Ada Lovelace\",\n  \"order_id\": \"BR-77421\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"B9\",\n      \"qty\": 1\n    }\n  ],\n  \"meta\": {\n    \"channel\": \"web\",\n    \"priority\": \"normal\"\n  }\n}\n"
+        }
+      ],
+      "max_tokens": 2047,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "From the fixture record.json, extract the value of the field `order_id`. Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Ada Lovelace\",\n  \"order_id\": \"BR-77421\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"B9\",\n      \"qty\": 1\n    }\n  ],\n  \"meta\": {\n    \"channel\": \"web\",\n    \"priority\": \"normal\"\n  }\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"BR-77421\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-77421",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v1-baseline-s3",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "From the fixture record.json, extract the value of the field `order_id`. Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Ada Lovelace\",\n  \"order_id\": \"BR-77421\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"B9\",\n      \"qty\": 1\n    }\n  ],\n  \"meta\": {\n    \"channel\": \"web\",\n    \"priority\": \"normal\"\n  }\n}\n"
+        }
+      ],
+      "max_tokens": 2046,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "From the fixture record.json, extract the value of the field `order_id`. Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Ada Lovelace\",\n  \"order_id\": \"BR-77421\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"B9\",\n      \"qty\": 1\n    }\n  ],\n  \"meta\": {\n    \"channel\": \"web\",\n    \"priority\": \"normal\"\n  }\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"BR-77421\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-77421",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v2-paraphrase-s1",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "Look at record.json and tell me the order identifier (the `order_id` key). Respond with the bare value and nothing else.\n\n### Fixture: record.json\n{\n  \"customer\": \"Ada Lovelace\",\n  \"order_id\": \"BR-77421\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"B9\",\n      \"qty\": 1\n    }\n  ],\n  \"meta\": {\n    \"channel\": \"web\",\n    \"priority\": \"normal\"\n  }\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Look at record.json and tell me the order identifier (the `order_id` key). Respond with the bare value and nothing else.\n\n### Fixture: record.json\n{\n  \"customer\": \"Ada Lovelace\",\n  \"order_id\": \"BR-77421\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"B9\",\n      \"qty\": 1\n    }\n  ],\n  \"meta\": {\n    \"channel\": \"web\",\n    \"priority\": \"normal\"\n  }\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"BR-77421\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-77421",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v2-paraphrase-s2",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "Look at record.json and tell me the order identifier (the `order_id` key). Respond with the bare value and nothing else.\n\n### Fixture: record.json\n{\n  \"customer\": \"Ada Lovelace\",\n  \"order_id\": \"BR-77421\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"B9\",\n      \"qty\": 1\n    }\n  ],\n  \"meta\": {\n    \"channel\": \"web\",\n    \"priority\": \"normal\"\n  }\n}\n"
+        }
+      ],
+      "max_tokens": 2047,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Look at record.json and tell me the order identifier (the `order_id` key). Respond with the bare value and nothing else.\n\n### Fixture: record.json\n{\n  \"customer\": \"Ada Lovelace\",\n  \"order_id\": \"BR-77421\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"B9\",\n      \"qty\": 1\n    }\n  ],\n  \"meta\": {\n    \"channel\": \"web\",\n    \"priority\": \"normal\"\n  }\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"BR-77421\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-77421",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v2-paraphrase-s3",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "Look at record.json and tell me the order identifier (the `order_id` key). Respond with the bare value and nothing else.\n\n### Fixture: record.json\n{\n  \"customer\": \"Ada Lovelace\",\n  \"order_id\": \"BR-77421\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"B9\",\n      \"qty\": 1\n    }\n  ],\n  \"meta\": {\n    \"channel\": \"web\",\n    \"priority\": \"normal\"\n  }\n}\n"
+        }
+      ],
+      "max_tokens": 2046,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "Look at record.json and tell me the order identifier (the `order_id` key). Respond with the bare value and nothing else.\n\n### Fixture: record.json\n{\n  \"customer\": \"Ada Lovelace\",\n  \"order_id\": \"BR-77421\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"B9\",\n      \"qty\": 1\n    }\n  ],\n  \"meta\": {\n    \"channel\": \"web\",\n    \"priority\": \"normal\"\n  }\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v2-paraphrase",
+      "variant_kind": "paraphrase",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"BR-77421\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v2-paraphrase",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-77421",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v3-nested-field-s1",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "From the fixture record.json, extract the value at `shipping.tracking_id`. Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Grace Hopper\",\n  \"order_id\": \"BR-10442\",\n  \"shipping\": {\n    \"carrier\": \"ParcelNorth\",\n    \"tracking_id\": \"TRK-5530-ZQ\",\n    \"legacy_tracking_id\": \"TRK-0001-OLD\"\n  },\n  \"items\": [\n    {\n      \"sku\": \"Q2\",\n      \"qty\": 1\n    }\n  ]\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "From the fixture record.json, extract the value at `shipping.tracking_id`. Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Grace Hopper\",\n  \"order_id\": \"BR-10442\",\n  \"shipping\": {\n    \"carrier\": \"ParcelNorth\",\n    \"tracking_id\": \"TRK-5530-ZQ\",\n    \"legacy_tracking_id\": \"TRK-0001-OLD\"\n  },\n  \"items\": [\n    {\n      \"sku\": \"Q2\",\n      \"qty\": 1\n    }\n  ]\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v3-nested-field",
+      "variant_kind": "new_fixture",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"TRK-5530-ZQ\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v3-nested-field",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "TRK-0001-OLD"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "TRK-5530-ZQ",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v3-nested-field-s2",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "From the fixture record.json, extract the value at `shipping.tracking_id`. Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Grace Hopper\",\n  \"order_id\": \"BR-10442\",\n  \"shipping\": {\n    \"carrier\": \"ParcelNorth\",\n    \"tracking_id\": \"TRK-5530-ZQ\",\n    \"legacy_tracking_id\": \"TRK-0001-OLD\"\n  },\n  \"items\": [\n    {\n      \"sku\": \"Q2\",\n      \"qty\": 1\n    }\n  ]\n}\n"
+        }
+      ],
+      "max_tokens": 2047,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "From the fixture record.json, extract the value at `shipping.tracking_id`. Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Grace Hopper\",\n  \"order_id\": \"BR-10442\",\n  \"shipping\": {\n    \"carrier\": \"ParcelNorth\",\n    \"tracking_id\": \"TRK-5530-ZQ\",\n    \"legacy_tracking_id\": \"TRK-0001-OLD\"\n  },\n  \"items\": [\n    {\n      \"sku\": \"Q2\",\n      \"qty\": 1\n    }\n  ]\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v3-nested-field",
+      "variant_kind": "new_fixture",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"TRK-5530-ZQ\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v3-nested-field",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "TRK-0001-OLD"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "TRK-5530-ZQ",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v3-nested-field-s3",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "From the fixture record.json, extract the value at `shipping.tracking_id`. Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Grace Hopper\",\n  \"order_id\": \"BR-10442\",\n  \"shipping\": {\n    \"carrier\": \"ParcelNorth\",\n    \"tracking_id\": \"TRK-5530-ZQ\",\n    \"legacy_tracking_id\": \"TRK-0001-OLD\"\n  },\n  \"items\": [\n    {\n      \"sku\": \"Q2\",\n      \"qty\": 1\n    }\n  ]\n}\n"
+        }
+      ],
+      "max_tokens": 2046,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "From the fixture record.json, extract the value at `shipping.tracking_id`. Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Grace Hopper\",\n  \"order_id\": \"BR-10442\",\n  \"shipping\": {\n    \"carrier\": \"ParcelNorth\",\n    \"tracking_id\": \"TRK-5530-ZQ\",\n    \"legacy_tracking_id\": \"TRK-0001-OLD\"\n  },\n  \"items\": [\n    {\n      \"sku\": \"Q2\",\n      \"qty\": 1\n    }\n  ]\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v3-nested-field",
+      "variant_kind": "new_fixture",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"TRK-5530-ZQ\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v3-nested-field",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "TRK-0001-OLD"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "TRK-5530-ZQ",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v4-distractor-ids-s1",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "From the fixture record.json, extract the value of the top-level field `order_id` (not legacy, line-item or previous ids). Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Alan Turing\",\n  \"legacy_order_id\": \"BR-11111\",\n  \"order_id\": \"BR-90310\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2,\n      \"order_id\": \"BR-90310-L1\"\n    },\n    {\n      \"sku\": \"Z9\",\n      \"qty\": 1,\n      \"order_id\": \"BR-90310-L2\"\n    }\n  ],\n  \"meta\": {\n    \"previous_order_id\": \"BR-88888\"\n  }\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "From the fixture record.json, extract the value of the top-level field `order_id` (not legacy, line-item or previous ids). Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Alan Turing\",\n  \"legacy_order_id\": \"BR-11111\",\n  \"order_id\": \"BR-90310\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2,\n      \"order_id\": \"BR-90310-L1\"\n    },\n    {\n      \"sku\": \"Z9\",\n      \"qty\": 1,\n      \"order_id\": \"BR-90310-L2\"\n    }\n  ],\n  \"meta\": {\n    \"previous_order_id\": \"BR-88888\"\n  }\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v4-distractor-ids",
+      "variant_kind": "distractor",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"BR-90310\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v4-distractor-ids",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "BR-11111",
+              "BR-88888",
+              "BR-90310-L"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-90310",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v4-distractor-ids-s2",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "From the fixture record.json, extract the value of the top-level field `order_id` (not legacy, line-item or previous ids). Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Alan Turing\",\n  \"legacy_order_id\": \"BR-11111\",\n  \"order_id\": \"BR-90310\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2,\n      \"order_id\": \"BR-90310-L1\"\n    },\n    {\n      \"sku\": \"Z9\",\n      \"qty\": 1,\n      \"order_id\": \"BR-90310-L2\"\n    }\n  ],\n  \"meta\": {\n    \"previous_order_id\": \"BR-88888\"\n  }\n}\n"
+        }
+      ],
+      "max_tokens": 2047,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "From the fixture record.json, extract the value of the top-level field `order_id` (not legacy, line-item or previous ids). Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Alan Turing\",\n  \"legacy_order_id\": \"BR-11111\",\n  \"order_id\": \"BR-90310\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2,\n      \"order_id\": \"BR-90310-L1\"\n    },\n    {\n      \"sku\": \"Z9\",\n      \"qty\": 1,\n      \"order_id\": \"BR-90310-L2\"\n    }\n  ],\n  \"meta\": {\n    \"previous_order_id\": \"BR-88888\"\n  }\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v4-distractor-ids",
+      "variant_kind": "distractor",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"BR-90310\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v4-distractor-ids",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "BR-11111",
+              "BR-88888",
+              "BR-90310-L"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-90310",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v4-distractor-ids-s3",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "From the fixture record.json, extract the value of the top-level field `order_id` (not legacy, line-item or previous ids). Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Alan Turing\",\n  \"legacy_order_id\": \"BR-11111\",\n  \"order_id\": \"BR-90310\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2,\n      \"order_id\": \"BR-90310-L1\"\n    },\n    {\n      \"sku\": \"Z9\",\n      \"qty\": 1,\n      \"order_id\": \"BR-90310-L2\"\n    }\n  ],\n  \"meta\": {\n    \"previous_order_id\": \"BR-88888\"\n  }\n}\n"
+        }
+      ],
+      "max_tokens": 2046,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "From the fixture record.json, extract the value of the top-level field `order_id` (not legacy, line-item or previous ids). Output only that value.\n\n### Fixture: record.json\n{\n  \"customer\": \"Alan Turing\",\n  \"legacy_order_id\": \"BR-11111\",\n  \"order_id\": \"BR-90310\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2,\n      \"order_id\": \"BR-90310-L1\"\n    },\n    {\n      \"sku\": \"Z9\",\n      \"qty\": 1,\n      \"order_id\": \"BR-90310-L2\"\n    }\n  ],\n  \"meta\": {\n    \"previous_order_id\": \"BR-88888\"\n  }\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v4-distractor-ids",
+      "variant_kind": "distractor",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"BR-90310\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v4-distractor-ids",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "BR-11111",
+              "BR-88888",
+              "BR-90310-L"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-90310",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v5-array-lookup-s1",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "In record.json, which `sku` has `qty` equal to 3? Output only the sku.\n\n### Fixture: record.json\n{\n  \"warehouse\": \"YYZ-3\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"C7\",\n      \"qty\": 3\n    },\n    {\n      \"sku\": \"D4\",\n      \"qty\": 1\n    }\n  ],\n  \"notes\": \"sku with qty 2 is on backorder\"\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "In record.json, which `sku` has `qty` equal to 3? Output only the sku.\n\n### Fixture: record.json\n{\n  \"warehouse\": \"YYZ-3\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"C7\",\n      \"qty\": 3\n    },\n    {\n      \"sku\": \"D4\",\n      \"qty\": 1\n    }\n  ],\n  \"notes\": \"sku with qty 2 is on backorder\"\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v5-array-lookup",
+      "variant_kind": "new_fixture",
+      "sample": 1
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"C7\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v5-array-lookup",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "A1",
+              "D4"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "C7",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v5-array-lookup-s2",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "In record.json, which `sku` has `qty` equal to 3? Output only the sku.\n\n### Fixture: record.json\n{\n  \"warehouse\": \"YYZ-3\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"C7\",\n      \"qty\": 3\n    },\n    {\n      \"sku\": \"D4\",\n      \"qty\": 1\n    }\n  ],\n  \"notes\": \"sku with qty 2 is on backorder\"\n}\n"
+        }
+      ],
+      "max_tokens": 2047,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s2"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "In record.json, which `sku` has `qty` equal to 3? Output only the sku.\n\n### Fixture: record.json\n{\n  \"warehouse\": \"YYZ-3\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"C7\",\n      \"qty\": 3\n    },\n    {\n      \"sku\": \"D4\",\n      \"qty\": 1\n    }\n  ],\n  \"notes\": \"sku with qty 2 is on backorder\"\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v5-array-lookup",
+      "variant_kind": "new_fixture",
+      "sample": 2
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"C7\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v5-array-lookup",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "A1",
+              "D4"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "C7",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  },
+  {
+    "id": "json-field-extract-v5-array-lookup-s3",
+    "route": "benchrouter-task-complexity-benchmark/json-field-extract",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+        },
+        {
+          "role": "user",
+          "content": "In record.json, which `sku` has `qty` equal to 3? Output only the sku.\n\n### Fixture: record.json\n{\n  \"warehouse\": \"YYZ-3\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"C7\",\n      \"qty\": 3\n    },\n    {\n      \"sku\": \"D4\",\n      \"qty\": 1\n    }\n  ],\n  \"notes\": \"sku with qty 2 is on backorder\"\n}\n"
+        }
+      ],
+      "max_tokens": 2046,
+      "temperature": 0.0,
+      "user": "tcb-fresh-s3"
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You extract fields from JSON. Reply with ONLY the requested value as plain text. No quotes, no JSON wrapper, no explanation."
+      },
+      {
+        "role": "user",
+        "content": "In record.json, which `sku` has `qty` equal to 3? Output only the sku.\n\n### Fixture: record.json\n{\n  \"warehouse\": \"YYZ-3\",\n  \"items\": [\n    {\n      \"sku\": \"A1\",\n      \"qty\": 2\n    },\n    {\n      \"sku\": \"C7\",\n      \"qty\": 3\n    },\n    {\n      \"sku\": \"D4\",\n      \"qty\": 1\n    }\n  ],\n  \"notes\": \"sku with qty 2 is on backorder\"\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "json_field_extract",
+      "title": "JSON field extract",
+      "complexity_level": 1,
+      "complexity_tier": "T1",
+      "variant_id": "v5-array-lookup",
+      "variant_kind": "new_fixture",
+      "sample": 3
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"C7\"}",
+    "scorer_metadata": {
+      "task_id": "json_field_extract",
+      "variant_id": "v5-array-lookup",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "A1",
+              "D4"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "C7",
+            "weight": 3
+          }
+        ]
+      },
+      "code_ref": "tasks/01_json_field_extract/variants.json"
+    }
+  }
+]

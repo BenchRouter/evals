@@ -1,0 +1,2867 @@
+{
+ "exported_at": "2026-11-19T15:51:03.312Z",
+ "read_only": true,
+ "source": "production D1 `benchrouter`, SELECT only",
+ "account_id": "acct_1c6a77a6092240c98e67217d628a17b4",
+ "selection": {
+  "rule": "newest manual_full_refresh result set per template route, created_at >= 2026-11-18T18:25:00Z, status = decided",
+  "templates_expected": 50
+ },
+ "run_time_range": {
+  "min_started_at": "2026-11-18T18:28:26.456Z",
+  "max_uploaded_at": "2026-11-19T07:26:55.615Z"
+ },
+ "counts": {
+  "templates_expected": 50,
+  "templates_exported": 50,
+  "result_sets": 50,
+  "model_runs": 1003,
+  "model_runs_by_status": {
+   "uploaded": 630,
+   "skipped": 279,
+   "failed": 94
+  },
+  "model_runs_by_extra_stage": {
+   "null": 630,
+   "probe": 352,
+   "full": 21
+  },
+  "model_runs_by_action": {
+   "run": 1003
+  },
+  "case_results": 28056,
+  "billed_cost_usd_total": 9.283969
+ },
+ "templates_missing": [],
+ "templates_not_decided": [],
+ "templates_with_multiple_full_refresh_sets": [],
+ "exported_sets": [
+  {
+   "slug": "address-parsing",
+   "result_set_id": "erset_6638b324641d41fe9b16e64158dbf36e",
+   "decided_at": "2026-11-18T18:57:53.899Z",
+   "runs": 19
+  },
+  {
+   "slug": "answerability-qa",
+   "result_set_id": "erset_da10d5ba68094947a88e14d0d50f7c0f",
+   "decided_at": "2026-11-18T20:01:54.606Z",
+   "runs": 11
+  },
+  {
+   "slug": "cart-total",
+   "result_set_id": "erset_938e582a8b864d90834a2e0671f1b5ca",
+   "decided_at": "2026-11-18T21:40:04.543Z",
+   "runs": 40
+  },
+  {
+   "slug": "code-language-detection",
+   "result_set_id": "erset_028bbb469ed843149beb989bb30a8ae2",
+   "decided_at": "2026-11-18T20:21:04.109Z",
+   "runs": 21
+  },
+  {
+   "slug": "commit-message-classification",
+   "result_set_id": "erset_c8c5bd7d8b5141ed8f5673f4714437e1",
+   "decided_at": "2026-11-18T20:20:22.704Z",
+   "runs": 16
+  },
+  {
+   "slug": "content-moderation",
+   "result_set_id": "erset_de393404288d45dea651b767d5734fb9",
+   "decided_at": "2026-11-18T20:29:37.342Z",
+   "runs": 19
+  },
+  {
+   "slug": "contract-clause-classification",
+   "result_set_id": "erset_6674ada7d69a4f64acb89782370f353f",
+   "decided_at": "2026-11-18T20:32:45.421Z",
+   "runs": 23
+  },
+  {
+   "slug": "date-normalization",
+   "result_set_id": "erset_0962674ceb354f0f9227f2cefc127637",
+   "decided_at": "2026-11-18T18:59:06.005Z",
+   "runs": 18
+  },
+  {
+   "slug": "dedupe-match",
+   "result_set_id": "erset_6cc2f7aa3b734cec95bf2db9675234ca",
+   "decided_at": "2026-11-18T20:28:00.616Z",
+   "runs": 18
+  },
+  {
+   "slug": "email-needs-reply",
+   "result_set_id": "erset_d22b1fc5528f4c76b043790bcad4b7aa",
+   "decided_at": "2026-11-18T20:29:40.224Z",
+   "runs": 18
+  },
+  {
+   "slug": "entity-extraction",
+   "result_set_id": "erset_359cd5a0144a4694b15bdacad16650bc",
+   "decided_at": "2026-11-18T20:35:35.617Z",
+   "runs": 19
+  },
+  {
+   "slug": "escalation-decision",
+   "result_set_id": "erset_917d1d91e3e54c6b936a4f8476a1b05b",
+   "decided_at": "2026-11-18T20:51:31.245Z",
+   "runs": 18
+  },
+  {
+   "slug": "faq-matching",
+   "result_set_id": "erset_364c6f212e7b4666957c1cca65b6ec47",
+   "decided_at": "2026-11-18T20:50:18.427Z",
+   "runs": 16
+  },
+  {
+   "slug": "iban-extraction",
+   "result_set_id": "erset_d8415132b87b43cb85fb67313f6699e8",
+   "decided_at": "2026-11-18T20:59:21.959Z",
+   "runs": 15
+  },
+  {
+   "slug": "intent-routing",
+   "result_set_id": "erset_933c0bcad2ea4591884f8329ec084e9b",
+   "decided_at": "2026-11-18T21:39:45.854Z",
+   "runs": 21
+  },
+  {
+   "slug": "invoice-receipt-extraction",
+   "result_set_id": "erset_19d7d198b9e64ca6a914115d2a07842a",
+   "decided_at": "2026-11-18T20:57:54.374Z",
+   "runs": 13
+  },
+  {
+   "slug": "job-seniority-classification",
+   "result_set_id": "erset_3c245e6e16374e3dac91281968821f8a",
+   "decided_at": "2026-11-18T21:17:02.608Z",
+   "runs": 24
+  },
+  {
+   "slug": "json-repair",
+   "result_set_id": "erset_f993fb1c7d3f452e8984c247fdb04e2d",
+   "decided_at": "2026-11-18T20:08:29.391Z",
+   "runs": 16
+  },
+  {
+   "slug": "language-detection",
+   "result_set_id": "erset_027fefbc28144c1a8e4bdcf866adf636",
+   "decided_at": "2026-11-18T20:56:48.638Z",
+   "runs": 17
+  },
+  {
+   "slug": "lead-scoring",
+   "result_set_id": "erset_e43327e3ddc042ff8892b207bc5ae20e",
+   "decided_at": "2026-11-18T21:16:35.373Z",
+   "runs": 21
+  },
+  {
+   "slug": "log-severity-classification",
+   "result_set_id": "erset_5dbde711148e4dc6b32cb9beaa889e17",
+   "decided_at": "2026-11-18T21:53:46.926Z",
+   "runs": 19
+  },
+  {
+   "slug": "meeting-action-items",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "decided_at": "2026-11-19T00:01:39.537Z",
+   "runs": 96
+  },
+  {
+   "slug": "meeting-extraction",
+   "result_set_id": "erset_60b85248157d4442934fe71dbac62432",
+   "decided_at": "2026-11-18T21:54:26.891Z",
+   "runs": 18
+  },
+  {
+   "slug": "money-extraction",
+   "result_set_id": "erset_f0cd025630524ab1a3a3df811c118500",
+   "decided_at": "2026-11-18T21:46:03.750Z",
+   "runs": 12
+  },
+  {
+   "slug": "name-parsing",
+   "result_set_id": "erset_f7cf5a296fd242f2a83713e397fdc3b4",
+   "decided_at": "2026-11-18T21:57:45.954Z",
+   "runs": 20
+  },
+  {
+   "slug": "news-topic-classification",
+   "result_set_id": "erset_f7f3855f624c43eaa8274acc9f3ff921",
+   "decided_at": "2026-11-18T22:03:27.967Z",
+   "runs": 12
+  },
+  {
+   "slug": "order-id-extraction",
+   "result_set_id": "erset_3271b49d6c5542b5a3dd15419f51ec08",
+   "decided_at": "2026-11-18T22:12:22.590Z",
+   "runs": 16
+  },
+  {
+   "slug": "phone-e164",
+   "result_set_id": "erset_6f0d0d7299114cd0ac1cc1d9f692aa97",
+   "decided_at": "2026-11-18T22:31:10.727Z",
+   "runs": 13
+  },
+  {
+   "slug": "pii-detection",
+   "result_set_id": "erset_86d972b7bac949d7b1646d3d9fad3333",
+   "decided_at": "2026-11-18T22:10:45.061Z",
+   "runs": 10
+  },
+  {
+   "slug": "product-categorization",
+   "result_set_id": "erset_e0267a1264d64f4689db7da1d85f9ca5",
+   "decided_at": "2026-11-18T22:26:35.496Z",
+   "runs": 16
+  },
+  {
+   "slug": "prompt-injection-detection",
+   "result_set_id": "erset_c935e04591c045498a7cee16f5ada2d1",
+   "decided_at": "2026-11-18T22:35:42.810Z",
+   "runs": 14
+  },
+  {
+   "slug": "release-notes-summary",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "decided_at": "2026-11-18T23:54:11.774Z",
+   "runs": 13
+  },
+  {
+   "slug": "resume-fields",
+   "result_set_id": "erset_b1e8630aa12a472bb59136d9ff262b04",
+   "decided_at": "2026-11-18T22:54:37.869Z",
+   "runs": 18
+  },
+  {
+   "slug": "review-aspect-classification",
+   "result_set_id": "erset_2fe765b4db3743498076f6147ce9217f",
+   "decided_at": "2026-11-18T22:55:44.562Z",
+   "runs": 17
+  },
+  {
+   "slug": "sales-reply-classification",
+   "result_set_id": "erset_ceac2f171ed549c685c1445699607a5b",
+   "decided_at": "2026-11-18T23:08:38.951Z",
+   "runs": 18
+  },
+  {
+   "slug": "search-query-rewrite",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "decided_at": "2026-11-18T23:01:43.065Z",
+   "runs": 12
+  },
+  {
+   "slug": "sentiment-analysis",
+   "result_set_id": "erset_3e23cf17e43e4db8b88c8db8c78bd731",
+   "decided_at": "2026-11-18T23:28:21.629Z",
+   "runs": 20
+  },
+  {
+   "slug": "shipping-address-completeness",
+   "result_set_id": "erset_6afe753a8af84b60b378c908f15f1db2",
+   "decided_at": "2026-11-18T23:38:04.111Z",
+   "runs": 20
+  },
+  {
+   "slug": "signup-form-extraction",
+   "result_set_id": "erset_99a8496cb4f04600added2fc69a870db",
+   "decided_at": "2026-11-18T23:29:00.247Z",
+   "runs": 17
+  },
+  {
+   "slug": "spam-detection",
+   "result_set_id": "erset_cf72800878734d4f8b1bc390c36da481",
+   "decided_at": "2026-11-18T23:31:06.767Z",
+   "runs": 11
+  },
+  {
+   "slug": "sql-query-plan",
+   "result_set_id": "erset_c7993f11b7284d139cb15320f9cb7af7",
+   "decided_at": "2026-11-18T23:45:59.557Z",
+   "runs": 13
+  },
+  {
+   "slug": "support-reply-summarization",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "decided_at": "2026-11-18T23:34:54.163Z",
+   "runs": 11
+  },
+  {
+   "slug": "survey-theme-classification",
+   "result_set_id": "erset_379fbba0d7ea42ababa5421c8ab2fcc5",
+   "decided_at": "2026-11-18T23:58:29.582Z",
+   "runs": 15
+  },
+  {
+   "slug": "ticket-triage",
+   "result_set_id": "erset_a4d8914e86434535b2fe85237b2836bf",
+   "decided_at": "2026-11-19T00:35:13.646Z",
+   "runs": 17
+  },
+  {
+   "slug": "timezone-conversion",
+   "result_set_id": "erset_f94c5c94bdc6477194f366b7d02369ee",
+   "decided_at": "2026-11-19T07:26:59.038Z",
+   "runs": 101
+  },
+  {
+   "slug": "tool-call-selection",
+   "result_set_id": "erset_ec4f752405c740edb2be8765ab9ebde3",
+   "decided_at": "2026-11-19T00:29:38.005Z",
+   "runs": 14
+  },
+  {
+   "slug": "transaction-categorization",
+   "result_set_id": "erset_a98a2f6ab835495a9a61db91c3d55a15",
+   "decided_at": "2026-11-19T00:07:42.249Z",
+   "runs": 13
+  },
+  {
+   "slug": "translation-qa",
+   "result_set_id": "erset_a75a9c980cb44983b1be6e120a8528e8",
+   "decided_at": "2026-11-19T00:14:17.900Z",
+   "runs": 13
+  },
+  {
+   "slug": "travel-slot-filling",
+   "result_set_id": "erset_aac6db5d23d24a0684a3f6b44c9afccb",
+   "decided_at": "2026-11-19T00:21:13.275Z",
+   "runs": 17
+  },
+  {
+   "slug": "unit-conversion",
+   "result_set_id": "erset_c405477391a245018e99493a2d4fe531",
+   "decided_at": "2026-11-18T18:56:58.010Z",
+   "runs": 14
+  }
+ ],
+ "billing_gaps": [
+  {
+   "slug": "content-moderation",
+   "result_set_id": "erset_de393404288d45dea651b767d5734fb9",
+   "model": "bytedance-seed/seed-2-1-turbo",
+   "model_run_id": "emrun_0e08c643c62a4ef8ba40bf318f07e649",
+   "ledger_rows": 43,
+   "case_rows": 44,
+   "ledger_billed_cost_usd": 0.054758,
+   "metrics_server_cost_usd": 0.06510900000000001,
+   "case_cost_usd_sum": 0.065109,
+   "gap_usd": 0.010351
+  }
+ ],
+ "runs_by_reasoning_encoding": {
+  "\"strip\"": 557,
+  "\"as_sent\"": 50,
+  "\"explicit\"": 394,
+  "null": 2
+ },
+ "runs_by_reasoning_encoding_nonprobe_uploaded": {
+  "\"strip\"": 538,
+  "\"as_sent\"": 50,
+  "\"explicit\"": 42
+ },
+ "runs_without_model_call_data": 2,
+ "repriced_summary": {
+  "templates_with_repriced_rows": 0,
+  "templates_with_repriced_rows_list": [],
+  "rows_repriced": 0,
+  "by_model": {},
+  "templates_where_pick_differs": []
+ },
+ "publication_summary": {
+  "templates_without_publication": [],
+  "templates_where_chain_changed": [
+   {
+    "slug": "travel-slot-filling",
+    "first_chain_0": "meta/muse-ember|effort:minimal@1",
+    "last_chain_0": "meta/muse-ember|effort:minimal@1",
+    "times": 5
+   }
+  ]
+ },
+ "only": null,
+ "anomaly_counts": {
+  "billed_vs_metrics_cost_differs": 129,
+  "non_eval_model_traffic_excluded": 130,
+  "no_model_calls_for_run": 2,
+  "platform_failed_no_later_measured_row": 6
+ },
+ "anomalies": [
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_de393404288d45dea651b767d5734fb9",
+   "slug": "content-moderation",
+   "model": "bytedance-seed/seed-2-1-turbo",
+   "model_run_id": "emrun_0e08c643c62a4ef8ba40bf318f07e649",
+   "billed": 0.054758,
+   "metrics": 0.06510900000000001
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_5ff8badedf034a7c9843b6a24708e8ec",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_b583f5b5af2c447daeec1cef2188ce81",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_56354f7042414dabb2da38519e928cd7",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_b0631319d19647dfa651fc3d8137b516",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_e87c15ab86cc492ba04d16d00870c292",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_3d5942fdbfd544bc909d53c07834ca97",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_1e2fe6dd775343749021a17c9c841be4",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_0d4aab86ec2541fd8990ccd16b706b49",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_ffb04ea5c3f746a9ab21b5f4f23a1415",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_01d4944348bb4a9883c1de62190de9bd",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_177086383b264c46ad3ab891ebae3911",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_046ccb6fc0544f92b0e975c52c4c9222",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_d374cc186b214b1fb9bf2ade9c56fba4",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_2e8dac3a7a304a08b7dfcf1fc2a20e9a",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_0ebd1961926a4ceb9d83b32d01388279",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_56e1a8a27709469ea50d8c3b6126ca0a",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_a0b4d9fde9884f4cb3427df3ed261809",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_83152b643682412cbf4481409667eef0",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_e7a853f337d541fd994d58fb7113b679",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_57bd7704dc074fe29c94e8ccbdb20640",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_a5f9e336fd774a13a6dede4fb382c966",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_dc5135fe324b464bb211304c2fbad4b9",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_f826e19ebd7a41789458616015a246fe",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_d7f085fbb36f4236a395bb08c813fbf1",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_43cb1c617a324d0b8ebd8c9847970f52",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_7849ccc95d4b40cb9c34f497d825a175",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_3f07a03b79584d029b67411422c71c6a",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_f96cb2f2c6964f26982578bf17e21318",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_1d4497ecb4824e4c8cf57b1f605e891d",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_d28ae11ca8654c2d84da0968cc2e823e",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_e3cf54f4201a4d7983bc23fa45463012",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_f06c9100530b4a4db0d5f2a6db3b58a4",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_925298aeea4a4ef8b3900213bc55900e",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_93cd940eeca4426bb0d6546618cfc80a",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_5592e14e6e2f4bc5977c20505e4789bc",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_e826e77734a74e2b8d04b82453a2590f",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_641e551fa68843e5b93ce1c14ce90469",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_e3d1975e3b3943f1b6c2e33885f0f46b",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_ff9a6d2100b64b6187fed24a0c6f4b8a",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_84b115913bf14524abad464d20a107a2",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_8aa3a530a6cf46849747908c871ea0b4",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_bc52e5c9ce9f468e88c47afd896e6c71",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_c9af1444fe914e54ac0e57aca6f5fc82",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_991c7685577a4f1da67e6119938c361f",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_bb5933da94c74c3991090f8c675bb379",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_587a40c597c34855920339e5221080a7",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_14fe2752a0fb472ba80a6a8f1d1fd944",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_bc5e4f819f4a43e0b1f92fd81c0fc928",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_24b82d9910a24f6c8b4eefa92a9fc7ec",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_4e7ad14f848a4951af0f511fd00015c0",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_9ef0ea2e36284b80abbdacd458df0893",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_980e20e2ecbb4f518cd6a4c3a9ce1727",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "no_model_calls_for_run",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "inclusionai/ling-3.0-tiny",
+   "model_run_id": "emrun_dfc4387dfffc4895803bbba00bf779d4",
+   "status": "failed",
+   "extra_stage": null
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_751f3c68c58f43c8950be688940fb7b6",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_9584d3ddd3d44cb4beab400e82d09648",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_f45d113cbdd942e5ba7b7f49b867ac9e",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_0956ddb08e3e4e3496303cf3cb4925b0",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_5418e75ecb62485faaa984dc96c83aec",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_280545b7713c4454a0bfd72415b435ed",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_f89fdd90e3334bc8b3683c3f01a1113b",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_16ca6a353a8c40169359b0592701327b",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_dd5495387a3246daa80c31617caa70ac",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_6e6905a7dc244634b73f209f18810292",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_f019fbd7ff7c4731b1ff3c7945f07357",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_24a26492c82240469a11c551c8877053",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_8298f88bcb3d4f208088962a04fdde77",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_0919ec5023114ca2bdebdcf947b15bb6",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_edc3df1f3e14441984e605d51fa67944",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_425da37c81f04e709e98fb051b41c909",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_5c8007dc32fe4db2bc4b7aca851e85f8",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_5089e276e3e44dd180191455d639a184",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_2f570da74b6f4514bfb7d736d1eb2485",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_8df97f67a2314a148893040a3b9c4627",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_29e708248d1e492db9cc7a65535f3756",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_d06fad5b10184b2193448eee1b82f7f7",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_23c27b712c914163b24ba53e31b4ef3a",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_aa003d6404b54f10a98d7766c89f37c9",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_36f6debe36e641d19857f72161cda799",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_5734e5e1f914471c8b4ba16031e41a9b",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_13b732987c1b4edcaff793ca99cacbe4",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_4421e71a6e334320b2478ef242cba842",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_2d1b85849e9e4078b4b49ffec92953a9",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_5ec97773104748038e7f619acde8a1b7",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_89cd13b6d22543788ce83a9a8fb581f0",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_6c87353f703e43ddb9243df61a1cdb96",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_733a61facb86453398bc7f46e2deb518",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_d9e9de8ec6ef4f53960e08477bed1ddd",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_03268745e8fa40ffb1743e8c85844676",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_25a961c6998b49a0979d1cc83ed4a029",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_6d2cae5827cf45bd91dc0aff70f60766",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_8572f72560ab49488b305d8e9cb80a46",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_7d0db09fe731457bad8b0b0e177e8b9e",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_1d347049ce704c3b92503f03cf8eec2a",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_b0fa137303ab4298a2db0ef82b40a2a1",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model_run_id": "emrun_b05aa6487f954a6d89cc4cb9faa2eac7",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "nex-agi/nex-n2.6",
+   "model_run_id": "emrun_5ff8badedf034a7c9843b6a24708e8ec",
+   "billed": 0.016877,
+   "metrics": 0.004310000000000001
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "meta/muse-ember",
+   "model_run_id": "emrun_b583f5b5af2c447daeec1cef2188ce81",
+   "billed": 0.024447,
+   "metrics": 0.011855999999999998
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "thinkingmachines/inkling-2-small",
+   "model_run_id": "emrun_56354f7042414dabb2da38519e928cd7",
+   "billed": 0.027254,
+   "metrics": 0.014688
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "z-ai/glm-5.3-flashx-legal",
+   "model_run_id": "emrun_b0631319d19647dfa651fc3d8137b516",
+   "billed": 0.025138,
+   "metrics": 0.012572
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "google/gemini-3.8-flash",
+   "model_run_id": "emrun_e87c15ab86cc492ba04d16d00870c292",
+   "billed": 0.073078,
+   "metrics": 0.060465
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "z-ai/glm-5.3-flash",
+   "model_run_id": "emrun_3d5942fdbfd544bc909d53c07834ca97",
+   "billed": 0.015827,
+   "metrics": 0.0032120000000000004
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "model_run_id": "emrun_1e2fe6dd775343749021a17c9c841be4",
+   "billed": 0.019837,
+   "metrics": 0.0072860000000000025
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "model_run_id": "emrun_0d4aab86ec2541fd8990ccd16b706b49",
+   "billed": 0.017111,
+   "metrics": 0.004575000000000001
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "particle-ai/particle-1",
+   "model_run_id": "emrun_ffb04ea5c3f746a9ab21b5f4f23a1415",
+   "billed": 0.016302,
+   "metrics": 0.003761
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "baidu/ernie-light-dt-1.0-intl",
+   "model_run_id": "emrun_01d4944348bb4a9883c1de62190de9bd",
+   "billed": 0.050812,
+   "metrics": 0.038245999999999995
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "qwen/qwen4-max",
+   "model_run_id": "emrun_177086383b264c46ad3ab891ebae3911",
+   "billed": 0.035797,
+   "metrics": 0.023200000000000002
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "bytedance-seed/seed-2-1-turbo",
+   "model_run_id": "emrun_046ccb6fc0544f92b0e975c52c4c9222",
+   "billed": 0.048454,
+   "metrics": 0.035889
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "relace/relace-search",
+   "model_run_id": "emrun_d374cc186b214b1fb9bf2ade9c56fba4",
+   "billed": 0.022522,
+   "metrics": 0.009873999999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "xiaomi/mimo-v2.6-flash",
+   "model_run_id": "emrun_2e8dac3a7a304a08b7dfcf1fc2a20e9a",
+   "billed": 0.01432,
+   "metrics": 0.0017419999999999996
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "google/gemini-3.5-flash-lite",
+   "model_run_id": "emrun_0ebd1961926a4ceb9d83b32d01388279",
+   "billed": 0.018569,
+   "metrics": 0.0058449999999999995
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "minimax/minimax-m3",
+   "model_run_id": "emrun_56e1a8a27709469ea50d8c3b6126ca0a",
+   "billed": 0.016422,
+   "metrics": 0.0038169999999999996
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "z-ai/glm-5.3",
+   "model_run_id": "emrun_a0b4d9fde9884f4cb3427df3ed261809",
+   "billed": 0.044502,
+   "metrics": 0.031936
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "anthropic/claude-haiku-5.5",
+   "model_run_id": "emrun_83152b643682412cbf4481409667eef0",
+   "billed": 0.016132,
+   "metrics": 0.003528999999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "mistralai/mistral-large-4-0",
+   "model_run_id": "emrun_e7a853f337d541fd994d58fb7113b679",
+   "billed": 0.111969,
+   "metrics": 0.09934600000000002
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "upstage/solar-pro4",
+   "model_run_id": "emrun_a5f9e336fd774a13a6dede4fb382c966",
+   "billed": 0.015186,
+   "metrics": 0.0024850000000000002
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "xiaomi/mimo-v2.6-pro",
+   "model_run_id": "emrun_dc5135fe324b464bb211304c2fbad4b9",
+   "billed": 0.016944,
+   "metrics": 0.004372000000000001
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "tencent/hy4-flash",
+   "model_run_id": "emrun_f826e19ebd7a41789458616015a246fe",
+   "billed": 0.014587,
+   "metrics": 0.002038
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "minimax/minimax-m3.1-flash",
+   "model_run_id": "emrun_d7f085fbb36f4236a395bb08c813fbf1",
+   "billed": 0.015491,
+   "metrics": 0.002911
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "inclusionai/ling-3.0-flash-vl",
+   "model_run_id": "emrun_43cb1c617a324d0b8ebd8c9847970f52",
+   "billed": 0.014245,
+   "metrics": 0.001683
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "bytedance-seed/seed-2.0-lite",
+   "model_run_id": "emrun_7849ccc95d4b40cb9c34f497d825a175",
+   "billed": 0.033621,
+   "metrics": 0.021056000000000002
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "qwen/qwen3.7-flash",
+   "model_run_id": "emrun_3f07a03b79584d029b67411422c71c6a",
+   "billed": 0.017696,
+   "metrics": 0.004991000000000001
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "cognitivecomputations/dolphin-mistral-24b-venice-edition",
+   "model_run_id": "emrun_f96cb2f2c6964f26982578bf17e21318",
+   "billed": 0.014957999999999999,
+   "metrics": 0.0023310000000000006
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "reflection/beam-1.0-501b-a23b",
+   "model_run_id": "emrun_1d4497ecb4824e4c8cf57b1f605e891d",
+   "billed": 0.023605,
+   "metrics": 0.011029
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "mistralai/voxtral-small-24b-2507",
+   "model_run_id": "emrun_d28ae11ca8654c2d84da0968cc2e823e",
+   "billed": 0.013784,
+   "metrics": 0.0010350000000000001
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "kt/midm-k-3.0-pro",
+   "model_run_id": "emrun_e3cf54f4201a4d7983bc23fa45463012",
+   "billed": 0.026881,
+   "metrics": 0.014217
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "thedrummer/skyfall-36b-v2",
+   "model_run_id": "emrun_f06c9100530b4a4db0d5f2a6db3b58a4",
+   "billed": 0.016142,
+   "metrics": 0.0033939999999999986
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "prism-ml/ternary-bonsai-2-27b",
+   "model_run_id": "emrun_925298aeea4a4ef8b3900213bc55900e",
+   "billed": 0.020137,
+   "metrics": 0.007463
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "z-ai/glm-5.3-prime",
+   "model_run_id": "emrun_93cd940eeca4426bb0d6546618cfc80a",
+   "billed": 0.073073,
+   "metrics": 0.060504000000000016
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "cohere/command-a-plus",
+   "model_run_id": "emrun_5592e14e6e2f4bc5977c20505e4789bc",
+   "billed": 0.049536,
+   "metrics": 0.03693199999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "microsoft/phi-4",
+   "model_run_id": "emrun_e826e77734a74e2b8d04b82453a2590f",
+   "billed": 0.013296,
+   "metrics": 0.0006119999999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "google/gemini-2.5-flash-lite",
+   "model_run_id": "emrun_641e551fa68843e5b93ce1c14ce90469",
+   "billed": 0.013663999999999999,
+   "metrics": 0.0010820000000000003
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "nousresearch/hermes-4-405b",
+   "model_run_id": "emrun_e3d1975e3b3943f1b6c2e33885f0f46b",
+   "billed": 0.020012,
+   "metrics": 0.007403999999999998
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "sao10k/l3-lunaris-8b",
+   "model_run_id": "emrun_ff9a6d2100b64b6187fed24a0c6f4b8a",
+   "billed": 0.013132,
+   "metrics": 0.00031700000000000006
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "meta-llama/llama-4-maverick",
+   "model_run_id": "emrun_84b115913bf14524abad464d20a107a2",
+   "billed": 0.015549,
+   "metrics": 0.002917999999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "aion-labs/aion-3.5-mini",
+   "model_run_id": "emrun_8aa3a530a6cf46849747908c871ea0b4",
+   "billed": 0.048856,
+   "metrics": 0.03610499999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "nvidia/nemotron-3.5-super-vl",
+   "model_run_id": "emrun_bc52e5c9ce9f468e88c47afd896e6c71",
+   "billed": 0.021966,
+   "metrics": 0.009457
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "thedrummer/cydonia-24b-v4.1",
+   "model_run_id": "emrun_c9af1444fe914e54ac0e57aca6f5fc82",
+   "billed": 0.01468,
+   "metrics": 0.0020440000000000002
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "motif-technologies/motif-3",
+   "model_run_id": "emrun_991c7685577a4f1da67e6119938c361f",
+   "billed": 0.015649,
+   "metrics": 0.003083
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "elorian/glimpse",
+   "model_run_id": "emrun_bb5933da94c74c3991090f8c675bb379",
+   "billed": 0.049895,
+   "metrics": 0.037247999999999996
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "upstage/solar-mini4",
+   "model_run_id": "emrun_587a40c597c34855920339e5221080a7",
+   "billed": 0.013539,
+   "metrics": 0.000729
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "mistralai/mistral-nemo",
+   "model_run_id": "emrun_bc5e4f819f4a43e0b1f92fd81c0fc928",
+   "billed": 0.013616,
+   "metrics": 0.0008310000000000002
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "openai/gpt-5-nano",
+   "model_run_id": "emrun_24b82d9910a24f6c8b4eefa92a9fc7ec",
+   "billed": 0.02812,
+   "metrics": 0.015498999999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "stepfun/step-3.7-flash",
+   "model_run_id": "emrun_4e7ad14f848a4951af0f511fd00015c0",
+   "billed": 0.038125,
+   "metrics": 0.025512999999999997
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "ibm-granite/granite-4.2-8b",
+   "model_run_id": "emrun_9ef0ea2e36284b80abbdacd458df0893",
+   "billed": 0.028412,
+   "metrics": 0.015835000000000002
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "nvidia/nemotron-3.5-lightning",
+   "model_run_id": "emrun_980e20e2ecbb4f518cd6a4c3a9ce1727",
+   "billed": 0.021385,
+   "metrics": 0.008818000000000001
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "meta-llama/llama-3.1-8b-instruct",
+   "model_run_id": "emrun_751f3c68c58f43c8950be688940fb7b6",
+   "billed": 0.012751,
+   "metrics": 0.00017600000000000002
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "prism-ml/ternary-bonsai-2-9b",
+   "model_run_id": "emrun_9584d3ddd3d44cb4beab400e82d09648",
+   "billed": 0.019017,
+   "metrics": 0.006386
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "undi95/remm-slerp-l2-13b",
+   "model_run_id": "emrun_f45d113cbdd942e5ba7b7f49b867ac9e",
+   "billed": 0.015794,
+   "metrics": 0.0027739999999999996
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "gryphe/mythomax-l2-13b",
+   "model_run_id": "emrun_0956ddb08e3e4e3496303cf3cb4925b0",
+   "billed": 0.016972,
+   "metrics": 0.003977000000000001
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "liquid/lfm-3-1.7b",
+   "model_run_id": "emrun_5418e75ecb62485faaa984dc96c83aec",
+   "billed": 0.021429,
+   "metrics": 0.008656000000000002
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "inference-net/schematron-v2-turbo",
+   "model_run_id": "emrun_280545b7713c4454a0bfd72415b435ed",
+   "billed": 0.01453,
+   "metrics": 0.0007170000000000001
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "tencent/hy4",
+   "model_run_id": "emrun_f89fdd90e3334bc8b3683c3f01a1113b",
+   "billed": 0.10234,
+   "metrics": 0.089633
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "liquid/lfm-2.5-24b-a2b",
+   "model_run_id": "emrun_16ca6a353a8c40169359b0592701327b",
+   "billed": 0.037271,
+   "metrics": 0.024549
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "inference-net/schematron-v2-small",
+   "model_run_id": "emrun_dd5495387a3246daa80c31617caa70ac",
+   "billed": 0.015453,
+   "metrics": 0.0011630000000000002
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "qwen/qwen3.6-plus",
+   "model_run_id": "emrun_6e6905a7dc244634b73f209f18810292",
+   "billed": 0.10335,
+   "metrics": 0.09077999999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "google/gemini-3.6-flash",
+   "model_run_id": "emrun_f019fbd7ff7c4731b1ff3c7945f07357",
+   "billed": 0.086846,
+   "metrics": 0.074254
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "google/gemma-4-31b-it",
+   "model_run_id": "emrun_24a26492c82240469a11c551c8877053",
+   "billed": 0.013735,
+   "metrics": 0.001172
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "x-ai/grok-4.3",
+   "model_run_id": "emrun_8298f88bcb3d4f208088962a04fdde77",
+   "billed": 0.066677,
+   "metrics": 0.054036999999999995
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "google/gemini-3.1-flash-lite",
+   "model_run_id": "emrun_0919ec5023114ca2bdebdcf947b15bb6",
+   "billed": 0.016771,
+   "metrics": 0.0040019999999999995
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "z-ai/glm-5.3-flashx",
+   "model_run_id": "emrun_edc3df1f3e14441984e605d51fa67944",
+   "billed": 0.023405,
+   "metrics": 0.010839000000000003
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "openai/gpt-6-luna",
+   "model_run_id": "emrun_425da37c81f04e709e98fb051b41c909",
+   "billed": 0.014864,
+   "metrics": 0.002266
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "x-ai/grok-build-0.1",
+   "model_run_id": "emrun_5c8007dc32fe4db2bc4b7aca851e85f8",
+   "billed": 0.091002,
+   "metrics": 0.07820200000000001
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "openai/gpt-5.6-luna",
+   "model_run_id": "emrun_5089e276e3e44dd180191455d639a184",
+   "billed": 0.017402,
+   "metrics": 0.004858
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "xiaomi/mimo-v2.5",
+   "model_run_id": "emrun_2f570da74b6f4514bfb7d736d1eb2485",
+   "billed": 0.021276,
+   "metrics": 0.008695
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "deepseek/deepseek-v3.2",
+   "model_run_id": "emrun_8df97f67a2314a148893040a3b9c4627",
+   "billed": 0.014809,
+   "metrics": 0.0021109999999999996
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "aion-labs/aion-3.0-mini",
+   "model_run_id": "emrun_29e708248d1e492db9cc7a65535f3756",
+   "billed": 0.046697,
+   "metrics": 0.034137999999999995
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "deepseek/deepseek-v4-pro",
+   "model_run_id": "emrun_d06fad5b10184b2193448eee1b82f7f7",
+   "billed": 0.040545,
+   "metrics": 0.027976999999999995
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "deepseek/deepseek-v4-flash-0731",
+   "model_run_id": "emrun_23c27b712c914163b24ba53e31b4ef3a",
+   "billed": 0.01581,
+   "metrics": 0.0032189999999999996
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "minimax/minimax-m2.7",
+   "model_run_id": "emrun_aa003d6404b54f10a98d7766c89f37c9",
+   "billed": 0.020882,
+   "metrics": 0.008062999999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "qwen/qwen3.8-omni-flash",
+   "model_run_id": "emrun_36f6debe36e641d19857f72161cda799",
+   "billed": 0.01996,
+   "metrics": 0.007375000000000003
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "deepseek/deepseek-v4-flash",
+   "model_run_id": "emrun_5734e5e1f914471c8b4ba16031e41a9b",
+   "billed": 0.013757,
+   "metrics": 0.001247
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "openai/gpt-oss-120b",
+   "model_run_id": "emrun_13b732987c1b4edcaff793ca99cacbe4",
+   "billed": 0.020689,
+   "metrics": 0.008155999999999998
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "moonshotai/kimi-k2-thinking",
+   "model_run_id": "emrun_4421e71a6e334320b2478ef242cba842",
+   "billed": 0.083245,
+   "metrics": 0.07061600000000001
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "inclusionai/ling-3.0-flash",
+   "model_run_id": "emrun_2d1b85849e9e4078b4b49ffec92953a9",
+   "billed": 0.014154,
+   "metrics": 0.001586
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "google/gemini-2.5-flash",
+   "model_run_id": "emrun_5ec97773104748038e7f619acde8a1b7",
+   "billed": 0.018153,
+   "metrics": 0.005523
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "bytedance-seed/seed-2.0-mini",
+   "model_run_id": "emrun_89cd13b6d22543788ce83a9a8fb581f0",
+   "billed": 0.017628,
+   "metrics": 0.005071999999999998
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "upstage/solar-mini4",
+   "model_run_id": "emrun_6c87353f703e43ddb9243df61a1cdb96",
+   "billed": 0.0013980000000000002,
+   "metrics": 0.00007500000000000001
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "bytedance-seed/seed-2.0-mini",
+   "model_run_id": "emrun_733a61facb86453398bc7f46e2deb518",
+   "billed": 0.001532,
+   "metrics": 0.00037
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "bytedance-seed/seed-2.0-mini",
+   "model_run_id": "emrun_d9e9de8ec6ef4f53960e08477bed1ddd",
+   "billed": 0.001275,
+   "metrics": 0.000107
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "bytedance-seed/seed-2.0-mini",
+   "model_run_id": "emrun_03268745e8fa40ffb1743e8c85844676",
+   "billed": 0.001278,
+   "metrics": 0.000108
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "z-ai/glm-5.3-flashx-legal",
+   "model_run_id": "emrun_25a961c6998b49a0979d1cc83ed4a029",
+   "billed": 0.0014990000000000001,
+   "metrics": 0.00033200000000000005
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "z-ai/glm-5.3-flashx-legal",
+   "model_run_id": "emrun_6d2cae5827cf45bd91dc0aff70f60766",
+   "billed": 0.001427,
+   "metrics": 0.000263
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "bytedance-seed/seed-2.0-lite",
+   "model_run_id": "emrun_8572f72560ab49488b305d8e9cb80a46",
+   "billed": 0.002593,
+   "metrics": 0.001431
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "bytedance-seed/seed-2.0-lite",
+   "model_run_id": "emrun_7d0db09fe731457bad8b0b0e177e8b9e",
+   "billed": 0.001547,
+   "metrics": 0.00035800000000000003
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "bytedance-seed/seed-2.0-lite",
+   "model_run_id": "emrun_1d347049ce704c3b92503f03cf8eec2a",
+   "billed": 0.001547,
+   "metrics": 0.00035800000000000003
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "z-ai/glm-5.3-prime",
+   "model_run_id": "emrun_b0fa137303ab4298a2db0ef82b40a2a1",
+   "billed": 0.003104,
+   "metrics": 0.0019399999999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_b4c7ba9a398d4a66bb45800e9ba6b58c",
+   "slug": "meeting-action-items",
+   "model": "z-ai/glm-5.3-prime",
+   "model_run_id": "emrun_b05aa6487f954a6d89cc4cb9faa2eac7",
+   "billed": 0.0026089999999999998,
+   "metrics": 0.001444
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model_run_id": "emrun_51b6f5b810844764b1666544df29425f",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model_run_id": "emrun_756be02ec02741a58611b1663974e763",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model_run_id": "emrun_48b8b033348f47438046a97fc08d0981",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model_run_id": "emrun_f7b9a110cce44dbd9f14ae9d61d134d8",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model_run_id": "emrun_6d11cf4587dd4a50aaf03c34b3bf9864",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model_run_id": "emrun_ee7fb267d4f14a91b0784c53e6d8ba43",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model_run_id": "emrun_b207dd5758e94a0290ee9d49dfddee02",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model_run_id": "emrun_9a600dc58b0f45be967eaa8b2a30bc37",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model_run_id": "emrun_11d4e8c7cf974b16beeadd6ab4c6f8bd",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model_run_id": "emrun_69f6ce3bfd234f9a97ac1b2141b94173",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model_run_id": "emrun_22bb57adb15c41aeb07126b22c8ded23",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model_run_id": "emrun_d1b38e6077a34220a6552398dbc38ae7",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model_run_id": "emrun_b0e121046498438d8823df907aac7131",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "model_run_id": "emrun_51b6f5b810844764b1666544df29425f",
+   "billed": 0.02069,
+   "metrics": 0.0075260000000000014
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model": "particle-ai/particle-1",
+   "model_run_id": "emrun_756be02ec02741a58611b1663974e763",
+   "billed": 0.0187,
+   "metrics": 0.005576
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model": "xiaomi/mimo-v2.6-pro",
+   "model_run_id": "emrun_48b8b033348f47438046a97fc08d0981",
+   "billed": 0.01815,
+   "metrics": 0.004877000000000002
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model": "google/gemini-3.8-flash",
+   "model_run_id": "emrun_f7b9a110cce44dbd9f14ae9d61d134d8",
+   "billed": 0.138332,
+   "metrics": 0.12512700000000002
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model": "openai/gpt-6.1-terra",
+   "model_run_id": "emrun_6d11cf4587dd4a50aaf03c34b3bf9864",
+   "billed": 0.04561,
+   "metrics": 0.032535
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model": "tencent/hy4-flash",
+   "model_run_id": "emrun_ee7fb267d4f14a91b0784c53e6d8ba43",
+   "billed": 0.01578,
+   "metrics": 0.002654
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model": "z-ai/glm-5.3",
+   "model_run_id": "emrun_b207dd5758e94a0290ee9d49dfddee02",
+   "billed": 0.051967,
+   "metrics": 0.038306999999999994
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model": "z-ai/glm-5.3-flashx-legal",
+   "model_run_id": "emrun_9a600dc58b0f45be967eaa8b2a30bc37",
+   "billed": 0.029976,
+   "metrics": 0.016664999999999996
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model": "thinkingmachines/inkling-2-small",
+   "model_run_id": "emrun_11d4e8c7cf974b16beeadd6ab4c6f8bd",
+   "billed": 0.031389,
+   "metrics": 0.018075
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model": "particle-ai/particle-1",
+   "model_run_id": "emrun_69f6ce3bfd234f9a97ac1b2141b94173",
+   "billed": 0.002214,
+   "metrics": 0.000686
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model": "particle-ai/particle-1",
+   "model_run_id": "emrun_22bb57adb15c41aeb07126b22c8ded23",
+   "billed": 0.002154,
+   "metrics": 0.0006219999999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model": "particle-ai/particle-1",
+   "model_run_id": "emrun_d1b38e6077a34220a6552398dbc38ae7",
+   "billed": 0.002114,
+   "metrics": 0.000571
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_9fecc9b45520401a8722f111266d74ff",
+   "slug": "release-notes-summary",
+   "model": "particle-ai/particle-1",
+   "model_run_id": "emrun_b0e121046498438d8823df907aac7131",
+   "billed": 0.00215,
+   "metrics": 0.000636
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model_run_id": "emrun_3190249ebda443739ea2d69394439249",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model_run_id": "emrun_128726a6a423445fb40f0f3cf09d89a6",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model_run_id": "emrun_b425e7af573344c283c647b5af6caf1f",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model_run_id": "emrun_f2b809d3f1c04375aead7ef22248759c",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model_run_id": "emrun_da050b1442e942ffab5177625fa04107",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model_run_id": "emrun_15f8d7df15da437ab9896f4651046f1e",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model_run_id": "emrun_a8dd8596c2b34defbe2720fa16c9d47b",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model_run_id": "emrun_1c065726c6654f56acec20b30eba2b39",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model_run_id": "emrun_8918f6021d8b442680176b888c94b2dd",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model_run_id": "emrun_79d624aa801c4772a8ed5fb859dbbddb",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model_run_id": "emrun_cfcdd9c8f2a34d9ba806572e96e6c997",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model_run_id": "emrun_9cf216c55df2456bb60e1147575211f7",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "model_run_id": "emrun_3190249ebda443739ea2d69394439249",
+   "billed": 0.011795,
+   "metrics": 0.002576999999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model": "particle-ai/particle-1",
+   "model_run_id": "emrun_128726a6a423445fb40f0f3cf09d89a6",
+   "billed": 0.011153,
+   "metrics": 0.0019289999999999997
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model": "anthropic/claude-haiku-5.5",
+   "model_run_id": "emrun_b425e7af573344c283c647b5af6caf1f",
+   "billed": 0.010353,
+   "metrics": 0.001099
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model": "meta/muse-ember",
+   "model_run_id": "emrun_f2b809d3f1c04375aead7ef22248759c",
+   "billed": 0.015269,
+   "metrics": 0.006017000000000001
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model": "google/gemini-3.8-flash",
+   "model_run_id": "emrun_da050b1442e942ffab5177625fa04107",
+   "billed": 0.047878,
+   "metrics": 0.03862600000000001
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model": "google/gemini-3.5-flash-lite",
+   "model_run_id": "emrun_15f8d7df15da437ab9896f4651046f1e",
+   "billed": 0.011735,
+   "metrics": 0.0024619999999999998
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model": "kt/midm-k-3.0-pro",
+   "model_run_id": "emrun_a8dd8596c2b34defbe2720fa16c9d47b",
+   "billed": 0.021757,
+   "metrics": 0.012461999999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model": "z-ai/glm-5.3-flashx-legal",
+   "model_run_id": "emrun_1c065726c6654f56acec20b30eba2b39",
+   "billed": 0.015943,
+   "metrics": 0.006684999999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model": "baidu/ernie-light-dt-1.0-intl",
+   "model_run_id": "emrun_8918f6021d8b442680176b888c94b2dd",
+   "billed": 0.028725,
+   "metrics": 0.019435999999999995
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model": "anthropic/claude-haiku-5.5",
+   "model_run_id": "emrun_79d624aa801c4772a8ed5fb859dbbddb",
+   "billed": 0.000912,
+   "metrics": 0.000453
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model": "meta/muse-ember",
+   "model_run_id": "emrun_cfcdd9c8f2a34d9ba806572e96e6c997",
+   "billed": 0.00146,
+   "metrics": 0.000529
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_782ba678fe98451e8b7508000fe29e47",
+   "slug": "search-query-rewrite",
+   "model": "meta/muse-ember",
+   "model_run_id": "emrun_9cf216c55df2456bb60e1147575211f7",
+   "billed": 0.001581,
+   "metrics": 0.00065
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model_run_id": "emrun_87434b7f414243aea61c2d204cf5780c",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model_run_id": "emrun_0d5e9ec490c64e2799c6965912dde768",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model_run_id": "emrun_1af5829ae66e443490a326e02c956fac",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model_run_id": "emrun_bc053829627947de91260af6f75189a5",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model_run_id": "emrun_0ec20f5ec903437bb5fcc895356267d0",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model_run_id": "emrun_e24be3a64fc94721a41858fd5046566f",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model_run_id": "emrun_3dce38e13c924f5abdc2f886c0b5b325",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model_run_id": "emrun_8ad1263404f94d368d4dcafe45ced1b2",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model_run_id": "emrun_67c1790c1cbd471cb1c1569267553879",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model_run_id": "emrun_c766eca5528a496c927616eb52d24e9b",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "non_eval_model_traffic_excluded",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model_run_id": "emrun_f5da9515cd65487db4944de547f0ae2f",
+   "modes": [
+    "eval_judge"
+   ]
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model": "deepseek/deepseek-v4.1-flash",
+   "model_run_id": "emrun_87434b7f414243aea61c2d204cf5780c",
+   "billed": 0.014663,
+   "metrics": 0.0035600000000000007
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model": "deepseek/deepseek-v4.1-flash-1017",
+   "model_run_id": "emrun_0d5e9ec490c64e2799c6965912dde768",
+   "billed": 0.013744,
+   "metrics": 0.002695
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model": "nex-agi/nex-n2.6",
+   "model_run_id": "emrun_1af5829ae66e443490a326e02c956fac",
+   "billed": 0.013413,
+   "metrics": 0.0023050000000000006
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model": "anthropic/claude-haiku-5.5",
+   "model_run_id": "emrun_bc053829627947de91260af6f75189a5",
+   "billed": 0.013236,
+   "metrics": 0.0020949999999999996
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model": "google/gemini-3.8-flash",
+   "model_run_id": "emrun_0ec20f5ec903437bb5fcc895356267d0",
+   "billed": 0.053106,
+   "metrics": 0.04203599999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model": "particle-ai/particle-1",
+   "model_run_id": "emrun_e24be3a64fc94721a41858fd5046566f",
+   "billed": 0.012993,
+   "metrics": 0.0019169999999999999
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model": "meta/muse-ember",
+   "model_run_id": "emrun_3dce38e13c924f5abdc2f886c0b5b325",
+   "billed": 0.018996,
+   "metrics": 0.007989
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model": "kt/midm-k-3.0-pro",
+   "model_run_id": "emrun_8ad1263404f94d368d4dcafe45ced1b2",
+   "billed": 0.019055,
+   "metrics": 0.007998000000000002
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model": "z-ai/glm-5.3",
+   "model_run_id": "emrun_67c1790c1cbd471cb1c1569267553879",
+   "billed": 0.029183,
+   "metrics": 0.018068
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model": "particle-ai/particle-1",
+   "model_run_id": "emrun_c766eca5528a496c927616eb52d24e9b",
+   "billed": 0.001639,
+   "metrics": 0.000241
+  },
+  {
+   "type": "billed_vs_metrics_cost_differs",
+   "result_set_id": "erset_8d1660a4b9824a15911868731f6d0e0e",
+   "slug": "support-reply-summarization",
+   "model": "particle-ai/particle-1",
+   "model_run_id": "emrun_f5da9515cd65487db4944de547f0ae2f",
+   "billed": 0.001642,
+   "metrics": 0.000247
+  },
+  {
+   "type": "no_model_calls_for_run",
+   "result_set_id": "erset_f94c5c94bdc6477194f366b7d02369ee",
+   "slug": "timezone-conversion",
+   "model": "ibm-granite/granite-4.2-8b",
+   "model_run_id": "emrun_8091b303eba7402eb941e04cccb87c65",
+   "status": "failed",
+   "extra_stage": null
+  },
+  {
+   "type": "platform_failed_no_later_measured_row",
+   "result_set_id": "erset_f94c5c94bdc6477194f366b7d02369ee",
+   "slug": "timezone-conversion",
+   "model": "bytedance-seed/seed-2-1-turbo",
+   "model_run_id": "emrun_dfc2c2b1cc684f7ea3cab72fb4d5b493",
+   "profile": "default@0",
+   "cause": "upstream_timeout",
+   "reason_code": "platform_failure"
+  },
+  {
+   "type": "platform_failed_no_later_measured_row",
+   "result_set_id": "erset_f94c5c94bdc6477194f366b7d02369ee",
+   "slug": "timezone-conversion",
+   "model": "bytedance-seed/seed-2-1-turbo",
+   "model_run_id": "emrun_ef988defad154dc6adbe63ed5dee97cb",
+   "profile": "default@0",
+   "cause": "upstream_timeout",
+   "reason_code": "platform_failure"
+  },
+  {
+   "type": "platform_failed_no_later_measured_row",
+   "result_set_id": "erset_f94c5c94bdc6477194f366b7d02369ee",
+   "slug": "timezone-conversion",
+   "model": "bytedance-seed/seed-2-1-turbo",
+   "model_run_id": "emrun_b5f1f103d5ac4960abdb248c876411bf",
+   "profile": "default@0",
+   "cause": "upstream_timeout",
+   "reason_code": "platform_failure"
+  },
+  {
+   "type": "platform_failed_no_later_measured_row",
+   "result_set_id": "erset_f94c5c94bdc6477194f366b7d02369ee",
+   "slug": "timezone-conversion",
+   "model": "ibm-granite/granite-4.2-8b",
+   "model_run_id": "emrun_e585ba53a1834690914604a7f3e63d38",
+   "profile": "effort:high@1",
+   "cause": "upstream_timeout",
+   "reason_code": "platform_failure"
+  },
+  {
+   "type": "platform_failed_no_later_measured_row",
+   "result_set_id": "erset_f94c5c94bdc6477194f366b7d02369ee",
+   "slug": "timezone-conversion",
+   "model": "ibm-granite/granite-4.2-8b",
+   "model_run_id": "emrun_72b21ffe54e34dda96392ceaf2533d92",
+   "profile": "effort:high@1",
+   "cause": "upstream_timeout",
+   "reason_code": "platform_failure"
+  },
+  {
+   "type": "platform_failed_no_later_measured_row",
+   "result_set_id": "erset_f94c5c94bdc6477194f366b7d02369ee",
+   "slug": "timezone-conversion",
+   "model": "ibm-granite/granite-4.2-8b",
+   "model_run_id": "emrun_8091b303eba7402eb941e04cccb87c65",
+   "profile": "effort:high@1",
+   "cause": "upstream_timeout",
+   "reason_code": "platform_failure"
+  }
+ ],
+ "d1": {
+  "calls": 211,
+  "retries_7403": 0,
+  "retries": 0,
+  "accepted_after_timeout": 0,
+  "cache_hits": 91,
+  "resumed_from": "out-20261119T125319Z",
+  "rows_read_total": 158959,
+  "max_single_call_rows_read": {
+   "n": 13415,
+   "sql": "model_calls"
+  },
+  "per_statement": {
+   "routes": {
+    "calls": 1,
+    "rows_read": 150,
+    "max_rows_read": 150
+   },
+   "sets_discovery": {
+    "calls": 1,
+    "rows_read": 10930,
+    "max_rows_read": 10930
+   },
+   "runs": {
+    "calls": 35,
+    "rows_read": 1457,
+    "max_rows_read": 203
+   },
+   "cases": {
+    "calls": 35,
+    "rows_read": 40729,
+    "max_rows_read": 6481
+   },
+   "billing": {
+    "calls": 35,
+    "rows_read": 51877,
+    "max_rows_read": 13319
+   },
+   "publications": {
+    "calls": 35,
+    "rows_read": 361,
+    "max_rows_read": 11
+   },
+   "model_calls": {
+    "calls": 35,
+    "rows_read": 53421,
+    "max_rows_read": 13415
+   },
+   "set_row": {
+    "calls": 34,
+    "rows_read": 34,
+    "max_rows_read": 1
+   }
+  }
+ },
+ "files": {
+  "dryrun-out.json": "Nov 2 page payloads (paper 'page')",
+  "single-date-chains.json": "Nov 2 chains",
+  "single-date-table.json": "Nov 2 table",
+  "single-date-body.json": "Nov 2 body",
+  "results-snapshot.json": "Nov 2 results-snapshot",
+  "runs.jsonl": "one line per model run, with cases",
+  "sets.json": "one entry per result set",
+  "manifest.json": "this file"
+ }
+}

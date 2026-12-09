@@ -1,0 +1,22 @@
+{
+  "id": "single_file_repo_edit",
+  "complexity_level": 10,
+  "complexity_tier": "T3",
+  "complexity_tier_name": "Robust",
+  "title": "Single-file repo edit",
+  "route_id": "benchrouter-task-complexity-benchmark/single-file-repo-edit",
+  "model": "x-ai/grok-4.6",
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "fixture_files": [
+    "repo/pricing.py",
+    "repo/test_pricing.py",
+    "repo/README.md"
+  ],
+  "system_prompt": "You are fixing a single-file bug in a tiny repo. Output ONLY the full corrected contents of pricing.py. No markdown fences, no other files.",
+  "user_prompt": "The mini-repo under fixtures/repo fails tests. Fix pricing.py only so line_total applies discount_pct correctly. Output the complete fixed pricing.py.",
+  "expected": {
+    "formula": "qty * unit_price * (1 - discount_pct / 100)"
+  },
+  "variants_file": "variants.json"
+}

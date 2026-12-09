@@ -1,0 +1,18 @@
+{
+  "builtin": "field_match@1",
+  "params": {
+    "fields": [
+      {
+        "path": [
+          "amount"
+        ]
+      },
+      {
+        "path": [
+          "currency"
+        ]
+      }
+    ],
+    "expected": "reference"
+  }
+}

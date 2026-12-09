@@ -1,0 +1,7 @@
+{
+  "builtin": "judge_compare@1",
+  "params": {
+    "judge_model": "openai/gpt-5.4-mini",
+    "criteria": "Pass if the candidate summary covers every user-visible change in the reference (features, performance, fixes) with the same meaning, includes no internal-only changes (chore/ci/refactor/test/docs), invents nothing, and uses no commit prefixes or hashes. Wording may differ within the required format of one short sentence per change, with features first, then performance changes, then fixes."
+  }
+}

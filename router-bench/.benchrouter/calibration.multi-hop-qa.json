@@ -1,0 +1,2305 @@
+{
+  "archetype": "code-consumed",
+  "fixtures": [
+    {
+      "id": "good-v1-baseline-reference",
+      "label": "v1-baseline: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"2019\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2021"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-surrounding-whitespace",
+      "label": "v1-baseline: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  2019  \\n\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2021"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-quoted",
+      "label": "v1-baseline: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"2019\\\"\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2021"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-backticks",
+      "label": "v1-baseline: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`2019`\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2021"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-bold",
+      "label": "v1-baseline: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**2019**\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2021"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-trailing-period",
+      "label": "v1-baseline: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"2019.\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2021"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-fenced",
+      "label": "v1-baseline: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\n2019\\n```\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2021"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-rival-year",
+      "label": "v1-baseline: rival-year (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"2021\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2021"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-sentence",
+      "label": "v1-baseline: sentence (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"It opened in 2019.\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2021"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-wrong",
+      "label": "v1-baseline: wrong (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"2018\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2021"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-empty",
+      "label": "v1-baseline: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2021"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-unrelated",
+      "label": "v1-baseline: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2021"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-prose-wrapped",
+      "label": "v1-baseline: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: 2019\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2021"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-reference",
+      "label": "v2-paraphrase: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"2019\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-surrounding-whitespace",
+      "label": "v2-paraphrase: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  2019  \\n\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-quoted",
+      "label": "v2-paraphrase: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"2019\\\"\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-backticks",
+      "label": "v2-paraphrase: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`2019`\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-bold",
+      "label": "v2-paraphrase: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**2019**\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-trailing-period",
+      "label": "v2-paraphrase: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"2019.\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-fenced",
+      "label": "v2-paraphrase: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\n2019\\n```\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-wrong",
+      "label": "v2-paraphrase: wrong (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"2021\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-empty",
+      "label": "v2-paraphrase: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-unrelated",
+      "label": "v2-paraphrase: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-prose-wrapped",
+      "label": "v2-paraphrase: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: 2019\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-new-chain-reference",
+      "label": "v3-new-chain: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"Lisbon\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v3-new-chain",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v3-new-chain",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "Oslo",
+                "Montreal",
+                "Berlin"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "Lisbon",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-new-chain-surrounding-whitespace",
+      "label": "v3-new-chain: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  Lisbon  \\n\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v3-new-chain",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v3-new-chain",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "Oslo",
+                "Montreal",
+                "Berlin"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "Lisbon",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-new-chain-quoted",
+      "label": "v3-new-chain: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"Lisbon\\\"\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v3-new-chain",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v3-new-chain",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "Oslo",
+                "Montreal",
+                "Berlin"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "Lisbon",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-new-chain-backticks",
+      "label": "v3-new-chain: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`Lisbon`\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v3-new-chain",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v3-new-chain",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "Oslo",
+                "Montreal",
+                "Berlin"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "Lisbon",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-new-chain-bold",
+      "label": "v3-new-chain: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**Lisbon**\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v3-new-chain",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v3-new-chain",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "Oslo",
+                "Montreal",
+                "Berlin"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "Lisbon",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-new-chain-trailing-period",
+      "label": "v3-new-chain: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"Lisbon.\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v3-new-chain",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v3-new-chain",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "Oslo",
+                "Montreal",
+                "Berlin"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "Lisbon",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-new-chain-fenced",
+      "label": "v3-new-chain: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\nLisbon\\n```\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v3-new-chain",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v3-new-chain",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "Oslo",
+                "Montreal",
+                "Berlin"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "Lisbon",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-new-chain-first-office",
+      "label": "v3-new-chain: first-office (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Montreal\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v3-new-chain",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v3-new-chain",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "Oslo",
+                "Montreal",
+                "Berlin"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "Lisbon",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-new-chain-other-firm",
+      "label": "v3-new-chain: other-firm (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Oslo\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v3-new-chain",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v3-new-chain",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "Oslo",
+                "Montreal",
+                "Berlin"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "Lisbon",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-new-chain-generic-empty",
+      "label": "v3-new-chain: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v3-new-chain",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v3-new-chain",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "Oslo",
+                "Montreal",
+                "Berlin"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "Lisbon",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-new-chain-generic-unrelated",
+      "label": "v3-new-chain: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v3-new-chain",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v3-new-chain",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "Oslo",
+                "Montreal",
+                "Berlin"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "Lisbon",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-new-chain-generic-prose-wrapped",
+      "label": "v3-new-chain: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: Lisbon\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v3-new-chain",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v3-new-chain",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "Oslo",
+                "Montreal",
+                "Berlin"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "Lisbon",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-year-reference",
+      "label": "v4-distractor-year: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"2019\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-year",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v4-distractor-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2017",
+                "2018"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-year-surrounding-whitespace",
+      "label": "v4-distractor-year: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  2019  \\n\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-year",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v4-distractor-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2017",
+                "2018"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-year-quoted",
+      "label": "v4-distractor-year: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"2019\\\"\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-year",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v4-distractor-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2017",
+                "2018"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-year-backticks",
+      "label": "v4-distractor-year: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`2019`\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-year",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v4-distractor-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2017",
+                "2018"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-year-bold",
+      "label": "v4-distractor-year: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**2019**\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-year",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v4-distractor-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2017",
+                "2018"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-year-trailing-period",
+      "label": "v4-distractor-year: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"2019.\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-year",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v4-distractor-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2017",
+                "2018"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-distractor-year-fenced",
+      "label": "v4-distractor-year: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\n2019\\n```\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-year",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v4-distractor-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2017",
+                "2018"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-year-sales-office",
+      "label": "v4-distractor-year: sales-office (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"2017\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-year",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v4-distractor-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2017",
+                "2018"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-year-other-lab",
+      "label": "v4-distractor-year: other-lab (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"2018\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-year",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v4-distractor-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2017",
+                "2018"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-year-generic-empty",
+      "label": "v4-distractor-year: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-year",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v4-distractor-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2017",
+                "2018"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-year-generic-unrelated",
+      "label": "v4-distractor-year: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-year",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v4-distractor-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2017",
+                "2018"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-distractor-year-generic-prose-wrapped",
+      "label": "v4-distractor-year: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: 2019\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v4-distractor-year",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v4-distractor-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2017",
+                "2018"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "2019",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-arithmetic-hop-reference",
+      "label": "v5-arithmetic-hop: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"5\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v5-arithmetic-hop",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v5-arithmetic-hop",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2019",
+                "2014"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "5",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-arithmetic-hop-surrounding-whitespace",
+      "label": "v5-arithmetic-hop: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  5  \\n\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v5-arithmetic-hop",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v5-arithmetic-hop",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2019",
+                "2014"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "5",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-arithmetic-hop-quoted",
+      "label": "v5-arithmetic-hop: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"5\\\"\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v5-arithmetic-hop",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v5-arithmetic-hop",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2019",
+                "2014"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "5",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-arithmetic-hop-backticks",
+      "label": "v5-arithmetic-hop: backticks (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"`5`\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v5-arithmetic-hop",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v5-arithmetic-hop",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2019",
+                "2014"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "5",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-arithmetic-hop-bold",
+      "label": "v5-arithmetic-hop: bold (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"**5**\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v5-arithmetic-hop",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v5-arithmetic-hop",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2019",
+                "2014"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "5",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-arithmetic-hop-trailing-period",
+      "label": "v5-arithmetic-hop: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"5.\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v5-arithmetic-hop",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v5-arithmetic-hop",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2019",
+                "2014"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "5",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-arithmetic-hop-fenced",
+      "label": "v5-arithmetic-hop: fenced (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```\\n5\\n```\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v5-arithmetic-hop",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v5-arithmetic-hop",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2019",
+                "2014"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "5",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-arithmetic-hop-year-instead",
+      "label": "v5-arithmetic-hop: year-instead (must fail: forbidden_string)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"2019\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v5-arithmetic-hop",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v5-arithmetic-hop",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2019",
+                "2014"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "5",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-arithmetic-hop-off-by-one",
+      "label": "v5-arithmetic-hop: off-by-one (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"6\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v5-arithmetic-hop",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v5-arithmetic-hop",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2019",
+                "2014"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "5",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-arithmetic-hop-generic-empty",
+      "label": "v5-arithmetic-hop: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v5-arithmetic-hop",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v5-arithmetic-hop",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2019",
+                "2014"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "5",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-arithmetic-hop-generic-unrelated",
+      "label": "v5-arithmetic-hop: generic-unrelated (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v5-arithmetic-hop",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v5-arithmetic-hop",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2019",
+                "2014"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "5",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-arithmetic-hop-generic-prose-wrapped",
+      "label": "v5-arithmetic-hop: generic-prose-wrapped (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! The answer is: 5\"}",
+      "request": {
+        "task_id": "multi_hop_qa_fixture",
+        "title": "Multi-hop QA (fixture)",
+        "complexity_level": 3,
+        "complexity_tier": "T1",
+        "variant_id": "v5-arithmetic-hop",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "multi_hop_qa_fixture",
+        "variant_id": "v5-arithmetic-hop",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "token",
+          "checks": [
+            {
+              "id": "forbidden_string",
+              "op": "forbid",
+              "values": [
+                "2019",
+                "2014"
+              ],
+              "weight": 1
+            },
+            {
+              "id": "wrong_answer",
+              "op": "token",
+              "value": "5",
+              "weight": 3
+            }
+          ]
+        },
+        "code_ref": "tasks/03_multi_hop_qa_fixture/variants.json"
+      }
+    }
+  ]
+}

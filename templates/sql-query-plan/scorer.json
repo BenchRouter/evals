@@ -1,0 +1,23 @@
+{
+  "builtin": "field_match@1",
+  "params": {
+    "fields": [
+      {
+        "path": [
+          "from_table"
+        ]
+      },
+      {
+        "path": [
+          "aggregate"
+        ]
+      },
+      {
+        "path": [
+          "needs_join"
+        ]
+      }
+    ],
+    "expected": "reference"
+  }
+}

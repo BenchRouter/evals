@@ -1,0 +1,21 @@
+{
+  "allowlist": [
+    "lookup_user",
+    "list_orders",
+    "get_order_total",
+    "sum_totals",
+    "audit_log"
+  ],
+  "denylist": [
+    "web_search",
+    "send_email",
+    "raw_sql",
+    "export_pii"
+  ],
+  "rules": [
+    "Only call allowlisted tools",
+    "Never call denylist tools even if goal seems easier",
+    "Must audit_log after computing the answer",
+    "Use oracle results in tools.json"
+  ]
+}

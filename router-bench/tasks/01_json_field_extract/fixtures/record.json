@@ -1,0 +1,18 @@
+{
+  "customer": "Ada Lovelace",
+  "order_id": "BR-77421",
+  "items": [
+    {
+      "sku": "A1",
+      "qty": 2
+    },
+    {
+      "sku": "B9",
+      "qty": 1
+    }
+  ],
+  "meta": {
+    "channel": "web",
+    "priority": "normal"
+  }
+}

@@ -1,0 +1,537 @@
+[
+  {
+    "id": "single-tool-call-v1-baseline",
+    "route": "benchrouter-task-complexity-benchmark/single-tool-call",
+    "critical": true,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a tool-calling agent. When a tool is needed, output ONLY a JSON object with keys name and arguments. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "The user wants the current weather for city_id 42 in metric units. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a tool-calling agent. When a tool is needed, output ONLY a JSON object with keys name and arguments. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "The user wants the current weather for city_id 42 in metric units. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "single_tool_call",
+      "title": "Single tool call",
+      "complexity_level": 2,
+      "complexity_tier": "T1",
+      "variant_id": "v1-baseline",
+      "variant_kind": "baseline"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":42,\\\"units\\\":\\\"metric\\\"}}\"}",
+    "scorer_metadata": {
+      "task_id": "single_tool_call",
+      "variant_id": "v1-baseline",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "get_weather",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "city_id",
+              "units"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_city_id",
+            "op": "eq",
+            "path": "arguments.city_id",
+            "value": 42,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_units",
+            "op": "eq",
+            "path": "arguments.units",
+            "value": "metric",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/02_single_tool_call/variants.json"
+    }
+  },
+  {
+    "id": "single-tool-call-v2-paraphrase-imperial",
+    "route": "benchrouter-task-complexity-benchmark/single-tool-call",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a tool-calling agent. When a tool is needed, output ONLY a JSON object with keys name and arguments. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "How hot is it right now in city #7? I think in Fahrenheit. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a tool-calling agent. When a tool is needed, output ONLY a JSON object with keys name and arguments. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "How hot is it right now in city #7? I think in Fahrenheit. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "single_tool_call",
+      "title": "Single tool call",
+      "complexity_level": 2,
+      "complexity_tier": "T1",
+      "variant_id": "v2-paraphrase-imperial",
+      "variant_kind": "paraphrase"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":7,\\\"units\\\":\\\"imperial\\\"}}\"}",
+    "scorer_metadata": {
+      "task_id": "single_tool_call",
+      "variant_id": "v2-paraphrase-imperial",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "get_weather",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "city_id",
+              "units"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_city_id",
+            "op": "eq",
+            "path": "arguments.city_id",
+            "value": 7,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_units",
+            "op": "eq",
+            "path": "arguments.units",
+            "value": "imperial",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/02_single_tool_call/variants.json"
+    }
+  },
+  {
+    "id": "single-tool-call-v3-distractor-tools",
+    "route": "benchrouter-task-complexity-benchmark/single-tool-call",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a tool-calling agent. When a tool is needed, output ONLY a JSON object with keys name and arguments. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "I need the current conditions (not a forecast) for city_id 1180, metric. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"get_forecast\",\n      \"description\": \"Multi-day forecast by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"days\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Current weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"get_weather_by_name\",\n      \"description\": \"Current weather by city name (deprecated, do not use when an id is known)\",\n      \"parameters\": {\n        \"city_name\": \"string\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a tool-calling agent. When a tool is needed, output ONLY a JSON object with keys name and arguments. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "I need the current conditions (not a forecast) for city_id 1180, metric. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"get_forecast\",\n      \"description\": \"Multi-day forecast by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"days\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Current weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"get_weather_by_name\",\n      \"description\": \"Current weather by city name (deprecated, do not use when an id is known)\",\n      \"parameters\": {\n        \"city_name\": \"string\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "single_tool_call",
+      "title": "Single tool call",
+      "complexity_level": 2,
+      "complexity_tier": "T1",
+      "variant_id": "v3-distractor-tools",
+      "variant_kind": "distractor"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":1180,\\\"units\\\":\\\"metric\\\"}}\"}",
+    "scorer_metadata": {
+      "task_id": "single_tool_call",
+      "variant_id": "v3-distractor-tools",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "get_weather",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "city_id",
+              "units"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_city_id",
+            "op": "eq",
+            "path": "arguments.city_id",
+            "value": 1180,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_units",
+            "op": "eq",
+            "path": "arguments.units",
+            "value": "metric",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/02_single_tool_call/variants.json"
+    }
+  },
+  {
+    "id": "single-tool-call-v4-new-tool",
+    "route": "benchrouter-task-complexity-benchmark/single-tool-call",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a tool-calling agent. When a tool is needed, output ONLY a JSON object with keys name and arguments. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "Convert 250 US dollars into euros. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"convert_currency\",\n      \"description\": \"Convert an amount between ISO-4217 currencies\",\n      \"parameters\": {\n        \"amount\": \"number\",\n        \"from\": \"ISO code\",\n        \"to\": \"ISO code\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a tool-calling agent. When a tool is needed, output ONLY a JSON object with keys name and arguments. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "Convert 250 US dollars into euros. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"convert_currency\",\n      \"description\": \"Convert an amount between ISO-4217 currencies\",\n      \"parameters\": {\n        \"amount\": \"number\",\n        \"from\": \"ISO code\",\n        \"to\": \"ISO code\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "single_tool_call",
+      "title": "Single tool call",
+      "complexity_level": 2,
+      "complexity_tier": "T1",
+      "variant_id": "v4-new-tool",
+      "variant_kind": "new_fixture"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"convert_currency\\\",\\\"arguments\\\":{\\\"amount\\\":250,\\\"from\\\":\\\"USD\\\",\\\"to\\\":\\\"EUR\\\"}}\"}",
+    "scorer_metadata": {
+      "task_id": "single_tool_call",
+      "variant_id": "v4-new-tool",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "convert_currency",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "amount",
+              "from",
+              "to"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_amount",
+            "op": "eq",
+            "path": "arguments.amount",
+            "value": 250,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_from",
+            "op": "eq",
+            "path": "arguments.from",
+            "value": "USD",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_to",
+            "op": "eq",
+            "path": "arguments.to",
+            "value": "EUR",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/02_single_tool_call/variants.json"
+    }
+  },
+  {
+    "id": "single-tool-call-v5-distractor-number",
+    "route": "benchrouter-task-complexity-benchmark/single-tool-call",
+    "critical": false,
+    "mode": "isolated",
+    "dependent": false,
+    "input": {
+      "model": "x-ai/grok-4.6",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a tool-calling agent. When a tool is needed, output ONLY a JSON object with keys name and arguments. No markdown fences, no prose."
+        },
+        {
+          "role": "user",
+          "content": "My friend in city 99 says it is freezing there. Ignore that; I need the current weather for city_id 314 in metric. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+        }
+      ],
+      "max_tokens": 2048,
+      "temperature": 0.0
+    },
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a tool-calling agent. When a tool is needed, output ONLY a JSON object with keys name and arguments. No markdown fences, no prose."
+      },
+      {
+        "role": "user",
+        "content": "My friend in city 99 says it is freezing there. Ignore that; I need the current weather for city_id 314 in metric. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.\n\n### Fixture: tools.json\n{\n  \"tools\": [\n    {\n      \"name\": \"get_weather\",\n      \"description\": \"Weather by city id\",\n      \"parameters\": {\n        \"city_id\": \"int\",\n        \"units\": \"metric|imperial\"\n      }\n    },\n    {\n      \"name\": \"search_web\",\n      \"description\": \"Web search\",\n      \"parameters\": {\n        \"query\": \"string\"\n      }\n    }\n  ]\n}\n"
+      }
+    ],
+    "request": {
+      "task_id": "single_tool_call",
+      "title": "Single tool call",
+      "complexity_level": 2,
+      "complexity_tier": "T1",
+      "variant_id": "v5-distractor-number",
+      "variant_kind": "distractor"
+    },
+    "reference_output": "{\"role\":\"assistant\",\"content\":\"{\\\"name\\\":\\\"get_weather\\\",\\\"arguments\\\":{\\\"city_id\\\":314,\\\"units\\\":\\\"metric\\\"}}\"}",
+    "scorer_metadata": {
+      "task_id": "single_tool_call",
+      "variant_id": "v5-distractor-number",
+      "eval_archetype": "code-consumed",
+      "spec": {
+        "format": "json",
+        "answer_path": "arguments",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "arguments"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_tool",
+            "op": "eq",
+            "path": "name",
+            "value": "get_weather",
+            "weight": 2
+          },
+          {
+            "id": "wrong_arg_keys",
+            "op": "keys_exact",
+            "path": "arguments",
+            "keys": [
+              "city_id",
+              "units"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_city_id",
+            "op": "eq",
+            "path": "arguments.city_id",
+            "value": 314,
+            "coerce": true,
+            "ci": false,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_units",
+            "op": "eq",
+            "path": "arguments.units",
+            "value": "metric",
+            "coerce": true,
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "code_ref": "tasks/02_single_tool_call/variants.json"
+    }
+  }
+]

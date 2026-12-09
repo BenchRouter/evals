@@ -1,0 +1,24 @@
+{
+  "id": "single_tool_call",
+  "complexity_level": 2,
+  "complexity_tier": "T1",
+  "complexity_tier_name": "Foundational",
+  "title": "Single tool call",
+  "route_id": "benchrouter-task-complexity-benchmark/single-tool-call",
+  "model": "x-ai/grok-4.6",
+  "temperature": 0.0,
+  "max_tokens": 2048,
+  "fixture_files": [
+    "tools.json"
+  ],
+  "system_prompt": "You are a tool-calling agent. When a tool is needed, output ONLY a JSON object with keys name and arguments. No markdown fences, no prose.",
+  "user_prompt": "The user wants the current weather for city_id 42 in metric units. Using only the tools in tools.json, emit exactly one tool call JSON: {\"name\": ..., \"arguments\": {...}}.",
+  "expected": {
+    "name": "get_weather",
+    "arguments": {
+      "city_id": 42,
+      "units": "metric"
+    }
+  },
+  "variants_file": "variants.json"
+}

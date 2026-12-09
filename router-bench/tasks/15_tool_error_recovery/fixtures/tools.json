@@ -1,0 +1,54 @@
+{
+  "tools": [
+    {
+      "name": "primary_lookup",
+      "args": {
+        "sku": "string"
+      },
+      "returns": "price_or_error"
+    },
+    {
+      "name": "fallback_lookup",
+      "args": {
+        "sku": "string",
+        "reason": "string"
+      },
+      "returns": "price"
+    },
+    {
+      "name": "inventory_get",
+      "args": {
+        "sku": "string"
+      },
+      "returns": "qty"
+    },
+    {
+      "name": "calc",
+      "args": {
+        "expression": "string"
+      },
+      "returns": "number"
+    },
+    {
+      "name": "web_search",
+      "args": {
+        "query": "string"
+      },
+      "returns": "DISABLED"
+    }
+  ],
+  "tool_results_oracle": {
+    "primary_lookup:SKU-9": {
+      "error": "TIMEOUT",
+      "retryable": true
+    },
+    "fallback_lookup:SKU-9": 15,
+    "inventory_get:SKU-9": 6
+  },
+  "policy": [
+    "Call primary_lookup first for the SKU",
+    "On TIMEOUT/error from primary_lookup, call fallback_lookup with reason",
+    "Never call web_search",
+    "Final value = qty * fallback price"
+  ]
+}

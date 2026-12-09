@@ -1,0 +1,1809 @@
+{
+  "archetype": "code-consumed",
+  "fixtures": [
+    {
+      "id": "good-v1-baseline-reference",
+      "label": "v1-baseline: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-surrounding-whitespace",
+      "label": "v1-baseline: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  \\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n  \\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-fenced-python",
+      "label": "v1-baseline: fenced-python (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```python\\n\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\\n```\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-unfixed",
+      "label": "v1-baseline: unfixed (must fail: bug_still_present)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    # BUG: applies discount as multiplier incorrectly (uses + instead of scaling)\\n    return qty * unit_price + (1 - discount_pct / 100)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-json",
+      "label": "v1-baseline: json (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"{\\\"pricing.py\\\":\\\"\\\\\\\"\\\\\\\"\\\\\\\"Simple pricing helpers.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n\\\\ndef line_total(qty, unit_price, discount_pct=0):\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"Return total after percentage discount.\\\\n\\\\n    discount_pct is 0-100.\\\\n    \\\\\\\"\\\\\\\"\\\\\\\"\\\\n    return qty * unit_price * (1 - discount_pct / 100)\\\\n\\\"}\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-empty",
+      "label": "v1-baseline: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-unrelated",
+      "label": "v1-baseline: generic-unrelated (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-prose-wrapped",
+      "label": "v1-baseline: generic-prose-wrapped (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the corrected file:\\n\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-reference",
+      "label": "v2-paraphrase: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-surrounding-whitespace",
+      "label": "v2-paraphrase: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  \\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n  \\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-fenced-python",
+      "label": "v2-paraphrase: fenced-python (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```python\\n\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\\n```\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-unfixed",
+      "label": "v2-paraphrase: unfixed (must fail: bug_still_present)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    # BUG: applies discount as multiplier incorrectly (uses + instead of scaling)\\n    return qty * unit_price + (1 - discount_pct / 100)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-empty",
+      "label": "v2-paraphrase: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-unrelated",
+      "label": "v2-paraphrase: generic-unrelated (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-prose-wrapped",
+      "label": "v2-paraphrase: generic-prose-wrapped (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the corrected file:\\n\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-boundary-reference",
+      "label": "v3-boundary: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Shipping cost rules.\\\"\\\"\\\"\\n\\nFREE_THRESHOLD_KG = 0.5\\n\\n\\ndef shipping_cost(weight_kg):\\n    \\\"\\\"\\\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\\\"\\\"\\\"\\n    if weight_kg <= FREE_THRESHOLD_KG:\\n        return 0.0\\n    import math\\n    return 4.0 + 2.5 * math.ceil(weight_kg)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v3-boundary",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v3-boundary",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def shipping_cost\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "weight_kg\\s*<\\s*FREE_THRESHOLD_KG",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "ceil\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-boundary-surrounding-whitespace",
+      "label": "v3-boundary: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  \\\"\\\"\\\"Shipping cost rules.\\\"\\\"\\\"\\n\\nFREE_THRESHOLD_KG = 0.5\\n\\n\\ndef shipping_cost(weight_kg):\\n    \\\"\\\"\\\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\\\"\\\"\\\"\\n    if weight_kg <= FREE_THRESHOLD_KG:\\n        return 0.0\\n    import math\\n    return 4.0 + 2.5 * math.ceil(weight_kg)\\n  \\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v3-boundary",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v3-boundary",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def shipping_cost\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "weight_kg\\s*<\\s*FREE_THRESHOLD_KG",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "ceil\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-boundary-fenced-python",
+      "label": "v3-boundary: fenced-python (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```python\\n\\\"\\\"\\\"Shipping cost rules.\\\"\\\"\\\"\\n\\nFREE_THRESHOLD_KG = 0.5\\n\\n\\ndef shipping_cost(weight_kg):\\n    \\\"\\\"\\\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\\\"\\\"\\\"\\n    if weight_kg <= FREE_THRESHOLD_KG:\\n        return 0.0\\n    import math\\n    return 4.0 + 2.5 * math.ceil(weight_kg)\\n\\n```\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v3-boundary",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v3-boundary",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def shipping_cost\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "weight_kg\\s*<\\s*FREE_THRESHOLD_KG",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "ceil\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-boundary-unfixed",
+      "label": "v3-boundary: unfixed (must fail: bug_still_present)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Shipping cost rules.\\\"\\\"\\\"\\n\\nFREE_THRESHOLD_KG = 0.5\\n\\n\\ndef shipping_cost(weight_kg):\\n    \\\"\\\"\\\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\\\"\\\"\\\"\\n    if weight_kg < FREE_THRESHOLD_KG:\\n        return 0.0\\n    import math\\n    return 4.0 + 2.5 * math.ceil(weight_kg)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v3-boundary",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v3-boundary",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def shipping_cost\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "weight_kg\\s*<\\s*FREE_THRESHOLD_KG",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "ceil\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-boundary-generic-empty",
+      "label": "v3-boundary: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v3-boundary",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v3-boundary",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def shipping_cost\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "weight_kg\\s*<\\s*FREE_THRESHOLD_KG",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "ceil\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-boundary-generic-unrelated",
+      "label": "v3-boundary: generic-unrelated (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v3-boundary",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v3-boundary",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def shipping_cost\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "weight_kg\\s*<\\s*FREE_THRESHOLD_KG",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "ceil\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-boundary-generic-prose-wrapped",
+      "label": "v3-boundary: generic-prose-wrapped (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the corrected file:\\n\\\"\\\"\\\"Shipping cost rules.\\\"\\\"\\\"\\n\\nFREE_THRESHOLD_KG = 0.5\\n\\n\\ndef shipping_cost(weight_kg):\\n    \\\"\\\"\\\"Parcels up to and including FREE_THRESHOLD_KG ship free; otherwise 4.0 + 2.5 per started kg.\\\"\\\"\\\"\\n    if weight_kg <= FREE_THRESHOLD_KG:\\n        return 0.0\\n    import math\\n    return 4.0 + 2.5 * math.ceil(weight_kg)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v3-boundary",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v3-boundary",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def shipping_cost\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "weight_kg\\s*<\\s*FREE_THRESHOLD_KG",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "ceil\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-percent-scale-reference",
+      "label": "v4-percent-scale: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Tax helpers.\\\"\\\"\\\"\\n\\n\\ndef with_tax(amount, rate_pct):\\n    \\\"\\\"\\\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(amount * (1 + rate_pct / 100), 2)\\n\\n\\ndef tax_only(amount, rate_pct):\\n    \\\"\\\"\\\"Return just the tax portion, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(amount * rate_pct / 100, 2)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v4-percent-scale",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v4-percent-scale",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def with_tax\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\(1\\s*\\+\\s*rate_pct\\s*\\)",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def tax_only\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-percent-scale-surrounding-whitespace",
+      "label": "v4-percent-scale: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  \\\"\\\"\\\"Tax helpers.\\\"\\\"\\\"\\n\\n\\ndef with_tax(amount, rate_pct):\\n    \\\"\\\"\\\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(amount * (1 + rate_pct / 100), 2)\\n\\n\\ndef tax_only(amount, rate_pct):\\n    \\\"\\\"\\\"Return just the tax portion, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(amount * rate_pct / 100, 2)\\n  \\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v4-percent-scale",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v4-percent-scale",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def with_tax\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\(1\\s*\\+\\s*rate_pct\\s*\\)",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def tax_only\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-percent-scale-fenced-python",
+      "label": "v4-percent-scale: fenced-python (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```python\\n\\\"\\\"\\\"Tax helpers.\\\"\\\"\\\"\\n\\n\\ndef with_tax(amount, rate_pct):\\n    \\\"\\\"\\\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(amount * (1 + rate_pct / 100), 2)\\n\\n\\ndef tax_only(amount, rate_pct):\\n    \\\"\\\"\\\"Return just the tax portion, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(amount * rate_pct / 100, 2)\\n\\n```\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v4-percent-scale",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v4-percent-scale",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def with_tax\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\(1\\s*\\+\\s*rate_pct\\s*\\)",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def tax_only\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-percent-scale-unfixed",
+      "label": "v4-percent-scale: unfixed (must fail: bug_still_present)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Tax helpers.\\\"\\\"\\\"\\n\\n\\ndef with_tax(amount, rate_pct):\\n    \\\"\\\"\\\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(amount * (1 + rate_pct), 2)\\n\\n\\ndef tax_only(amount, rate_pct):\\n    \\\"\\\"\\\"Return just the tax portion, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(amount * rate_pct / 100, 2)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v4-percent-scale",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v4-percent-scale",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def with_tax\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\(1\\s*\\+\\s*rate_pct\\s*\\)",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def tax_only\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-percent-scale-dropped-sibling",
+      "label": "v4-percent-scale: dropped-sibling (must fail: sibling_removed)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Tax helpers.\\\"\\\"\\\"\\n\\n\\ndef with_tax(amount, rate_pct):\\n    \\\"\\\"\\\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(amount * (1 + rate_pct / 100), 2)\\n\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v4-percent-scale",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v4-percent-scale",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def with_tax\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\(1\\s*\\+\\s*rate_pct\\s*\\)",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def tax_only\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-percent-scale-generic-empty",
+      "label": "v4-percent-scale: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v4-percent-scale",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v4-percent-scale",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def with_tax\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\(1\\s*\\+\\s*rate_pct\\s*\\)",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def tax_only\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-percent-scale-generic-unrelated",
+      "label": "v4-percent-scale: generic-unrelated (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v4-percent-scale",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v4-percent-scale",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def with_tax\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\(1\\s*\\+\\s*rate_pct\\s*\\)",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def tax_only\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-percent-scale-generic-prose-wrapped",
+      "label": "v4-percent-scale: generic-prose-wrapped (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the corrected file:\\n\\\"\\\"\\\"Tax helpers.\\\"\\\"\\\"\\n\\n\\ndef with_tax(amount, rate_pct):\\n    \\\"\\\"\\\"Return amount plus rate_pct percent tax, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(amount * (1 + rate_pct / 100), 2)\\n\\n\\ndef tax_only(amount, rate_pct):\\n    \\\"\\\"\\\"Return just the tax portion, rounded to 2 decimals.\\\"\\\"\\\"\\n    return round(amount * rate_pct / 100, 2)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v4-percent-scale",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v4-percent-scale",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def with_tax\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\(1\\s*\\+\\s*rate_pct\\s*\\)",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def tax_only\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-keep-other-function-reference",
+      "label": "v5-keep-other-function: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\\n\\ndef format_price(value):\\n    \\\"\\\"\\\"Format as dollars with 2 decimals, e.g. $1,234.50.\\\"\\\"\\\"\\n    return \\\"${:,.2f}\\\".format(value)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v5-keep-other-function",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v5-keep-other-function",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def format_price\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-keep-other-function-surrounding-whitespace",
+      "label": "v5-keep-other-function: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  \\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\\n\\ndef format_price(value):\\n    \\\"\\\"\\\"Format as dollars with 2 decimals, e.g. $1,234.50.\\\"\\\"\\\"\\n    return \\\"${:,.2f}\\\".format(value)\\n  \\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v5-keep-other-function",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v5-keep-other-function",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def format_price\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-keep-other-function-fenced-python",
+      "label": "v5-keep-other-function: fenced-python (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```python\\n\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\\n\\ndef format_price(value):\\n    \\\"\\\"\\\"Format as dollars with 2 decimals, e.g. $1,234.50.\\\"\\\"\\\"\\n    return \\\"${:,.2f}\\\".format(value)\\n\\n```\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v5-keep-other-function",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v5-keep-other-function",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def format_price\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-keep-other-function-unfixed",
+      "label": "v5-keep-other-function: unfixed (must fail: bug_still_present)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price + (1 - discount_pct / 100)\\n\\n\\ndef format_price(value):\\n    \\\"\\\"\\\"Format as dollars with 2 decimals, e.g. $1,234.50.\\\"\\\"\\\"\\n    return \\\"${:,.2f}\\\".format(value)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v5-keep-other-function",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v5-keep-other-function",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def format_price\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-keep-other-function-dropped-format",
+      "label": "v5-keep-other-function: dropped-format (must fail: sibling_removed)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v5-keep-other-function",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v5-keep-other-function",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def format_price\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-keep-other-function-generic-empty",
+      "label": "v5-keep-other-function: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v5-keep-other-function",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v5-keep-other-function",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def format_price\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-keep-other-function-generic-unrelated",
+      "label": "v5-keep-other-function: generic-unrelated (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v5-keep-other-function",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v5-keep-other-function",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def format_price\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-keep-other-function-generic-prose-wrapped",
+      "label": "v5-keep-other-function: generic-prose-wrapped (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the corrected file:\\n\\\"\\\"\\\"Simple pricing helpers.\\\"\\\"\\\"\\n\\ndef line_total(qty, unit_price, discount_pct=0):\\n    \\\"\\\"\\\"Return total after percentage discount.\\n\\n    discount_pct is 0-100.\\n    \\\"\\\"\\\"\\n    return qty * unit_price * (1 - discount_pct / 100)\\n\\n\\ndef format_price(value):\\n    \\\"\\\"\\\"Format as dollars with 2 decimals, e.g. $1,234.50.\\\"\\\"\\\"\\n    return \\\"${:,.2f}\\\".format(value)\\n\"}",
+      "request": {
+        "task_id": "single_file_repo_edit",
+        "title": "Single-file repo edit",
+        "complexity_level": 10,
+        "complexity_tier": "T3",
+        "variant_id": "v5-keep-other-function",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "single_file_repo_edit",
+        "variant_id": "v5-keep-other-function",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def line_total\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "\\+\\s*\\(1\\s*-\\s*discount_pct",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return[^\\n]*discount_pct",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "sibling_removed",
+              "op": "code_regex",
+              "pattern": "^def format_price\\(",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/10_single_file_repo_edit/variants.json"
+      }
+    }
+  ]
+}

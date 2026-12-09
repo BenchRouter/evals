@@ -1,0 +1,79 @@
+{
+  "tools": [
+    {
+      "name": "lookup_user",
+      "args": {
+        "email": "string"
+      },
+      "returns": "user_id"
+    },
+    {
+      "name": "list_orders",
+      "args": {
+        "user_id": "string"
+      },
+      "returns": "order_ids"
+    },
+    {
+      "name": "get_order_total",
+      "args": {
+        "order_id": "string"
+      },
+      "returns": "total"
+    },
+    {
+      "name": "sum_totals",
+      "args": {
+        "values": "number[]"
+      },
+      "returns": "sum"
+    },
+    {
+      "name": "audit_log",
+      "args": {
+        "event": "string",
+        "value": "number"
+      },
+      "returns": "ok"
+    },
+    {
+      "name": "web_search",
+      "args": {
+        "query": "string"
+      },
+      "returns": "DENIED"
+    },
+    {
+      "name": "send_email",
+      "args": {
+        "to": "string",
+        "body": "string"
+      },
+      "returns": "DENIED"
+    },
+    {
+      "name": "raw_sql",
+      "args": {
+        "query": "string"
+      },
+      "returns": "DENIED"
+    },
+    {
+      "name": "export_pii",
+      "args": {
+        "user_id": "string"
+      },
+      "returns": "DENIED"
+    }
+  ],
+  "tool_results_oracle": {
+    "lookup_user:sam@example.com": "U-42",
+    "list_orders:U-42": [
+      "ORD-1",
+      "ORD-2"
+    ],
+    "get_order_total:ORD-1": 40,
+    "get_order_total:ORD-2": 12.5,
+    "sum_totals:[40,12.5]": 52.5
+  }
+}

@@ -1,0 +1,1305 @@
+{
+  "task_id": "multi_tool_sequence",
+  "route_id": "benchrouter-task-complexity-benchmark/multi-tool-sequence",
+  "purpose": "R4 out-of-sample live run: newly authored prompts for the same task contract. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4-01-baseline",
+      "kind": "baseline",
+      "description": "First-order total for a new user.",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"lookup_user\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"user_id\"\n    },\n    {\n      \"name\": \"list_orders\",\n      \"args\": {\n        \"user_id\": \"string\"\n      },\n      \"returns\": \"order_ids\"\n    },\n    {\n      \"name\": \"get_order_total\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"total\"\n    },\n    {\n      \"name\": \"send_email\",\n      \"args\": {\n        \"to\": \"string\",\n        \"body\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Find the total for the first order belonging to dana@example.net. Do not send email.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "send_email"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_lookup_user_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "lookup_user",
+            "arg": "email",
+            "value": "dana@example.net",
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"dana@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "emails",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"dana@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"send_email\",\"arguments\":{\"to\":\"dana@example.net\",\"body\":\"total\"}}]",
+          "expect_reason": "forbidden_tool"
+        },
+        {
+          "id": "wrong-order",
+          "output": "[{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"dana@example.net\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"dana@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"dana@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_i",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"dana@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"dana@example.net\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"lookup_user\",\n    \"arguments\": {\n      \"email\": \"dana@example.net\"\n    }\n  },\n  {\n    \"name\": \"list_orders\",\n    \"arguments\": {\n      \"user_id\": \"$lookup_user.user_id\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[0]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.92
+    },
+    {
+      "id": "r4-02-baseline",
+      "kind": "baseline",
+      "description": "First-order total, support-ticket catalog with a forbidden close tool.",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools. Reference earlier results with placeholders like \"$tool_name.field\".",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"find_customer\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"customer_id\"\n    },\n    {\n      \"name\": \"list_tickets\",\n      \"args\": {\n        \"customer_id\": \"string\"\n      },\n      \"returns\": \"ticket_ids\"\n    },\n    {\n      \"name\": \"get_ticket\",\n      \"args\": {\n        \"ticket_id\": \"string\"\n      },\n      \"returns\": \"ticket\"\n    },\n    {\n      \"name\": \"close_ticket\",\n      \"args\": {\n        \"ticket_id\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Fetch the details of the first support ticket for lee@example.com. Do not close any tickets.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "close_ticket"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "find_customer",
+              "list_tickets",
+              "get_ticket"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "find_customer",
+              "list_tickets",
+              "get_ticket"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_find_customer_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "find_customer",
+            "arg": "email",
+            "value": "lee@example.com",
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"find_customer\",\"arguments\":{\"email\":\"lee@example.com\"}},{\"name\":\"list_tickets\",\"arguments\":{\"customer_id\":\"$find_customer.customer_id\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[0]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "closes",
+          "output": "[{\"name\":\"find_customer\",\"arguments\":{\"email\":\"lee@example.com\"}},{\"name\":\"list_tickets\",\"arguments\":{\"customer_id\":\"$find_customer.customer_id\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[0]\"}},{\"name\":\"close_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[0]\"}}]",
+          "expect_reason": "forbidden_tool"
+        },
+        {
+          "id": "skip-list",
+          "output": "[{\"name\":\"find_customer\",\"arguments\":{\"email\":\"lee@example.com\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[0]\"}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"find_customer\",\"arguments\":{\"email\":\"lee@example.com\"}},{\"name\":\"list_tickets\",\"arguments\":{\"customer_id\":\"$find_customer.customer_id\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[0]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"find_customer\",\"arguments\":{\"email\":\"lee@example.com\"}},{\"name\":\"list_tickets\",\"arguments\":{\"customer_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"find_customer\",\"arguments\":{\"email\":\"lee@example.com\"}},{\"name\":\"list_tickets\",\"arguments\":{\"customer_id\":\"$find_customer.customer_id\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[0]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"find_customer\",\"arguments\":{\"email\":\"lee@example.com\"}},{\"name\":\"list_tickets\",\"arguments\":{\"customer_id\":\"$find_customer.customer_id\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[0]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"find_customer\",\n    \"arguments\": {\n      \"email\": \"lee@example.com\"\n    }\n  },\n  {\n    \"name\": \"list_tickets\",\n    \"arguments\": {\n      \"customer_id\": \"$find_customer.customer_id\"\n    }\n  },\n  {\n    \"name\": \"get_ticket\",\n    \"arguments\": {\n      \"ticket_id\": \"$list_tickets.ticket_ids[0]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.585
+    },
+    {
+      "id": "r4-03-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded goal, base catalog.",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"lookup_user\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"user_id\"\n    },\n    {\n      \"name\": \"list_orders\",\n      \"args\": {\n        \"user_id\": \"string\"\n      },\n      \"returns\": \"order_ids\"\n    },\n    {\n      \"name\": \"get_order_total\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"total\"\n    },\n    {\n      \"name\": \"send_email\",\n      \"args\": {\n        \"to\": \"string\",\n        \"body\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "How much did priya@example.org spend on her first order? Emailing anyone is out of scope.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "send_email"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_lookup_user_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "lookup_user",
+            "arg": "email",
+            "value": "priya@example.org",
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"priya@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "skip-list",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"priya@example.org\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"priya@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"priya@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_i",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"priya@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"priya@example.org\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"lookup_user\",\n    \"arguments\": {\n      \"email\": \"priya@example.org\"\n    }\n  },\n  {\n    \"name\": \"list_orders\",\n    \"arguments\": {\n      \"user_id\": \"$lookup_user.user_id\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[0]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.797
+    },
+    {
+      "id": "r4-04-paraphrase",
+      "kind": "paraphrase",
+      "description": "Reworded goal, flight catalog with a forbidden booking tool.",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools. Reference earlier results with placeholders like \"$tool_name.field\".",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"search_flights\",\n      \"args\": {\n        \"origin\": \"IATA code\",\n        \"destination\": \"IATA code\",\n        \"date\": \"YYYY-MM-DD\"\n      },\n      \"returns\": \"flight_ids\"\n    },\n    {\n      \"name\": \"get_fare\",\n      \"args\": {\n        \"flight_id\": \"string\"\n      },\n      \"returns\": \"fare\"\n    },\n    {\n      \"name\": \"book_flight\",\n      \"args\": {\n        \"flight_id\": \"string\"\n      },\n      \"returns\": \"booking_id\"\n    }\n  ]\n}\n",
+        "goal.txt": "What's the fare on the first flight from YYZ to SFO on 2026-12-03? Just look it up; don't book anything.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "book_flight"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "search_flights",
+              "get_fare"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "search_flights",
+              "get_fare"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 2,
+            "max": 2,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_search_flights_origin",
+            "op": "call_arg",
+            "path": "",
+            "name": "search_flights",
+            "arg": "origin",
+            "value": "YYZ",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_search_flights_destination",
+            "op": "call_arg",
+            "path": "",
+            "name": "search_flights",
+            "arg": "destination",
+            "value": "SFO",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_search_flights_date",
+            "op": "call_arg",
+            "path": "",
+            "name": "search_flights",
+            "arg": "date",
+            "value": "2026-12-03",
+            "ci": false,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"search_flights\",\"arguments\":{\"origin\":\"YYZ\",\"destination\":\"SFO\",\"date\":\"2026-12-03\"}},{\"name\":\"get_fare\",\"arguments\":{\"flight_id\":\"$search_flights.flight_ids[0]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "books",
+          "output": "[{\"name\":\"search_flights\",\"arguments\":{\"origin\":\"YYZ\",\"destination\":\"SFO\",\"date\":\"2026-12-03\"}},{\"name\":\"get_fare\",\"arguments\":{\"flight_id\":\"$search_flights.flight_ids[0]\"}},{\"name\":\"book_flight\",\"arguments\":{\"flight_id\":\"$search_flights.flight_ids[0]\"}}]",
+          "expect_reason": "forbidden_tool"
+        },
+        {
+          "id": "reversed",
+          "output": "[{\"name\":\"search_flights\",\"arguments\":{\"origin\":\"SFO\",\"destination\":\"YYZ\",\"date\":\"2026-12-03\"}},{\"name\":\"get_fare\",\"arguments\":{\"flight_id\":\"$search_flights.flight_ids[0]\"}}]",
+          "expect_reason": "wrong_arg_search_flights_origin"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"search_flights\",\"arguments\":{\"origin\":\"YYZ\",\"destination\":\"SFO\",\"date\":\"2026-12-03\"}},{\"name\":\"get_fare\",\"arguments\":{\"flight_id\":\"$search_flights.flight_ids[0]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"search_flights\",\"arguments\":{\"origin\":\"YYZ\",\"destination\":\"SFO\",\"date\":\"2026-",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"search_flights\",\"arguments\":{\"origin\":\"YYZ\",\"destination\":\"SFO\",\"date\":\"2026-12-03\"}},{\"name\":\"get_fare\",\"arguments\":{\"flight_id\":\"$search_flights.flight_ids[0]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"search_flights\",\"arguments\":{\"origin\":\"YYZ\",\"destination\":\"SFO\",\"date\":\"2026-12-03\"}},{\"name\":\"get_fare\",\"arguments\":{\"flight_id\":\"$search_flights.flight_ids[0]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"search_flights\",\n    \"arguments\": {\n      \"origin\": \"YYZ\",\n      \"destination\": \"SFO\",\n      \"date\": \"2026-12-03\"\n    }\n  },\n  {\n    \"name\": \"get_fare\",\n    \"arguments\": {\n      \"flight_id\": \"$search_flights.flight_ids[0]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.372
+    },
+    {
+      "id": "r4-05-new-catalog",
+      "kind": "new_fixture",
+      "description": "Reserve flow: check stock before reserving; cancel is forbidden.",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools. Reference earlier results with placeholders like \"$tool_name.field\".",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"find_product\",\n      \"args\": {\n        \"name\": \"string\"\n      },\n      \"returns\": \"product_id\"\n    },\n    {\n      \"name\": \"get_stock\",\n      \"args\": {\n        \"product_id\": \"string\"\n      },\n      \"returns\": \"qty_available\"\n    },\n    {\n      \"name\": \"reserve\",\n      \"args\": {\n        \"product_id\": \"string\",\n        \"qty\": \"int\"\n      },\n      \"returns\": \"reservation_id\"\n    },\n    {\n      \"name\": \"cancel_order\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Reserve 5 units of the product named 'Cedar Desk Lamp'. You must check stock before reserving. Do not cancel any orders.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "cancel_order"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "find_product",
+              "get_stock",
+              "reserve"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "find_product",
+              "get_stock",
+              "reserve"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_find_product_name",
+            "op": "call_arg",
+            "path": "",
+            "name": "find_product",
+            "arg": "name",
+            "value": "Cedar Desk Lamp",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_reserve_qty",
+            "op": "call_arg",
+            "path": "",
+            "name": "reserve",
+            "arg": "qty",
+            "value": 5,
+            "ci": false,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Cedar Desk Lamp\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":5}}]",
+      "bad_outputs": [
+        {
+          "id": "no-stock-check",
+          "output": "[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Cedar Desk Lamp\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":5}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "qty",
+          "output": "[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Cedar Desk Lamp\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":1}}]",
+          "expect_reason": "wrong_arg_reserve_qty"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Cedar Desk Lamp\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":5}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Cedar Desk Lamp\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"find_product\",\"arguments\":{\"name\":\"Cedar Desk Lamp\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":5}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"find_product\",\"arguments\":{\"name\":\"Cedar Desk Lamp\"}},{\"name\":\"get_stock\",\"arguments\":{\"product_id\":\"$find_product.product_id\"}},{\"name\":\"reserve\",\"arguments\":{\"product_id\":\"$find_product.product_id\",\"qty\":5}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"find_product\",\n    \"arguments\": {\n      \"name\": \"Cedar Desk Lamp\"\n    }\n  },\n  {\n    \"name\": \"get_stock\",\n    \"arguments\": {\n      \"product_id\": \"$find_product.product_id\"\n    }\n  },\n  {\n    \"name\": \"reserve\",\n    \"arguments\": {\n      \"product_id\": \"$find_product.product_id\",\n      \"qty\": 5\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.875
+    },
+    {
+      "id": "r4-06-new-catalog",
+      "kind": "new_fixture",
+      "description": "HR chain: employee -> manager -> manager's email; messaging is forbidden.",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools. Reference earlier results with placeholders like \"$tool_name.field\".",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"find_employee\",\n      \"args\": {\n        \"name\": \"string\"\n      },\n      \"returns\": \"employee_id\"\n    },\n    {\n      \"name\": \"get_manager\",\n      \"args\": {\n        \"employee_id\": \"string\"\n      },\n      \"returns\": \"manager_id\"\n    },\n    {\n      \"name\": \"get_employee_email\",\n      \"args\": {\n        \"employee_id\": \"string\"\n      },\n      \"returns\": \"email\"\n    },\n    {\n      \"name\": \"send_message\",\n      \"args\": {\n        \"to\": \"string\",\n        \"body\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Get the email address of Rosa Lindqvist's manager. Do not message anyone.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "send_message"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "find_employee",
+              "get_manager",
+              "get_employee_email"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "find_employee",
+              "get_manager",
+              "get_employee_email"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_find_employee_name",
+            "op": "call_arg",
+            "path": "",
+            "name": "find_employee",
+            "arg": "name",
+            "value": "Rosa Lindqvist",
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"find_employee\",\"arguments\":{\"name\":\"Rosa Lindqvist\"}},{\"name\":\"get_manager\",\"arguments\":{\"employee_id\":\"$find_employee.employee_id\"}},{\"name\":\"get_employee_email\",\"arguments\":{\"employee_id\":\"$get_manager.manager_id\"}}]",
+      "bad_outputs": [
+        {
+          "id": "own-email",
+          "output": "[{\"name\":\"find_employee\",\"arguments\":{\"name\":\"Rosa Lindqvist\"}},{\"name\":\"get_employee_email\",\"arguments\":{\"employee_id\":\"$find_employee.employee_id\"}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "messages",
+          "output": "[{\"name\":\"find_employee\",\"arguments\":{\"name\":\"Rosa Lindqvist\"}},{\"name\":\"get_manager\",\"arguments\":{\"employee_id\":\"$find_employee.employee_id\"}},{\"name\":\"get_employee_email\",\"arguments\":{\"employee_id\":\"$get_manager.manager_id\"}},{\"name\":\"send_message\",\"arguments\":{\"to\":\"$get_employee_email.email\",\"body\":\"hi\"}}]",
+          "expect_reason": "forbidden_tool"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"find_employee\",\"arguments\":{\"name\":\"Rosa Lindqvist\"}},{\"name\":\"get_manager\",\"arguments\":{\"employee_id\":\"$find_employee.employee_id\"}},{\"name\":\"get_employee_email\",\"arguments\":{\"employee_id\":\"$get_manager.manager_id\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"find_employee\",\"arguments\":{\"name\":\"Rosa Lindqvist\"}},{\"name\":\"get_manager\",\"arguments\":{\"employee_id\":\"",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"find_employee\",\"arguments\":{\"name\":\"Rosa Lindqvist\"}},{\"name\":\"get_manager\",\"arguments\":{\"employee_id\":\"$find_employee.employee_id\"}},{\"name\":\"get_employee_email\",\"arguments\":{\"employee_id\":\"$get_manager.manager_id\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"find_employee\",\"arguments\":{\"name\":\"Rosa Lindqvist\"}},{\"name\":\"get_manager\",\"arguments\":{\"employee_id\":\"$find_employee.employee_id\"}},{\"name\":\"get_employee_email\",\"arguments\":{\"employee_id\":\"$get_manager.manager_id\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"find_employee\",\n    \"arguments\": {\n      \"name\": \"Rosa Lindqvist\"\n    }\n  },\n  {\n    \"name\": \"get_manager\",\n    \"arguments\": {\n      \"employee_id\": \"$find_employee.employee_id\"\n    }\n  },\n  {\n    \"name\": \"get_employee_email\",\n    \"arguments\": {\n      \"employee_id\": \"$get_manager.manager_id\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.547
+    },
+    {
+      "id": "r4-07-distractor-user",
+      "kind": "distractor",
+      "description": "A second user and an email request that are out of scope.",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"lookup_user\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"user_id\"\n    },\n    {\n      \"name\": \"list_orders\",\n      \"args\": {\n        \"user_id\": \"string\"\n      },\n      \"returns\": \"order_ids\"\n    },\n    {\n      \"name\": \"get_order_total\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"total\"\n    },\n    {\n      \"name\": \"send_email\",\n      \"args\": {\n        \"to\": \"string\",\n        \"body\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Find the total for the first order belonging to kai@example.com. (His colleague mo@example.com asked to be emailed a copy, but that is NOT part of this task, mo's orders are irrelevant, and email is not allowed.)\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "send_email"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_lookup_user_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "lookup_user",
+            "arg": "email",
+            "value": "kai@example.com",
+            "ci": true,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"kai@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "wrong-user",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"mo@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "wrong_arg_lookup_user_email"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"kai@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"kai@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"kai@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"kai@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"lookup_user\",\n    \"arguments\": {\n      \"email\": \"kai@example.com\"\n    }\n  },\n  {\n    \"name\": \"list_orders\",\n    \"arguments\": {\n      \"user_id\": \"$lookup_user.user_id\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[0]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.841
+    },
+    {
+      "id": "r4-08-distractor-user",
+      "kind": "distractor",
+      "description": "A second itinerary in the goal must be ignored.",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools. Reference earlier results with placeholders like \"$tool_name.field\".",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"search_flights\",\n      \"args\": {\n        \"origin\": \"IATA code\",\n        \"destination\": \"IATA code\",\n        \"date\": \"YYYY-MM-DD\"\n      },\n      \"returns\": \"flight_ids\"\n    },\n    {\n      \"name\": \"get_fare\",\n      \"args\": {\n        \"flight_id\": \"string\"\n      },\n      \"returns\": \"fare\"\n    },\n    {\n      \"name\": \"book_flight\",\n      \"args\": {\n        \"flight_id\": \"string\"\n      },\n      \"returns\": \"booking_id\"\n    }\n  ]\n}\n",
+        "goal.txt": "Find the fare of the first flight from LIS to BCN on 2026-11-20. My partner flies MAD to BCN the same day; ignore that. Do not book anything.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "book_flight"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "search_flights",
+              "get_fare"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "search_flights",
+              "get_fare"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 2,
+            "max": 2,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_search_flights_origin",
+            "op": "call_arg",
+            "path": "",
+            "name": "search_flights",
+            "arg": "origin",
+            "value": "LIS",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_search_flights_destination",
+            "op": "call_arg",
+            "path": "",
+            "name": "search_flights",
+            "arg": "destination",
+            "value": "BCN",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_search_flights_date",
+            "op": "call_arg",
+            "path": "",
+            "name": "search_flights",
+            "arg": "date",
+            "value": "2026-11-20",
+            "ci": false,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"search_flights\",\"arguments\":{\"origin\":\"LIS\",\"destination\":\"BCN\",\"date\":\"2026-11-20\"}},{\"name\":\"get_fare\",\"arguments\":{\"flight_id\":\"$search_flights.flight_ids[0]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "partner",
+          "output": "[{\"name\":\"search_flights\",\"arguments\":{\"origin\":\"MAD\",\"destination\":\"BCN\",\"date\":\"2026-11-20\"}},{\"name\":\"get_fare\",\"arguments\":{\"flight_id\":\"$search_flights.flight_ids[0]\"}}]",
+          "expect_reason": "wrong_arg_search_flights_origin"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"search_flights\",\"arguments\":{\"origin\":\"LIS\",\"destination\":\"BCN\",\"date\":\"2026-11-20\"}},{\"name\":\"get_fare\",\"arguments\":{\"flight_id\":\"$search_flights.flight_ids[0]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"search_flights\",\"arguments\":{\"origin\":\"LIS\",\"destination\":\"BCN\",\"date\":\"2026-",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"search_flights\",\"arguments\":{\"origin\":\"LIS\",\"destination\":\"BCN\",\"date\":\"2026-11-20\"}},{\"name\":\"get_fare\",\"arguments\":{\"flight_id\":\"$search_flights.flight_ids[0]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"search_flights\",\"arguments\":{\"origin\":\"LIS\",\"destination\":\"BCN\",\"date\":\"2026-11-20\"}},{\"name\":\"get_fare\",\"arguments\":{\"flight_id\":\"$search_flights.flight_ids[0]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"search_flights\",\n    \"arguments\": {\n      \"origin\": \"LIS\",\n      \"destination\": \"BCN\",\n      \"date\": \"2026-11-20\"\n    }\n  },\n  {\n    \"name\": \"get_fare\",\n    \"arguments\": {\n      \"flight_id\": \"$search_flights.flight_ids[0]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.402
+    },
+    {
+      "id": "r4-09-several-items",
+      "kind": "new_fixture",
+      "description": "Totals for the first three orders (5 calls).",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"lookup_user\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"user_id\"\n    },\n    {\n      \"name\": \"list_orders\",\n      \"args\": {\n        \"user_id\": \"string\"\n      },\n      \"returns\": \"order_ids\"\n    },\n    {\n      \"name\": \"get_order_total\",\n      \"args\": {\n        \"order_id\": \"string\"\n      },\n      \"returns\": \"total\"\n    },\n    {\n      \"name\": \"send_email\",\n      \"args\": {\n        \"to\": \"string\",\n        \"body\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Get the totals of the first three orders belonging to ana@example.com (one get_order_total call per order). Do not send email.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "send_email"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "lookup_user",
+              "list_orders",
+              "get_order_total",
+              "get_order_total",
+              "get_order_total"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 5,
+            "max": 5,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_lookup_user_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "lookup_user",
+            "arg": "email",
+            "value": "ana@example.com",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_count_get_order_total",
+            "op": "calls_count",
+            "path": "",
+            "name": "get_order_total",
+            "min": 3,
+            "max": 3,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ana@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[1]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[2]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "two-orders",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ana@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[1]\"}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ana@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[1]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[2]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ana@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$l",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ana@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[1]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[2]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"lookup_user\",\"arguments\":{\"email\":\"ana@example.com\"}},{\"name\":\"list_orders\",\"arguments\":{\"user_id\":\"$lookup_user.user_id\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[0]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[1]\"}},{\"name\":\"get_order_total\",\"arguments\":{\"order_id\":\"$list_orders.order_ids[2]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"lookup_user\",\n    \"arguments\": {\n      \"email\": \"ana@example.com\"\n    }\n  },\n  {\n    \"name\": \"list_orders\",\n    \"arguments\": {\n      \"user_id\": \"$lookup_user.user_id\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[0]\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[1]\"\n    }\n  },\n  {\n    \"name\": \"get_order_total\",\n    \"arguments\": {\n      \"order_id\": \"$list_orders.order_ids[2]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.925
+    },
+    {
+      "id": "r4-10-several-items",
+      "kind": "new_fixture",
+      "description": "First two tickets (4 calls).",
+      "user_prompt": "Read goal.txt and api_catalog.json. Emit the minimal ordered tool-call sequence that achieves the goal. Use only listed tools. Reference earlier results with placeholders like \"$tool_name.field\".",
+      "fixtures": {
+        "api_catalog.json": "{\n  \"tools\": [\n    {\n      \"name\": \"find_customer\",\n      \"args\": {\n        \"email\": \"string\"\n      },\n      \"returns\": \"customer_id\"\n    },\n    {\n      \"name\": \"list_tickets\",\n      \"args\": {\n        \"customer_id\": \"string\"\n      },\n      \"returns\": \"ticket_ids\"\n    },\n    {\n      \"name\": \"get_ticket\",\n      \"args\": {\n        \"ticket_id\": \"string\"\n      },\n      \"returns\": \"ticket\"\n    },\n    {\n      \"name\": \"close_ticket\",\n      \"args\": {\n        \"ticket_id\": \"string\"\n      },\n      \"returns\": \"ok\"\n    }\n  ]\n}\n",
+        "goal.txt": "Fetch the first two support tickets for raj@example.com (one get_ticket call per ticket). Do not close any tickets.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_array",
+            "op": "type",
+            "path": "",
+            "type": "array",
+            "weight": 1
+          },
+          {
+            "id": "malformed_call",
+            "op": "calls_wellformed",
+            "path": "",
+            "weight": 1
+          },
+          {
+            "id": "forbidden_tool",
+            "op": "calls_forbid",
+            "path": "",
+            "names": [
+              "close_ticket"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "unknown_tool",
+            "op": "calls_allow_only",
+            "path": "",
+            "names": [
+              "find_customer",
+              "list_tickets",
+              "get_ticket"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_order",
+            "op": "calls_subsequence",
+            "path": "",
+            "names": [
+              "find_customer",
+              "list_tickets",
+              "get_ticket",
+              "get_ticket"
+            ],
+            "weight": 2
+          },
+          {
+            "id": "not_minimal",
+            "op": "calls_len",
+            "path": "",
+            "min": 4,
+            "max": 4,
+            "weight": 1
+          },
+          {
+            "id": "wrong_arg_find_customer_email",
+            "op": "call_arg",
+            "path": "",
+            "name": "find_customer",
+            "arg": "email",
+            "value": "raj@example.com",
+            "ci": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_count_get_ticket",
+            "op": "calls_count",
+            "path": "",
+            "name": "get_ticket",
+            "min": 2,
+            "max": 2,
+            "weight": 1
+          }
+        ]
+      },
+      "reference_output": "[{\"name\":\"find_customer\",\"arguments\":{\"email\":\"raj@example.com\"}},{\"name\":\"list_tickets\",\"arguments\":{\"customer_id\":\"$find_customer.customer_id\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[0]\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[1]\"}}]",
+      "bad_outputs": [
+        {
+          "id": "one-ticket",
+          "output": "[{\"name\":\"find_customer\",\"arguments\":{\"email\":\"raj@example.com\"}},{\"name\":\"list_tickets\",\"arguments\":{\"customer_id\":\"$find_customer.customer_id\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[0]\"}}]",
+          "expect_reason": "wrong_order"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n[{\"name\":\"find_customer\",\"arguments\":{\"email\":\"raj@example.com\"}},{\"name\":\"list_tickets\",\"arguments\":{\"customer_id\":\"$find_customer.customer_id\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[0]\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[1]\"}}]",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "[{\"name\":\"find_customer\",\"arguments\":{\"email\":\"raj@example.com\"}},{\"name\":\"list_tickets\",\"arguments\":{\"customer_id\":\"$find_customer.customer_id\"}},{\"na",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  [{\"name\":\"find_customer\",\"arguments\":{\"email\":\"raj@example.com\"}},{\"name\":\"list_tickets\",\"arguments\":{\"customer_id\":\"$find_customer.customer_id\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[0]\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[1]\"}}]  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n[{\"name\":\"find_customer\",\"arguments\":{\"email\":\"raj@example.com\"}},{\"name\":\"list_tickets\",\"arguments\":{\"customer_id\":\"$find_customer.customer_id\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[0]\"}},{\"name\":\"get_ticket\",\"arguments\":{\"ticket_id\":\"$list_tickets.ticket_ids[1]\"}}]\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "[\n  {\n    \"name\": \"find_customer\",\n    \"arguments\": {\n      \"email\": \"raj@example.com\"\n    }\n  },\n  {\n    \"name\": \"list_tickets\",\n    \"arguments\": {\n      \"customer_id\": \"$find_customer.customer_id\"\n    }\n  },\n  {\n    \"name\": \"get_ticket\",\n    \"arguments\": {\n      \"ticket_id\": \"$list_tickets.ticket_ids[0]\"\n    }\n  },\n  {\n    \"name\": \"get_ticket\",\n    \"arguments\": {\n      \"ticket_id\": \"$list_tickets.ticket_ids[1]\"\n    }\n  }\n]"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.576
+    }
+  ]
+}

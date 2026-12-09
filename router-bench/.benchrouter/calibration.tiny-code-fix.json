@@ -1,0 +1,1707 @@
+{
+  "archetype": "code-consumed",
+  "fixtures": [
+    {
+      "id": "good-v1-baseline-reference",
+      "label": "v1-baseline: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"def clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-surrounding-whitespace",
+      "label": "v1-baseline: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  def clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n  \\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-fenced-python",
+      "label": "v1-baseline: fenced-python (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```python\\ndef clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n\\n```\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-unfixed",
+      "label": "v1-baseline: unfixed (must fail: bug_still_present)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"def clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return lo  # BUG: should return hi\\n    return n\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-prose",
+      "label": "v1-baseline: prose (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Here is the fix:\\ndef clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-empty",
+      "label": "v1-baseline: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-unrelated",
+      "label": "v1-baseline: generic-unrelated (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-prose-wrapped",
+      "label": "v1-baseline: generic-prose-wrapped (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the corrected file:\\ndef clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-reference",
+      "label": "v2-paraphrase: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"def clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-surrounding-whitespace",
+      "label": "v2-paraphrase: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  def clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n  \\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-fenced-python",
+      "label": "v2-paraphrase: fenced-python (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```python\\ndef clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n\\n```\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-unfixed",
+      "label": "v2-paraphrase: unfixed (must fail: bug_still_present)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"def clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return lo  # BUG: should return hi\\n    return n\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-empty",
+      "label": "v2-paraphrase: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-unrelated",
+      "label": "v2-paraphrase: generic-unrelated (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-prose-wrapped",
+      "label": "v2-paraphrase: generic-prose-wrapped (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the corrected file:\\ndef clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-leap-year-reference",
+      "label": "v3-leap-year: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"def is_leap(year):\\n    \\\"\\\"\\\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\\\"\\\"\\\"\\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v3-leap-year",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v3-leap-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def is_leap\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "missing_century_rule",
+              "op": "code_regex",
+              "pattern": "%\\s*100",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "%\\s*400",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-leap-year-surrounding-whitespace",
+      "label": "v3-leap-year: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  def is_leap(year):\\n    \\\"\\\"\\\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\\\"\\\"\\\"\\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\\n  \\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v3-leap-year",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v3-leap-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def is_leap\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "missing_century_rule",
+              "op": "code_regex",
+              "pattern": "%\\s*100",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "%\\s*400",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-leap-year-fenced-python",
+      "label": "v3-leap-year: fenced-python (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```python\\ndef is_leap(year):\\n    \\\"\\\"\\\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\\\"\\\"\\\"\\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\\n\\n```\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v3-leap-year",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v3-leap-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def is_leap\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "missing_century_rule",
+              "op": "code_regex",
+              "pattern": "%\\s*100",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "%\\s*400",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-leap-year-unfixed",
+      "label": "v3-leap-year: unfixed (must fail: missing_century_rule)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"def is_leap(year):\\n    \\\"\\\"\\\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\\\"\\\"\\\"\\n    return year % 4 == 0\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v3-leap-year",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v3-leap-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def is_leap\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "missing_century_rule",
+              "op": "code_regex",
+              "pattern": "%\\s*100",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "%\\s*400",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-leap-year-half-fix",
+      "label": "v3-leap-year: half-fix (must fail: fix_missing)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"def is_leap(year):\\n    \\\"\\\"\\\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\\\"\\\"\\\"\\n    return year % 4 == 0 and year % 100 != 0\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v3-leap-year",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v3-leap-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def is_leap\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "missing_century_rule",
+              "op": "code_regex",
+              "pattern": "%\\s*100",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "%\\s*400",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-leap-year-generic-empty",
+      "label": "v3-leap-year: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v3-leap-year",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v3-leap-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def is_leap\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "missing_century_rule",
+              "op": "code_regex",
+              "pattern": "%\\s*100",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "%\\s*400",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-leap-year-generic-unrelated",
+      "label": "v3-leap-year: generic-unrelated (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v3-leap-year",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v3-leap-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def is_leap\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "missing_century_rule",
+              "op": "code_regex",
+              "pattern": "%\\s*100",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "%\\s*400",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-leap-year-generic-prose-wrapped",
+      "label": "v3-leap-year: generic-prose-wrapped (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the corrected file:\\ndef is_leap(year):\\n    \\\"\\\"\\\"Gregorian leap year: divisible by 4, except centuries unless divisible by 400.\\\"\\\"\\\"\\n    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v3-leap-year",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v3-leap-year",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def is_leap\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "missing_century_rule",
+              "op": "code_regex",
+              "pattern": "%\\s*100",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "%\\s*400",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-mean-reference",
+      "label": "v4-mean: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"def mean(xs):\\n    \\\"\\\"\\\"Arithmetic mean of xs. Return 0.0 for an empty list.\\\"\\\"\\\"\\n    if not xs:\\n        return 0.0\\n    return sum(xs) / len(xs)\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v4-mean",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v4-mean",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def mean\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "len\\(xs\\)\\s*-\\s*1",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "/\\s*len\\(\\s*xs\\s*\\)",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-mean-surrounding-whitespace",
+      "label": "v4-mean: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  def mean(xs):\\n    \\\"\\\"\\\"Arithmetic mean of xs. Return 0.0 for an empty list.\\\"\\\"\\\"\\n    if not xs:\\n        return 0.0\\n    return sum(xs) / len(xs)\\n  \\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v4-mean",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v4-mean",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def mean\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "len\\(xs\\)\\s*-\\s*1",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "/\\s*len\\(\\s*xs\\s*\\)",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-mean-fenced-python",
+      "label": "v4-mean: fenced-python (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```python\\ndef mean(xs):\\n    \\\"\\\"\\\"Arithmetic mean of xs. Return 0.0 for an empty list.\\\"\\\"\\\"\\n    if not xs:\\n        return 0.0\\n    return sum(xs) / len(xs)\\n\\n```\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v4-mean",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v4-mean",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def mean\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "len\\(xs\\)\\s*-\\s*1",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "/\\s*len\\(\\s*xs\\s*\\)",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-mean-unfixed",
+      "label": "v4-mean: unfixed (must fail: bug_still_present)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"def mean(xs):\\n    \\\"\\\"\\\"Arithmetic mean of xs. Return 0.0 for an empty list.\\\"\\\"\\\"\\n    return sum(xs) / (len(xs) - 1)\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v4-mean",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v4-mean",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def mean\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "len\\(xs\\)\\s*-\\s*1",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "/\\s*len\\(\\s*xs\\s*\\)",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-mean-generic-empty",
+      "label": "v4-mean: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v4-mean",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v4-mean",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def mean\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "len\\(xs\\)\\s*-\\s*1",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "/\\s*len\\(\\s*xs\\s*\\)",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-mean-generic-unrelated",
+      "label": "v4-mean: generic-unrelated (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v4-mean",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v4-mean",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def mean\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "len\\(xs\\)\\s*-\\s*1",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "/\\s*len\\(\\s*xs\\s*\\)",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-mean-generic-prose-wrapped",
+      "label": "v4-mean: generic-prose-wrapped (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the corrected file:\\ndef mean(xs):\\n    \\\"\\\"\\\"Arithmetic mean of xs. Return 0.0 for an empty list.\\\"\\\"\\\"\\n    if not xs:\\n        return 0.0\\n    return sum(xs) / len(xs)\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v4-mean",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v4-mean",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def mean\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "len\\(xs\\)\\s*-\\s*1",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "/\\s*len\\(\\s*xs\\s*\\)",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-distractor-comment-reference",
+      "label": "v5-distractor-comment: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"def clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v5-distractor-comment",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v5-distractor-comment",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-distractor-comment-surrounding-whitespace",
+      "label": "v5-distractor-comment: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  def clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n  \\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v5-distractor-comment",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v5-distractor-comment",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-distractor-comment-fenced-python",
+      "label": "v5-distractor-comment: fenced-python (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"```python\\ndef clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n\\n```\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v5-distractor-comment",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v5-distractor-comment",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-distractor-comment-unfixed",
+      "label": "v5-distractor-comment: unfixed (must fail: bug_still_present)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"def clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return lo  # BUG: should return hi\\n    return n\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v5-distractor-comment",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v5-distractor-comment",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-distractor-comment-generic-empty",
+      "label": "v5-distractor-comment: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v5-distractor-comment",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v5-distractor-comment",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-distractor-comment-generic-unrelated",
+      "label": "v5-distractor-comment: generic-unrelated (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v5-distractor-comment",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v5-distractor-comment",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-distractor-comment-generic-prose-wrapped",
+      "label": "v5-distractor-comment: generic-prose-wrapped (must fail: not_python_source)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"Sure! Here is the corrected file:\\ndef clamp(n, lo, hi):\\n    \\\"\\\"\\\"Return n clamped to [lo, hi].\\\"\\\"\\\"\\n    if n < lo:\\n        return lo\\n    if n > hi:\\n        return hi\\n    return n\\n\"}",
+      "request": {
+        "task_id": "tiny_code_fix",
+        "title": "Tiny code fix",
+        "complexity_level": 5,
+        "complexity_tier": "T2",
+        "variant_id": "v5-distractor-comment",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "tiny_code_fix",
+        "variant_id": "v5-distractor-comment",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "python",
+          "checks": [
+            {
+              "id": "missing_function",
+              "op": "code_regex",
+              "pattern": "^def clamp\\(",
+              "expect": true,
+              "weight": 1
+            },
+            {
+              "id": "bug_still_present",
+              "op": "code_regex",
+              "pattern": "if\\s+n\\s*>\\s*hi\\s*:\\s*\\n\\s*return\\s+lo\\b",
+              "expect": false,
+              "weight": 1
+            },
+            {
+              "id": "fix_missing",
+              "op": "code_regex",
+              "pattern": "return\\s+hi\\b|min\\(\\s*hi|max\\(\\s*lo",
+              "expect": true,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/05_tiny_code_fix/variants.json"
+      }
+    }
+  ]
+}

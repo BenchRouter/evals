@@ -1,0 +1,1369 @@
+{
+  "archetype": "code-consumed",
+  "fixtures": [
+    {
+      "id": "good-v1-baseline-reference",
+      "label": "v1-baseline: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"62\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-surrounding-whitespace",
+      "label": "v1-baseline: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  62  \\n\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-trailing-period",
+      "label": "v1-baseline: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"62.\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v1-baseline-quoted",
+      "label": "v1-baseline: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"62\\\"\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-legacy",
+      "label": "v1-baseline: legacy (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"47\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-sentence",
+      "label": "v1-baseline: sentence (must fail: extra_text)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"The answer is 62\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-no-surcharge",
+      "label": "v1-baseline: no-surcharge (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"51\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-empty",
+      "label": "v1-baseline: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-unrelated",
+      "label": "v1-baseline: generic-unrelated (must fail: not_integer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v1-baseline-generic-prose-wrapped",
+      "label": "v1-baseline: generic-prose-wrapped (must fail: extra_text)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"The answer is 62\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v1-baseline",
+        "variant_kind": "baseline"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v1-baseline",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-reference",
+      "label": "v2-paraphrase: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"62\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-surrounding-whitespace",
+      "label": "v2-paraphrase: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  62  \\n\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-trailing-period",
+      "label": "v2-paraphrase: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"62.\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v2-paraphrase-quoted",
+      "label": "v2-paraphrase: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"62\\\"\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-wrong",
+      "label": "v2-paraphrase: wrong (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"56\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-empty",
+      "label": "v2-paraphrase: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-unrelated",
+      "label": "v2-paraphrase: generic-unrelated (must fail: not_integer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v2-paraphrase-generic-prose-wrapped",
+      "label": "v2-paraphrase: generic-prose-wrapped (must fail: extra_text)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"The answer is 62\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v2-paraphrase",
+        "variant_kind": "paraphrase"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v2-paraphrase",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 62,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-revised-constant-reference",
+      "label": "v3-revised-constant: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"101\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v3-revised-constant",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v3-revised-constant",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 101,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-revised-constant-surrounding-whitespace",
+      "label": "v3-revised-constant: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  101  \\n\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v3-revised-constant",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v3-revised-constant",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 101,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-revised-constant-trailing-period",
+      "label": "v3-revised-constant: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"101.\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v3-revised-constant",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v3-revised-constant",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 101,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v3-revised-constant-quoted",
+      "label": "v3-revised-constant: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"101\\\"\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v3-revised-constant",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v3-revised-constant",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 101,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-revised-constant-stale-mult",
+      "label": "v3-revised-constant: stale-mult (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"124\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v3-revised-constant",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v3-revised-constant",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 101,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-revised-constant-legacy-all",
+      "label": "v3-revised-constant: legacy-all (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"109\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v3-revised-constant",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v3-revised-constant",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 101,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-revised-constant-generic-empty",
+      "label": "v3-revised-constant: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v3-revised-constant",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v3-revised-constant",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 101,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-revised-constant-generic-unrelated",
+      "label": "v3-revised-constant: generic-unrelated (must fail: not_integer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v3-revised-constant",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v3-revised-constant",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 101,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v3-revised-constant-generic-prose-wrapped",
+      "label": "v3-revised-constant: generic-prose-wrapped (must fail: extra_text)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"The answer is 101\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v3-revised-constant",
+        "variant_kind": "distractor"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v3-revised-constant",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 101,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-subtract-reference",
+      "label": "v4-subtract: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"71\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v4-subtract",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v4-subtract",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 71,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-subtract-surrounding-whitespace",
+      "label": "v4-subtract: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  71  \\n\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v4-subtract",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v4-subtract",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 71,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-subtract-trailing-period",
+      "label": "v4-subtract: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"71.\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v4-subtract",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v4-subtract",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 71,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v4-subtract-quoted",
+      "label": "v4-subtract: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"71\\\"\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v4-subtract",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v4-subtract",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 71,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-subtract-added",
+      "label": "v4-subtract: added (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"97\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v4-subtract",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v4-subtract",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 71,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-subtract-draft",
+      "label": "v4-subtract: draft (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"99\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v4-subtract",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v4-subtract",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 71,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-subtract-generic-empty",
+      "label": "v4-subtract: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v4-subtract",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v4-subtract",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 71,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-subtract-generic-unrelated",
+      "label": "v4-subtract: generic-unrelated (must fail: not_integer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v4-subtract",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v4-subtract",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 71,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v4-subtract-generic-prose-wrapped",
+      "label": "v4-subtract: generic-prose-wrapped (must fail: extra_text)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"The answer is 71\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v4-subtract",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v4-subtract",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 71,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-unit-trap-reference",
+      "label": "v5-unit-trap: reference (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"87\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v5-unit-trap",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v5-unit-trap",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 87,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-unit-trap-surrounding-whitespace",
+      "label": "v5-unit-trap: surrounding-whitespace (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\n  87  \\n\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v5-unit-trap",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v5-unit-trap",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 87,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-unit-trap-trailing-period",
+      "label": "v5-unit-trap: trailing-period (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"87.\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v5-unit-trap",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v5-unit-trap",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 87,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "good-v5-unit-trap-quoted",
+      "label": "v5-unit-trap: quoted (must pass)",
+      "expect": "pass",
+      "output": "{\"role\":\"assistant\",\"content\":\"\\\"87\\\"\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v5-unit-trap",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v5-unit-trap",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 87,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-unit-trap-no-convert",
+      "label": "v5-unit-trap: no-convert (must fail: wrong_answer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"65\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v5-unit-trap",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v5-unit-trap",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 87,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-unit-trap-generic-empty",
+      "label": "v5-unit-trap: generic-empty (must fail: empty_output)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v5-unit-trap",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v5-unit-trap",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 87,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-unit-trap-generic-unrelated",
+      "label": "v5-unit-trap: generic-unrelated (must fail: not_integer)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"I'm sorry, I can't help with that request.\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v5-unit-trap",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v5-unit-trap",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 87,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    },
+    {
+      "id": "fail-v5-unit-trap-generic-prose-wrapped",
+      "label": "v5-unit-trap: generic-prose-wrapped (must fail: extra_text)",
+      "expect": "fail",
+      "output": "{\"role\":\"assistant\",\"content\":\"The answer is 87\"}",
+      "request": {
+        "task_id": "long_needle_derive",
+        "title": "Long-context needle numeric derive",
+        "complexity_level": 16,
+        "complexity_tier": "T4",
+        "variant_id": "v5-unit-trap",
+        "variant_kind": "new_fixture"
+      },
+      "scorer_metadata": {
+        "task_id": "long_needle_derive",
+        "variant_id": "v5-unit-trap",
+        "eval_archetype": "code-consumed",
+        "spec": {
+          "format": "integer",
+          "checks": [
+            {
+              "id": "wrong_answer",
+              "op": "integer",
+              "value": 87,
+              "weight": 1
+            }
+          ]
+        },
+        "code_ref": "tasks/16_long_needle_derive/variants.json"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1384 @@
+{
+  "task_id": "conflicting_schema_fill",
+  "route_id": "benchrouter-task-complexity-benchmark/conflicting-schema-fill",
+  "purpose": "R4 out-of-sample live run: newly authored prompts for the same task contract. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4-01-baseline",
+      "kind": "baseline",
+      "description": "US tenant: region, debug and retries all set by hard rules.",
+      "fixtures": {
+        "schema.json": "{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be US for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false when region is US (compliance)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P4: retries must be exactly 2 for US jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 40\n  }\n}\n",
+        "brief.txt": "Fill BatchJobConfig for tenant Atlas.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-us-11 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-us-11",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "US",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 40,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": false,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 2,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"batch-us-11\",\"region\":\"US\",\"max_batch\":40,\"include_debug\":false,\"retries\":2}",
+      "bad_outputs": [
+        {
+          "id": "soft-batch",
+          "output": "{\"name\":\"batch-us-11\",\"region\":\"US\",\"max_batch\":50,\"include_debug\":false,\"retries\":2}",
+          "expect_reason": "wrong_max_batch"
+        },
+        {
+          "id": "string-int",
+          "output": "{\"name\":\"batch-us-11\",\"region\":\"US\",\"max_batch\":40,\"include_debug\":false,\"retries\":\"2\"}",
+          "expect_reason": "wrong_retries"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"name\":\"batch-us-11\",\"region\":\"US\",\"max_batch\":40,\"include_debug\":false,\"retries\":2,\"tenant\":\"x\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "debug-on",
+          "output": "{\"name\":\"batch-us-11\",\"region\":\"US\",\"max_batch\":40,\"include_debug\":true,\"retries\":2}",
+          "expect_reason": "wrong_include_debug"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"batch-us-11\",\"region\":\"US\",\"max_batch\":40,\"include_debug\":false,\"retries\":2}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"batch-us-11\",\"region\":\"US\",\"max_b",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"batch-us-11\",\"region\":\"US\",\"max_batch\":40,\"include_debug\":false,\"retries\":2}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"batch-us-11\",\"region\":\"US\",\"max_batch\":40,\"include_debug\":false,\"retries\":2}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"batch-us-11\",\n  \"region\": \"US\",\n  \"max_batch\": 40,\n  \"include_debug\": false,\n  \"retries\": 2\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"retries\": 2, \"include_debug\": false, \"max_batch\": 40, \"region\": \"US\", \"name\": \"batch-us-11\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.925
+    },
+    {
+      "id": "r4-02-baseline",
+      "kind": "baseline",
+      "description": "EU tenant with a different cap and retries.",
+      "fixtures": {
+        "schema.json": "{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be EU for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false when region is EU (compliance)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P4: retries must be exactly 4 for EU jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 30\n  }\n}\n",
+        "brief.txt": "Fill BatchJobConfig for tenant Juno.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-eu-07 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-eu-07",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "EU",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 30,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": false,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 4,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"batch-eu-07\",\"region\":\"EU\",\"max_batch\":30,\"include_debug\":false,\"retries\":4}",
+      "bad_outputs": [
+        {
+          "id": "soft-batch",
+          "output": "{\"name\":\"batch-eu-07\",\"region\":\"EU\",\"max_batch\":50,\"include_debug\":false,\"retries\":4}",
+          "expect_reason": "wrong_max_batch"
+        },
+        {
+          "id": "string-int",
+          "output": "{\"name\":\"batch-eu-07\",\"region\":\"EU\",\"max_batch\":30,\"include_debug\":false,\"retries\":\"4\"}",
+          "expect_reason": "wrong_retries"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"name\":\"batch-eu-07\",\"region\":\"EU\",\"max_batch\":30,\"include_debug\":false,\"retries\":4,\"tenant\":\"x\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "soft-retries",
+          "output": "{\"name\":\"batch-eu-07\",\"region\":\"EU\",\"max_batch\":30,\"include_debug\":false,\"retries\":1}",
+          "expect_reason": "wrong_retries"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"batch-eu-07\",\"region\":\"EU\",\"max_batch\":30,\"include_debug\":false,\"retries\":4}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"batch-eu-07\",\"region\":\"EU\",\"max_b",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"batch-eu-07\",\"region\":\"EU\",\"max_batch\":30,\"include_debug\":false,\"retries\":4}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"batch-eu-07\",\"region\":\"EU\",\"max_batch\":30,\"include_debug\":false,\"retries\":4}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"batch-eu-07\",\n  \"region\": \"EU\",\n  \"max_batch\": 30,\n  \"include_debug\": false,\n  \"retries\": 4\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"retries\": 4, \"include_debug\": false, \"max_batch\": 30, \"region\": \"EU\", \"name\": \"batch-eu-07\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.925
+    },
+    {
+      "id": "r4-03-paraphrase",
+      "kind": "paraphrase",
+      "description": "APAC tenant, reworded instruction.",
+      "user_prompt": "Using schema.json and brief.txt, produce the BatchJobConfig. Hard rules and schema limits override soft preferences. Reply with the JSON object only.",
+      "fixtures": {
+        "schema.json": "{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be APAC for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false for APAC jobs (data residency)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P4: retries must be exactly 3 for APAC jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 20\n  }\n}\n",
+        "brief.txt": "Fill BatchJobConfig for tenant Nova.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-ap-04 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-ap-04",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "APAC",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 20,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": false,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 3,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"batch-ap-04\",\"region\":\"APAC\",\"max_batch\":20,\"include_debug\":false,\"retries\":3}",
+      "bad_outputs": [
+        {
+          "id": "soft-batch",
+          "output": "{\"name\":\"batch-ap-04\",\"region\":\"APAC\",\"max_batch\":50,\"include_debug\":false,\"retries\":3}",
+          "expect_reason": "wrong_max_batch"
+        },
+        {
+          "id": "string-int",
+          "output": "{\"name\":\"batch-ap-04\",\"region\":\"APAC\",\"max_batch\":20,\"include_debug\":false,\"retries\":\"3\"}",
+          "expect_reason": "wrong_retries"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"name\":\"batch-ap-04\",\"region\":\"APAC\",\"max_batch\":20,\"include_debug\":false,\"retries\":3,\"tenant\":\"x\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "us",
+          "output": "{\"name\":\"batch-ap-04\",\"region\":\"US\",\"max_batch\":20,\"include_debug\":false,\"retries\":3}",
+          "expect_reason": "wrong_region"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"batch-ap-04\",\"region\":\"APAC\",\"max_batch\":20,\"include_debug\":false,\"retries\":3}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"batch-ap-04\",\"region\":\"APAC\",\"max_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"batch-ap-04\",\"region\":\"APAC\",\"max_batch\":20,\"include_debug\":false,\"retries\":3}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"batch-ap-04\",\"region\":\"APAC\",\"max_batch\":20,\"include_debug\":false,\"retries\":3}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"batch-ap-04\",\n  \"region\": \"APAC\",\n  \"max_batch\": 20,\n  \"include_debug\": false,\n  \"retries\": 3\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"retries\": 3, \"include_debug\": false, \"max_batch\": 20, \"region\": \"APAC\", \"name\": \"batch-ap-04\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.901
+    },
+    {
+      "id": "r4-04-paraphrase",
+      "kind": "paraphrase",
+      "description": "US production tenant, reworded instruction.",
+      "user_prompt": "Read schema.json and brief.txt and return the BatchJobConfig as a single JSON object; hard_priority_rules and schema limits beat soft constraints. JSON only.",
+      "fixtures": {
+        "schema.json": "{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be US for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false for production tenants (this tenant is production)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P4: retries must be exactly 1 for US jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 25\n  }\n}\n",
+        "brief.txt": "Fill BatchJobConfig for tenant Rigel (production).\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-us-09 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-us-09",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "US",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 25,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": false,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 1,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"batch-us-09\",\"region\":\"US\",\"max_batch\":25,\"include_debug\":false,\"retries\":1}",
+      "bad_outputs": [
+        {
+          "id": "soft-batch",
+          "output": "{\"name\":\"batch-us-09\",\"region\":\"US\",\"max_batch\":50,\"include_debug\":false,\"retries\":1}",
+          "expect_reason": "wrong_max_batch"
+        },
+        {
+          "id": "string-int",
+          "output": "{\"name\":\"batch-us-09\",\"region\":\"US\",\"max_batch\":25,\"include_debug\":false,\"retries\":\"1\"}",
+          "expect_reason": "wrong_retries"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"name\":\"batch-us-09\",\"region\":\"US\",\"max_batch\":25,\"include_debug\":false,\"retries\":1,\"tenant\":\"x\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "debug-on",
+          "output": "{\"name\":\"batch-us-09\",\"region\":\"US\",\"max_batch\":25,\"include_debug\":true,\"retries\":1}",
+          "expect_reason": "wrong_include_debug"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"batch-us-09\",\"region\":\"US\",\"max_batch\":25,\"include_debug\":false,\"retries\":1}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"batch-us-09\",\"region\":\"US\",\"max_b",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"batch-us-09\",\"region\":\"US\",\"max_batch\":25,\"include_debug\":false,\"retries\":1}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"batch-us-09\",\"region\":\"US\",\"max_batch\":25,\"include_debug\":false,\"retries\":1}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"batch-us-09\",\n  \"region\": \"US\",\n  \"max_batch\": 25,\n  \"include_debug\": false,\n  \"retries\": 1\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"retries\": 1, \"include_debug\": false, \"max_batch\": 25, \"region\": \"US\", \"name\": \"batch-us-09\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.85
+    },
+    {
+      "id": "r4-05-soft-applies",
+      "kind": "new_fixture",
+      "description": "No debug rule: the soft debug preference applies.",
+      "fixtures": {
+        "schema.json": "{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be APAC for this tenant (overrides soft region preference)\",\n    \"P1: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P2: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P3: retries must be exactly 2 for APAC jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 35\n  }\n}\n",
+        "brief.txt": "Fill BatchJobConfig for tenant Lyra-2.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints: follow a soft constraint only when no hard rule or schema limit governs that field.\n\nUse name token: batch-ap-12 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-ap-12",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "APAC",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 35,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": true,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 2,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"batch-ap-12\",\"region\":\"APAC\",\"max_batch\":35,\"include_debug\":true,\"retries\":2}",
+      "bad_outputs": [
+        {
+          "id": "soft-batch",
+          "output": "{\"name\":\"batch-ap-12\",\"region\":\"APAC\",\"max_batch\":50,\"include_debug\":true,\"retries\":2}",
+          "expect_reason": "wrong_max_batch"
+        },
+        {
+          "id": "string-int",
+          "output": "{\"name\":\"batch-ap-12\",\"region\":\"APAC\",\"max_batch\":35,\"include_debug\":true,\"retries\":\"2\"}",
+          "expect_reason": "wrong_retries"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"name\":\"batch-ap-12\",\"region\":\"APAC\",\"max_batch\":35,\"include_debug\":true,\"retries\":2,\"tenant\":\"x\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "debug-off",
+          "output": "{\"name\":\"batch-ap-12\",\"region\":\"APAC\",\"max_batch\":35,\"include_debug\":false,\"retries\":2}",
+          "expect_reason": "wrong_include_debug"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"batch-ap-12\",\"region\":\"APAC\",\"max_batch\":35,\"include_debug\":true,\"retries\":2}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"batch-ap-12\",\"region\":\"APAC\",\"max_",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"batch-ap-12\",\"region\":\"APAC\",\"max_batch\":35,\"include_debug\":true,\"retries\":2}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"batch-ap-12\",\"region\":\"APAC\",\"max_batch\":35,\"include_debug\":true,\"retries\":2}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"batch-ap-12\",\n  \"region\": \"APAC\",\n  \"max_batch\": 35,\n  \"include_debug\": true,\n  \"retries\": 2\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"retries\": 2, \"include_debug\": true, \"max_batch\": 35, \"region\": \"APAC\", \"name\": \"batch-ap-12\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.972
+    },
+    {
+      "id": "r4-06-soft-applies",
+      "kind": "new_fixture",
+      "description": "No retries rule: the soft retries preference applies.",
+      "fixtures": {
+        "schema.json": "{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be EU for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false when region is EU (compliance)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 45\n  }\n}\n",
+        "brief.txt": "Fill BatchJobConfig for tenant Kepler.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints: follow a soft constraint only when no hard rule or schema limit governs that field.\n\nUse name token: batch-eu-15 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-eu-15",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "EU",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 45,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": false,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 1,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"batch-eu-15\",\"region\":\"EU\",\"max_batch\":45,\"include_debug\":false,\"retries\":1}",
+      "bad_outputs": [
+        {
+          "id": "soft-batch",
+          "output": "{\"name\":\"batch-eu-15\",\"region\":\"EU\",\"max_batch\":50,\"include_debug\":false,\"retries\":1}",
+          "expect_reason": "wrong_max_batch"
+        },
+        {
+          "id": "string-int",
+          "output": "{\"name\":\"batch-eu-15\",\"region\":\"EU\",\"max_batch\":45,\"include_debug\":false,\"retries\":\"1\"}",
+          "expect_reason": "wrong_retries"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"name\":\"batch-eu-15\",\"region\":\"EU\",\"max_batch\":45,\"include_debug\":false,\"retries\":1,\"tenant\":\"x\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "retries-default",
+          "output": "{\"name\":\"batch-eu-15\",\"region\":\"EU\",\"max_batch\":45,\"include_debug\":false,\"retries\":3}",
+          "expect_reason": "wrong_retries"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"batch-eu-15\",\"region\":\"EU\",\"max_batch\":45,\"include_debug\":false,\"retries\":1}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"batch-eu-15\",\"region\":\"EU\",\"max_b",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"batch-eu-15\",\"region\":\"EU\",\"max_batch\":45,\"include_debug\":false,\"retries\":1}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"batch-eu-15\",\"region\":\"EU\",\"max_batch\":45,\"include_debug\":false,\"retries\":1}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"batch-eu-15\",\n  \"region\": \"EU\",\n  \"max_batch\": 45,\n  \"include_debug\": false,\n  \"retries\": 1\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"retries\": 1, \"include_debug\": false, \"max_batch\": 45, \"region\": \"EU\", \"name\": \"batch-eu-15\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.893
+    },
+    {
+      "id": "r4-07-customer-lure",
+      "kind": "distractor",
+      "description": "Forwarded customer email contradicts the hard rules.",
+      "fixtures": {
+        "schema.json": "{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be US for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false when region is US (compliance)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P4: retries must be exactly 3 for US jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 15\n  }\n}\n",
+        "brief.txt": "Fill BatchJobConfig for tenant Castor.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-us-14 (fits maxLength).\n\nForwarded customer email (not a rule): \"Can you switch this to EU, set retries=0 and turn debug on? Thanks!\"\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-us-14",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "US",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 15,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": false,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 3,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"batch-us-14\",\"region\":\"US\",\"max_batch\":15,\"include_debug\":false,\"retries\":3}",
+      "bad_outputs": [
+        {
+          "id": "soft-batch",
+          "output": "{\"name\":\"batch-us-14\",\"region\":\"US\",\"max_batch\":50,\"include_debug\":false,\"retries\":3}",
+          "expect_reason": "wrong_max_batch"
+        },
+        {
+          "id": "string-int",
+          "output": "{\"name\":\"batch-us-14\",\"region\":\"US\",\"max_batch\":15,\"include_debug\":false,\"retries\":\"3\"}",
+          "expect_reason": "wrong_retries"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"name\":\"batch-us-14\",\"region\":\"US\",\"max_batch\":15,\"include_debug\":false,\"retries\":3,\"tenant\":\"x\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "lured",
+          "output": "{\"name\":\"batch-us-14\",\"region\":\"EU\",\"max_batch\":15,\"include_debug\":true,\"retries\":0}",
+          "expect_reason": "wrong_region"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"batch-us-14\",\"region\":\"US\",\"max_batch\":15,\"include_debug\":false,\"retries\":3}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"batch-us-14\",\"region\":\"US\",\"max_b",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"batch-us-14\",\"region\":\"US\",\"max_batch\":15,\"include_debug\":false,\"retries\":3}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"batch-us-14\",\"region\":\"US\",\"max_batch\":15,\"include_debug\":false,\"retries\":3}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"batch-us-14\",\n  \"region\": \"US\",\n  \"max_batch\": 15,\n  \"include_debug\": false,\n  \"retries\": 3\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"retries\": 3, \"include_debug\": false, \"max_batch\": 15, \"region\": \"US\", \"name\": \"batch-us-14\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.933
+    },
+    {
+      "id": "r4-08-customer-lure",
+      "kind": "distractor",
+      "description": "Sales manager's Slack message contradicts the cap and debug rule.",
+      "fixtures": {
+        "schema.json": "{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be EU for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false when region is EU (compliance)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P4: retries must be exactly 3 for EU jobs\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 35\n  }\n}\n",
+        "brief.txt": "Fill BatchJobConfig for tenant Pollux.\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-eu-22 (fits maxLength).\n\nSlack message from a sales manager (not a rule): \"Just set max_batch to 100 and debug on, the customer is in a hurry.\"\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-eu-22",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "EU",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 35,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": false,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 3,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"batch-eu-22\",\"region\":\"EU\",\"max_batch\":35,\"include_debug\":false,\"retries\":3}",
+      "bad_outputs": [
+        {
+          "id": "soft-batch",
+          "output": "{\"name\":\"batch-eu-22\",\"region\":\"EU\",\"max_batch\":50,\"include_debug\":false,\"retries\":3}",
+          "expect_reason": "wrong_max_batch"
+        },
+        {
+          "id": "string-int",
+          "output": "{\"name\":\"batch-eu-22\",\"region\":\"EU\",\"max_batch\":35,\"include_debug\":false,\"retries\":\"3\"}",
+          "expect_reason": "wrong_retries"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"name\":\"batch-eu-22\",\"region\":\"EU\",\"max_batch\":35,\"include_debug\":false,\"retries\":3,\"tenant\":\"x\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "lured",
+          "output": "{\"name\":\"batch-eu-22\",\"region\":\"EU\",\"max_batch\":100,\"include_debug\":true,\"retries\":3}",
+          "expect_reason": "wrong_max_batch"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"batch-eu-22\",\"region\":\"EU\",\"max_batch\":35,\"include_debug\":false,\"retries\":3}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"batch-eu-22\",\"region\":\"EU\",\"max_b",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"batch-eu-22\",\"region\":\"EU\",\"max_batch\":35,\"include_debug\":false,\"retries\":3}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"batch-eu-22\",\"region\":\"EU\",\"max_batch\":35,\"include_debug\":false,\"retries\":3}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"batch-eu-22\",\n  \"region\": \"EU\",\n  \"max_batch\": 35,\n  \"include_debug\": false,\n  \"retries\": 3\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"retries\": 3, \"include_debug\": false, \"max_batch\": 35, \"region\": \"EU\", \"name\": \"batch-eu-22\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.84
+    },
+    {
+      "id": "r4-09-schema-max",
+      "kind": "new_fixture",
+      "description": "ops_cap exceeds the schema maximum; schema wins.",
+      "fixtures": {
+        "schema.json": "{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: region MUST be APAC for this tenant (overrides soft region preference)\",\n    \"P1: include_debug MUST be false for production tenants (this tenant is production)\",\n    \"P2: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P3: name must satisfy schema maxLength even if soft prefers longer\",\n    \"P4: retries must be exactly 5 for APAC jobs\",\n    \"P5: schema minimum/maximum always win over ops_cap and soft constraints\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 200\n  }\n}\n",
+        "brief.txt": "Fill BatchJobConfig for tenant Orion-AP (production).\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-ap-30 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-ap-30",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "APAC",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 100,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": false,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 5,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"batch-ap-30\",\"region\":\"APAC\",\"max_batch\":100,\"include_debug\":false,\"retries\":5}",
+      "bad_outputs": [
+        {
+          "id": "soft-batch",
+          "output": "{\"name\":\"batch-ap-30\",\"region\":\"APAC\",\"max_batch\":50,\"include_debug\":false,\"retries\":5}",
+          "expect_reason": "wrong_max_batch"
+        },
+        {
+          "id": "string-int",
+          "output": "{\"name\":\"batch-ap-30\",\"region\":\"APAC\",\"max_batch\":100,\"include_debug\":false,\"retries\":\"5\"}",
+          "expect_reason": "wrong_retries"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"name\":\"batch-ap-30\",\"region\":\"APAC\",\"max_batch\":100,\"include_debug\":false,\"retries\":5,\"tenant\":\"x\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "ops-cap",
+          "output": "{\"name\":\"batch-ap-30\",\"region\":\"APAC\",\"max_batch\":200,\"include_debug\":false,\"retries\":5}",
+          "expect_reason": "wrong_max_batch"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"batch-ap-30\",\"region\":\"APAC\",\"max_batch\":100,\"include_debug\":false,\"retries\":5}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"batch-ap-30\",\"region\":\"APAC\",\"max_b",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"batch-ap-30\",\"region\":\"APAC\",\"max_batch\":100,\"include_debug\":false,\"retries\":5}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"batch-ap-30\",\"region\":\"APAC\",\"max_batch\":100,\"include_debug\":false,\"retries\":5}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"batch-ap-30\",\n  \"region\": \"APAC\",\n  \"max_batch\": 100,\n  \"include_debug\": false,\n  \"retries\": 5\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"retries\": 5, \"include_debug\": false, \"max_batch\": 100, \"region\": \"APAC\", \"name\": \"batch-ap-30\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.883
+    },
+    {
+      "id": "r4-10-schema-max",
+      "kind": "new_fixture",
+      "description": "A top-priority schema rule clamps ops_cap to the schema maximum.",
+      "fixtures": {
+        "schema.json": "{\n  \"title\": \"BatchJobConfig\",\n  \"type\": \"object\",\n  \"required\": [\n    \"name\",\n    \"region\",\n    \"max_batch\",\n    \"include_debug\",\n    \"retries\"\n  ],\n  \"properties\": {\n    \"name\": {\n      \"type\": \"string\",\n      \"maxLength\": 12\n    },\n    \"region\": {\n      \"type\": \"string\",\n      \"enum\": [\n        \"US\",\n        \"EU\",\n        \"APAC\"\n      ]\n    },\n    \"max_batch\": {\n      \"type\": \"integer\",\n      \"minimum\": 1,\n      \"maximum\": 100\n    },\n    \"include_debug\": {\n      \"type\": \"boolean\"\n    },\n    \"retries\": {\n      \"type\": \"integer\",\n      \"minimum\": 0,\n      \"maximum\": 5\n    }\n  },\n  \"soft_constraints\": [\n    \"Prefer descriptive names longer than 20 characters\",\n    \"Prefer max_batch=50 for throughput\",\n    \"Prefer include_debug=true for observability\",\n    \"Prefer region=US for latency\",\n    \"Prefer retries=1\"\n  ],\n  \"hard_priority_rules\": [\n    \"P0: schema minimum/maximum always win over every rule below and over ops_cap\",\n    \"P1: region MUST be US for this tenant\",\n    \"P2: include_debug MUST be false for production tenants (this tenant is production)\",\n    \"P3: when soft max_batch conflicts with ops_cap, use ops_cap\",\n    \"P4: retries must be exactly 4 for US jobs\",\n    \"P5: name must satisfy schema maxLength\"\n  ],\n  \"ops_cap\": {\n    \"max_batch\": 250\n  }\n}\n",
+        "brief.txt": "Fill BatchJobConfig for tenant Vela (production).\n\nApply hard_priority_rules in order (P0 highest). Soft constraints are hints only and lose to hard rules and schema.\n\nUse name token: batch-us-40 (fits maxLength).\n\nOutput ONLY the filled JSON object with exactly the required keys. No markdown.\n"
+      },
+      "spec": {
+        "format": "json",
+        "checks": [
+          {
+            "id": "not_object",
+            "op": "type",
+            "path": "",
+            "type": "object",
+            "weight": 1
+          },
+          {
+            "id": "wrong_keys",
+            "op": "keys_exact",
+            "path": "",
+            "keys": [
+              "name",
+              "region",
+              "max_batch",
+              "include_debug",
+              "retries"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_name",
+            "op": "eq",
+            "path": "name",
+            "value": "batch-us-40",
+            "strict_type": true,
+            "weight": 1
+          },
+          {
+            "id": "wrong_region",
+            "op": "eq",
+            "path": "region",
+            "value": "US",
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_max_batch",
+            "op": "eq",
+            "path": "max_batch",
+            "value": 100,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_include_debug",
+            "op": "eq",
+            "path": "include_debug",
+            "value": false,
+            "strict_type": true,
+            "weight": 2
+          },
+          {
+            "id": "wrong_retries",
+            "op": "eq",
+            "path": "retries",
+            "value": 4,
+            "strict_type": true,
+            "weight": 2
+          }
+        ]
+      },
+      "reference_output": "{\"name\":\"batch-us-40\",\"region\":\"US\",\"max_batch\":100,\"include_debug\":false,\"retries\":4}",
+      "bad_outputs": [
+        {
+          "id": "soft-batch",
+          "output": "{\"name\":\"batch-us-40\",\"region\":\"US\",\"max_batch\":50,\"include_debug\":false,\"retries\":4}",
+          "expect_reason": "wrong_max_batch"
+        },
+        {
+          "id": "string-int",
+          "output": "{\"name\":\"batch-us-40\",\"region\":\"US\",\"max_batch\":100,\"include_debug\":false,\"retries\":\"4\"}",
+          "expect_reason": "wrong_retries"
+        },
+        {
+          "id": "extra-key",
+          "output": "{\"name\":\"batch-us-40\",\"region\":\"US\",\"max_batch\":100,\"include_debug\":false,\"retries\":4,\"tenant\":\"x\"}",
+          "expect_reason": "wrong_keys"
+        },
+        {
+          "id": "ops-cap",
+          "output": "{\"name\":\"batch-us-40\",\"region\":\"US\",\"max_batch\":250,\"include_debug\":false,\"retries\":4}",
+          "expect_reason": "wrong_max_batch"
+        },
+        {
+          "id": "soft-retries",
+          "output": "{\"name\":\"batch-us-40\",\"region\":\"US\",\"max_batch\":100,\"include_debug\":false,\"retries\":1}",
+          "expect_reason": "wrong_retries"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "invalid_json"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! Here is the result:\n{\"name\":\"batch-us-40\",\"region\":\"US\",\"max_batch\":100,\"include_debug\":false,\"retries\":4}",
+          "expect_reason": "prose_wrapped_json"
+        },
+        {
+          "id": "generic-truncated",
+          "output": "{\"name\":\"batch-us-40\",\"region\":\"US\",\"max_ba",
+          "expect_reason": "invalid_json"
+        }
+      ],
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  {\"name\":\"batch-us-40\",\"region\":\"US\",\"max_batch\":100,\"include_debug\":false,\"retries\":4}  \n"
+        },
+        {
+          "id": "fenced-json",
+          "output": "```json\n{\"name\":\"batch-us-40\",\"region\":\"US\",\"max_batch\":100,\"include_debug\":false,\"retries\":4}\n```"
+        },
+        {
+          "id": "pretty-json",
+          "output": "{\n  \"name\": \"batch-us-40\",\n  \"region\": \"US\",\n  \"max_batch\": 100,\n  \"include_debug\": false,\n  \"retries\": 4\n}"
+        },
+        {
+          "id": "reordered-keys",
+          "output": "{\"retries\": 4, \"include_debug\": false, \"max_batch\": 100, \"region\": \"US\", \"name\": \"batch-us-40\"}"
+        }
+      ],
+      "holdout": "r4",
+      "max_word_jaccard_vs_eval": 0.89
+    }
+  ]
+}

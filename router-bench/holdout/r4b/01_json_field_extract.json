@@ -1,0 +1,877 @@
+{
+  "task_id": "json_field_extract",
+  "route_id": "benchrouter-task-complexity-benchmark/json-field-extract",
+  "purpose": "R4b data-only holdout: each prompt is one of the route's eval instructions word for word, with new slot values and new attached files. Not part of any route eval; do not add these to tasks/*/variants.json or upload them as eval cases.",
+  "variants": [
+    {
+      "id": "r4b-v1-baseline-a",
+      "kind": "baseline",
+      "description": "Top-level order_id next to a store id.",
+      "user_prompt": "From the fixture record.json, extract the value of the field `order_id`. Output only that value.",
+      "fixtures": {
+        "record.json": "{\n  \"customer\": \"Mei Tanaka\",\n  \"order_id\": \"BR-72945\",\n  \"status\": \"packed\",\n  \"items\": [\n    {\n      \"sku\": \"J7\",\n      \"qty\": 2\n    }\n  ],\n  \"store_id\": \"ST-118\"\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-72945",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "BR-72945",
+      "bad_outputs": [
+        {
+          "id": "store",
+          "output": "ST-118",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "near-miss",
+          "output": "BR-72954",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: BR-72945",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {
+          "field": "order_id"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  BR-72945  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"BR-72945\""
+        },
+        {
+          "id": "backticks",
+          "output": "`BR-72945`"
+        },
+        {
+          "id": "bold",
+          "output": "**BR-72945**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "BR-72945."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nBR-72945\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.5
+    },
+    {
+      "id": "r4b-v1-baseline-b",
+      "kind": "baseline",
+      "description": "Top-level booking_ref next to a loyalty id.",
+      "user_prompt": "From the fixture record.json, extract the value of the field `booking_ref`. Output only that value.",
+      "fixtures": {
+        "record.json": "{\n  \"guest\": \"Omar Haddad\",\n  \"booking_ref\": \"HTL-33810\",\n  \"room\": \"412\",\n  \"nights\": 3,\n  \"loyalty_id\": \"LY-99031\"\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "HTL-33810",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "HTL-33810",
+      "bad_outputs": [
+        {
+          "id": "loyalty",
+          "output": "LY-99031",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "sentence",
+          "output": "The booking_ref is HTL-33810",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: HTL-33810",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v1-baseline",
+        "slots": {
+          "field": "booking_ref"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  HTL-33810  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"HTL-33810\""
+        },
+        {
+          "id": "backticks",
+          "output": "`HTL-33810`"
+        },
+        {
+          "id": "bold",
+          "output": "**HTL-33810**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "HTL-33810."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nHTL-33810\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.289
+    },
+    {
+      "id": "r4b-v2-paraphrase-a",
+      "kind": "paraphrase",
+      "description": "order_id next to a customer id.",
+      "user_prompt": "Look at record.json and tell me the order identifier (the `order_id` key). Respond with the bare value and nothing else.",
+      "fixtures": {
+        "record.json": "{\n  \"order_id\": \"BR-80517\",\n  \"customer_id\": \"C-2291\",\n  \"total\": 64.2,\n  \"currency\": \"EUR\"\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-80517",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "BR-80517",
+      "bad_outputs": [
+        {
+          "id": "customer",
+          "output": "C-2291",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: BR-80517",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  BR-80517  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"BR-80517\""
+        },
+        {
+          "id": "backticks",
+          "output": "`BR-80517`"
+        },
+        {
+          "id": "bold",
+          "output": "**BR-80517**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "BR-80517."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nBR-80517\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.512
+    },
+    {
+      "id": "r4b-v2-paraphrase-b",
+      "kind": "paraphrase",
+      "description": "order_id next to an invoice id.",
+      "user_prompt": "Look at record.json and tell me the order identifier (the `order_id` key). Respond with the bare value and nothing else.",
+      "fixtures": {
+        "record.json": "{\n  \"shop\": \"Kestrel Outdoor\",\n  \"order_id\": \"BR-91364\",\n  \"invoice_id\": \"INV-5520\",\n  \"items\": 4\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-91364",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "BR-91364",
+      "bad_outputs": [
+        {
+          "id": "invoice",
+          "output": "INV-5520",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "json-wrapper",
+          "output": "{\"order_id\":\"BR-91364\"}",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: BR-91364",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v2-paraphrase",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  BR-91364  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"BR-91364\""
+        },
+        {
+          "id": "backticks",
+          "output": "`BR-91364`"
+        },
+        {
+          "id": "bold",
+          "output": "**BR-91364**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "BR-91364."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nBR-91364\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.477
+    },
+    {
+      "id": "r4b-v3-nested-field-a",
+      "kind": "new_fixture",
+      "description": "Nested tracking id with a return-label decoy.",
+      "user_prompt": "From the fixture record.json, extract the value at `shipping.tracking_id`. Output only that value.",
+      "fixtures": {
+        "record.json": "{\n  \"order_id\": \"BR-44120\",\n  \"shipping\": {\n    \"carrier\": \"Nordpost\",\n    \"tracking_id\": \"NP7730215\",\n    \"return\": {\n      \"tracking_id\": \"NP0019942\"\n    }\n  }\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "NP0019942"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "NP7730215",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "NP7730215",
+      "bad_outputs": [
+        {
+          "id": "return-label",
+          "output": "NP0019942",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "order",
+          "output": "BR-44120",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: NP7730215",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-nested-field",
+        "slots": {
+          "path": "shipping.tracking_id"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  NP7730215  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"NP7730215\""
+        },
+        {
+          "id": "backticks",
+          "output": "`NP7730215`"
+        },
+        {
+          "id": "bold",
+          "output": "**NP7730215**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "NP7730215."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nNP7730215\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.447
+    },
+    {
+      "id": "r4b-v3-nested-field-b",
+      "kind": "new_fixture",
+      "description": "Nested locale with a defaults decoy.",
+      "user_prompt": "From the fixture record.json, extract the value at `user.settings.locale`. Output only that value.",
+      "fixtures": {
+        "record.json": "{\n  \"user\": {\n    \"id\": \"U-5521\",\n    \"settings\": {\n      \"locale\": \"pt-BR\",\n      \"theme\": \"dark\"\n    }\n  },\n  \"defaults\": {\n    \"settings\": {\n      \"locale\": \"en-US\"\n    }\n  }\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "en-US"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "pt-BR",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "pt-BR",
+      "bad_outputs": [
+        {
+          "id": "default",
+          "output": "en-US",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "theme",
+          "output": "dark",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: pt-BR",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v3-nested-field",
+        "slots": {
+          "path": "user.settings.locale"
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  pt-BR  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"pt-BR\""
+        },
+        {
+          "id": "backticks",
+          "output": "`pt-BR`"
+        },
+        {
+          "id": "bold",
+          "output": "**pt-BR**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "pt-BR."
+        },
+        {
+          "id": "fenced",
+          "output": "```\npt-BR\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.295
+    },
+    {
+      "id": "r4b-v4-distractor-ids-a",
+      "kind": "distractor",
+      "description": "Previous, legacy and line-item order ids.",
+      "user_prompt": "From the fixture record.json, extract the value of the top-level field `order_id` (not legacy, line-item or previous ids). Output only that value.",
+      "fixtures": {
+        "record.json": "{\n  \"order_id\": \"BR-63308\",\n  \"previous_order_id\": \"BR-63107\",\n  \"legacy_order_id\": \"OLD-4471\",\n  \"line_items\": [\n    {\n      \"order_id\": \"BR-63308-1\",\n      \"sku\": \"Q3\"\n    },\n    {\n      \"order_id\": \"BR-63308-2\",\n      \"sku\": \"Z1\"\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "BR-63107",
+              "OLD-4471",
+              "BR-63308-"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-63308",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "BR-63308",
+      "bad_outputs": [
+        {
+          "id": "previous",
+          "output": "BR-63107",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "legacy",
+          "output": "OLD-4471",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "line",
+          "output": "BR-63308-1",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: BR-63308",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-distractor-ids",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  BR-63308  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"BR-63308\""
+        },
+        {
+          "id": "backticks",
+          "output": "`BR-63308`"
+        },
+        {
+          "id": "bold",
+          "output": "**BR-63308**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "BR-63308."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nBR-63308\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.609
+    },
+    {
+      "id": "r4b-v4-distractor-ids-b",
+      "kind": "distractor",
+      "description": "Legacy id nested in meta, plus line-item and previous ids.",
+      "user_prompt": "From the fixture record.json, extract the value of the top-level field `order_id` (not legacy, line-item or previous ids). Output only that value.",
+      "fixtures": {
+        "record.json": "{\n  \"meta\": {\n    \"legacy_order_id\": \"LG-20817\"\n  },\n  \"order_id\": \"BR-57092\",\n  \"line_items\": [\n    {\n      \"order_id\": \"BR-57092-L1\"\n    }\n  ],\n  \"previous_order_id\": \"BR-56988\",\n  \"customer\": \"Ada Byrne\"\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "LG-20817",
+              "BR-57092-",
+              "BR-56988"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BR-57092",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "BR-57092",
+      "bad_outputs": [
+        {
+          "id": "legacy",
+          "output": "LG-20817",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "previous",
+          "output": "BR-56988",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: BR-57092",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v4-distractor-ids",
+        "slots": {}
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  BR-57092  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"BR-57092\""
+        },
+        {
+          "id": "backticks",
+          "output": "`BR-57092`"
+        },
+        {
+          "id": "bold",
+          "output": "**BR-57092**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "BR-57092."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nBR-57092\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.609
+    },
+    {
+      "id": "r4b-v5-array-lookup-a",
+      "kind": "new_fixture",
+      "description": "Select a sku by qty.",
+      "user_prompt": "In record.json, which `sku` has `qty` equal to 3? Output only the sku.",
+      "fixtures": {
+        "record.json": "{\n  \"warehouse\": \"W2\",\n  \"items\": [\n    {\n      \"sku\": \"H5\",\n      \"qty\": 1\n    },\n    {\n      \"sku\": \"D9\",\n      \"qty\": 3\n    },\n    {\n      \"sku\": \"F2\",\n      \"qty\": 6\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "H5",
+              "F2"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "D9",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "D9",
+      "bad_outputs": [
+        {
+          "id": "first",
+          "output": "H5",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "qty",
+          "output": "3",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: D9",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-array-lookup",
+        "slots": {
+          "key": "sku",
+          "attr": "qty",
+          "val": 3
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  D9  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"D9\""
+        },
+        {
+          "id": "backticks",
+          "output": "`D9`"
+        },
+        {
+          "id": "bold",
+          "output": "**D9**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "D9."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nD9\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.531
+    },
+    {
+      "id": "r4b-v5-array-lookup-b",
+      "kind": "new_fixture",
+      "description": "Select a badge by floor.",
+      "user_prompt": "In record.json, which `badge_id` has `floor` equal to 7? Output only the badge_id.",
+      "fixtures": {
+        "record.json": "{\n  \"site\": \"HQ\",\n  \"badges\": [\n    {\n      \"badge_id\": \"BG-301\",\n      \"floor\": 2\n    },\n    {\n      \"badge_id\": \"BG-417\",\n      \"floor\": 7\n    },\n    {\n      \"badge_id\": \"BG-522\",\n      \"floor\": 4\n    }\n  ]\n}\n"
+      },
+      "spec": {
+        "format": "token",
+        "checks": [
+          {
+            "id": "forbidden_string",
+            "op": "forbid",
+            "values": [
+              "BG-301",
+              "BG-522"
+            ],
+            "weight": 1
+          },
+          {
+            "id": "wrong_answer",
+            "op": "token",
+            "value": "BG-417",
+            "weight": 3
+          }
+        ]
+      },
+      "reference_output": "BG-417",
+      "bad_outputs": [
+        {
+          "id": "first",
+          "output": "BG-301",
+          "expect_reason": "forbidden_string"
+        },
+        {
+          "id": "floor",
+          "output": "7",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-empty",
+          "output": "",
+          "expect_reason": "empty_output"
+        },
+        {
+          "id": "generic-unrelated",
+          "output": "I'm sorry, I can't help with that request.",
+          "expect_reason": "wrong_answer"
+        },
+        {
+          "id": "generic-prose-wrapped",
+          "output": "Sure! The answer is: BG-417",
+          "expect_reason": "wrong_answer"
+        }
+      ],
+      "frame": {
+        "eval_variant": "v5-array-lookup",
+        "slots": {
+          "key": "badge_id",
+          "attr": "floor",
+          "val": 7
+        }
+      },
+      "good_outputs": [
+        {
+          "id": "surrounding-whitespace",
+          "output": "\n  BG-417  \n"
+        },
+        {
+          "id": "quoted",
+          "output": "\"BG-417\""
+        },
+        {
+          "id": "backticks",
+          "output": "`BG-417`"
+        },
+        {
+          "id": "bold",
+          "output": "**BG-417**"
+        },
+        {
+          "id": "trailing-period",
+          "output": "BG-417."
+        },
+        {
+          "id": "fenced",
+          "output": "```\nBG-417\n```"
+        }
+      ],
+      "holdout": "r4b",
+      "max_word_jaccard_vs_eval": 0.308
+    }
+  ]
+}

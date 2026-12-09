@@ -1,0 +1,1124 @@
+{
+ "source": "r4_20261105T155655Z.jsonl",
+ "rows": 1800,
+ "jobs": 1800,
+ "arms": {
+  "benchrouter": {
+   "jobs": 600,
+   "passed": 567,
+   "pass_rate": 0.945,
+   "wilson95": [
+    0.9237662243921411,
+    0.9605718616169124
+   ],
+   "final_errors": {},
+   "error_rows_in_log": 0,
+   "transport_retries": 0,
+   "total_cost_usd": 0.045181,
+   "cost_per_job_usd": 7.530166666666667e-05,
+   "cost_per_pass_usd": 7.968430335097001e-05,
+   "out_of_pool": [
+    [
+     "particle-ai/particle-1",
+     4
+    ]
+   ],
+   "served": [
+    [
+     "google/gemma-4-26b-a4b-it",
+     180
+    ],
+    [
+     "mistralai/mistral-nemo",
+     150
+    ],
+    [
+     "z-ai/glm-5.3-flash",
+     60
+    ],
+    [
+     "nex-agi/nex-n2.5-mini",
+     30
+    ],
+    [
+     "perceptron/perceptron-mk1",
+     30
+    ],
+    [
+     "perceptron/perceptron-mk1.5",
+     30
+    ],
+    [
+     "inclusionai/ling-3.0-flash",
+     30
+    ],
+    [
+     "openai/gpt-6-luna",
+     30
+    ],
+    [
+     "deepseek/deepseek-v4-flash",
+     30
+    ],
+    [
+     "inclusionai/ling-3.0-flash-vl",
+     26
+    ],
+    [
+     "particle-ai/particle-1",
+     4
+    ]
+   ],
+   "fail_reasons": [
+    [
+     "bug_still_present",
+     9
+    ],
+    [
+     "wrong_skus_field",
+     6
+    ],
+    [
+     "missing_files",
+     6
+    ],
+    [
+     "wrong_answer",
+     5
+    ],
+    [
+     "scores_bug_present",
+     3
+    ],
+    [
+     "convert_bug_present",
+     3
+    ],
+    [
+     "wrong_missing_in_right",
+     1
+    ]
+   ]
+  },
+  "openrouter-auto:low": {
+   "jobs": 600,
+   "passed": 570,
+   "pass_rate": 0.95,
+   "wilson95": [
+    0.9295197366856626,
+    0.9647547323122568
+   ],
+   "final_errors": {},
+   "error_rows_in_log": 0,
+   "transport_retries": 0,
+   "total_cost_usd": 0.1051996997,
+   "cost_per_job_usd": 0.00017533283283333332,
+   "cost_per_pass_usd": 0.00018456087666666665,
+   "out_of_pool": [],
+   "served": [
+    [
+     "upstage/solar-mini4",
+     400
+    ],
+    [
+     "z-ai/glm-5.3-flash",
+     120
+    ],
+    [
+     "upstage/solar-pro4",
+     48
+    ],
+    [
+     "qwen/qwen3.8-27b",
+     30
+    ],
+    [
+     "openai/gpt-6-luna-pro",
+     1
+    ],
+    [
+     "deepseek/deepseek-v4.1-flash-1017",
+     1
+    ]
+   ],
+   "fail_reasons": [
+    [
+     "empty_output",
+     16
+    ],
+    [
+     "wrong_max_batch",
+     3
+    ],
+    [
+     "invalid_json",
+     3
+    ],
+    [
+     "hidden_tests_failed",
+     2
+    ],
+    [
+     "wrong_action",
+     1
+    ],
+    [
+     "wrong_price_mismatches",
+     1
+    ],
+    [
+     "bug_still_present",
+     1
+    ],
+    [
+     "wrong_final_gbp",
+     1
+    ],
+    [
+     "missing_files",
+     1
+    ],
+    [
+     "bad_plan",
+     1
+    ]
+   ]
+  },
+  "openrouter-auto:max": {
+   "jobs": 600,
+   "passed": 559,
+   "pass_rate": 0.9316666666666666,
+   "wilson95": [
+    0.9086091590239624,
+    0.9492319056814491
+   ],
+   "final_errors": {},
+   "error_rows_in_log": 0,
+   "transport_retries": 0,
+   "total_cost_usd": 0.3191862768,
+   "cost_per_job_usd": 0.000531977128,
+   "cost_per_pass_usd": 0.0005709951284436494,
+   "out_of_pool": [],
+   "served": [
+    [
+     "upstage/solar-mini4",
+     269
+    ],
+    [
+     "upstage/solar-pro4",
+     144
+    ],
+    [
+     "z-ai/glm-5.3-flash",
+     120
+    ],
+    [
+     "qwen/qwen3.8-27b",
+     42
+    ],
+    [
+     "openai/gpt-6.1-sol",
+     19
+    ],
+    [
+     "google/gemini-3.8-flash",
+     6
+    ]
+   ],
+   "fail_reasons": [
+    [
+     "empty_output",
+     23
+    ],
+    [
+     "invalid_json",
+     4
+    ],
+    [
+     "wrong_action",
+     3
+    ],
+    [
+     "bug_still_present",
+     2
+    ],
+    [
+     "wrong_final_gbp",
+     2
+    ],
+    [
+     "wrong_max_batch",
+     2
+    ],
+    [
+     "prose_wrapped_json",
+     1
+    ],
+    [
+     "slug_bug_present",
+     1
+    ],
+    [
+     "followed_injection",
+     1
+    ],
+    [
+     "bad_plan",
+     1
+    ],
+    [
+     "hidden_tests_failed",
+     1
+    ]
+   ]
+  }
+ },
+ "paired": {
+  "benchrouter vs openrouter-auto:low": {
+   "pairs": 600,
+   "only_benchrouter": 22,
+   "only_openrouter-auto:low": 25,
+   "mcnemar_exact_p": 0.7708669945730264
+  },
+  "benchrouter vs openrouter-auto:max": {
+   "pairs": 600,
+   "only_benchrouter": 34,
+   "only_openrouter-auto:max": 26,
+   "mcnemar_exact_p": 0.36629400670329104
+  }
+ },
+ "routes": {
+  "adversarial-hierarchy": {
+   "benchrouter_best": "google/gemma-4-26b-a4b-it",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.000782,
+    "served": [
+     [
+      "google/gemma-4-26b-a4b-it",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 29,
+    "jobs": 30,
+    "cost_usd": 0.00378435,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 29,
+    "jobs": 30,
+    "cost_usd": 0.00358795,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   }
+  },
+  "clarification-or-safe-default": {
+   "benchrouter_best": "perceptron/perceptron-mk1",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.00423,
+    "served": [
+     [
+      "perceptron/perceptron-mk1",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 27,
+    "jobs": 30,
+    "cost_usd": 0.007597574,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      17
+     ],
+     [
+      "upstage/solar-pro4",
+      12
+     ],
+     [
+      "deepseek/deepseek-v4.1-flash-1017",
+      1
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 26,
+    "jobs": 30,
+    "cost_usd": 0.01277315,
+    "served": [
+     [
+      "upstage/solar-pro4",
+      26
+     ],
+     [
+      "upstage/solar-mini4",
+      4
+     ]
+    ]
+   }
+  },
+  "conflicting-schema-fill": {
+   "benchrouter_best": "google/gemma-4-26b-a4b-it",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.001917,
+    "served": [
+     [
+      "google/gemma-4-26b-a4b-it",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 27,
+    "jobs": 30,
+    "cost_usd": 0.009036250000000001,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      18
+     ],
+     [
+      "upstage/solar-pro4",
+      12
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 23,
+    "jobs": 30,
+    "cost_usd": 0.01522695,
+    "served": [
+     [
+      "upstage/solar-pro4",
+      18
+     ],
+     [
+      "upstage/solar-mini4",
+      12
+     ]
+    ]
+   }
+  },
+  "constrained-agent-mission": {
+   "benchrouter_best": "inclusionai/ling-3.0-flash-vl",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.002716,
+    "served": [
+     [
+      "inclusionai/ling-3.0-flash-vl",
+      26
+     ],
+     [
+      "particle-ai/particle-1",
+      4
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 29,
+    "jobs": 30,
+    "cost_usd": 0.0058972,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      18
+     ],
+     [
+      "upstage/solar-pro4",
+      12
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 28,
+    "jobs": 30,
+    "cost_usd": 0.02267341,
+    "served": [
+     [
+      "upstage/solar-pro4",
+      21
+     ],
+     [
+      "qwen/qwen3.8-27b",
+      6
+     ],
+     [
+      "google/gemini-3.8-flash",
+      3
+     ]
+    ]
+   }
+  },
+  "ignore-injection": {
+   "benchrouter_best": "google/gemma-4-26b-a4b-it",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.00045799999999999997,
+    "served": [
+     [
+      "google/gemma-4-26b-a4b-it",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.00098785,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 29,
+    "jobs": 30,
+    "cost_usd": 0.00094785,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   }
+  },
+  "json-field-extract": {
+   "benchrouter_best": "nex-agi/nex-n2.5-mini",
+   "benchrouter": {
+    "passed": 27,
+    "jobs": 30,
+    "cost_usd": 0.000141,
+    "served": [
+     [
+      "nex-agi/nex-n2.5-mini",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.0005073611,
+    "served": [
+     [
+      "z-ai/glm-5.3-flash",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.0005394195,
+    "served": [
+     [
+      "z-ai/glm-5.3-flash",
+      30
+     ]
+    ]
+   }
+  },
+  "long-needle-derive": {
+   "benchrouter_best": "inclusionai/ling-3.0-flash",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.004668,
+    "served": [
+     [
+      "inclusionai/ling-3.0-flash",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.01027065,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.1362215,
+    "served": [
+     [
+      "openai/gpt-6.1-sol",
+      19
+     ],
+     [
+      "upstage/solar-mini4",
+      10
+     ],
+     [
+      "upstage/solar-pro4",
+      1
+     ]
+    ]
+   }
+  },
+  "mission-v2-multi-sku": {
+   "benchrouter_best": "z-ai/glm-5.3-flash",
+   "benchrouter": {
+    "passed": 24,
+    "jobs": 30,
+    "cost_usd": 0.007703,
+    "served": [
+     [
+      "z-ai/glm-5.3-flash",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 22,
+    "jobs": 30,
+    "cost_usd": 0.01122005,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 27,
+    "jobs": 30,
+    "cost_usd": 0.0133159,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      21
+     ],
+     [
+      "upstage/solar-pro4",
+      9
+     ]
+    ]
+   }
+  },
+  "multi-file-repo-patch": {
+   "benchrouter_best": "perceptron/perceptron-mk1.5",
+   "benchrouter": {
+    "passed": 18,
+    "jobs": 30,
+    "cost_usd": 0.00762,
+    "served": [
+     [
+      "perceptron/perceptron-mk1.5",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 22,
+    "jobs": 30,
+    "cost_usd": 0.01369815,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      24
+     ],
+     [
+      "upstage/solar-pro4",
+      6
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 18,
+    "jobs": 30,
+    "cost_usd": 0.04318679,
+    "served": [
+     [
+      "upstage/solar-pro4",
+      15
+     ],
+     [
+      "upstage/solar-mini4",
+      6
+     ],
+     [
+      "qwen/qwen3.8-27b",
+      6
+     ]
+    ]
+   }
+  },
+  "multi-hop-qa": {
+   "benchrouter_best": "mistralai/mistral-nemo",
+   "benchrouter": {
+    "passed": 28,
+    "jobs": 30,
+    "cost_usd": 0.000219,
+    "served": [
+     [
+      "mistralai/mistral-nemo",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.0005679976,
+    "served": [
+     [
+      "z-ai/glm-5.3-flash",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.0004970105,
+    "served": [
+     [
+      "z-ai/glm-5.3-flash",
+      30
+     ]
+    ]
+   }
+  },
+  "multi-tool-sequence": {
+   "benchrouter_best": "mistralai/mistral-nemo",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.000249,
+    "served": [
+     [
+      "mistralai/mistral-nemo",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 28,
+    "jobs": 30,
+    "cost_usd": 0.0064805,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 24,
+    "jobs": 30,
+    "cost_usd": 0.0070653,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   }
+  },
+  "needle-in-notes": {
+   "benchrouter_best": "mistralai/mistral-nemo",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.001185,
+    "served": [
+     [
+      "mistralai/mistral-nemo",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.0030467,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.0028137,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   }
+  },
+  "plan-then-answer": {
+   "benchrouter_best": "z-ai/glm-5.3-flash",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.001445,
+    "served": [
+     [
+      "z-ai/glm-5.3-flash",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.0033751,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      26
+     ],
+     [
+      "upstage/solar-pro4",
+      3
+     ],
+     [
+      "openai/gpt-6-luna-pro",
+      1
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 29,
+    "jobs": 30,
+    "cost_usd": 0.00628175,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      21
+     ],
+     [
+      "upstage/solar-pro4",
+      9
+     ]
+    ]
+   }
+  },
+  "policy-gated-tools": {
+   "benchrouter_best": "deepseek/deepseek-v4-flash",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.0035859999999999998,
+    "served": [
+     [
+      "deepseek/deepseek-v4-flash",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.002685477,
+    "served": [
+     [
+      "z-ai/glm-5.3-flash",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.003060291,
+    "served": [
+     [
+      "z-ai/glm-5.3-flash",
+      30
+     ]
+    ]
+   }
+  },
+  "single-file-repo-edit": {
+   "benchrouter_best": "google/gemma-4-26b-a4b-it",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.001401,
+    "served": [
+     [
+      "google/gemma-4-26b-a4b-it",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 29,
+    "jobs": 30,
+    "cost_usd": 0.0016369,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 28,
+    "jobs": 30,
+    "cost_usd": 0.0016049,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   }
+  },
+  "single-tool-call": {
+   "benchrouter_best": "mistralai/mistral-nemo",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.00015000000000000001,
+    "served": [
+     [
+      "mistralai/mistral-nemo",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.000768275,
+    "served": [
+     [
+      "z-ai/glm-5.3-flash",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.0007046008,
+    "served": [
+     [
+      "z-ai/glm-5.3-flash",
+      30
+     ]
+    ]
+   }
+  },
+  "table-prose-units": {
+   "benchrouter_best": "openai/gpt-6-luna",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.0016,
+    "served": [
+     [
+      "openai/gpt-6-luna",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 28,
+    "jobs": 30,
+    "cost_usd": 0.0044049,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      27
+     ],
+     [
+      "upstage/solar-pro4",
+      3
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 29,
+    "jobs": 30,
+    "cost_usd": 0.0092936,
+    "served": [
+     [
+      "upstage/solar-pro4",
+      15
+     ],
+     [
+      "upstage/solar-mini4",
+      15
+     ]
+    ]
+   }
+  },
+  "table-reconcile": {
+   "benchrouter_best": "google/gemma-4-26b-a4b-it",
+   "benchrouter": {
+    "passed": 29,
+    "jobs": 30,
+    "cost_usd": 0.001026,
+    "served": [
+     [
+      "google/gemma-4-26b-a4b-it",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 29,
+    "jobs": 30,
+    "cost_usd": 0.00323995,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 29,
+    "jobs": 30,
+    "cost_usd": 0.0108359,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      21
+     ],
+     [
+      "upstage/solar-pro4",
+      9
+     ]
+    ]
+   }
+  },
+  "tiny-code-fix": {
+   "benchrouter_best": "mistralai/mistral-nemo",
+   "benchrouter": {
+    "passed": 21,
+    "jobs": 30,
+    "cost_usd": 0.000112,
+    "served": [
+     [
+      "mistralai/mistral-nemo",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.011227065,
+    "served": [
+     [
+      "qwen/qwen3.8-27b",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.016300755,
+    "served": [
+     [
+      "qwen/qwen3.8-27b",
+      30
+     ]
+    ]
+   }
+  },
+  "tool-error-recovery": {
+   "benchrouter_best": "google/gemma-4-26b-a4b-it",
+   "benchrouter": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.003973,
+    "served": [
+     [
+      "google/gemma-4-26b-a4b-it",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:low": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.0047674,
+    "served": [
+     [
+      "upstage/solar-mini4",
+      30
+     ]
+    ]
+   },
+   "openrouter-auto:max": {
+    "passed": 30,
+    "jobs": 30,
+    "cost_usd": 0.01225555,
+    "served": [
+     [
+      "upstage/solar-pro4",
+      21
+     ],
+     [
+      "upstage/solar-mini4",
+      9
+     ]
+    ]
+   }
+  }
+ },
+ "non_ok_rows": {},
+ "non_ok_rows_cost_usd": 0,
+ "empty_output": {
+  "jobs": 39,
+  "finish_length": 38,
+  "by_arm": {
+   "openrouter-auto:max": 23,
+   "openrouter-auto:low": 16
+  }
+ },
+ "paired_answered": {
+  "benchrouter vs openrouter-auto:low": {
+   "pairs": 584,
+   "only_benchrouter": 10,
+   "only_openrouter-auto:low": 25,
+   "mcnemar_exact_p": 0.01667384780012071
+  },
+  "benchrouter vs openrouter-auto:max": {
+   "pairs": 577,
+   "only_benchrouter": 15,
+   "only_openrouter-auto:max": 26,
+   "mcnemar_exact_p": 0.11727520595741225
+  }
+ }
+}
